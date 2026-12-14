@@ -26,8 +26,8 @@ const CONFIG={
     ],
     "proof": [
       "built-by-me-ez",
-      "brooklyn-steel",
-      "manna-hydration"
+      "thyme-and-table",
+      "scribble-and-scribe"
     ],
     "proofNote": "Websites, shops and booking-oriented experiences we've built."
   },
@@ -208,17 +208,17 @@ const PROOF={
     "image": "/images/built_by_me_ez_thumbnail.webp",
     "href": "/case-study/built-by-me-ez.html"
   },
-  "brooklyn-steel": {
-    "name": "Brooklyn Steel Co.",
-    "summary": "Shopify store, product education and bundle builder",
-    "image": "/images/brooklyn-steel-thumbnail.webp",
-    "href": "/case-study/brooklyn-steel.html"
+  "thyme-and-table": {
+    "name": "Thyme & Table",
+    "summary": "Shopify store with recipes and a support hub",
+    "image": "/images/thyme-and-table-thumbnail.webp",
+    "href": "/case-study/thyme-and-table.html"
   },
-  "manna-hydration": {
-    "name": "Manna Hydration",
-    "summary": "Shopify store and product merchandising",
-    "image": "/images/manna-hydration-thumbnail.webp",
-    "href": "/case-study/manna-hydration.html"
+  "scribble-and-scribe": {
+    "name": "Scribble & Scribe",
+    "summary": "Custom Webflow store built for mobile shoppers",
+    "image": "/images/scribble_scribe_thumbnsail.png",
+    "href": "/case-study/scribble-and-scribe.html"
   },
   "hamper": {
     "name": "Hamper",

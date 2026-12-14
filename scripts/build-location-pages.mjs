@@ -344,7 +344,7 @@ function renderHtmlSitemap(data, locations) {
     if (!slug) return null;
     return { href: `/${folder}/${slug}.html`, label: name };
   };
-  const caseItems = entries.filter((c) => c.type !== "tips").map(toItem("case-study")).filter(Boolean);
+  const caseItems = entries.filter((c) => c.type !== "tips" && c.public !== false).map(toItem("case-study")).filter(Boolean);
   const guideItems = entries.filter((c) => c.type === "tips").map(toItem("blog")).filter(Boolean);
 
   const jsonLd = JSON.stringify(

@@ -23,7 +23,7 @@
   "services": [
     {
       "slug": "websites",
-      "image": "/images/brooklyn-steel-thumbnail.webp",
+      "image": "/images/thyme-and-table-thumbnail.webp",
       "group": "build",
       "icon": "browser",
       "name": "Websites",
@@ -538,7 +538,7 @@
     },
     {
       "slug": "analytics",
-      "image": "/images/core_home_desktop_thumbnail.jpg",
+      "image": "/images/whp_desktop_screenshot.webp",
       "group": "automate",
       "icon": "chart",
       "name": "Tracking & Reporting",
@@ -799,13 +799,13 @@
         "caseStudies": [
           {
             "kind": "Case study",
-            "label": "Brooklyn Steel Co.",
-            "href": "/case-study/brooklyn-steel.html"
+            "label": "Thyme & Table",
+            "href": "/case-study/thyme-and-table.html"
           },
           {
             "kind": "Case study",
-            "label": "Manna Hydration",
-            "href": "/case-study/manna-hydration.html"
+            "label": "Scribble & Scribe",
+            "href": "/case-study/scribble-and-scribe.html"
           }
         ]
       },

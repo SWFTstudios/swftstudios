@@ -170,7 +170,8 @@
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "Shopify store: seasonal drops, shop the look, blog and newsletter"
+    "metric": "Shopify store: seasonal drops, shop the look, blog and newsletter",
+    "public": false
   },
   {
     "type": "case-study",
@@ -182,7 +183,8 @@
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "Shopify store: product families, 2 in 1 story, Shop at Walmart links"
+    "metric": "Shopify store: product families, 2 in 1 story, Shop at Walmart links",
+    "public": false
   },
   {
     "type": "case-study",
@@ -206,7 +208,8 @@
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "Shopify launch: product education, bundle builder, Brew Guides"
+    "metric": "Shopify launch: product education, bundle builder, Brew Guides",
+    "public": false
   },
   {
     "type": "case-study",

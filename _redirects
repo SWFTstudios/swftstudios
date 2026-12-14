@@ -50,3 +50,15 @@
 /growth-audit/                  /growth-guide       301
 /growth-audit/thank-you         /growth-guide       301
 /growth-audit/thank-you.html    /growth-guide       301
+
+# 2026-12-14 Hidden projects: these case studies are off the site for now.
+# 302 (temporary) so they can come back by deleting these lines and setting
+# "public": true again in data/portfolio-projects.json.
+/case-study/brooklyn-steel.html   /work.html  302
+/case-study/brooklyn-steel        /work.html  302
+/case-study/manna-hydration.html  /work.html  302
+/case-study/manna-hydration       /work.html  302
+/case-study/tal-hydration.html    /work.html  302
+/case-study/tal-hydration         /work.html  302
+/case-study/core-home.html        /work.html  302
+/case-study/core-home             /work.html  302
