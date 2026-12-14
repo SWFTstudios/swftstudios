@@ -38,7 +38,7 @@ test("booked notification bubble opens the existing this-could-be-you dialog",()
 test("featured project names stay grouped during word animations",()=>{
   const homepage=read("index.html");
   const css=read("css/conversion-funnel.css");
-  for (const name of ["Built By Me EZ","Blurred Lines Entertainment","Brooklyn Steel Co."]) {
+  for (const name of ["Built By Me EZ","Blurred Lines Entertainment","Scribble &amp; Scribe"]) {
     assert.ok(homepage.includes('<span class="fnl-project__name">'+name+'</span>'));
   }
   assert.match(css, /\.fnl-project h3 \.fnl-project__name/);

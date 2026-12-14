@@ -50,3 +50,15 @@
 /growth-audit/                  /growth-guide       301
 /growth-audit/thank-you         /growth-guide       301
 /growth-audit/thank-you.html    /growth-guide       301
+
+# 2026-12-14 Hidden projects. To restore: set "public": true in data/portfolio-projects.json and delete these lines.
+/case-study/brooklyn-steel.html             /work.html  302
+/case-study/brooklyn-steel                  /work.html  302
+/case-study/manna-hydration.html            /work.html  302
+/case-study/manna-hydration                 /work.html  302
+/case-study/thyme-and-table.html            /work.html  302
+/case-study/thyme-and-table                 /work.html  302
+/case-study/tal-hydration.html              /work.html  302
+/case-study/tal-hydration                   /work.html  302
+/case-study/core-home.html                  /work.html  302
+/case-study/core-home                       /work.html  302

@@ -23,7 +23,7 @@
   "services": [
     {
       "slug": "websites",
-      "image": "/images/brooklyn-steel-thumbnail.webp",
+      "image": "/images/built_by_me_ez_thumbnail.webp",
       "group": "build",
       "icon": "browser",
       "name": "Websites",
@@ -799,13 +799,8 @@
         "caseStudies": [
           {
             "kind": "Case study",
-            "label": "Brooklyn Steel Co.",
-            "href": "/case-study/brooklyn-steel.html"
-          },
-          {
-            "kind": "Case study",
-            "label": "Manna Hydration",
-            "href": "/case-study/manna-hydration.html"
+            "label": "Scribble & Scribe",
+            "href": "/case-study/scribble-and-scribe.html"
           }
         ]
       },
@@ -843,11 +838,6 @@
           }
         ],
         "caseStudies": [
-          {
-            "kind": "Case study",
-            "label": "Thyme & Table",
-            "href": "/case-study/thyme-and-table.html"
-          },
           {
             "kind": "Case study",
             "label": "Blurred Lines Entertainment",

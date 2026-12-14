@@ -201,7 +201,7 @@ function buildCaseStudyPage(p, prev, next) {
 
 
 // --- Case study pages ---
-const sortedProjects = [...projects].sort((a, b) => a.order - b.order);
+const sortedProjects = projects.filter((p) => p.public !== false).sort((a, b) => a.order - b.order);
 for (let i = 0; i < sortedProjects.length; i++) {
   const p = sortedProjects[i];
   const prev = i > 0 ? sortedProjects[i - 1] : null;
@@ -222,7 +222,7 @@ const indexPath = join(ROOT, 'data/case-studies-index.json');
 let hubIndex = JSON.parse(readFileSync(indexPath, 'utf8'));
 const existingSlugs = new Set(hubIndex.map((e) => e.slug));
 
-for (const p of projects) {
+for (const p of projects.filter((x) => x.public !== false)) {
   const metric = p.highlight;
   const entry = {
     type: 'case-study',

@@ -50,8 +50,7 @@
             "website-content-half"
           ],
           "proof": [
-            "brooklyn-steel",
-            "manna-hydration"
+            "scribble-and-scribe"
           ]
         },
         {
@@ -73,7 +72,7 @@
           "description": "More pages, migrations, unusual bookings or integrations need a scoped quote.",
           "tierIds": [],
           "proof": [
-            "brooklyn-steel"
+            "scribble-and-scribe"
           ]
         }
       ]
@@ -221,7 +220,7 @@
             "product-photos"
           ],
           "proof": [
-            "brooklyn-steel"
+            "scribble-and-scribe"
           ]
         },
         {
@@ -363,7 +362,7 @@
             "product-photos"
           ],
           "proof": [
-            "brooklyn-steel"
+            "scribble-and-scribe"
           ]
         },
         {
@@ -507,18 +506,6 @@
       "url": "/case-study/western-hp.html",
       "image": "/images/whp_desktop_screenshot.webp"
     },
-    "brooklyn-steel": {
-      "name": "Brooklyn Steel Co.",
-      "desc": "Shopify store, product education and bundles",
-      "url": "/case-study/brooklyn-steel.html",
-      "image": "/images/brooklyn-steel-thumbnail.webp"
-    },
-    "manna-hydration": {
-      "name": "Manna Hydration",
-      "desc": "Shopify storefront and merchandise",
-      "url": "/case-study/manna-hydration.html",
-      "image": "/images/manna-hydration-thumbnail.webp"
-    },
     "blurred-lines-entertainment": {
       "name": "Blurred Lines Entertainment",
       "desc": "Film, Instagram ads and site",
@@ -542,6 +529,12 @@
       "desc": "Creative portfolio and lead-focused website",
       "url": "/case-study/roller-reels.html",
       "image": "/images/Roller_Reels_thumbnail.webp"
+    },
+    "scribble-and-scribe": {
+      "name": "Scribble & Scribe",
+      "desc": "Custom Webflow store for a stationery brand",
+      "url": "/case-study/scribble-and-scribe.html",
+      "image": "/images/scribble_scribe_thumbnsail.png"
     }
   },
   "upsells": {
