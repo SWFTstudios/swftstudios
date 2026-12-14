@@ -167,7 +167,7 @@
     "branding": true,
     "website": true,
     "film": false,
-    "public": true,
+    "public": false,
     "description": "How SWFT Studios made a wide kitchen and home catalog easy to shop with clear navigation, recipes and reviews that support bigger purchases.",
     "highlight": "Shopify store: mega menu, recipes, support hub",
     "snapshot": "Thyme & Table is a kitchen and home brand sold at Walmart, with cookware, bakeware, dinnerware, drinkware, appliances and lifestyle products. We built their direct online store and the structure that keeps a very large range easy to shop.",
@@ -204,7 +204,8 @@
     "notes": {
       "challenge": "Two ways to shop",
       "takeaways": "Proof where the price is"
-    }
+    },
+    "hiddenFromGallery": true
   },
   {
     "order": 4,

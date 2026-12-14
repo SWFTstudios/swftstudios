@@ -26,7 +26,6 @@ const CONFIG={
     ],
     "proof": [
       "built-by-me-ez",
-      "thyme-and-table",
       "scribble-and-scribe"
     ],
     "proofNote": "Websites, shops and booking-oriented experiences we've built."
@@ -207,12 +206,6 @@ const PROOF={
     "summary": "Website, training booking path and online courses",
     "image": "/images/built_by_me_ez_thumbnail.webp",
     "href": "/case-study/built-by-me-ez.html"
-  },
-  "thyme-and-table": {
-    "name": "Thyme & Table",
-    "summary": "Shopify store with recipes and a support hub",
-    "image": "/images/thyme-and-table-thumbnail.webp",
-    "href": "/case-study/thyme-and-table.html"
   },
   "scribble-and-scribe": {
     "name": "Scribble & Scribe",
