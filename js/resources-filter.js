@@ -17,7 +17,6 @@
     'hawthorne-global-ministries',
     'blurred-lines-entertainment',
     'alpha-ministries-international',
-    'scribble-and-scribe',
     'western-hp',
   ]);
 

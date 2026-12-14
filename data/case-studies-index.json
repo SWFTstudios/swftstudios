@@ -201,18 +201,6 @@
   },
   {
     "type": "case-study",
-    "name": "Scribble & Scribe",
-    "slug": "scribble-and-scribe",
-    "href": "case-study/scribble-and-scribe.html",
-    "image": "images/scribble_scribe_thumbnsail.png",
-    "details": "How SWFT Studios built a custom Webflow store for a creative stationery brand so the website feels as thoughtful as the products.",
-    "branding": true,
-    "website": true,
-    "film": false,
-    "metric": "Custom Webflow store built for mobile and social traffic"
-  },
-  {
-    "type": "case-study",
     "name": "Western HP",
     "slug": "western-hp",
     "href": "case-study/western-hp.html",

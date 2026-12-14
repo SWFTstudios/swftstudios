@@ -26,7 +26,7 @@ const CONFIG={
     ],
     "proof": [
       "built-by-me-ez",
-      "scribble-and-scribe"
+      "western-hp"
     ],
     "proofNote": "Websites, shops and booking-oriented experiences we've built."
   },
@@ -206,12 +206,6 @@ const PROOF={
     "summary": "Website, training booking path and online courses",
     "image": "/images/built_by_me_ez_thumbnail.webp",
     "href": "/case-study/built-by-me-ez.html"
-  },
-  "scribble-and-scribe": {
-    "name": "Scribble & Scribe",
-    "summary": "Custom Webflow store built for mobile shoppers",
-    "image": "/images/scribble_scribe_thumbnsail.png",
-    "href": "/case-study/scribble-and-scribe.html"
   },
   "hamper": {
     "name": "Hamper",

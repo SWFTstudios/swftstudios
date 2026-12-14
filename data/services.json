@@ -23,7 +23,7 @@
   "services": [
     {
       "slug": "websites",
-      "image": "/images/scribble_scribe_thumbnsail.png",
+      "image": "/images/Hawthorne_Global_Ministries_thumbnail.webp",
       "group": "build",
       "icon": "browser",
       "name": "Websites",
@@ -799,8 +799,8 @@
         "caseStudies": [
           {
             "kind": "Case study",
-            "label": "Scribble & Scribe",
-            "href": "/case-study/scribble-and-scribe.html"
+            "label": "Built By Me EZ",
+            "href": "/case-study/built-by-me-ez.html"
           }
         ]
       },

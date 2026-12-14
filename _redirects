@@ -66,3 +66,7 @@
 # 2026-12-14 Thyme & Table removed from the site for good.
 /case-study/thyme-and-table.html  /work.html  301
 /case-study/thyme-and-table       /work.html  301
+
+# 2026-12-14 Scribble & Scribe removed from the site for good.
+/case-study/scribble-and-scribe.html  /work.html  301
+/case-study/scribble-and-scribe       /work.html  301
