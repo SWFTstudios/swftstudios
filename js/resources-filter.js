@@ -17,10 +17,7 @@
     'hawthorne-global-ministries',
     'blurred-lines-entertainment',
     'alpha-ministries-international',
-    'manna-hydration',
-    'tal-hydration',
     'thyme-and-table',
-    'brooklyn-steel',
     'scribble-and-scribe',
     'western-hp',
   ]);

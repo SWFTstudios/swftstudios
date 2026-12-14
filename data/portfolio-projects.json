@@ -28,7 +28,7 @@
     "branding": true,
     "website": true,
     "film": false,
-    "public": true,
+    "public": false,
     "description": "How SWFT Studios built a Shopify store that sells a $499 espresso machine by teaching shoppers what it does, then raises order value with bundles and accessories.",
     "highlight": "Shopify launch: product education, bundle builder, Brew Guides",
     "snapshot": "Brooklyn Steel Co. is a kitchen appliance brand launching the Talos 20, ==a $499 home espresso machine== with a built-in grinder and milk frother. We built their Shopify store and shaped how the product is explained, merchandised and supported after the sale.",
@@ -66,7 +66,8 @@
       "challenge": "Higher price = more explaining",
       "approach": "Teach first, sell second",
       "takeaways": "Steal this one"
-    }
+    },
+    "hiddenFromGallery": true
   },
   {
     "order": 2,
@@ -97,7 +98,7 @@
     "branding": true,
     "website": true,
     "film": false,
-    "public": true,
+    "public": false,
     "description": "How SWFT Studios organized a fast moving drinkware catalog into a Shopify store built for seasonal drops, social traffic and repeat buyers.",
     "highlight": "Shopify store: seasonal drops, shop the look, blog and newsletter",
     "snapshot": "Manna Hydration sells colorful, affordable and sustainable drinkware, from color changing cups to workout bottles and everyday tumblers. We built their Shopify store around how customers actually shop: ==by use, by season and straight from Instagram==.",
@@ -134,7 +135,8 @@
     "notes": {
       "approach": "Post to cart in one tap",
       "takeaways": "Ask for the email!"
-    }
+    },
+    "hiddenFromGallery": true
   },
   {
     "order": 3,
@@ -233,7 +235,7 @@
     "branding": true,
     "website": true,
     "film": false,
-    "public": true,
+    "public": false,
     "description": "How SWFT Studios built a brand store for a Walmart hydration brand that showcases the full range, highlights its 2 in 1 bottle and still sends shoppers to Walmart.",
     "highlight": "Shopify store: product families, 2 in 1 story, Shop at Walmart links",
     "snapshot": "TAL Hydration is one of the most recognized hydration brands at Walmart, with water bottles, tumblers, travel mugs and kids' drinkware at accessible prices. We built a brand store that shows the full range and works alongside their retail partner instead of competing with it.",
@@ -270,7 +272,8 @@
     "notes": {
       "approach": "Lead with the one thing",
       "takeaways": "Don't fight your retailer"
-    }
+    },
+    "hiddenFromGallery": true
   },
   {
     "order": 5,
