@@ -50,7 +50,7 @@
             "website-content-half"
           ],
           "proof": [
-            "scribble-and-scribe"
+            "built-by-me-ez"
           ]
         },
         {
@@ -72,7 +72,7 @@
           "description": "More pages, migrations, unusual bookings or integrations need a scoped quote.",
           "tierIds": [],
           "proof": [
-            "scribble-and-scribe"
+            "western-hp"
           ]
         }
       ]
@@ -220,7 +220,7 @@
             "product-photos"
           ],
           "proof": [
-            "scribble-and-scribe"
+            "blurred-lines-entertainment"
           ]
         },
         {
@@ -362,7 +362,7 @@
             "product-photos"
           ],
           "proof": [
-            "scribble-and-scribe"
+            "blurred-lines-entertainment"
           ]
         },
         {
@@ -529,12 +529,6 @@
       "desc": "Creative portfolio and lead-focused website",
       "url": "/case-study/roller-reels.html",
       "image": "/images/Roller_Reels_thumbnail.webp"
-    },
-    "scribble-and-scribe": {
-      "name": "Scribble & Scribe",
-      "desc": "Custom Webflow store built for mobile shoppers",
-      "url": "/case-study/scribble-and-scribe.html",
-      "image": "/images/scribble_scribe_thumbnsail.png"
     }
   },
   "upsells": {
