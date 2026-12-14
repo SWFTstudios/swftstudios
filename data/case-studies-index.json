@@ -188,19 +188,6 @@
   },
   {
     "type": "case-study",
-    "name": "Thyme & Table",
-    "slug": "thyme-and-table",
-    "href": "case-study/thyme-and-table.html",
-    "image": "images/thyme-and-table-thumbnail.webp",
-    "details": "How SWFT Studios made a wide kitchen and home catalog easy to shop with clear navigation, recipes and reviews that support bigger purchases.",
-    "branding": true,
-    "website": true,
-    "film": false,
-    "metric": "Shopify store: mega menu, recipes, support hub",
-    "public": false
-  },
-  {
-    "type": "case-study",
     "name": "Brooklyn Steel Co.",
     "slug": "brooklyn-steel",
     "href": "case-study/brooklyn-steel.html",
