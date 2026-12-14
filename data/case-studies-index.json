@@ -196,7 +196,8 @@
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "Shopify store: mega menu, recipes, support hub"
+    "metric": "Shopify store: mega menu, recipes, support hub",
+    "public": false
   },
   {
     "type": "case-study",

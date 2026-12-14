@@ -23,7 +23,7 @@
   "services": [
     {
       "slug": "websites",
-      "image": "/images/thyme-and-table-thumbnail.webp",
+      "image": "/images/scribble_scribe_thumbnsail.png",
       "group": "build",
       "icon": "browser",
       "name": "Websites",
@@ -799,11 +799,6 @@
         "caseStudies": [
           {
             "kind": "Case study",
-            "label": "Thyme & Table",
-            "href": "/case-study/thyme-and-table.html"
-          },
-          {
-            "kind": "Case study",
             "label": "Scribble & Scribe",
             "href": "/case-study/scribble-and-scribe.html"
           }
@@ -843,11 +838,6 @@
           }
         ],
         "caseStudies": [
-          {
-            "kind": "Case study",
-            "label": "Thyme & Table",
-            "href": "/case-study/thyme-and-table.html"
-          },
           {
             "kind": "Case study",
             "label": "Blurred Lines Entertainment",

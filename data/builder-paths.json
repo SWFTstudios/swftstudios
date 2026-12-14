@@ -50,7 +50,6 @@
             "website-content-half"
           ],
           "proof": [
-            "thyme-and-table",
             "scribble-and-scribe"
           ]
         },
@@ -73,7 +72,7 @@
           "description": "More pages, migrations, unusual bookings or integrations need a scoped quote.",
           "tierIds": [],
           "proof": [
-            "thyme-and-table"
+            "scribble-and-scribe"
           ]
         }
       ]
@@ -221,7 +220,7 @@
             "product-photos"
           ],
           "proof": [
-            "thyme-and-table"
+            "scribble-and-scribe"
           ]
         },
         {
@@ -363,7 +362,7 @@
             "product-photos"
           ],
           "proof": [
-            "thyme-and-table"
+            "scribble-and-scribe"
           ]
         },
         {
@@ -530,12 +529,6 @@
       "desc": "Creative portfolio and lead-focused website",
       "url": "/case-study/roller-reels.html",
       "image": "/images/Roller_Reels_thumbnail.webp"
-    },
-    "thyme-and-table": {
-      "name": "Thyme & Table",
-      "desc": "Shopify store with recipes and a support hub",
-      "url": "/case-study/thyme-and-table.html",
-      "image": "/images/thyme-and-table-thumbnail.webp"
     },
     "scribble-and-scribe": {
       "name": "Scribble & Scribe",

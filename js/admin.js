@@ -689,7 +689,7 @@
             if (!s.featured) {
               var label = prompt("Client name to show on the home page", s.label || s.domain);
               if (label == null) return;
-              var link = prompt("Case study link (optional), e.g. /case-study/thyme-and-table.html", s.link || "");
+              var link = prompt("Case study link (optional), e.g. /case-study/western-hp.html", s.link || "");
               body.label = label; body.link = link || "";
             }
             P.api("/api/admin/results", { method: "POST", body: JSON.stringify(body) }).then(function (x) { if (x.res.ok && x.data.ok) renderClientSites(box); else alert((x.data && x.data.error) || "Could not save."); });
