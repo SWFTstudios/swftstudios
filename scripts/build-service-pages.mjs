@@ -57,12 +57,14 @@ const CHECK =
 
 function offerIndex(pricing) {
   const map = {};
-  for (const cat of pricing.categories) for (const s of cat.services) for (const o of s.offers) map[o.id] = o;
+  for (const cat of pricing.categories) for (const s of cat.services) for (const o of s.offers) map[o.id] = { ...o, also: Boolean(cat.alsoAvailable) };
   return map;
 }
 
 function offerHref(o) {
-  return `/pricing.html${/\/mo\b/.test(o.priceLabel || "") ? "?billing=monthly" : ""}#${o.id}`;
+  // The three public offers have cards on /pricing.html; services quoted on
+  // request keep their booking page if one exists, otherwise /also-available.html.
+  return o.also ? o.bookUrl || "/also-available.html" : `/pricing.html#${o.id}`;
 }
 
 function serviceCard(s) {
@@ -178,7 +180,7 @@ function page(s, data, offers) {
       <div class="mf-head"><p class="mf-label">(Related SWFT work)</p><h2 class="mf-h2" id="swb-proof-title">See a relevant <span class="mf-script">example.</span></h2></div>
       <p class="mf-body">Explore real projects from our portfolio. Specific deliverables and technical integrations depend on each project's scope.</p>
       <div class="swb-service-proof">${cards}</div>
-      <div class="mf-actions"><a class="mf-btn mf-btn--sm" href="/build.html?service=${slug}">Build a package ↗</a><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/work.html">See all work</a></div>
+      <div class="mf-actions"><a class="mf-btn mf-btn--sm" href="/pricing.html">See plans and pricing ↗</a><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/work.html">See all work</a></div>
     </div></section>\n\n`;
 })(s.slug);
 
@@ -221,7 +223,7 @@ function page(s, data, offers) {
         <p class="mf-lead">${s.lead}</p>
         <div class="mf-actions mf-statement__actions">
           <a class="mf-btn" href="${BOOK_URL}" target="_blank" rel="noopener">Book a free strategy call <span class="mf-arrow" aria-hidden="true">↗</span></a>
-          <a class="mf-btn mf-btn--ghost" href="/build.html?service=${s.slug}">Customize a package ↗</a><a class="mf-link" href="/contact.html?service=${s.slug}">Request a quote</a>
+          <a class="mf-btn mf-btn--ghost" href="/pricing.html">See plans and pricing ↗</a><a class="mf-link" href="/contact.html?service=${s.slug}">Request a quote</a>
         </div>
       </div>
     </section>
@@ -272,8 +274,8 @@ ${swbProof}    <section class="mf-section mf-section--tight" aria-labelledby="in
           </div>
           ${offerCards}
           <div class="mf-actions">
-            <a class="mf-btn" href="/build.html?service=${s.slug}">Customize a package <span class="mf-arrow" aria-hidden="true">↗</span></a>
-            <a class="mf-btn mf-btn--ghost" href="/pricing.html#svc-${s.slug}">All pricing</a>
+            <a class="mf-btn" href="/contact.html?service=${s.slug}">Request a quote <span class="mf-arrow" aria-hidden="true">↗</span></a>
+            <a class="mf-btn mf-btn--ghost" href="/pricing.html">All pricing</a>
           </div>
         </div>
       </div>
@@ -489,7 +491,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   for (const [file, name, build] of [
     ["services.html", "groups", () => groupsBlock(data)],
-    ["pricing.html", "pricing", () => pricingBlock(data)],
     ["index.html", "flow", () => flowBlock(data)],
     ["index.html", "rows", () => rowsBlock(data)],
     ["services.html", "flow", () => flowBlock(data)],

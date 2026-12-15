@@ -298,7 +298,8 @@ function renderHtmlSitemap(data, locations) {
     { href: "/", label: "Home", note: "Main marketing homepage" },
     { href: "/growth-guide.html", label: "Free SWFT Growth Guide", note: "Primary lead capture" },
     { href: "/services.html", label: "Services", note: "Build (websites, apps, software), Grow (ads, SEO, content) and Automate (follow-up, reporting)" },
-    { href: "/pricing.html", label: "Pricing", note: "Starting prices and deliverables for every offer" },
+    { href: "/pricing.html", label: "Pricing", note: "Site Plans, Content and Quick Wins: prices and deliverables" },
+    { href: "/also-available.html", label: "Also available", note: "Apps, CRMs, paid ads, tracking, live streaming and social, quoted on request" },
     { href: "/work.html", label: "Work", note: "Every project in a 3D carousel, plus the full index" },
     { href: "/visuals.html", label: "Films", note: "Brand films, reels and live work" },
     { href: "/blog.html", label: "Blog", note: "Marketing guides for local businesses" },
@@ -311,6 +312,7 @@ function renderHtmlSitemap(data, locations) {
     { href: "/book/", label: "Book a tier", note: "Stripe checkout hub" },
     // Every package with online checkout (data/pricing.json → bookUrl).
     ...JSON.parse(readFileSync(join(ROOT, "data/pricing.json"), "utf8")).categories
+      .filter((c) => !c.retired)
       .flatMap((c) => c.services).flatMap((sv) => sv.offers)
       .filter((o) => o.bookUrl)
       .map((o) => ({ href: o.bookUrl, label: `Book ${o.name}` })),

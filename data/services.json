@@ -27,9 +27,9 @@
       "group": "build",
       "icon": "browser",
       "name": "Websites",
-      "menuLine": "Up to 5 pages, from $400",
+      "menuLine": "Site Plans from $249/mo",
       "title": "Website Design & Development | SWFT Studios",
-      "description": "Fast, mobile-first websites on Webflow or Shopify that turn visitors into calls, bookings and sales. Websites start at $400 for up to 5 pages. SWFT Studios, NYC and North Jersey.",
+      "description": "Phone-first websites for NJ and NYC contractors, designed, hosted and kept current on a monthly Site Plan from $249/mo, or a one-time 5-page Launch Site for $1,500. SWFT Studios.",
       "h1": "A website that books the <span class=\"mf-script\">job.</span>",
       "lead": "Fast, mobile-first sites that <mark class=\"an an-hl\">say what you do in seconds</mark> <span class=\"is-muted\">and make calling, booking or buying the obvious next step.</span>",
       "outcomes": [
@@ -47,14 +47,14 @@
         }
       ],
       "includes": [
-        "Custom design that matches your brand",
-        "Mobile-first build on Webflow or Shopify",
-        "Booking, quote or contact forms that reach your inbox",
-        "On-page SEO: titles, descriptions and clean URLs",
-        "Analytics to see where visitors come from",
-        "Optional on-site photo and video shoot",
-        "Domain connection and launch support",
-        "Hosting, updates and care plans after launch"
+        "Phone-first design built around calls and quote requests",
+        "Hosting, security updates and backups on every Site Plan",
+        "Quote or booking forms that can take deposits (Booked and Pro)",
+        "Basic local SEO for your trade and the towns you serve",
+        "Automatic Google review requests and lead follow-up (Booked and Pro)",
+        "A 1-page monthly report on calls, forms and bookings (Booked and Pro)",
+        "Quarterly job-site photo and video shoot (Pro)",
+        "Small edits every month, from 2 on Starter to unlimited on Booked"
       ],
       "steps": [
         {
@@ -75,17 +75,17 @@
         }
       ],
       "investment": 1,
-      "priceNote": "From $400 one-time · up to 5 pages",
+      "priceNote": "Site Plans from $249/mo · Launch Site $1,500 one-time",
       "pricingOffers": [
-        "website-only",
-        "website-content-half",
-        "website-content-full",
-        "website-care"
+        "site-plan-starter",
+        "site-plan-booked",
+        "site-plan-pro",
+        "launch-site"
       ],
       "faq": [
         {
-          "q": "What do I get for $400?",
-          "a": "Up to 5 responsive pages on Webflow or Shopify using your logo, copy and photos, with base features: one contact or booking form, basic SEO titles and descriptions, mobile testing, one revision round and launch support. Extra pages, copywriting, shoots and custom features are quoted before you pay."
+          "q": "What do I get for $249 a month?",
+          "a": "The Starter Site Plan: up to 5 phone-first pages, hosting, backups, one contact form, basic local SEO and up to 2 small edits a month, with no setup fee. Booked ($449/mo) adds booking or quote forms with deposits, review requests, lead follow-up and a monthly report. Pro ($649/mo) adds a quarterly shoot and a new landing page each quarter."
         },
         {
           "q": "Webflow or Shopify?",
@@ -93,15 +93,15 @@
         },
         {
           "q": "How long does a website take?",
-          "a": "Most sites launch in 2 to 4 weeks once we have your content. Packages with a shoot add the shoot day to the schedule."
+          "a": "Most Site Plans go live in 2 to 3 weeks once we have your content. The one-time Launch Site is live in 2 weeks."
         },
         {
           "q": "Can I edit the site myself?",
-          "a": "Yes. Both platforms have simple editors and we show you how to use them. Website Care covers edits if you would rather not."
+          "a": "Yes. Both platforms have simple editors and we show you how to use them. Every Site Plan includes edits, so you never have to."
         },
         {
           "q": "What is not included?",
-          "a": "Platform and domain fees are paid directly to the platform. Every package lists exactly what is and is not included on the pricing page."
+          "a": "Hosting is included in every Site Plan; your domain is paid directly to the registrar. Every plan lists exactly what is and is not included on the pricing page."
         }
       ],
       "related": [
@@ -109,7 +109,7 @@
         "content",
         "apps"
       ],
-      "startingAt": "$400"
+      "startingAt": "$249/mo"
     },
     {
       "slug": "apps",
@@ -371,11 +371,11 @@
       "group": "grow",
       "icon": "video",
       "name": "Content & Creative",
-      "menuLine": "Photo, video, social and live",
+      "menuLine": "Job-site photo and video",
       "title": "Photo, Video, Social & Live Streaming | SWFT Studios",
-      "description": "On-site photography, short-form video, brand films, social media management and live streaming from SWFT Studios in NYC and North Jersey.",
+      "description": "On-location photo and short vertical video for NJ and NYC contractors: a half-day Content Day for $995 or a monthly Content Plan for $1,500/mo. SWFT Studios.",
       "h1": "Content that stops the <span class=\"mf-script\">scroll.</span>",
-      "lead": "On-site photo, short-form video, brand films, social media and live streaming, <span class=\"is-muted\">planned around <span class=\"an an-ul\">what your audience already responds to</span>.</span>",
+      "lead": "Photo and short vertical video shot on your job sites, <span class=\"is-muted\">for your website, Google profile and social, <span class=\"an an-ul\">delivered in days, not weeks</span>.</span>",
       "outcomes": [
         {
           "title": "Real, not stock",
@@ -391,14 +391,14 @@
         }
       ],
       "includes": [
-        "On-site brand and product photography",
-        "Short-form vertical video for Reels, TikTok and Shorts",
-        "Brand films with social cutdowns",
-        "Ad creative made for Meta and Google",
-        "Social media management: planning, posting and replies",
-        "Single and multi-camera live streaming",
-        "Edited files sized for web, social and print",
-        "Monthly content plans based on what performed"
+        "A half day or full day of shooting on location in NJ or NYC",
+        "Before, during and after shots of real jobs",
+        "Short vertical video for Reels, TikTok and Shorts",
+        "Edited photos sized for your website, Google profile and social",
+        "Delivered within 5 business days",
+        "Full commercial use for your business",
+        "Posting on two platforms with the monthly Content Plan",
+        "A monthly results summary with the Content Plan"
       ],
       "steps": [
         {
@@ -419,13 +419,10 @@
         }
       ],
       "investment": 2,
-      "priceNote": "From $350 one-time or $400/mo",
+      "priceNote": "Content Day $995 · Content Plan $1,500/mo",
       "pricingOffers": [
-        "photo-session",
-        "short-form-pack",
-        "brand-film",
-        "managed-social",
-        "livestream-single"
+        "content-day",
+        "content-plan"
       ],
       "faq": [
         {
@@ -438,11 +435,11 @@
         },
         {
           "q": "How fast do we get the files?",
-          "a": "Photos and short videos are usually delivered within 5 to 7 business days. Brand films take longer and are scheduled up front."
+          "a": "A Content Day is delivered within 5 business days: 20 edited photos and 4 vertical videos."
         },
         {
           "q": "Can you run our social accounts?",
-          "a": "Yes. Managed Social covers planning, writing, posting and replying to comments every month."
+          "a": "The Content Plan includes posting on two platforms. Full social media management is available on request; see Also available."
         }
       ],
       "related": [
@@ -450,7 +447,7 @@
         "websites",
         "automations"
       ],
-      "startingAt": "$350"
+      "startingAt": "$995"
     },
     {
       "slug": "automations",

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-15: Three offers for NJ/NYC contractors
+
+### Changed
+- Home page, `/pricing.html`, nav and service pages now sell three offers: Site Plan ($249/$449/$649 a month), Content ($995 Content Day or $1,500/mo) and Quick Wins ($350 Teardown, $1,200 landing page, $1,500 Launch Site), each with who delivers it and where.
+- Founders (Elombe Kisala, Stephen Iezzi) shown on the home and pricing pages with who does what.
+
+### Added
+- `/also-available.html` for apps, CRMs, paid ads, tracking, live streaming and social management (quoted on request); `npm run build:offers`.
+
+### Removed
+- The package builder (`/build.html` now redirects to `/pricing.html`) and the $400 Website Only, $2,000/$3,000 Website + Content and Care plan pages (redirected; kept in data for existing clients).
+
 ## 2026-11-10: Search, filter and sort the admin project list
 
 ### Added

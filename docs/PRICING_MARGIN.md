@@ -1,5 +1,19 @@
 # SWFT Pricing & Margin Notes (internal)
 
+## December 2026: three offers for NJ/NYC contractors (current)
+
+Public offers live in the first three categories of `data/pricing.json` and are rendered by `npm run build:offers` (home cards, `/pricing.html`, `/also-available.html`):
+
+| Offer | Price | Notes |
+|---|---|---|
+| Site Plan Starter / Booked / Pro | $249 / $449 / $649 per month | No setup fee. Booked adds booking with deposits, portal, review requests, follow-up, monthly report. Pro adds a quarterly half-day shoot and a landing page a quarter. |
+| Content Day / Content Plan | $995 one-time / $1,500 per month | On location in NJ/NYC. |
+| Teardown / Landing page / Launch Site | $350 / $1,200 / $1,500 one-time | Teardown is credited toward any plan. |
+
+Apps, CRMs, paid ads, tracking, live streaming and social management are in the `alsoAvailable` category and quoted on request. Website Only, Website + Content ($2,000/$3,000) and the Care plans are in the `retired` category: hidden, but kept so existing clients' payment links and the payments catalog keep working until renewal. The new offers have no Stripe products yet, so their buttons go to a call or the contact form.
+
+Everything below describes the previous (October 2026) catalog.
+
 **Public source of truth:** [`data/pricing.json`](../data/pricing.json) (Digital / Visual catalog, October 2026).
 
 ## October 2026: Digital and Visual categories (owner review required)

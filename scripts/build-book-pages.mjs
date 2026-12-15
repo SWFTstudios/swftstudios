@@ -34,6 +34,7 @@ function bookBasename(tier) {
 // config get a booking page (the rest are quote-first via /contact.html).
 function collectTiers(data) {
   return (data.categories || [])
+    .filter((c) => !c.retired) // retired packages are no longer sold (see data/pricing.json _readme)
     .flatMap((c) => c.services || [])
     .flatMap((s) => s.offers || [])
     .filter((t) => t && t.id && t.stripe);

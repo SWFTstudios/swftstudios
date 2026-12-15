@@ -247,7 +247,7 @@
         }).join("");
         var brief = readBrief();
         var briefLine = brief && ids.indexOf(brief.tierId) !== -1
-          ? '<p class="cart-sum__note"><strong>Your project type:</strong> ' + esc(brief.goalName || brief.goal) + ' · ' + esc(brief.serviceName || brief.service) + '. <a href="/build.html?service='+encodeURIComponent(brief.service || "")+'&amp;resume=1">Edit choices</a></p>'
+          ? '<p class="cart-sum__note"><strong>Your project type:</strong> ' + esc(brief.goalName || brief.goal) + ' · ' + esc(brief.serviceName || brief.service) + '. <a href="/pricing.html">See plans and pricing</a></p>'
           : "";
         sum.innerHTML = briefLine + summaryRows(q) +
           '<p class="cart-sum__note">' + termsNote(q) + ' Scope changes are quoted before work starts. Have a discount code? Enter it on the payment page.</p>';

@@ -53,23 +53,25 @@ test("every preconfigured scenario uses a real, purchasable package", () => {
   for (const list of Object.values(builder.upsells)) for (const [id] of list) assert.ok(known.has(id));
 });
 test("site search has safe targets and descriptive labels", () => {
-  assert.ok(search.length >= 80);
+  assert.ok(search.length >= 40);
   const ids = search.map((entry) => entry.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const entry of search) {
     assert.ok(entry.title && entry.kind);
     assert.match(entry.url, /^(\/($|[^/])|https:\/\/cal\.com\/swftstudios\/)/);
   }
-  assert.ok(search.some(x => x.url.includes("build.html?service=websites&goal=splash")));
+  assert.ok(search.some(x => x.url === "/pricing.html"));
+  assert.ok(search.some(x => x.url === "/also-available.html"));
+  assert.ok(search.some(x => x.url === "/pricing.html#site-plan-booked"), "new offers are searchable");
+  assert.ok(!search.some(x => /build\.html|website-only|website-care/.test(x.url)), "retired builder and packages stay out of search");
 });
-test("builder, cart and search are wired to current SWFT navigation", () => {
+test("cart and search are wired to current SWFT navigation; the retired builder is not", () => {
   const nav=readFileSync(new URL("../../js/swft-nav.js", import.meta.url),"utf8");
   const cart=readFileSync(new URL("../../js/cart.js", import.meta.url),"utf8");
-  const builderJS=readFileSync(new URL("../../js/builder.js", import.meta.url),"utf8");
   assert.match(nav, /data-swft-search-open/);
   assert.match(nav, /site-search.js/);
-  assert.match(nav, /\/build.html/);
+  assert.match(nav, /\/pricing.html/);
+  assert.match(nav, /\/also-available.html/);
+  assert.doesNotMatch(nav, /\/build.html/);
   assert.match(cart, /SWFTCart = \{ add: add, addMany:/);
-  assert.match(builderJS, /SWFTCart.addMany/);
-  assert.match(builderJS, /data-scenario/);
 });

@@ -77,7 +77,7 @@
       '<label class="swfts-searchbox"><span class="swfts-search-icon" aria-hidden="true">⌕</span><input id="swft-search-input" type="search" role="combobox" aria-label="Search services, packages and examples" aria-controls="swft-search-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off" placeholder="Search websites, photography, booking…" /><span class="swfts-keyhint">ESC</span></label>' +
       '<div class="swfts-hints"><span>Try:</span><button type="button" data-swfts-hint="landing page">Landing page</button><button type="button" data-swfts-hint="product photos">Product photos</button><button type="button" data-swfts-hint="lead follow-up">Lead follow-up</button></div>' +
       '<div class="swfts-list" id="swft-search-results" role="listbox" aria-label="Suggested results"><p class="swfts-status">Loading search…</p></div>' +
-      '<div class="swfts-bottom"><a href="/build.html">Build your package ↗</a><a href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener">Not sure? Book a free call ↗</a></div>' +
+      '<div class="swfts-bottom"><a href="/pricing.html">See plans and pricing ↗</a><a href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener">Not sure? Book a free call ↗</a></div>' +
       '</div>';
     document.body.appendChild(overlay);
     input=overlay.querySelector("#swft-search-input");resultList=overlay.querySelector("#swft-search-results");
