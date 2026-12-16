@@ -11,7 +11,9 @@ on:
       - "data/services.json"
       - "data/pricing.json"
       - "package.json"
-      - "build.html"
+      - "pricing.html"
+      - "also-available.html"
+      - "scripts/build-offers.mjs"
       - "data/addons.json"
       - "data/builder-paths.json"
       - "data/site-search.json"
@@ -39,6 +41,10 @@ jobs:
         run: |
           npm run build:campaigns
           git diff --exit-code -- campaigns/
+      - name: Verify offer cards and pricing page are up to date
+        run: |
+          npm run build:offers
+          git diff --exit-code -- index.html pricing.html also-available.html
       - name: Verify indexed service pages regenerate with builder links and proof
         run: |
           npm run build:services

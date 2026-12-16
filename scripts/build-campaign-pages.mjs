@@ -20,9 +20,9 @@ const CONFIG={
     "lead": "People shouldn't have to hunt for your menu, services, products or contact details. Give them a fast, well-designed path to take the next step.",
     "painTitle": "Your website should do more than look good.",
     "offers": [
-      "website-only",
-      "website-content-half",
-      "website-content-full"
+      "site-plan-starter",
+      "site-plan-booked",
+      "site-plan-pro"
     ],
     "proof": [
       "built-by-me-ez",
@@ -88,9 +88,8 @@ const CONFIG={
     "lead": "Real photos, films and social assets for your website, paid campaigns and feeds. One shoot can support multiple customer touchpoints.",
     "painTitle": "Give customers something real to respond to.",
     "offers": [
-      "photo-session",
-      "short-form-pack",
-      "managed-social"
+      "content-day",
+      "content-plan"
     ],
     "proof": [
       "blurred-lines-entertainment",
@@ -286,7 +285,7 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
           <p class="mf-lead">${escapeHTML(cfg.lead)}</p>
           <div class="mf-actions">
             <a class="mf-btn" href="${BOOK_URL}" target="_blank" rel="noopener" data-funnel-cta="calendar">Book a free discovery call <span class="mf-arrow" aria-hidden="true">↗</span></a>
-            <a class="mf-btn mf-btn--ghost" href="/build.html?service=${escapeHTML(slug)}" data-funnel-cta="builder">Build a package ↗</a>
+            <a class="mf-btn mf-btn--ghost" href="/pricing.html" data-funnel-cta="pricing">See plans and pricing ↗</a>
             <a class="mf-btn mf-btn--ghost" href="${escapeHTML(contact)}" data-funnel-cta="inquiry">Get a quote</a>
           </div>
           <div class="fnl-campaign-hero__promise"><span>30-minute conversation</span><span>Clear next steps</span><span>No obligation</span></div>

@@ -9,12 +9,12 @@
       "keywords": "home agency studio"
     },
     {
-      "id": "page-builder",
-      "kind": "Tool",
-      "title": "Build your service package",
-      "url": "/build.html",
-      "description": "Choose a package, customize extras and see the price",
-      "keywords": "builder customize configure services addons add ons bowl quote"
+      "id": "page-also",
+      "kind": "Page",
+      "title": "Also available",
+      "url": "/also-available.html",
+      "description": "Apps, CRMs, paid ads, tracking, live streaming and social media management, quoted on request",
+      "keywords": "apps software crm ads tracking reporting live streaming social quote"
     },
     {
       "id": "page-pricing",
@@ -61,8 +61,8 @@
       "kind": "Service",
       "title": "Websites",
       "url": "/websites.html",
-      "description": "Fast, mobile-first websites on Webflow or Shopify that turn visitors into calls, bookings and sales. Websites start at $400 for up to 5 pages. SWFT Studios, NYC and North Jersey.",
-      "keywords": "Up to 5 pages, from $400 build A website that books the job."
+      "description": "Phone-first websites for NJ and NYC contractors, designed, hosted and kept current on a monthly Site Plan from $249/mo, or a one-time 5-page Launch Site for $1,500. SWFT Studios.",
+      "keywords": "Site Plans from $249/mo build A website that books the job."
     },
     {
       "id": "service-apps",
@@ -93,8 +93,8 @@
       "kind": "Service",
       "title": "Content & Creative",
       "url": "/content.html",
-      "description": "On-site photography, short-form video, brand films, social media management and live streaming from SWFT Studios in NYC and North Jersey.",
-      "keywords": "Photo, video, social and live grow Content that stops the scroll."
+      "description": "On-location photo and short vertical video for NJ and NYC contractors: a half-day Content Day for $995 or a monthly Content Plan for $1,500/mo. SWFT Studios.",
+      "keywords": "Job-site photo and video grow Content that stops the scroll."
     },
     {
       "id": "service-automations",
@@ -113,36 +113,68 @@
       "keywords": "Know what brings in customers automate Know what works."
     },
     {
-      "id": "offer-website-only",
+      "id": "offer-site-plan-starter",
       "kind": "Package",
-      "title": "Website Only",
-      "url": "/book/website-only.html",
-      "description": "A responsive site of up to 5 pages using your content, with base features: one contact or booking path, basic SEO and launch support. Starting at $400",
-      "keywords": "Web Design & Development One-time Up to 5 responsive site pages (for example: Home, About, Services/Shop, Gallery and Contact) Design and development in Webflow or Shopify using your supplied branding, copy and photos 1 standard contact/lead form or link to an existing booking system"
+      "title": "Starter",
+      "url": "/pricing.html#site-plan-starter",
+      "description": "A clean, phone-first site that tells people what you do and how to reach you, hosted and looked after for you. $249/mo",
+      "keywords": "Site Plan Monthly Up to 5 pages, designed phone-first Hosting, security updates and backups One contact form that reaches your inbox"
     },
     {
-      "id": "offer-website-content-half",
+      "id": "offer-site-plan-booked",
       "kind": "Package",
-      "title": "Website + Content Capture",
-      "url": "/book/website-content-half.html",
-      "description": "Up to 5 website pages plus a 3-hour shoot: 50 edited photos and 3 short-form videos included. Starting at $2,000",
-      "keywords": "Web Design & Development One-time Up to 5 responsive website pages built in Webflow or Shopify 1 on-location photo + video session lasting up to 3 hours at 1 business location 50 edited high-resolution photos from the included session"
+      "title": "Booked",
+      "url": "/pricing.html#site-plan-booked",
+      "description": "Everything in Starter, plus the tools that turn visits into booked jobs and reviews, and a short report on what is working. $449/mo",
+      "keywords": "Site Plan Monthly Everything in Starter Quote or booking form that can take deposits Client portal for your customers"
     },
     {
-      "id": "offer-website-content-full",
+      "id": "offer-site-plan-pro",
       "kind": "Package",
-      "title": "Website + Extended Content",
-      "url": "/book/website-content-full.html",
-      "description": "Up to 7 site pages and a 6-hour shoot covering up to 2 nearby locations, with 80 photos and 5 short videos. Starting at $3,000",
-      "keywords": "Web Design & Development One-time Up to 7 responsive website pages in Webflow or Shopify 1 full-day content session of up to 6 hours, including travel between up to 2 nearby locations 80 edited high-resolution photos from the included session"
+      "title": "Pro",
+      "url": "/pricing.html#site-plan-pro",
+      "description": "Everything in Booked, plus fresh photos and video from your job sites every quarter and a new landing page to match. $649/mo",
+      "keywords": "Site Plan Monthly Everything in Booked A half-day shoot every quarter: 15 edited photos and 2 videos for your site One new landing page every quarter for a season, promo or service"
     },
     {
-      "id": "offer-website-care",
+      "id": "offer-content-day",
       "kind": "Package",
-      "title": "Website Care",
-      "url": "/book/website-care.html",
-      "description": "Keep your site fast, secure and current without learning the platform. We handle checks, updates and small edits every month. Starting at $150/mo",
-      "keywords": "Web Design & Development Monthly Up to 1 hour of edits each month: text, photos, prices, menus, team or blog posts Monthly health check: forms, booking links, checkout, mobile layout and page speed Uptime monitoring, with us alerted if the site goes down"
+      "title": "Content Day",
+      "url": "/pricing.html#content-day",
+      "description": "A half day on your job site or shop, turned into photos and short videos you can use everywhere. $995",
+      "keywords": "Content One-time A half day of shooting on location in NJ or NYC 20 edited photos 4 vertical videos for Reels, TikTok and Shorts"
+    },
+    {
+      "id": "offer-content-plan",
+      "kind": "Package",
+      "title": "Content Plan",
+      "url": "/pricing.html#content-plan",
+      "description": "A shoot day every month, edited and posted for you, with a short summary of what got watched. $1,500/mo",
+      "keywords": "Content Monthly One shoot day a month on location 6 vertical videos and 20 edited photos Posted for you on two platforms"
+    },
+    {
+      "id": "offer-teardown",
+      "kind": "Package",
+      "title": "Teardown",
+      "url": "/pricing.html#teardown",
+      "description": "A 2-minute video walking through your website and Google profile, with a ranked list of what to fix first. $350",
+      "keywords": "Quick Wins One-time A 2-minute screen-recorded video on your site and Google Business Profile A ranked fix list: what to change first and why The full $350 is credited toward any Site Plan or Content offer"
+    },
+    {
+      "id": "offer-landing-page",
+      "kind": "Package",
+      "title": "Landing page",
+      "url": "/pricing.html#landing-page",
+      "description": "One focused page for a season, promotion or service, with a clear call or booking button. $1,200",
+      "keywords": "Quick Wins One-time One page for a season, promo or service Built and live within 7 days Call or booking button connected to your inbox or calendar"
+    },
+    {
+      "id": "offer-launch-site",
+      "kind": "Package",
+      "title": "Launch Site",
+      "url": "/pricing.html#launch-site",
+      "description": "A one-time 5-page site, launched in 2 weeks. For businesses that want to own a site without a monthly plan. $1,500",
+      "keywords": "Quick Wins One-time A 5-page site, designed phone-first 1 revision round Live within 2 weeks"
     },
     {
       "id": "offer-app-design-sprint",
@@ -193,52 +225,20 @@
       "keywords": "Marketing & Local SEO Monthly 1 on-site content session of up to 3 hours each month at 1 business location 30 edited high-resolution photos per month 3 edited vertical short-form videos (15 to 30 seconds each) per month"
     },
     {
-      "id": "offer-photo-session",
+      "id": "offer-analytics-setup",
       "kind": "Package",
-      "title": "Brand Photo Session",
-      "url": "/book/photo-session.html",
-      "description": "A 2-hour on-site shoot that gives you a library of real, on-brand photos to use everywhere. Starting at $450",
-      "keywords": "Photography One-time Pre-shoot call and a shot list planned with you Up to 2 hours of on-site photography at 1 location Proofing gallery of every usable frame, so you pick your favorites"
+      "title": "Tracking Setup",
+      "url": "/book/analytics-setup.html",
+      "description": "Connect your website, Google profile and ads so every call, form and sale is counted and has a source. Starting at $500",
+      "keywords": "Tracking & Reporting One-time Google Analytics 4 and Google Tag Manager set up on 1 website Up to 5 conversion events tracked (for example calls, forms, bookings and purchases) Meta Pixel installed, plus Conversions API where your platform supports it"
     },
     {
-      "id": "offer-product-photos",
+      "id": "offer-analytics-reporting",
       "kind": "Package",
-      "title": "Product Photography",
-      "url": "/book/product-photos.html",
-      "description": "Clean, consistent product shots for your online store, menu or catalog. Starting at $400",
-      "keywords": "Photography One-time Up to 10 products photographed at your location 3 edited images per product: front, angle and detail on a clean background 3 styled lifestyle images featuring your products"
-    },
-    {
-      "id": "offer-photo-plan",
-      "kind": "Package",
-      "title": "Monthly Photo Plan",
-      "url": "/book/photo-plan.html",
-      "description": "A standing monthly shoot so your website, menu and feed always have fresh, real photos. Starting at $400/mo",
-      "keywords": "Photography Monthly 1 on-site shoot of up to 2 hours each month at 1 location Monthly shot list built around your promotions, new products and season 25 edited high-resolution photos per month, or up to 10 products in a product month"
-    },
-    {
-      "id": "offer-short-form-pack",
-      "kind": "Package",
-      "title": "Short-Form Video Pack",
-      "url": "/book/short-form-pack.html",
-      "description": "A shoot planned for Reels, TikTok and Shorts, edited into ready-to-post vertical videos. Starting at $600",
-      "keywords": "Videography One-time Up to 2 hours of on-site filming at 1 location Creative plan with hooks and a shot list built from what your audience already watches 4 edited vertical videos (15 to 45 seconds each)"
-    },
-    {
-      "id": "offer-brand-film",
-      "kind": "Package",
-      "title": "Brand Film",
-      "url": "/book/brand-film.html",
-      "description": "A polished story film for your homepage, pitch or launch, with cutdowns for social. Starting at $1,800",
-      "keywords": "Videography One-time Pre-production: creative brief, script outline and shot list Up to 4 hours of filming at up to 2 nearby locations 1 hero film (60 to 120 seconds) in widescreen"
-    },
-    {
-      "id": "offer-video-plan",
-      "kind": "Package",
-      "title": "Monthly Video Plan",
-      "url": "/book/video-plan.html",
-      "description": "Fresh short-form video every month, planned from what performed last month. Starting at $500/mo",
-      "keywords": "Videography Monthly 1 on-site shoot each month at 1 location Monthly creative plan with hooks and formats based on last month's results Edited vertical videos with captions, licensed music and your logo"
+      "title": "Monthly Insights",
+      "url": "/book/analytics-reporting.html",
+      "description": "A monthly read on what is working, what slipped and the three moves that matter next. Starting at $250/mo",
+      "keywords": "Tracking & Reporting Monthly Dashboard kept current across your website, Google Business Profile, social and ads Monthly written report: traffic, leads by source, conversion rate and top content 3 prioritized recommendations each month"
     },
     {
       "id": "offer-social-setup",
@@ -305,340 +305,52 @@
       "keywords": "Automations Monthly Monthly check of every automation, form and booking path Fixes when a connected tool or integration changes Up to 2 hours a month of message, sequence or pipeline edits"
     },
     {
-      "id": "offer-analytics-setup",
+      "id": "offer-photo-session",
       "kind": "Package",
-      "title": "Tracking Setup",
-      "url": "/book/analytics-setup.html",
-      "description": "Connect your website, Google profile and ads so every call, form and sale is counted and has a source. Starting at $500",
-      "keywords": "Tracking & Reporting One-time Google Analytics 4 and Google Tag Manager set up on 1 website Up to 5 conversion events tracked (for example calls, forms, bookings and purchases) Meta Pixel installed, plus Conversions API where your platform supports it"
+      "title": "Brand Photo Session",
+      "url": "/book/photo-session.html",
+      "description": "A 2-hour on-site shoot that gives you a library of real, on-brand photos to use everywhere. Starting at $450",
+      "keywords": "Photography One-time Pre-shoot call and a shot list planned with you Up to 2 hours of on-site photography at 1 location Proofing gallery of every usable frame, so you pick your favorites"
     },
     {
-      "id": "offer-analytics-reporting",
+      "id": "offer-product-photos",
       "kind": "Package",
-      "title": "Monthly Insights",
-      "url": "/book/analytics-reporting.html",
-      "description": "A monthly read on what is working, what slipped and the three moves that matter next. Starting at $250/mo",
-      "keywords": "Tracking & Reporting Monthly Dashboard kept current across your website, Google Business Profile, social and ads Monthly written report: traffic, leads by source, conversion rate and top content 3 prioritized recommendations each month"
+      "title": "Product Photography",
+      "url": "/book/product-photos.html",
+      "description": "Clean, consistent product shots for your online store, menu or catalog. Starting at $400",
+      "keywords": "Photography One-time Up to 10 products photographed at your location 3 edited images per product: front, angle and detail on a clean background 3 styled lifestyle images featuring your products"
     },
     {
-      "id": "build-websites-splash",
-      "kind": "Build a package",
-      "title": "Simple splash / coming-soon page",
-      "url": "/build.html?service=websites&goal=splash",
-      "description": "One focused page to introduce your business and capture interest.",
-      "keywords": "Websites & e-commerce Landing pages, service sites, stores Simple splash / coming-soon page"
+      "id": "offer-photo-plan",
+      "kind": "Package",
+      "title": "Monthly Photo Plan",
+      "url": "/book/photo-plan.html",
+      "description": "A standing monthly shoot so your website, menu and feed always have fresh, real photos. Starting at $400/mo",
+      "keywords": "Photography Monthly 1 on-site shoot of up to 2 hours each month at 1 location Monthly shot list built around your promotions, new products and season 25 edited high-resolution photos per month, or up to 10 products in a product month"
     },
     {
-      "id": "build-websites-landing",
-      "kind": "Build a package",
-      "title": "Campaign / lead-generation landing page",
-      "url": "/build.html?service=websites&goal=landing",
-      "description": "One conversion-focused page for ads or appointments.",
-      "keywords": "Websites & e-commerce Landing pages, service sites, stores Campaign / lead-generation landing page"
+      "id": "offer-short-form-pack",
+      "kind": "Package",
+      "title": "Short-Form Video Pack",
+      "url": "/book/short-form-pack.html",
+      "description": "A shoot planned for Reels, TikTok and Shorts, edited into ready-to-post vertical videos. Starting at $600",
+      "keywords": "Videography One-time Up to 2 hours of on-site filming at 1 location Creative plan with hooks and a shot list built from what your audience already watches 4 edited vertical videos (15 to 45 seconds each)"
     },
     {
-      "id": "build-websites-service",
-      "kind": "Build a package",
-      "title": "Full service-business website",
-      "url": "/build.html?service=websites&goal=service",
-      "description": "Up to 5 pages with clear service info and contact or booking.",
-      "keywords": "Websites & e-commerce Landing pages, service sites, stores Full service-business website"
+      "id": "offer-brand-film",
+      "kind": "Package",
+      "title": "Brand Film",
+      "url": "/book/brand-film.html",
+      "description": "A polished story film for your homepage, pitch or launch, with cutdowns for social. Starting at $1,800",
+      "keywords": "Videography One-time Pre-production: creative brief, script outline and shot list Up to 4 hours of filming at up to 2 nearby locations 1 hero film (60 to 120 seconds) in widescreen"
     },
     {
-      "id": "build-websites-store",
-      "kind": "Build a package",
-      "title": "Online shop / selling products",
-      "url": "/build.html?service=websites&goal=store",
-      "description": "Small Shopify shop using your assets; up to five supplied products at the base scope.",
-      "keywords": "Websites & e-commerce Landing pages, service sites, stores Online shop / selling products"
-    },
-    {
-      "id": "build-websites-brand",
-      "kind": "Build a package",
-      "title": "Website plus original photo and video",
-      "url": "/build.html?service=websites&goal=brand",
-      "description": "Website and coordinated on-site creative production.",
-      "keywords": "Websites & e-commerce Landing pages, service sites, stores Website plus original photo and video"
-    },
-    {
-      "id": "build-websites-custom",
-      "kind": "Build a package",
-      "title": "Bigger or more complex website",
-      "url": "/build.html?service=websites&goal=custom",
-      "description": "More pages, migrations, unusual bookings or integrations need a scoped quote.",
-      "keywords": "Websites & e-commerce Landing pages, service sites, stores Bigger or more complex website"
-    },
-    {
-      "id": "build-apps-prototype",
-      "kind": "Build a package",
-      "title": "Clickable app prototype",
-      "url": "/build.html?service=apps&goal=prototype",
-      "description": "Validate an idea and user journey before building.",
-      "keywords": "Mobile & web apps Product design, prototypes, MVPs Clickable app prototype"
-    },
-    {
-      "id": "build-apps-mvp",
-      "kind": "Build a package",
-      "title": "Full app / first MVP",
-      "url": "/build.html?service=apps&goal=mvp",
-      "description": "Production features, accounts and integrations require a scoped estimate.",
-      "keywords": "Mobile & web apps Product design, prototypes, MVPs Full app / first MVP"
-    },
-    {
-      "id": "build-apps-portal",
-      "kind": "Build a package",
-      "title": "Customer portal / web app",
-      "url": "/build.html?service=apps&goal=portal",
-      "description": "Self-service accounts or dashboards; scope first.",
-      "keywords": "Mobile & web apps Product design, prototypes, MVPs Customer portal / web app"
-    },
-    {
-      "id": "build-software-crm",
-      "kind": "Build a package",
-      "title": "Custom CRM / pipeline",
-      "url": "/build.html?service=software&goal=crm",
-      "description": "Organize inquiries, customers and follow-up in a tailored system.",
-      "keywords": "Custom software & CRMs Dashboards, CRM and internal tools Custom CRM / pipeline"
-    },
-    {
-      "id": "build-software-operations",
-      "kind": "Build a package",
-      "title": "Operations dashboard",
-      "url": "/build.html?service=software&goal=operations",
-      "description": "Bring your process and tools together in one system.",
-      "keywords": "Custom software & CRMs Dashboards, CRM and internal tools Operations dashboard"
-    },
-    {
-      "id": "build-software-integrations",
-      "kind": "Build a package",
-      "title": "Custom integrations",
-      "url": "/build.html?service=software&goal=integrations",
-      "description": "Connect the tools you already use; discovery first.",
-      "keywords": "Custom software & CRMs Dashboards, CRM and internal tools Custom integrations"
-    },
-    {
-      "id": "build-marketing-local",
-      "kind": "Build a package",
-      "title": "Improve Google Business Profile",
-      "url": "/build.html?service=marketing&goal=local",
-      "description": "Refresh your local presence with content and a clear next step.",
-      "keywords": "Advertising & local marketing Google, Meta, Google Business Profile Improve Google Business Profile"
-    },
-    {
-      "id": "build-marketing-ads",
-      "kind": "Build a package",
-      "title": "Run a paid ads campaign",
-      "url": "/build.html?service=marketing&goal=ads",
-      "description": "Management for Meta or Google campaigns; ad spend is separate.",
-      "keywords": "Advertising & local marketing Google, Meta, Google Business Profile Run a paid ads campaign"
-    },
-    {
-      "id": "build-marketing-growth",
-      "kind": "Build a package",
-      "title": "Ongoing growth partner",
-      "url": "/build.html?service=marketing&goal=growth",
-      "description": "Content, ads and lead tracking together.",
-      "keywords": "Advertising & local marketing Google, Meta, Google Business Profile Ongoing growth partner"
-    },
-    {
-      "id": "build-marketing-strategy",
-      "kind": "Build a package",
-      "title": "Not sure what marketing will work",
-      "url": "/build.html?service=marketing&goal=strategy",
-      "description": "Review your funnel with us and choose a starting point.",
-      "keywords": "Advertising & local marketing Google, Meta, Google Business Profile Not sure what marketing will work"
-    },
-    {
-      "id": "build-content-photos",
-      "kind": "Build a package",
-      "title": "Photos of the business / team",
-      "url": "/build.html?service=content&goal=photos",
-      "description": "A planned photo shoot for digital marketing.",
-      "keywords": "Content & creative Photos, video, social and live Photos of the business / team"
-    },
-    {
-      "id": "build-content-products",
-      "kind": "Build a package",
-      "title": "Product photography",
-      "url": "/build.html?service=content&goal=products",
-      "description": "Images for your shop, catalog and ads.",
-      "keywords": "Content & creative Photos, video, social and live Product photography"
-    },
-    {
-      "id": "build-content-reels",
-      "kind": "Build a package",
-      "title": "Short-form social videos",
-      "url": "/build.html?service=content&goal=reels",
-      "description": "A pack of edited vertical videos.",
-      "keywords": "Content & creative Photos, video, social and live Short-form social videos"
-    },
-    {
-      "id": "build-content-film",
-      "kind": "Build a package",
-      "title": "Brand film",
-      "url": "/build.html?service=content&goal=film",
-      "description": "Tell your story with a produced hero video.",
-      "keywords": "Content & creative Photos, video, social and live Brand film"
-    },
-    {
-      "id": "build-content-social",
-      "kind": "Build a package",
-      "title": "Social media planning + management",
-      "url": "/build.html?service=content&goal=social",
-      "description": "A one-time setup or ongoing management.",
-      "keywords": "Content & creative Photos, video, social and live Social media planning + management"
-    },
-    {
-      "id": "build-content-live",
-      "kind": "Build a package",
-      "title": "Livestream an event",
-      "url": "/build.html?service=content&goal=live",
-      "description": "Single- or multi-camera event coverage.",
-      "keywords": "Content & creative Photos, video, social and live Livestream an event"
-    },
-    {
-      "id": "build-automations-followup",
-      "kind": "Build a package",
-      "title": "Automatically follow up with leads",
-      "url": "/build.html?service=automations&goal=followup",
-      "description": "New inquiries get a fast response without busywork.",
-      "keywords": "Automations Follow-up, reminders and workflows Automatically follow up with leads"
-    },
-    {
-      "id": "build-automations-maintenance",
-      "kind": "Build a package",
-      "title": "Maintain automations monthly",
-      "url": "/build.html?service=automations&goal=maintenance",
-      "description": "Health checks and improvements for existing automations.",
-      "keywords": "Automations Follow-up, reminders and workflows Maintain automations monthly"
-    },
-    {
-      "id": "build-automations-custom",
-      "kind": "Build a package",
-      "title": "Complex / multi-system workflows",
-      "url": "/build.html?service=automations&goal=custom",
-      "description": "Custom workflows and integrations need a discovery call.",
-      "keywords": "Automations Follow-up, reminders and workflows Complex / multi-system workflows"
-    },
-    {
-      "id": "build-analytics-setup",
-      "kind": "Build a package",
-      "title": "Set up conversion tracking",
-      "url": "/build.html?service=analytics&goal=setup",
-      "description": "Understand where calls, inquiries and purchases originate.",
-      "keywords": "Analytics & tracking GA4, conversion events, dashboards Set up conversion tracking"
-    },
-    {
-      "id": "build-analytics-report",
-      "kind": "Build a package",
-      "title": "Monthly reporting",
-      "url": "/build.html?service=analytics&goal=report",
-      "description": "Get recurring actionable reporting instead of raw dashboards.",
-      "keywords": "Analytics & tracking GA4, conversion events, dashboards Monthly reporting"
-    },
-    {
-      "id": "build-analytics-advanced",
-      "kind": "Build a package",
-      "title": "Advanced attribution / integrations",
-      "url": "/build.html?service=analytics&goal=advanced",
-      "description": "Specialized dashboards require a scoped quote.",
-      "keywords": "Analytics & tracking GA4, conversion events, dashboards Advanced attribution / integrations"
-    },
-    {
-      "id": "build-photography-onsite",
-      "kind": "Build a package",
-      "title": "Brand / team photography",
-      "url": "/build.html?service=photography&goal=onsite",
-      "description": "Portraits, location and service images.",
-      "keywords": "Photography On-site, product and monthly photos Brand / team photography"
-    },
-    {
-      "id": "build-photography-products",
-      "kind": "Build a package",
-      "title": "Product photography",
-      "url": "/build.html?service=photography&goal=products",
-      "description": "A catalog-ready shoot for products.",
-      "keywords": "Photography On-site, product and monthly photos Product photography"
-    },
-    {
-      "id": "build-photography-monthly",
-      "kind": "Build a package",
-      "title": "Monthly photo production",
-      "url": "/build.html?service=photography&goal=monthly",
-      "description": "Keep a predictable stream of fresh imagery.",
-      "keywords": "Photography On-site, product and monthly photos Monthly photo production"
-    },
-    {
-      "id": "build-videography-short",
-      "kind": "Build a package",
-      "title": "Short-form Reels / Shorts",
-      "url": "/build.html?service=videography&goal=short",
-      "description": "Capture several edited social videos in one shoot.",
-      "keywords": "Videography Short-form packs, brand films Short-form Reels / Shorts"
-    },
-    {
-      "id": "build-videography-film",
-      "kind": "Build a package",
-      "title": "Brand video / documentary",
-      "url": "/build.html?service=videography&goal=film",
-      "description": "Longer hero film and cutdowns.",
-      "keywords": "Videography Short-form packs, brand films Brand video / documentary"
-    },
-    {
-      "id": "build-videography-monthly",
-      "kind": "Build a package",
-      "title": "Monthly video plan",
-      "url": "/build.html?service=videography&goal=monthly",
-      "description": "Scheduled recurring content shoots.",
-      "keywords": "Videography Short-form packs, brand films Monthly video plan"
-    },
-    {
-      "id": "build-social-media-setup",
-      "kind": "Build a package",
-      "title": "Social media strategy & setup",
-      "url": "/build.html?service=social-media&goal=setup",
-      "description": "Profiles, templates and a posting plan.",
-      "keywords": "Social media Setup, content and ongoing management Social media strategy & setup"
-    },
-    {
-      "id": "build-social-media-manage",
-      "kind": "Build a package",
-      "title": "Full social management",
-      "url": "/build.html?service=social-media&goal=manage",
-      "description": "Regular posts and management.",
-      "keywords": "Social media Setup, content and ongoing management Full social management"
-    },
-    {
-      "id": "build-social-media-content",
-      "kind": "Build a package",
-      "title": "Monthly content creation",
-      "url": "/build.html?service=social-media&goal=content",
-      "description": "Fresh photos and video for your channels.",
-      "keywords": "Social media Setup, content and ongoing management Monthly content creation"
-    },
-    {
-      "id": "build-live-streaming-single",
-      "kind": "Build a package",
-      "title": "Simple live event",
-      "url": "/build.html?service=live-streaming&goal=single",
-      "description": "One camera, one destination, focused coverage.",
-      "keywords": "Live streaming Live events, multi-camera production Simple live event"
-    },
-    {
-      "id": "build-live-streaming-multi",
-      "kind": "Build a package",
-      "title": "Multi-camera production",
-      "url": "/build.html?service=live-streaming&goal=multi",
-      "description": "Larger events with multiple angles and crew.",
-      "keywords": "Live streaming Live events, multi-camera production Multi-camera production"
-    },
-    {
-      "id": "build-live-streaming-recurring",
-      "kind": "Build a package",
-      "title": "Recurring livestreams",
-      "url": "/build.html?service=live-streaming&goal=recurring",
-      "description": "A consistent stream each month.",
-      "keywords": "Live streaming Live events, multi-camera production Recurring livestreams"
+      "id": "offer-video-plan",
+      "kind": "Package",
+      "title": "Monthly Video Plan",
+      "url": "/book/video-plan.html",
+      "description": "Fresh short-form video every month, planned from what performed last month. Starting at $500/mo",
+      "keywords": "Videography Monthly 1 on-site shoot each month at 1 location Monthly creative plan with hooks and formats based on last month's results Edited vertical videos with captions, licensed music and your logo"
     },
     {
       "id": "work-blurred-lines-entertainment",

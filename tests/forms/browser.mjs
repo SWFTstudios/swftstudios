@@ -9,6 +9,7 @@
  */
 import { startHarness } from "./harness.mjs";
 import { STRIPE_TIERS } from "../../functions/_lib/stripe-tiers.js";
+import { readFileSync } from "node:fs";
 
 const INBOX = "hello@swftstudios.com";
 import { createRequire } from "node:module";
@@ -84,8 +85,11 @@ await check("Free Growth Audit", async (page) => {
   await page.waitForSelector('[data-step="5"]:not([hidden])', { timeout: 5000 });
 });
 
-// Every booking page backed by a live payment link.
-for (const tier of Object.values(STRIPE_TIERS).map((t) => t.bookUrl.replace(/^\/book\//, ""))) {
+// Every booking page backed by a live payment link. Retired packages keep their
+// payment link for existing clients but no longer have a booking page.
+const pricing = JSON.parse(readFileSync(new URL("../../data/pricing.json", import.meta.url), "utf8"));
+const retired = new Set(pricing.categories.filter((c) => c.retired).flatMap((c) => c.services.flatMap((s) => s.offers.map((o) => o.id))));
+for (const tier of Object.values(STRIPE_TIERS).filter((t) => !retired.has(t.id)).map((t) => t.bookUrl.replace(/^\/book\//, ""))) {
   await check(`Book ${tier} (checkout)`, async (page) => {
     await bookFlow(page, tier, { quote: false });
     await page.waitForURL(/buy\.stripe\.com/, { timeout: 5000 });

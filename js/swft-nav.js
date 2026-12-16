@@ -13,22 +13,20 @@
 (function () {
   var BOOK_URL = "https://cal.com/swftstudios/swft-meeting";
 
-  // Services mega-menu. Keep in sync with data/services.json
-  // (name, menuLine, slug, icon); the pages themselves are generated from it.
-  // Grouped as one workflow: Build the foundation, Grow your reach,
-  // Automate the rest. Menus show no prices; pages and /pricing.html do.
+  // Services mega-menu. Three offers for NJ/NYC contractors (data/pricing.json),
+  // then the services we still quote on request (/also-available.html).
+  // Keep in sync with data/services.json (name, slug, icon) for the service
+  // pages. Menus show no prices; /pricing.html does.
   var SERVICES = [
-    { group: "Build", motto: "Build the foundation.", items: [
-      { label: "Websites",               line: "Up to 5 pages, base features",  href: "/websites.html",    icon: "browser" },
+    { group: "Offers", motto: "Websites and content for contractors.", items: [
+      { label: "Site Plan",              line: "Your website, handled monthly",  href: "/websites.html",    icon: "browser" },
+      { label: "Content",                line: "Photo and video on your job sites", href: "/content.html",  icon: "video" },
+      { label: "Quick Wins",             line: "Teardown, landing page, launch", href: "/pricing.html#quick-wins", icon: "bolt" }
+    ] },
+    { group: "Also available", motto: "Quoted on request.", items: [
       { label: "Mobile & web apps",      line: "iPhone, Android and portals",   href: "/apps.html",        icon: "phone" },
-      { label: "Custom software & CRMs", line: "Replace the apps you rent",     href: "/software.html",    icon: "code" }
-    ] },
-    { group: "Grow", motto: "Grow your reach.", items: [
-      { label: "Paid ads & marketing",   line: "Meta, Google and local SEO",    href: "/marketing.html",   icon: "megaphone" },
-      { label: "Content & creative",     line: "Photo, video, social and live", href: "/content.html",     icon: "video" }
-    ] },
-    { group: "Automate", motto: "Automate the rest.", items: [
-      { label: "Automations",            line: "Follow-up, reminders, reviews", href: "/automations.html", icon: "bolt" },
+      { label: "Custom software & CRMs", line: "Replace the apps you rent",     href: "/software.html",    icon: "code" },
+      { label: "Paid ads",               line: "Meta and Google campaigns",     href: "/marketing.html",   icon: "megaphone" },
       { label: "Tracking & reporting",   line: "Know what brings in customers", href: "/analytics.html",   icon: "chart" }
     ] }
   ];
@@ -150,7 +148,6 @@
 
   // Top bar (desktop), after the Services menu. Keys match each page's data-active.
   var LINKS = [
-    { label: "Build a package", href: "/build.html", key: "builder" },
     { label: "Work",     href: "/work.html",     key: "work" },
     { label: "Pricing",  href: "/pricing.html",  key: "pricing" },
     { label: "About",    href: "/about.html",    key: "about" },
@@ -164,8 +161,7 @@
     { label: "About",     href: "/about.html",    key: "about",     icon: "info" },
     { label: "Blog",      href: "/blog.html",     key: "blog",      icon: "doc" },
     { label: "Films",     href: "/visuals.html",  key: "visuals",   icon: "film" },
-    { label: "Contact",   href: "/contact.html",  key: "contact",   icon: "mail" },
-    { label: "Build your package", href: "/build.html", key: "builder", icon: "tag" }
+    { label: "Contact",   href: "/contact.html",  key: "contact",   icon: "mail" }
   ];
   var PANEL_FOOT = [
     { label: "Growth Guide", href: "/growth-guide.html", key: "growth-guide", icon: "search" },
@@ -188,16 +184,16 @@
     return '<div class="sn-mega" id="sn-mega" hidden>' +
       '<div class="sn-mega__cols">' + cols + "</div>" +
       '<div class="sn-mega__foot">' +
-        '<p><b>Not sure where to start?</b> Get a free plan for your business.</p>' +
-        '<span class="sn-mega__links"><a href="/services.html">All services <span aria-hidden="true">→</span></a><a href="/build.html">Build a package <span aria-hidden="true">→</span></a>' +
+        '<p><b>Not sure where to start?</b> A $350 Teardown is credited toward any plan.</p>' +
+        '<span class="sn-mega__links"><a href="/pricing.html">Plans and pricing <span aria-hidden="true">→</span></a><a href="/also-available.html">Also available <span aria-hidden="true">→</span></a>' +
         '<a href="' + BOOK_URL + '" target="_blank" rel="noopener">Book a free strategy call <span aria-hidden="true">→</span></a></span>' +
       "</div>" +
     "</div>";
   }
 
-  // Phone menu services: Build / Grow / Automate tabs (the sub-menus). Each
-  // tab shows its services as icon rows with the starting price. The tab
-  // holding the current page opens first; otherwise Build.
+  // Phone menu services: Offers / Also available tabs (the sub-menus). Each
+  // tab shows its services as icon rows. The tab holding the current page
+  // opens first; otherwise Offers.
   function panelServicesHTML(active) {
     var current = 0;
     SERVICES.forEach(function (g, gi) {
@@ -219,7 +215,7 @@
     }).join("");
     return '<section class="sn-psec" aria-labelledby="sn-psec-services">' +
       '<div class="sn-psec__head"><p class="sn-psec__label" id="sn-psec-services">Services</p>' +
-        '<a class="sn-psec__all" href="/services.html">All services <span aria-hidden="true">→</span></a></div>' +
+        '<a class="sn-psec__all" href="/pricing.html">Plans and pricing <span aria-hidden="true">→</span></a></div>' +
       '<div class="sn-ptabs" role="tablist" aria-label="Service groups">' + tabs + "</div>" +
       panels +
     "</section>";
@@ -231,7 +227,7 @@
       '<div class="sn-ptiles">' +
         COMPANY.map(function (l) {
           var on = l.key === active;
-          return '<a class="sn-ptile' + (l.key === "builder" ? " sn-ptile--feature" : "") + (on ? " is-active" : "") + '" href="' + l.href + '"' + (on ? ' aria-current="page"' : "") + ">" + svg(l.icon, "sn-ptile__icon") + "<span>" + l.label + "</span></a>";
+          return '<a class="sn-ptile' + (l.key === "pricing" ? " sn-ptile--feature" : "") + (on ? " is-active" : "") + '" href="' + l.href + '"' + (on ? ' aria-current="page"' : "") + ">" + svg(l.icon, "sn-ptile__icon") + "<span>" + l.label + "</span></a>";
         }).join("") +
       "</div>" +
     "</section>";

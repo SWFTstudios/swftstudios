@@ -70,3 +70,17 @@
 # 2026-12-14 Scribble & Scribe removed from the site for good.
 /case-study/scribble-and-scribe.html  /work.html  301
 /case-study/scribble-and-scribe       /work.html  301
+
+# 2026-12-15 Three offers for NJ/NYC contractors (Site Plan, Content, Quick Wins).
+# The package builder and the retired website packages point to the new pricing.
+# Their Stripe Payment Links stay valid for existing clients until renewal.
+/build.html                       /pricing.html               301
+/build                            /pricing.html               301
+/book/website-only.html           /pricing.html     301
+/book/website-only                /pricing.html     301
+/book/website-content-half.html   /pricing.html       301
+/book/website-content-half        /pricing.html       301
+/book/website-content-full.html   /pricing.html       301
+/book/website-content-full        /pricing.html       301
+/book/website-care.html           /pricing.html     301
+/book/website-care                /pricing.html     301
