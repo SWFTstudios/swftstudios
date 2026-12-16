@@ -170,7 +170,8 @@
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "Shopify store: seasonal drops, shop the look, blog and newsletter"
+    "metric": "Shopify store: seasonal drops, shop the look, blog and newsletter",
+    "public": false
   },
   {
     "type": "case-study",
@@ -182,19 +183,8 @@
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "Shopify store: product families, 2 in 1 story, Shop at Walmart links"
-  },
-  {
-    "type": "case-study",
-    "name": "Thyme & Table",
-    "slug": "thyme-and-table",
-    "href": "case-study/thyme-and-table.html",
-    "image": "images/thyme-and-table-thumbnail.webp",
-    "details": "How SWFT Studios made a wide kitchen and home catalog easy to shop with clear navigation, recipes and reviews that support bigger purchases.",
-    "branding": true,
-    "website": true,
-    "film": false,
-    "metric": "Shopify store: mega menu, recipes, support hub"
+    "metric": "Shopify store: product families, 2 in 1 story, Shop at Walmart links",
+    "public": false
   },
   {
     "type": "case-study",
@@ -206,19 +196,8 @@
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "Shopify launch: product education, bundle builder, Brew Guides"
-  },
-  {
-    "type": "case-study",
-    "name": "Scribble & Scribe",
-    "slug": "scribble-and-scribe",
-    "href": "case-study/scribble-and-scribe.html",
-    "image": "images/scribble_scribe_thumbnsail.png",
-    "details": "How SWFT Studios built a custom Webflow store for a creative stationery brand so the website feels as thoughtful as the products.",
-    "branding": true,
-    "website": true,
-    "film": false,
-    "metric": "Custom Webflow store built for mobile and social traffic"
+    "metric": "Shopify launch: product education, bundle builder, Brew Guides",
+    "public": false
   },
   {
     "type": "case-study",

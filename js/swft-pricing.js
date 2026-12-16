@@ -44,7 +44,7 @@
       map[a.id] = {
         id: a.id, name: a.name, kind: "addon", addon: true, monthly: false,
         requires: (a.requires || []).slice(), priceCents: a.priceCents,
-        priceLabel: "", desc: a.description || "", category: a.category || "Add-on", url: "/build.html"
+        priceLabel: "", desc: a.description || "", category: a.category || "Add-on", url: "/pricing.html"
       };
     });
     return map;

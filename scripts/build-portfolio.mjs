@@ -201,11 +201,13 @@ function buildCaseStudyPage(p, prev, next) {
 
 
 // --- Case study pages ---
+// Hidden projects (public: false) keep their page but drop out of prev/next links.
 const sortedProjects = [...projects].sort((a, b) => a.order - b.order);
-for (let i = 0; i < sortedProjects.length; i++) {
-  const p = sortedProjects[i];
-  const prev = i > 0 ? sortedProjects[i - 1] : null;
-  const next = i < sortedProjects.length - 1 ? sortedProjects[i + 1] : null;
+const navProjects = sortedProjects.filter((p) => p.public !== false);
+for (const p of sortedProjects) {
+  const i = navProjects.indexOf(p);
+  const prev = i > 0 ? navProjects[i - 1] : null;
+  const next = i >= 0 && i < navProjects.length - 1 ? navProjects[i + 1] : null;
   const out = join(ROOT, 'case-study', `${p.slug}.html`);
   writeFileSync(out, buildCaseStudyPage(p, prev, next));
   console.log('Case study:', out);

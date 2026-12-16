@@ -3,7 +3,7 @@
  * real pages and API handlers with every outside service mocked (no Stripe
  * charge, no real lead, no calendar booking).
  *
- *   Home → search → build package → add/remove extras → cart → checkout (mock Stripe)
+ *   Home → three offers → search → pricing; cart → checkout (mock Stripe)
  *   Service page → contact form → success, plus the failure and double-tap paths
  *
  *   npm run test:funnel:browser      (CHROMIUM_PATH=… to use a preinstalled Chromium)
@@ -41,50 +41,35 @@ async function check(name, opts, fn) {
     await context.close();
   }
 }
-const summary = async (page) => text(await page.locator("#swb-summary").innerText());
 
 for (const [label, opts] of VIEWPORTS) {
-  await check(`[${label}] home → search finds the builder`, opts, async (page) => {
+  await check(`[${label}] home → three offers and search both lead to pricing`, opts, async (page) => {
     await page.goto(`${h.url}/index.html`);
+    const cards = await page.locator("#services .of-card").evaluateAll((c) => c.map((x) => x.id));
+    expect(cards.join() === "home-site-plan,home-content,home-quick-wins", "home offer cards: " + cards);
+    const prices = text(await page.locator("#services").innerText());
+    expect(/From \$249 ?\/mo/.test(prices) && /From \$995/.test(prices) && /From \$350/.test(prices), "home prices: " + prices);
     await page.locator("[data-swft-search-open]:visible").first().click();
-    await page.locator("#swft-search-input").fill("landing page");
+    await page.locator("#swft-search-input").fill("site plan");
     await page.locator("#swft-search-results a").first().waitFor();
     const hrefs = await page.locator("#swft-search-results a").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
-    expect(hrefs.some((x) => /build\.html\?service=websites/.test(x)), "no builder result: " + hrefs.join(", "));
+    expect(hrefs.some((x) => /\/pricing\.html/.test(x)), "no pricing result: " + hrefs.join(", "));
   });
 
-  await check(`[${label}] builder total includes extras; cart and Stripe match`, opts, async (page) => {
-    // Start from a search deep link (service + goal), as customers do.
-    await page.goto(`${h.url}/build.html?service=websites&goal=landing&utm_source=qa`);
-    await page.locator('[data-tier="website-only"]').click();
-    expect((await summary(page)).includes("$400"), "base price missing");
-    await page.locator("#swb-next").click();
-    await page.locator('[data-extra="extra-pages"]').click();
-    let s = await summary(page);
-    expect(/Extra unique pages/.test(s), "extra not listed: " + s);
-    expect(/One-time total \$575/.test(s), "total should be $575: " + s);
-    expect(/Estimated due today \$575/.test(s), "Website Only is paid in full, due today should be $575: " + s);
-    expect(!/Remaining balance/.test(s), "no balance on a paid-in-full package");
-    await page.locator('[data-extra="extra-pages"]').click();
-    s = await summary(page);
-    expect(/One-time total \$400/.test(s) && !/Extra unique pages/.test(s), "removing extra should return to $400: " + s);
-    await page.locator('[data-extra="extra-pages"]').click();
-    expect((await page.locator('[data-extra="extra-pages"]').getAttribute("aria-pressed")) === "true", "toggle state not exposed");
-    await page.locator("#swb-add-cart").click();
-    await page.waitForURL(/\/cart\.html/);
+  // The builder is retired; the cart and checkout still serve existing packages.
+  const fillCart = async (page, ids) => {
+    await page.goto(`${h.url}/cart.html`);
+    await page.waitForFunction(() => window.SWFTCart);
+    await page.evaluate((list) => window.SWFTCart.addMany(list), ids);
+    await page.reload();
     await page.locator("[data-cart-summary] .cart-sum__row--due").waitFor();
-    const cart = text(await page.locator("[data-cart-summary]").innerText());
+    return text(await page.locator("[data-cart-summary]").innerText());
+  };
+
+  await check(`[${label}] cart total includes extras and Stripe gets server amounts`, opts, async (page) => {
+    const cart = await fillCart(page, ["website-only", "extra-pages"]);
     expect(/Packages \$400/.test(cart) && /Extras \$175/.test(cart) && /One-time total \$575/.test(cart), "cart breakdown: " + cart);
-    expect(/Due today \$575/.test(cart), "cart due today should match builder: " + cart);
-    expect(!/50% deposit/.test(text(await page.locator("main").innerText())), "cart still claims a 50% deposit");
-
-    // Back to the builder keeps the selections.
-    await page.goBack();
-    await page.locator("#swb-summary dl").first().waitFor();
-    s = await summary(page);
-    expect(/Extra unique pages/.test(s) && /\$575/.test(s), "back navigation erased selections: " + s);
-    await page.goForward();
-
+    expect(/Due today \$575/.test(cart), "cart due today: " + cart);
     await page.fill("#cart-email", "qa@example.com");
     await page.locator("#cart-pay").click();
     await page.waitForURL(/order-confirmed\.html\?session_id=cs_test_mock/);
@@ -93,44 +78,15 @@ for (const [label, opts] of VIEWPORTS) {
     expect(st["line_items[0][price_data][unit_amount]"] === "40000" && st["line_items[1][price_data][unit_amount]"] === "17500", "Stripe amounts: " + JSON.stringify(st));
   });
 
-  await check(`[${label}] deposit package shows deposit and balance in builder and cart`, opts, async (page) => {
-    await page.goto(`${h.url}/build.html?service=websites`);
-    await page.locator('[data-scenario="business"], [data-scenario]').first().waitFor();
-    const scenarios = await page.locator("[data-scenario]").evaluateAll((b) => b.map((x) => x.getAttribute("data-scenario")));
-    // Find a scenario that offers the Website + Content Capture package.
-    let found = false;
-    for (const id of scenarios) {
-      await page.goto(`${h.url}/build.html?service=websites&goal=${id}`);
-      if (await page.locator('[data-tier="website-content-half"]').count()) { found = true; break; }
-    }
-    expect(found, "no scenario offers website-content-half");
-    await page.locator('[data-tier="website-content-half"]').click();
-    await page.locator("#swb-next").click();
-    await page.locator('[data-extra="extra-photos"]').click();
-    const s = await summary(page);
-    expect(/One-time total \$2,100/.test(s) && /Estimated due today \$1,050/.test(s) && /Remaining balance \$1,050/.test(s), "deposit math: " + s);
-    await page.locator("#swb-add-cart").click();
-    await page.waitForURL(/\/cart\.html/);
-    await page.locator("[data-cart-summary] .cart-sum__row--due").waitFor();
-    const cart = text(await page.locator("[data-cart-summary]").innerText());
+  await check(`[${label}] deposit package shows deposit and balance in the cart`, opts, async (page) => {
+    const cart = await fillCart(page, ["website-content-half", "extra-photos"]);
     expect(/Due today \$1,050/.test(cart) && /Balance, invoiced before delivery \$1,050/.test(cart), "cart deposit: " + cart);
     expect(/Pay deposit/.test(await page.locator("#cart-pay").innerText()), "deposit cart should say Pay deposit");
   });
 
-  await check(`[${label}] builder works from the keyboard`, opts, async (page) => {
-    await page.goto(`${h.url}/build.html?service=websites&goal=landing`);
-    await page.locator('[data-tier="website-only"]').focus();
-    await page.keyboard.press("Enter");
-    await page.locator("#swb-next").focus();
-    await page.keyboard.press("Enter");
-    await page.locator('[data-extra="extra-pages"]').focus();
-    await page.keyboard.press("Space");
-    expect(/\$575/.test(await summary(page)), "keyboard toggle did not update total");
-  });
-
   await check(`[${label}] service page → contact form → success (one request on double tap)`, opts, async (page) => {
     await page.goto(`${h.url}/contact.html?service=websites&utm_source=qa_test&utm_campaign=funnel`);
-    expect(await page.locator('#contact-service input[value="Websites"]').isChecked(), "?service=websites did not preselect Website");
+    expect(await page.locator('#contact-service input[value="Site Plan"]').isChecked(), "?service=websites did not preselect Site Plan");
     await page.locator("#contact-submit").click();
     await page.locator("#contact-status.is-error").waitFor();
     expect(h.contactRequests.length === 0, "empty form must not submit");
@@ -162,11 +118,7 @@ for (const [label, opts] of VIEWPORTS) {
   });
 
   await check(`[${label}] checkout failure (even a plain-text error page) offers a call`, opts, async (page) => {
-    await page.goto(`${h.url}/build.html?service=websites&goal=landing`);
-    await page.locator('[data-tier="website-only"]').click();
-    await page.locator("#swb-next").click();
-    await page.locator("#swb-add-cart").click();
-    await page.waitForURL(/\/cart\.html/);
+    await fillCart(page, ["website-only"]);
     await page.route("**/api/checkout", (r) => r.fulfill({ status: 502, contentType: "text/plain", body: "error code: 502" }));
     await page.fill("#cart-email", "qa@example.com");
     await page.locator("#cart-pay").click();
@@ -177,7 +129,7 @@ for (const [label, opts] of VIEWPORTS) {
   });
 
   await check(`[${label}] free call links go to Cal.com`, opts, async (page) => {
-    await page.goto(`${h.url}/build.html`);
+    await page.goto(`${h.url}/pricing.html`);
     const hrefs = await page.locator('a[href*="cal.com"]').evaluateAll((a) => a.map((x) => x.href));
     expect(hrefs.length && hrefs.every((x) => x.startsWith("https://cal.com/swftstudios/")), "cal links: " + hrefs);
   });

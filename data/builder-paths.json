@@ -50,8 +50,7 @@
             "website-content-half"
           ],
           "proof": [
-            "brooklyn-steel",
-            "manna-hydration"
+            "built-by-me-ez"
           ]
         },
         {
@@ -73,7 +72,7 @@
           "description": "More pages, migrations, unusual bookings or integrations need a scoped quote.",
           "tierIds": [],
           "proof": [
-            "brooklyn-steel"
+            "western-hp"
           ]
         }
       ]
@@ -221,7 +220,7 @@
             "product-photos"
           ],
           "proof": [
-            "brooklyn-steel"
+            "blurred-lines-entertainment"
           ]
         },
         {
@@ -363,7 +362,7 @@
             "product-photos"
           ],
           "proof": [
-            "brooklyn-steel"
+            "blurred-lines-entertainment"
           ]
         },
         {
@@ -506,18 +505,6 @@
       "desc": "Service website designed around inquiries",
       "url": "/case-study/western-hp.html",
       "image": "/images/whp_desktop_screenshot.webp"
-    },
-    "brooklyn-steel": {
-      "name": "Brooklyn Steel Co.",
-      "desc": "Shopify store, product education and bundles",
-      "url": "/case-study/brooklyn-steel.html",
-      "image": "/images/brooklyn-steel-thumbnail.webp"
-    },
-    "manna-hydration": {
-      "name": "Manna Hydration",
-      "desc": "Shopify storefront and merchandise",
-      "url": "/case-study/manna-hydration.html",
-      "image": "/images/manna-hydration-thumbnail.webp"
     },
     "blurred-lines-entertainment": {
       "name": "Blurred Lines Entertainment",

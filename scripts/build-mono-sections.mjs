@@ -76,25 +76,28 @@ function projectFilters(projects) {
 }
 
 function offerHref(offer) {
-  const monthly = /\/mo\b/.test(offer.priceLabel || "");
-  return `/pricing.html${monthly ? "?billing=monthly" : ""}#${offer.id}`;
+  return `/pricing.html#${offer.id}`;
 }
 
 function fromPrice(service) {
   const once = service.offers.find((o) => !/\/mo\b/.test(o.priceLabel || "")) || service.offers[0];
-  return (once.priceLabel || "").replace(/^Starting at /i, "From ");
+  return "From " + (once.priceLabel || "").replace(/^(Starting at|From) /i, "");
 }
 
 function servicesList(pricing, detailed = false) {
   let n = 0;
   return pricing.categories
+    .filter((cat) => !cat.retired)
     .map((cat) => {
+      const also = Boolean(cat.alsoAvailable);
       const rows = cat.services
         .map((s) => {
           n += 1;
           const num = String(n).padStart(2, "0");
           const panelId = `svc-${s.id}`;
-          const offers = s.offers
+          const offers = also
+            ? `<li><a class="mf-offer" href="/contact.html?service=${esc(s.id)}"><b>Request a quote</b><span>Quoted on request</span></a></li>`
+            : s.offers
             .map(
               (o) =>
                 `<li><a class="mf-offer" href="${offerHref(o)}"><b>${esc(o.name)}</b><span>${esc(o.priceLabel)}</span>` +
@@ -108,7 +111,7 @@ function servicesList(pricing, detailed = false) {
             `    <span class="mf-row__num">(${num})</span>`,
             `    <span class="mf-row__title">${esc(s.name)}</span>`,
             `    <span class="mf-row__desc">${esc(s.summary)}</span>`,
-            `    <span class="mf-row__meta"><span class="mf-row__price">${esc(fromPrice(s))}</span><span class="mf-row__icon" aria-hidden="true">+</span></span>`,
+            `    <span class="mf-row__meta"><span class="mf-row__price">${esc(also ? "Quoted on request" : fromPrice(s))}</span><span class="mf-row__icon" aria-hidden="true">+</span></span>`,
             `  </button>`,
             `  <div class="mf-row__panel" id="${panelId}" hidden>`,
             `    <ul class="mf-offers">${offers}</ul>`,

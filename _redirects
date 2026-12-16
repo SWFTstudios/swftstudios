@@ -50,3 +50,37 @@
 /growth-audit/                  /growth-guide       301
 /growth-audit/thank-you         /growth-guide       301
 /growth-audit/thank-you.html    /growth-guide       301
+
+# 2026-12-14 Hidden projects: these case studies are off the site for now.
+# 302 (temporary) so they can come back by deleting these lines and setting
+# "public": true again in data/portfolio-projects.json.
+/case-study/brooklyn-steel.html   /work.html  302
+/case-study/brooklyn-steel        /work.html  302
+/case-study/manna-hydration.html  /work.html  302
+/case-study/manna-hydration       /work.html  302
+/case-study/tal-hydration.html    /work.html  302
+/case-study/tal-hydration         /work.html  302
+/case-study/core-home.html        /work.html  302
+/case-study/core-home             /work.html  302
+
+# 2026-12-14 Thyme & Table removed from the site for good.
+/case-study/thyme-and-table.html  /work.html  301
+/case-study/thyme-and-table       /work.html  301
+
+# 2026-12-14 Scribble & Scribe removed from the site for good.
+/case-study/scribble-and-scribe.html  /work.html  301
+/case-study/scribble-and-scribe       /work.html  301
+
+# 2026-12-15 Three offers for NJ/NYC contractors (Site Plan, Content, Quick Wins).
+# The package builder and the retired website packages point to the new pricing.
+# Their Stripe Payment Links stay valid for existing clients until renewal.
+/build.html                       /pricing.html               301
+/build                            /pricing.html               301
+/book/website-only.html           /pricing.html     301
+/book/website-only                /pricing.html     301
+/book/website-content-half.html   /pricing.html       301
+/book/website-content-half        /pricing.html       301
+/book/website-content-full.html   /pricing.html       301
+/book/website-content-full        /pricing.html       301
+/book/website-care.html           /pricing.html     301
+/book/website-care                /pricing.html     301

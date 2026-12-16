@@ -1,9 +1,10 @@
 {
+  "_readme": "Public catalog, December 2026. The first three categories (site-plan, content, quick-wins) are the offers shown on the home page, /pricing.html and in the nav; run `npm run build:offers` after editing. `alsoAvailable` services are quoted on request and listed on /also-available.html. The `retired` category is never shown: it keeps the old website packages so existing checkout links and the payments catalog keep working until clients renew. New offers have no `pay` block, so they are booked through a call or the contact form until Stripe products exist.",
   "hero": {
-    "headline": "Every service, priced in the open.",
+    "headline": "Three offers. Prices in the open.",
     "circle": "in the open",
-    "sub": "Build, grow and automate: see what every service starts at, from $400 websites to custom software, then book a package or get a quote. Nothing starts until you approve the scope.",
-    "trustLine": "Work directly with the people who create it · Itemized deliverables before you pay · Month-to-month plans"
+    "sub": "Websites and content for NJ and NYC contractors: a monthly Site Plan, Content shot on your job sites, and fixed-price Quick Wins.",
+    "trustLine": "Talk to the founders, not an account manager · Itemized deliverables · Prices listed before you pay"
   },
   "calUrl": "/growth-guide.html",
   "quoteUrl": "/contact.html",
@@ -12,348 +13,329 @@
   "billingNote": "Same services, two ways to buy. Monthly plans are month-to-month.",
   "categories": [
     {
-      "id": "build",
-      "label": "Build",
-      "tagline": "Build the foundation.",
-      "intro": "Websites, apps and custom software that put you in front of customers and make the next step obvious.",
+      "id": "site-plan",
+      "label": "Site Plan",
+      "tagline": "Your website, handled every month.",
+      "intro": "The core offer. We design, host and keep improving your site for a flat monthly price, with no big upfront bill.",
       "services": [
         {
-          "id": "web-design",
-          "name": "Web Design & Development",
-          "summary": "Fast, mobile-first websites on Webflow or Shopify that say what you do in seconds and make booking or buying the obvious next step.",
+          "id": "site-plan",
+          "name": "Site Plan",
+          "summary": "A phone-first website that we build, host and keep current, billed monthly.",
           "offers": [
             {
-              "id": "website-only",
-              "name": "Website Only",
-              "kind": "One-time",
-              "priceLabel": "Starting at $400",
-              "priceNote": "one-time · up to 5 pages · base features",
+              "id": "site-plan-starter",
+              "name": "Starter",
+              "kind": "Monthly",
+              "priceLabel": "$249/mo",
+              "priceNote": "per month · no setup fee",
               "featured": false,
-              "description": "A responsive site of up to 5 pages using your content, with base features: one contact or booking path, basic SEO and launch support.",
-              "scopeDriver": "Exactly what's included in the starter scope is shown before you select optional extras.",
-              "includes": [
-                "Up to 5 responsive site pages (for example: Home, About, Services/Shop, Gallery and Contact)",
-                "Design and development in Webflow or Shopify using your supplied branding, copy and photos",
-                "1 standard contact/lead form or link to an existing booking system",
-                "Shopify option: entry of up to 5 client-supplied products and standard existing Shopify checkout",
-                "Basic SEO titles and descriptions on the included pages",
-                "Mobile testing and 1 consolidated revision round",
-                "Domain connection and launch assistance; platform and domain fees separate"
-              ],
-              "notIncluded": "Photo/video shoot, copywriting, extra pages ($175 each), custom features, complex booking and integrations.",
-              "cta": "Start Website Only",
-              "checkoutNote": "Quote first. We confirm your pages, features and launch date before any payment.",
-              "baseScopeNote": "You provide your logo, copy, photos and any product details. No photo/video session is included. Extra pages, additional products, complex bookings, copywriting and integrations are quoted separately.",
-              "baseCounts": {
-                "photos": 0,
-                "videos": 0,
-                "pages": 5,
-                "shootMinutes": 0,
-                "locations": 0,
-                "profiles": 0,
-                "products": 5
-              },
+              "description": "A clean, phone-first site that tells people what you do and how to reach you, hosted and looked after for you.",
               "specs": [
                 {
                   "value": "Up to 5",
                   "label": "Pages"
                 },
                 {
-                  "value": "Up to 5",
-                  "label": "Shopify products"
+                  "value": "2 / mo",
+                  "label": "Small edits"
+                },
+                {
+                  "value": "Included",
+                  "label": "Hosting"
+                }
+              ],
+              "includes": [
+                "Up to 5 pages, designed phone-first",
+                "Hosting, security updates and backups",
+                "One contact form that reaches your inbox",
+                "Basic local SEO so you show up for your trade and towns",
+                "Up to 2 small edits a month (text, photos, prices)"
+              ],
+              "delivers": "Elombe designs it; Stephen hosts it and keeps it fast",
+              "where": "Remote",
+              "notIncluded": "Booking or quote forms, automations, photo or video shoots and new pages beyond 5.",
+              "cta": "Book a call",
+              "ctaUrl": "https://cal.com/swftstudios/swft-meeting"
+            },
+            {
+              "id": "site-plan-booked",
+              "name": "Booked",
+              "kind": "Monthly",
+              "priceLabel": "$449/mo",
+              "priceNote": "per month · most popular",
+              "featured": true,
+              "description": "Everything in Starter, plus the tools that turn visits into booked jobs and reviews, and a short report on what is working.",
+              "specs": [
+                {
+                  "value": "Unlimited",
+                  "label": "Small edits"
+                },
+                {
+                  "value": "48 hrs",
+                  "label": "Edit turnaround"
+                },
+                {
+                  "value": "Monthly",
+                  "label": "Report"
+                }
+              ],
+              "includes": [
+                "Everything in Starter",
+                "Quote or booking form that can take deposits",
+                "Client portal for your customers",
+                "Automatic Google review requests after each job",
+                "Instant lead alerts and follow-up texts and emails",
+                "A 1-page report every month: calls, forms, bookings and reviews",
+                "Unlimited small edits, done within 48 hours"
+              ],
+              "delivers": "Elombe and Stephen, from design to systems",
+              "where": "Remote",
+              "notIncluded": "Photo or video shoots, ad spend and new landing pages.",
+              "cta": "Book a call",
+              "ctaUrl": "https://cal.com/swftstudios/swft-meeting"
+            },
+            {
+              "id": "site-plan-pro",
+              "name": "Pro",
+              "kind": "Monthly",
+              "priceLabel": "$649/mo",
+              "priceNote": "per month",
+              "featured": false,
+              "description": "Everything in Booked, plus fresh photos and video from your job sites every quarter and a new landing page to match.",
+              "specs": [
+                {
+                  "value": "Every quarter",
+                  "label": "Half-day shoot"
+                },
+                {
+                  "value": "15 + 2",
+                  "label": "Photos + videos"
+                },
+                {
+                  "value": "1 / quarter",
+                  "label": "New landing page"
+                }
+              ],
+              "includes": [
+                "Everything in Booked",
+                "A half-day shoot every quarter: 15 edited photos and 2 videos for your site",
+                "One new landing page every quarter for a season, promo or service"
+              ],
+              "delivers": "Elombe runs the shoots and design; Stephen runs the systems",
+              "where": "Remote, plus one shoot a quarter on site",
+              "notIncluded": "Ad spend and shoots beyond one half day a quarter.",
+              "cta": "Book a call",
+              "ctaUrl": "https://cal.com/swftstudios/swft-meeting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "label": "Content",
+      "tagline": "Real photos and video from your job sites.",
+      "intro": "On-location photo and short vertical video across NJ and NYC, for your site, Google profile and social.",
+      "services": [
+        {
+          "id": "content",
+          "name": "Content",
+          "summary": "Photo and video shot on your job sites, as one day or every month.",
+          "offers": [
+            {
+              "id": "content-day",
+              "name": "Content Day",
+              "kind": "One-time",
+              "priceLabel": "$995",
+              "priceNote": "one-time · half day on site",
+              "featured": false,
+              "description": "A half day on your job site or shop, turned into photos and short videos you can use everywhere.",
+              "specs": [
+                {
+                  "value": "Half day",
+                  "label": "On site"
+                },
+                {
+                  "value": "20 + 4",
+                  "label": "Photos + videos"
+                },
+                {
+                  "value": "5 business days",
+                  "label": "Delivery"
+                }
+              ],
+              "includes": [
+                "A half day of shooting on location in NJ or NYC",
+                "20 edited photos",
+                "4 vertical videos for Reels, TikTok and Shorts",
+                "Delivered within 5 business days",
+                "Full commercial use for your business"
+              ],
+              "delivers": "Elombe",
+              "where": "On location in NJ/NYC",
+              "notIncluded": "Posting, ad management and travel outside NJ and NYC.",
+              "cta": "Book a Content Day",
+              "ctaUrl": "/contact.html?service=content-day"
+            },
+            {
+              "id": "content-plan",
+              "name": "Content Plan",
+              "kind": "Monthly",
+              "priceLabel": "$1,500/mo",
+              "priceNote": "per month",
+              "featured": false,
+              "description": "A shoot day every month, edited and posted for you, with a short summary of what got watched.",
+              "specs": [
+                {
+                  "value": "1 / mo",
+                  "label": "Shoot day"
+                },
+                {
+                  "value": "6 + 20",
+                  "label": "Videos + photos"
+                },
+                {
+                  "value": "2",
+                  "label": "Platforms"
+                }
+              ],
+              "includes": [
+                "One shoot day a month on location",
+                "6 vertical videos and 20 edited photos",
+                "Posted for you on two platforms",
+                "A monthly results summary"
+              ],
+              "delivers": "Elombe",
+              "where": "On location, one day a month",
+              "notIncluded": "Ad spend, community management and platforms beyond two.",
+              "cta": "Book a call",
+              "ctaUrl": "https://cal.com/swftstudios/swft-meeting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-wins",
+      "label": "Quick Wins",
+      "tagline": "Fixed price. Fixed scope. Fast.",
+      "intro": "Small, fixed-price jobs for a quick improvement or a first project together.",
+      "services": [
+        {
+          "id": "quick-wins",
+          "name": "Quick Wins",
+          "summary": "Fixed-price jobs with a set scope and delivery date.",
+          "offers": [
+            {
+              "id": "teardown",
+              "name": "Teardown",
+              "kind": "One-time",
+              "priceLabel": "$350",
+              "priceNote": "one-time · credited toward any plan",
+              "featured": false,
+              "description": "A 2-minute video walking through your website and Google profile, with a ranked list of what to fix first.",
+              "specs": [
+                {
+                  "value": "2 min",
+                  "label": "Video"
+                },
+                {
+                  "value": "Ranked",
+                  "label": "Fix list"
+                },
+                {
+                  "value": "100%",
+                  "label": "Credited to a plan"
+                }
+              ],
+              "includes": [
+                "A 2-minute screen-recorded video on your site and Google Business Profile",
+                "A ranked fix list: what to change first and why",
+                "The full $350 is credited toward any Site Plan or Content offer"
+              ],
+              "delivers": "Elombe",
+              "where": "Remote",
+              "cta": "Get a teardown",
+              "ctaUrl": "/contact.html?service=teardown"
+            },
+            {
+              "id": "landing-page",
+              "name": "Landing page",
+              "kind": "One-time",
+              "priceLabel": "$1,200",
+              "priceNote": "one-time · built in 7 days",
+              "featured": false,
+              "description": "One focused page for a season, promotion or service, with a clear call or booking button.",
+              "specs": [
+                {
+                  "value": "1",
+                  "label": "Page"
+                },
+                {
+                  "value": "7 days",
+                  "label": "Build time"
+                },
+                {
+                  "value": "Included",
+                  "label": "Call or booking button"
+                }
+              ],
+              "includes": [
+                "One page for a season, promo or service",
+                "Built and live within 7 days",
+                "Call or booking button connected to your inbox or calendar"
+              ],
+              "delivers": "Elombe builds it; Stephen connects your tools",
+              "where": "Remote",
+              "notIncluded": "Hosting and edits after launch (included in a Site Plan), ad spend and photo shoots.",
+              "cta": "Get a landing page",
+              "ctaUrl": "/contact.html?service=landing-page"
+            },
+            {
+              "id": "launch-site",
+              "name": "Launch Site",
+              "kind": "One-time",
+              "priceLabel": "$1,500",
+              "priceNote": "one-time · 5 pages",
+              "featured": false,
+              "description": "A one-time 5-page site, launched in 2 weeks. For businesses that want to own a site without a monthly plan.",
+              "specs": [
+                {
+                  "value": "5",
+                  "label": "Pages"
                 },
                 {
                   "value": "1",
                   "label": "Revision round"
                 },
                 {
-                  "value": "1 to 2 weeks",
-                  "label": "Typical launch"
-                }
-              ],
-              "handoff": [
-                "Site built in, or transferred to, your own Webflow or Shopify account",
-                "Admin access plus a 30-minute training call",
-                "Recorded walkthrough on editing text, images and products",
-                "14 days of launch support for fixes"
-              ],
-              "next": {
-                "label": "Ongoing care",
-                "offer": "website-care"
-              },
-              "pay": {
-                "type": "full"
-              },
-              "priceCents": 40000,
-              "bookUrl": "/book/website-only.html",
-              "stripe": {
-                "mode": "payment",
-                "kind": "full",
-                "amountCents": 40000,
-                "productName": "SWFT. Website Only",
-                "ctaLabel": "Pay $400 to start",
-                "priceDisplay": "$400",
-                "billingNote": "Paid in full. $400 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
-                "priceId": "price_1UXYoKAF4d9gCyuNb4U2lhPw",
-                "paymentLinkUrl": "https://buy.stripe.com/cNibJ03LybS446d0j6fMA0B"
-              }
-            },
-            {
-              "id": "website-content-half",
-              "name": "Website + Content Capture",
-              "kind": "One-time",
-              "crossover": "Includes photo + video",
-              "priceLabel": "Starting at $2,000",
-              "priceNote": "one-time · half-day shoot",
-              "featured": true,
-              "badge": "Signature package",
-              "description": "Up to 5 website pages plus a 3-hour shoot: 50 edited photos and 3 short-form videos included.",
-              "scopeDriver": "Exactly what's included in the starter scope is shown before you select optional extras.",
-              "includes": [
-                "Up to 5 responsive website pages built in Webflow or Shopify",
-                "1 on-location photo + video session lasting up to 3 hours at 1 business location",
-                "50 edited high-resolution photos from the included session",
-                "3 edited vertical short-form videos (15 to 30 seconds each)",
-                "Website image/video placement plus upload of up to 10 photos to your existing Google Business Profile (if access is provided)",
-                "1 standard inquiry form or existing booking link",
-                "Basic on-page SEO, mobile checks and launch support",
-                "1 consolidated website/content revision round"
-              ],
-              "notIncluded": "Copywriting, full Google Business Profile optimization, extra pages, filming hours and locations.",
-              "cta": "Start Website + Content",
-              "checkoutNote": "The exact starter scope and optional work are listed before you book.",
-              "baseScopeNote": "Your 50 photos and 3 short videos are INCLUDED at $2,000. You supply brand assets and initial site copy; extra photos, extra reels, added pages, filming hours and additional locations are separate. Full GBP optimization is not included.",
-              "baseCounts": {
-                "photos": 50,
-                "videos": 3,
-                "pages": 5,
-                "shootMinutes": 180,
-                "locations": 1,
-                "profiles": 0
-              },
-              "specs": [
-                {
-                  "value": "Up to 5",
-                  "label": "Pages"
-                },
-                {
-                  "value": "3 hrs",
-                  "label": "Shoot"
-                },
-                {
-                  "value": "50",
-                  "label": "Edited photos"
-                },
-                {
-                  "value": "3",
-                  "label": "Short videos"
-                },
-                {
-                  "value": "1",
-                  "label": "Location"
-                },
-                {
-                  "value": "2 to 4 weeks",
-                  "label": "Typical launch"
-                }
-              ],
-              "handoff": [
-                "Site built in, or transferred to, your own Webflow or Shopify account",
-                "All 50 edited photos and 3 videos in a shared folder, licensed for your business marketing",
-                "Admin access, a 30-minute training call and a recorded walkthrough",
-                "30 days of launch support for fixes"
-              ],
-              "next": {
-                "label": "Ongoing care",
-                "offer": "website-care"
-              },
-              "pay": {
-                "type": "deposit",
-                "percent": 50
-              },
-              "priceCents": 200000,
-              "bookUrl": "/book/website-content-half.html",
-              "stripe": {
-                "mode": "payment",
-                "kind": "deposit",
-                "percent": 50,
-                "amountCents": 100000,
-                "productName": "SWFT. Website + Content Capture (50% deposit)",
-                "ctaLabel": "Pay $1,000 deposit to start",
-                "priceDisplay": "$1,000 deposit",
-                "billingNote": "50% deposit on the $2,000 starting price. The balance is invoiced before delivery. Your deposit is fully refundable until work starts; extras are quoted before you pay for them.",
-                "priceId": "price_1UXYoaAF4d9gCyuN73xBElMa",
-                "paymentLinkUrl": "https://buy.stripe.com/9B6fZgdm86xKfOV2refMA0C"
-              }
-            },
-            {
-              "id": "website-content-full",
-              "name": "Website + Extended Content",
-              "kind": "One-time",
-              "crossover": "Includes photo + video",
-              "priceLabel": "Starting at $3,000",
-              "priceNote": "one-time · full-day shoot",
-              "featured": false,
-              "description": "Up to 7 site pages and a 6-hour shoot covering up to 2 nearby locations, with 80 photos and 5 short videos.",
-              "scopeDriver": "Exactly what's included in the starter scope is shown before you select optional extras.",
-              "includes": [
-                "Up to 7 responsive website pages in Webflow or Shopify",
-                "1 full-day content session of up to 6 hours, including travel between up to 2 nearby locations",
-                "80 edited high-resolution photos from the included session",
-                "5 edited vertical short-form videos (15 to 30 seconds each)",
-                "Content placement across the included site plus upload of up to 15 photos to your existing Google Business Profile (with access)",
-                "1 standard lead/booking path and basic on-page SEO",
-                "Mobile testing, launch assistance and up to 2 consolidated revision rounds"
-              ],
-              "notIncluded": "Copywriting, full Google Business Profile optimization, extra pages, products, filming hours and locations.",
-              "cta": "Start Extended Project",
-              "checkoutNote": "The exact starter scope and optional work are listed before you book.",
-              "baseScopeNote": "The 6-hour production window includes local travel between the two approved shoot locations. You supply branding and initial copy. Additional pages, products, filming hours, locations or video edits are extras; full GBP optimization is not included.",
-              "baseCounts": {
-                "photos": 80,
-                "videos": 5,
-                "pages": 7,
-                "shootMinutes": 360,
-                "locations": 2,
-                "profiles": 0
-              },
-              "specs": [
-                {
-                  "value": "Up to 7",
-                  "label": "Pages"
-                },
-                {
-                  "value": "6 hrs",
-                  "label": "Shoot"
-                },
-                {
-                  "value": "80",
-                  "label": "Edited photos"
-                },
-                {
-                  "value": "5",
-                  "label": "Short videos"
-                },
-                {
-                  "value": "2",
-                  "label": "Locations"
-                },
-                {
-                  "value": "3 to 5 weeks",
-                  "label": "Typical launch"
-                }
-              ],
-              "handoff": [
-                "Site built in, or transferred to, your own Webflow or Shopify account",
-                "All 80 edited photos and 5 videos in a shared folder, licensed for your business marketing",
-                "Admin access, a 60-minute training call and a recorded walkthrough",
-                "30 days of launch support for fixes"
-              ],
-              "next": {
-                "label": "Ongoing care",
-                "offer": "website-care"
-              },
-              "pay": {
-                "type": "deposit",
-                "percent": 50
-              },
-              "priceCents": 300000,
-              "bookUrl": "/book/website-content-full.html",
-              "stripe": {
-                "mode": "payment",
-                "kind": "deposit",
-                "percent": 50,
-                "amountCents": 150000,
-                "productName": "SWFT. Website + Extended Content (50% deposit)",
-                "ctaLabel": "Pay $1,500 deposit to start",
-                "priceDisplay": "$1,500 deposit",
-                "billingNote": "50% deposit on the $3,000 starting price. The balance is invoiced before delivery. Your deposit is fully refundable until work starts; extras are quoted before you pay for them.",
-                "priceId": "price_1UXYodAF4d9gCyuNDHFdLPxh",
-                "paymentLinkUrl": "https://buy.stripe.com/6oU9AS5TGg8k8mtaXKfMA0D"
-              }
-            },
-            {
-              "id": "website-care",
-              "name": "Website Care",
-              "kind": "Monthly",
-              "priceLabel": "Starting at $150/mo",
-              "priceNote": "per month",
-              "description": "Keep your site fast, secure and current without learning the platform. We handle checks, updates and small edits every month.",
-              "specs": [
-                {
-                  "value": "1 hr",
-                  "label": "Edits / mo"
-                },
-                {
-                  "value": "2 business days",
-                  "label": "Response"
-                },
-                {
-                  "value": "Monthly",
-                  "label": "Health check"
+                  "value": "2 weeks",
+                  "label": "Launch"
                 }
               ],
               "includes": [
-                "Up to 1 hour of edits each month: text, photos, prices, menus, team or blog posts",
-                "Monthly health check: forms, booking links, checkout, mobile layout and page speed",
-                "Uptime monitoring, with us alerted if the site goes down",
-                "Platform, theme and app settings checked and updated",
-                "Monthly backup or export where your platform allows it",
-                "A short monthly note on what changed and anything that needs attention",
-                "Month-to-month; unused hours do not roll over"
+                "A 5-page site, designed phone-first",
+                "1 revision round",
+                "Live within 2 weeks"
               ],
-              "scale": {
-                "title": "Care plans",
-                "columns": [
-                  "Plan",
-                  "Edits / mo",
-                  "Response",
-                  "Price"
-                ],
-                "rows": [
-                  [
-                    "Care",
-                    "1 hr",
-                    "2 business days",
-                    "$150/mo"
-                  ],
-                  [
-                    "Care Plus",
-                    "3 hrs",
-                    "1 business day",
-                    "$350/mo"
-                  ],
-                  [
-                    "Care Pro",
-                    "6 hrs",
-                    "1 business day",
-                    "$650/mo"
-                  ]
-                ],
-                "note": "Care Pro hours can go toward new pages or landing pages. Sites we didn't build start with a one-time review, quoted first."
-              },
-              "notIncluded": "Platform, domain and app subscriptions, redesigns and new features beyond your monthly hours.",
-              "cta": "Request Website Care",
-              "pay": {
-                "type": "monthly"
-              },
-              "priceCents": 15000,
-              "bookUrl": "/book/website-care.html",
-              "stripe": {
-                "mode": "subscription",
-                "kind": "monthly",
-                "amountCents": 15000,
-                "interval": "month",
-                "productName": "SWFT. Website Care (monthly)",
-                "ctaLabel": "Start at $150/mo",
-                "priceDisplay": "$150/mo",
-                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $150/mo plan covers the monthly deliverables above; extras are quoted first.",
-                "priceId": "price_1UXYoiAF4d9gCyuN5zZdMZ9h",
-                "paymentLinkUrl": "https://buy.stripe.com/14A4gy5TG2hu329aXKfMA0E"
-              }
+              "delivers": "Elombe and Stephen",
+              "where": "Remote",
+              "notIncluded": "Hosting and edits after launch. We recommend a Site Plan so the site keeps working for you.",
+              "cta": "Get a Launch Site",
+              "ctaUrl": "/contact.html?service=launch-site"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "also",
+      "label": "Also available",
+      "alsoAvailable": true,
+      "tagline": "Quoted on request.",
+      "intro": "Bigger or specialist work we still take on for clients. Each one is quoted after a short call.",
+      "services": [
         {
           "id": "app-development",
           "name": "App Design & Development",
@@ -575,15 +557,7 @@
               }
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "grow",
-      "label": "Grow",
-      "tagline": "Grow your reach.",
-      "intro": "Local SEO, ads, photo, video, social and live streaming that make you the obvious pick.",
-      "services": [
+        },
         {
           "id": "marketing",
           "name": "Marketing & Local SEO",
@@ -830,6 +804,743 @@
                 "type": "monthly"
               },
               "priceCents": 120000
+            }
+          ]
+        },
+        {
+          "id": "analytics",
+          "name": "Tracking & Reporting",
+          "summary": "Tracking and reporting that show where every lead came from, what it cost and what to do next.",
+          "offers": [
+            {
+              "id": "analytics-setup",
+              "name": "Tracking Setup",
+              "kind": "One-time",
+              "priceLabel": "Starting at $500",
+              "priceNote": "one-time",
+              "description": "Connect your website, Google profile and ads so every call, form and sale is counted and has a source.",
+              "includes": [
+                "Google Analytics 4 and Google Tag Manager set up on 1 website",
+                "Up to 5 conversion events tracked (for example calls, forms, bookings and purchases)",
+                "Meta Pixel installed, plus Conversions API where your platform supports it",
+                "Google Search Console connected and sitemap submitted",
+                "UTM link guide so social, email and ad traffic is labeled correctly",
+                "1 live Looker Studio dashboard with your key numbers",
+                "30-minute walkthrough call"
+              ],
+              "notIncluded": "Custom app tracking, server-side tagging and data warehouse work. Admin access to your site and accounts is required.",
+              "cta": "Request a tracking quote",
+              "specs": [
+                {
+                  "value": "1",
+                  "label": "Website"
+                },
+                {
+                  "value": "Up to 5",
+                  "label": "Conversion events"
+                },
+                {
+                  "value": "1",
+                  "label": "Dashboard"
+                },
+                {
+                  "value": "1 to 2 weeks",
+                  "label": "Typical timeline"
+                }
+              ],
+              "scale": {
+                "title": "Setup sizes",
+                "columns": [
+                  "Scope",
+                  "Events",
+                  "Price"
+                ],
+                "rows": [
+                  [
+                    "1 website",
+                    "Up to 5",
+                    "$500"
+                  ],
+                  [
+                    "Website + online store",
+                    "Up to 10",
+                    "$850"
+                  ],
+                  [
+                    "2+ sites or an app",
+                    "Custom",
+                    "Quote"
+                  ]
+                ]
+              },
+              "handoff": [
+                "Every account (GA4, Tag Manager, Search Console, Looker Studio) owned by you, with admin access",
+                "Tracking plan listing each event and where it fires",
+                "Recorded walkthrough of your dashboard"
+              ],
+              "next": {
+                "label": "Ongoing",
+                "offer": "analytics-reporting"
+              },
+              "pay": {
+                "type": "full"
+              },
+              "priceCents": 50000,
+              "bookUrl": "/book/analytics-setup.html",
+              "stripe": {
+                "mode": "payment",
+                "kind": "full",
+                "amountCents": 50000,
+                "productName": "SWFT. Tracking Setup",
+                "ctaLabel": "Pay $500 to start",
+                "priceDisplay": "$500",
+                "billingNote": "Paid in full. $500 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
+                "priceId": "price_1UXYqOAF4d9gCyuNs6wiGxQm",
+                "paymentLinkUrl": "https://buy.stripe.com/3cIbJ05TGaO07ipc1OfMA0V"
+              }
+            },
+            {
+              "id": "analytics-reporting",
+              "name": "Monthly Insights",
+              "kind": "Monthly",
+              "priceLabel": "Starting at $250/mo",
+              "priceNote": "per month",
+              "description": "A monthly read on what is working, what slipped and the three moves that matter next.",
+              "includes": [
+                "Dashboard kept current across your website, Google Business Profile, social and ads",
+                "Monthly written report: traffic, leads by source, conversion rate and top content",
+                "3 prioritized recommendations each month",
+                "Alerts when leads, bookings or response times drop below an agreed level",
+                "One 30-minute review call each month",
+                "Month-to-month service"
+              ],
+              "notIncluded": "Carrying out the recommendations. Tracking must already be in place (Tracking Setup or equivalent).",
+              "cta": "Request a reporting quote",
+              "specs": [
+                {
+                  "value": "1",
+                  "label": "Report / mo"
+                },
+                {
+                  "value": "3",
+                  "label": "Recommendations"
+                },
+                {
+                  "value": "30 min",
+                  "label": "Review call"
+                }
+              ],
+              "pay": {
+                "type": "monthly"
+              },
+              "priceCents": 25000,
+              "bookUrl": "/book/analytics-reporting.html",
+              "stripe": {
+                "mode": "subscription",
+                "kind": "monthly",
+                "amountCents": 25000,
+                "interval": "month",
+                "productName": "SWFT. Monthly Insights",
+                "ctaLabel": "Start at $250/mo",
+                "priceDisplay": "$250/mo",
+                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $250/mo plan covers the monthly deliverables above; extras are quoted first.",
+                "priceId": "price_1UXYqRAF4d9gCyuNnODME01X",
+                "paymentLinkUrl": "https://buy.stripe.com/14A6oGci45tGeKR2refMA0W"
+              }
+            }
+          ]
+        },
+        {
+          "id": "social-media",
+          "name": "Social Media Management",
+          "summary": "Fresh content every month and a feed that stays active, so customers see you before they need you.",
+          "offers": [
+            {
+              "id": "social-setup",
+              "name": "Social Profile Setup",
+              "kind": "One-time",
+              "priceLabel": "Starting at $350",
+              "priceNote": "one-time",
+              "description": "Get your profiles looking right and a clear plan before you post, so every visit can turn into a follow.",
+              "specs": [
+                {
+                  "value": "Up to 3",
+                  "label": "Profiles"
+                },
+                {
+                  "value": "30 days",
+                  "label": "Content plan"
+                },
+                {
+                  "value": "9",
+                  "label": "Post templates"
+                },
+                {
+                  "value": "1 to 2 weeks",
+                  "label": "Typical timeline"
+                }
+              ],
+              "includes": [
+                "Audit of up to 3 profiles (for example Instagram, Facebook and TikTok)",
+                "Optimized bio, profile photo, links and contact buttons on each",
+                "Highlight covers and a link-in-bio page",
+                "30-day content plan with post ideas, hooks and posting times",
+                "9 branded post templates in Canva you can reuse",
+                "Brand voice and hashtag guide"
+              ],
+              "handoff": [
+                "Canva templates shared to your account",
+                "Content plan and voice guide as a shareable doc",
+                "30-minute walkthrough call"
+              ],
+              "notIncluded": "Photo/video production, posting and paid ads.",
+              "cta": "Request a setup quote",
+              "next": {
+                "label": "Monthly",
+                "offer": "managed-social"
+              },
+              "pay": {
+                "type": "full"
+              },
+              "priceCents": 35000,
+              "bookUrl": "/book/social-setup.html",
+              "stripe": {
+                "mode": "payment",
+                "kind": "full",
+                "amountCents": 35000,
+                "productName": "SWFT. Social Profile Setup",
+                "ctaLabel": "Pay $350 to start",
+                "priceDisplay": "$350",
+                "billingNote": "Paid in full. $350 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
+                "priceId": "price_1UXYplAF4d9gCyuNSvDczSo0",
+                "paymentLinkUrl": "https://buy.stripe.com/3cI9AS3Ly3ly7ip5DqfMA0O"
+              }
+            },
+            {
+              "id": "content-growth-retainer",
+              "name": "Content + Growth Retainer",
+              "kind": "Monthly",
+              "crossover": "Includes Google Business posts",
+              "priceLabel": "Starting at $450/mo",
+              "priceNote": "per month",
+              "featured": false,
+              "description": "Monthly starter content: 60-minute shoot, 12 edited photos, 1 short video and 2 Google Business Profile posts.",
+              "scopeDriver": "Exactly what's included in the starter scope is shown before you select optional extras.",
+              "includes": [
+                "1 on-site photo + video visit of up to 60 minutes per month at 1 location",
+                "12 edited high-resolution photos per month",
+                "1 edited vertical short-form video (15 to 30 seconds) per month",
+                "2 Google Business Profile posts per month for 1 existing profile",
+                "Monthly review-response guidance/templates (client posts responses)",
+                "1 consolidated revision round per monthly content batch",
+                "Month-to-month service; monthly deliverables do not roll over"
+              ],
+              "notIncluded": "Posting to social channels (add Managed Social), extra edits, filming time and locations.",
+              "cta": "Start Content Retainer",
+              "bookUrl": "/book/content-growth-retainer.html",
+              "stripe": {
+                "mode": "subscription",
+                "kind": "monthly",
+                "amountCents": 45000,
+                "interval": "month",
+                "productName": "SWFT. Content + Growth Retainer (monthly)",
+                "ctaLabel": "Start at $450/mo",
+                "priceDisplay": "$450/mo",
+                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $450/mo plan covers the monthly deliverables above; extras are quoted first.",
+                "priceId": "price_1U6cA8AF4d9gCyuN0Ko807my",
+                "paymentLinkUrl": "https://buy.stripe.com/3cI3cube01dq9qxc1OfMA0y"
+              },
+              "checkoutNote": "Monthly base scope and optional work are listed before you subscribe.",
+              "baseScopeNote": "This is the $450/mo starter scope, not unlimited content. The 12 photos, 1 video and 60-minute visit reset each month. Additional edits, filming time, social publishing or extra locations are quoted separately.",
+              "baseCounts": {
+                "photos": 12,
+                "videos": 1,
+                "pages": 0,
+                "shootMinutes": 60,
+                "locations": 1,
+                "profiles": 1
+              },
+              "specs": [
+                {
+                  "value": "60 min",
+                  "label": "Shoot / mo"
+                },
+                {
+                  "value": "12",
+                  "label": "Edited photos / mo"
+                },
+                {
+                  "value": "1",
+                  "label": "Short video / mo"
+                },
+                {
+                  "value": "2",
+                  "label": "Google posts / mo"
+                }
+              ],
+              "next": {
+                "label": "Add posting",
+                "offer": "managed-social"
+              },
+              "pay": {
+                "type": "monthly"
+              },
+              "priceCents": 45000
+            },
+            {
+              "id": "managed-social",
+              "name": "Managed Social",
+              "kind": "Monthly",
+              "priceLabel": "Starting at $500/mo",
+              "priceNote": "per month",
+              "description": "We plan, write and post your social content and answer comments, so your feed never goes quiet.",
+              "includes": [
+                "2 platforms (for example Instagram and Facebook, or Instagram and TikTok)",
+                "12 posts per month, built from your content or SWFT shoot content",
+                "Monthly content calendar you approve before anything goes live",
+                "Captions, hashtags and scheduling for every post",
+                "Comment and DM replies on business days, with sales questions passed to you",
+                "Monthly report: reach, engagement, follower growth and top posts",
+                "Your accounts and content stay yours; we work with your login access",
+                "Month-to-month service"
+              ],
+              "notIncluded": "New photo/video production (pair with the Content + Growth Retainer) and paid boosts.",
+              "cta": "Request a social quote",
+              "specs": [
+                {
+                  "value": "2",
+                  "label": "Platforms"
+                },
+                {
+                  "value": "12",
+                  "label": "Posts / mo"
+                },
+                {
+                  "value": "Business days",
+                  "label": "Comment replies"
+                },
+                {
+                  "value": "Monthly",
+                  "label": "Report"
+                }
+              ],
+              "scale": {
+                "title": "Plan sizes",
+                "columns": [
+                  "Platforms",
+                  "Posts / mo",
+                  "Price"
+                ],
+                "rows": [
+                  [
+                    "2",
+                    "12",
+                    "$500/mo"
+                  ],
+                  [
+                    "3",
+                    "20",
+                    "$800/mo"
+                  ],
+                  [
+                    "4",
+                    "30",
+                    "$1,150/mo"
+                  ]
+                ]
+              },
+              "next": {
+                "label": "Add fresh content",
+                "offer": "content-growth-retainer"
+              },
+              "pay": {
+                "type": "monthly"
+              },
+              "priceCents": 50000,
+              "bookUrl": "/book/managed-social.html",
+              "stripe": {
+                "mode": "subscription",
+                "kind": "monthly",
+                "amountCents": 50000,
+                "interval": "month",
+                "productName": "SWFT. Managed Social (monthly)",
+                "ctaLabel": "Start at $500/mo",
+                "priceDisplay": "$500/mo",
+                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $500/mo plan covers the monthly deliverables above; extras are quoted first.",
+                "priceId": "price_1UXYpoAF4d9gCyuN1QE7QviI",
+                "paymentLinkUrl": "https://buy.stripe.com/7sY28q1Dq5tG5ah9TGfMA0P"
+              }
+            }
+          ]
+        },
+        {
+          "id": "live-streaming",
+          "name": "Live Streaming",
+          "summary": "Professional live broadcasts of your events, launches, services and classes, with a recording you keep.",
+          "offers": [
+            {
+              "id": "livestream-single",
+              "name": "Single-Camera Stream",
+              "kind": "One-time",
+              "priceLabel": "Starting at $900",
+              "priceNote": "per event",
+              "description": "A clean, reliable stream for talks, classes, services and smaller events.",
+              "includes": [
+                "1 camera operator and 1 HD camera",
+                "Up to 2 hours of live coverage, plus setup and a test before you go live",
+                "Audio from a wireless mic or your venue's sound system",
+                "Stream to 1 destination: YouTube, Facebook, Instagram or a private link",
+                "Branded title card and on-screen name graphics",
+                "Full recording delivered after the event"
+              ],
+              "notIncluded": "Venue internet (wired, at least 10 Mbps upload, is required) and cellular backup.",
+              "cta": "Request a livestream quote",
+              "specs": [
+                {
+                  "value": "1",
+                  "label": "Camera"
+                },
+                {
+                  "value": "2 hrs",
+                  "label": "Live coverage"
+                },
+                {
+                  "value": "1",
+                  "label": "Destination"
+                },
+                {
+                  "value": "2 business days",
+                  "label": "Recording delivered"
+                }
+              ],
+              "scale": {
+                "title": "Coverage",
+                "columns": [
+                  "Live coverage",
+                  "Price"
+                ],
+                "rows": [
+                  [
+                    "Up to 2 hrs",
+                    "$900"
+                  ],
+                  [
+                    "Up to 4 hrs",
+                    "$1,300"
+                  ],
+                  [
+                    "Up to 8 hrs",
+                    "$2,100"
+                  ]
+                ],
+                "note": "Setup and testing time is included on top of live coverage."
+              },
+              "handoff": [
+                "Full recording as a download, ready to upload or replay",
+                "The replay stays on your channel"
+              ],
+              "next": {
+                "label": "Monthly",
+                "offer": "livestream-recurring"
+              },
+              "pay": {
+                "type": "full"
+              },
+              "priceCents": 90000,
+              "bookUrl": "/book/livestream-single.html",
+              "stripe": {
+                "mode": "payment",
+                "kind": "full",
+                "amountCents": 90000,
+                "productName": "SWFT. Single-Camera Stream",
+                "ctaLabel": "Pay $900 to start",
+                "priceDisplay": "$900",
+                "billingNote": "Paid in full. $900 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
+                "priceId": "price_1UXYq4AF4d9gCyuNfSLTHyJl",
+                "paymentLinkUrl": "https://buy.stripe.com/dRmbJ081O5tG46d4zmfMA0Q"
+              }
+            },
+            {
+              "id": "livestream-multi",
+              "name": "Multi-Camera Production",
+              "kind": "One-time",
+              "priceLabel": "Starting at $2,500",
+              "priceNote": "per event",
+              "description": "A broadcast-style show for conferences, launches, performances and big moments.",
+              "includes": [
+                "Up to 3 cameras with 2 operators and a live director switching shots",
+                "Up to 4 hours of live coverage, plus setup and a pre-show test",
+                "Audio mixed from your venue's sound board or our mics",
+                "Stream to up to 3 platforms at once",
+                "Live graphics: logo, lower thirds, slides or screen share",
+                "Full recording plus 3 edited highlight clips"
+              ],
+              "notIncluded": "Venue internet requirements apply. Extra cameras, hours and cellular bonding are quoted separately.",
+              "cta": "Request a production quote",
+              "specs": [
+                {
+                  "value": "3",
+                  "label": "Cameras"
+                },
+                {
+                  "value": "3",
+                  "label": "Crew"
+                },
+                {
+                  "value": "4 hrs",
+                  "label": "Live coverage"
+                },
+                {
+                  "value": "3",
+                  "label": "Destinations at once"
+                },
+                {
+                  "value": "3",
+                  "label": "Highlight clips"
+                }
+              ],
+              "scale": {
+                "title": "Coverage",
+                "columns": [
+                  "Live coverage",
+                  "Price"
+                ],
+                "rows": [
+                  [
+                    "Up to 4 hrs",
+                    "$2,500"
+                  ],
+                  [
+                    "Up to 8 hrs",
+                    "$4,200"
+                  ],
+                  [
+                    "Multi-day or 4+ cameras",
+                    "Quote"
+                  ]
+                ]
+              },
+              "handoff": [
+                "Full program recording within 2 business days",
+                "3 edited highlight clips within 5 business days",
+                "Separate recordings from each camera, on request"
+              ],
+              "pay": {
+                "type": "deposit",
+                "percent": 50
+              },
+              "priceCents": 250000,
+              "bookUrl": "/book/livestream-multi.html",
+              "stripe": {
+                "mode": "payment",
+                "kind": "deposit",
+                "percent": 50,
+                "amountCents": 125000,
+                "productName": "SWFT. Multi-Camera Production (50% deposit)",
+                "ctaLabel": "Pay $1,250 deposit to start",
+                "priceDisplay": "$1,250 deposit",
+                "billingNote": "50% deposit on the $2,500 starting price. The balance is invoiced before delivery. Your deposit is fully refundable until work starts; extras are quoted before you pay for them.",
+                "priceId": "price_1UXYq9AF4d9gCyuNrqVHEQhQ",
+                "paymentLinkUrl": "https://buy.stripe.com/14A4gya9We0c9qxd5SfMA0R"
+              }
+            },
+            {
+              "id": "livestream-recurring",
+              "name": "Recurring Streams",
+              "kind": "Monthly",
+              "priceLabel": "Starting at $1,800/mo",
+              "priceNote": "per month",
+              "description": "Weekly services, classes or shows streamed by the same crew at the same venue, every time.",
+              "specs": [
+                {
+                  "value": "4",
+                  "label": "Streams / mo"
+                },
+                {
+                  "value": "2 hrs",
+                  "label": "Each stream"
+                },
+                {
+                  "value": "1",
+                  "label": "Camera"
+                },
+                {
+                  "value": "1",
+                  "label": "Clip per stream"
+                }
+              ],
+              "includes": [
+                "4 single-camera streams per month at the same venue, up to 2 hours each",
+                "The same operator and a saved setup, so every week starts on time",
+                "Stream to 1 destination, with your branded title card and name graphics",
+                "Full recording of every stream within 2 business days",
+                "1 short highlight clip from each stream for social",
+                "Month-to-month; unused streams do not roll over"
+              ],
+              "scale": {
+                "title": "Plan sizes",
+                "columns": [
+                  "Streams / mo",
+                  "Cameras",
+                  "Price"
+                ],
+                "rows": [
+                  [
+                    "4",
+                    "1",
+                    "$1,800/mo"
+                  ],
+                  [
+                    "4",
+                    "2",
+                    "$2,600/mo"
+                  ],
+                  [
+                    "8",
+                    "1",
+                    "$3,200/mo"
+                  ]
+                ]
+              },
+              "notIncluded": "Venue internet requirements apply. Equipment installs and training your own team are quoted separately.",
+              "cta": "Request a recurring stream quote",
+              "pay": {
+                "type": "monthly"
+              },
+              "priceCents": 180000,
+              "bookUrl": "/book/livestream-recurring.html",
+              "stripe": {
+                "mode": "subscription",
+                "kind": "monthly",
+                "amountCents": 180000,
+                "interval": "month",
+                "productName": "SWFT. Recurring Streams (monthly)",
+                "ctaLabel": "Start at $1,800/mo",
+                "priceDisplay": "$1,800/mo",
+                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $1,800/mo plan covers the monthly deliverables above; extras are quoted first.",
+                "priceId": "price_1UXYqDAF4d9gCyuNWsRuz1Ci",
+                "paymentLinkUrl": "https://buy.stripe.com/5kQcN41Dqf4gauB7LyfMA0S"
+              }
+            }
+          ]
+        },
+        {
+          "id": "automations",
+          "name": "Automations",
+          "summary": "Missed-call text-back, instant replies, reminders and review requests that turn interest into booked appointments while you work.",
+          "offers": [
+            {
+              "id": "lead-follow-up",
+              "name": "Lead Follow-up Automation",
+              "kind": "One-time",
+              "priceLabel": "Starting at $750",
+              "priceNote": "one-time setup",
+              "description": "Stop losing leads to missed calls and slow replies. We set up the texts, emails and reminders that follow up for you.",
+              "includes": [
+                "Missed-call text-back for 1 business phone number",
+                "Instant text and email reply to new form and booking leads",
+                "1 follow-up sequence (up to 3 emails and 2 texts) for leads who have not booked",
+                "Automatic review request after each completed job or order",
+                "Booking confirmations and reminders to cut no-shows",
+                "Simple lead pipeline so you can see every lead and its status",
+                "Setup on GoHighLevel or your existing CRM, plus a recorded walkthrough"
+              ],
+              "notIncluded": "CRM subscription, phone numbers and message fees, billed by those platforms (for example GoHighLevel and Twilio).",
+              "cta": "Request an automation quote",
+              "specs": [
+                {
+                  "value": "1",
+                  "label": "Phone number"
+                },
+                {
+                  "value": "1",
+                  "label": "Follow-up sequence"
+                },
+                {
+                  "value": "5",
+                  "label": "Emails + texts"
+                },
+                {
+                  "value": "2 to 3 weeks",
+                  "label": "Typical timeline"
+                }
+              ],
+              "handoff": [
+                "Every automation built in your own CRM account",
+                "One-page map of each automation and what triggers it",
+                "Recorded walkthrough plus 14 days of tweaks after launch"
+              ],
+              "next": {
+                "label": "Ongoing",
+                "offer": "automation-care"
+              },
+              "pay": {
+                "type": "full"
+              },
+              "priceCents": 75000,
+              "bookUrl": "/book/lead-follow-up.html",
+              "stripe": {
+                "mode": "payment",
+                "kind": "full",
+                "amountCents": 75000,
+                "productName": "SWFT. Lead Follow-up Automation",
+                "ctaLabel": "Pay $750 to start",
+                "priceDisplay": "$750",
+                "billingNote": "Paid in full. $750 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
+                "priceId": "price_1UXYqGAF4d9gCyuNJHurrPM9",
+                "paymentLinkUrl": "https://buy.stripe.com/5kQbJ095Se0cgSZ2refMA0T"
+              }
+            },
+            {
+              "id": "automation-care",
+              "name": "Automation Care",
+              "kind": "Monthly",
+              "priceLabel": "Starting at $250/mo",
+              "priceNote": "per month · platform fees separate",
+              "description": "We watch your follow-up, booking and review automations, fix what breaks and tune messages from what is converting.",
+              "includes": [
+                "Monthly check of every automation, form and booking path",
+                "Fixes when a connected tool or integration changes",
+                "Up to 2 hours a month of message, sequence or pipeline edits",
+                "Short monthly note: leads in, replies, bookings and reviews"
+              ],
+              "notIncluded": "New automations or new integrations (quoted separately); CRM, phone number and message fees.",
+              "cta": "Request a care plan",
+              "specs": [
+                {
+                  "value": "2 hrs",
+                  "label": "Edits per month"
+                },
+                {
+                  "value": "Monthly",
+                  "label": "Health check"
+                },
+                {
+                  "value": "Month-to-month",
+                  "label": "Term"
+                }
+              ],
+              "handoff": [
+                "Everything stays in your own CRM and accounts",
+                "Change log of every edit we make"
+              ],
+              "pay": {
+                "type": "monthly"
+              },
+              "priceCents": 25000,
+              "bookUrl": "/book/automation-care.html",
+              "stripe": {
+                "mode": "subscription",
+                "kind": "monthly",
+                "amountCents": 25000,
+                "interval": "month",
+                "productName": "SWFT. Automation Care (monthly)",
+                "ctaLabel": "Start at $250/mo",
+                "priceDisplay": "$250/mo",
+                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $250/mo plan covers the monthly deliverables above; extras are quoted first.",
+                "priceId": "price_1UXYqLAF4d9gCyuNANV4l3ja",
+                "paymentLinkUrl": "https://buy.stripe.com/aFa8wOci4aO07ipaXKfMA0U"
+              }
             }
           ]
         },
@@ -1347,748 +2058,348 @@
               }
             }
           ]
-        },
-        {
-          "id": "social-media",
-          "name": "Social Media Management",
-          "summary": "Fresh content every month and a feed that stays active, so customers see you before they need you.",
-          "offers": [
-            {
-              "id": "social-setup",
-              "name": "Social Profile Setup",
-              "kind": "One-time",
-              "priceLabel": "Starting at $350",
-              "priceNote": "one-time",
-              "description": "Get your profiles looking right and a clear plan before you post, so every visit can turn into a follow.",
-              "specs": [
-                {
-                  "value": "Up to 3",
-                  "label": "Profiles"
-                },
-                {
-                  "value": "30 days",
-                  "label": "Content plan"
-                },
-                {
-                  "value": "9",
-                  "label": "Post templates"
-                },
-                {
-                  "value": "1 to 2 weeks",
-                  "label": "Typical timeline"
-                }
-              ],
-              "includes": [
-                "Audit of up to 3 profiles (for example Instagram, Facebook and TikTok)",
-                "Optimized bio, profile photo, links and contact buttons on each",
-                "Highlight covers and a link-in-bio page",
-                "30-day content plan with post ideas, hooks and posting times",
-                "9 branded post templates in Canva you can reuse",
-                "Brand voice and hashtag guide"
-              ],
-              "handoff": [
-                "Canva templates shared to your account",
-                "Content plan and voice guide as a shareable doc",
-                "30-minute walkthrough call"
-              ],
-              "notIncluded": "Photo/video production, posting and paid ads.",
-              "cta": "Request a setup quote",
-              "next": {
-                "label": "Monthly",
-                "offer": "managed-social"
-              },
-              "pay": {
-                "type": "full"
-              },
-              "priceCents": 35000,
-              "bookUrl": "/book/social-setup.html",
-              "stripe": {
-                "mode": "payment",
-                "kind": "full",
-                "amountCents": 35000,
-                "productName": "SWFT. Social Profile Setup",
-                "ctaLabel": "Pay $350 to start",
-                "priceDisplay": "$350",
-                "billingNote": "Paid in full. $350 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
-                "priceId": "price_1UXYplAF4d9gCyuNSvDczSo0",
-                "paymentLinkUrl": "https://buy.stripe.com/3cI9AS3Ly3ly7ip5DqfMA0O"
-              }
-            },
-            {
-              "id": "content-growth-retainer",
-              "name": "Content + Growth Retainer",
-              "kind": "Monthly",
-              "crossover": "Includes Google Business posts",
-              "priceLabel": "Starting at $450/mo",
-              "priceNote": "per month",
-              "featured": false,
-              "description": "Monthly starter content: 60-minute shoot, 12 edited photos, 1 short video and 2 Google Business Profile posts.",
-              "scopeDriver": "Exactly what's included in the starter scope is shown before you select optional extras.",
-              "includes": [
-                "1 on-site photo + video visit of up to 60 minutes per month at 1 location",
-                "12 edited high-resolution photos per month",
-                "1 edited vertical short-form video (15 to 30 seconds) per month",
-                "2 Google Business Profile posts per month for 1 existing profile",
-                "Monthly review-response guidance/templates (client posts responses)",
-                "1 consolidated revision round per monthly content batch",
-                "Month-to-month service; monthly deliverables do not roll over"
-              ],
-              "notIncluded": "Posting to social channels (add Managed Social), extra edits, filming time and locations.",
-              "cta": "Start Content Retainer",
-              "bookUrl": "/book/content-growth-retainer.html",
-              "stripe": {
-                "mode": "subscription",
-                "kind": "monthly",
-                "amountCents": 45000,
-                "interval": "month",
-                "productName": "SWFT. Content + Growth Retainer (monthly)",
-                "ctaLabel": "Start at $450/mo",
-                "priceDisplay": "$450/mo",
-                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $450/mo plan covers the monthly deliverables above; extras are quoted first.",
-                "priceId": "price_1U6cA8AF4d9gCyuN0Ko807my",
-                "paymentLinkUrl": "https://buy.stripe.com/3cI3cube01dq9qxc1OfMA0y"
-              },
-              "checkoutNote": "Monthly base scope and optional work are listed before you subscribe.",
-              "baseScopeNote": "This is the $450/mo starter scope, not unlimited content. The 12 photos, 1 video and 60-minute visit reset each month. Additional edits, filming time, social publishing or extra locations are quoted separately.",
-              "baseCounts": {
-                "photos": 12,
-                "videos": 1,
-                "pages": 0,
-                "shootMinutes": 60,
-                "locations": 1,
-                "profiles": 1
-              },
-              "specs": [
-                {
-                  "value": "60 min",
-                  "label": "Shoot / mo"
-                },
-                {
-                  "value": "12",
-                  "label": "Edited photos / mo"
-                },
-                {
-                  "value": "1",
-                  "label": "Short video / mo"
-                },
-                {
-                  "value": "2",
-                  "label": "Google posts / mo"
-                }
-              ],
-              "next": {
-                "label": "Add posting",
-                "offer": "managed-social"
-              },
-              "pay": {
-                "type": "monthly"
-              },
-              "priceCents": 45000
-            },
-            {
-              "id": "managed-social",
-              "name": "Managed Social",
-              "kind": "Monthly",
-              "priceLabel": "Starting at $500/mo",
-              "priceNote": "per month",
-              "description": "We plan, write and post your social content and answer comments, so your feed never goes quiet.",
-              "includes": [
-                "2 platforms (for example Instagram and Facebook, or Instagram and TikTok)",
-                "12 posts per month, built from your content or SWFT shoot content",
-                "Monthly content calendar you approve before anything goes live",
-                "Captions, hashtags and scheduling for every post",
-                "Comment and DM replies on business days, with sales questions passed to you",
-                "Monthly report: reach, engagement, follower growth and top posts",
-                "Your accounts and content stay yours; we work with your login access",
-                "Month-to-month service"
-              ],
-              "notIncluded": "New photo/video production (pair with the Content + Growth Retainer) and paid boosts.",
-              "cta": "Request a social quote",
-              "specs": [
-                {
-                  "value": "2",
-                  "label": "Platforms"
-                },
-                {
-                  "value": "12",
-                  "label": "Posts / mo"
-                },
-                {
-                  "value": "Business days",
-                  "label": "Comment replies"
-                },
-                {
-                  "value": "Monthly",
-                  "label": "Report"
-                }
-              ],
-              "scale": {
-                "title": "Plan sizes",
-                "columns": [
-                  "Platforms",
-                  "Posts / mo",
-                  "Price"
-                ],
-                "rows": [
-                  [
-                    "2",
-                    "12",
-                    "$500/mo"
-                  ],
-                  [
-                    "3",
-                    "20",
-                    "$800/mo"
-                  ],
-                  [
-                    "4",
-                    "30",
-                    "$1,150/mo"
-                  ]
-                ]
-              },
-              "next": {
-                "label": "Add fresh content",
-                "offer": "content-growth-retainer"
-              },
-              "pay": {
-                "type": "monthly"
-              },
-              "priceCents": 50000,
-              "bookUrl": "/book/managed-social.html",
-              "stripe": {
-                "mode": "subscription",
-                "kind": "monthly",
-                "amountCents": 50000,
-                "interval": "month",
-                "productName": "SWFT. Managed Social (monthly)",
-                "ctaLabel": "Start at $500/mo",
-                "priceDisplay": "$500/mo",
-                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $500/mo plan covers the monthly deliverables above; extras are quoted first.",
-                "priceId": "price_1UXYpoAF4d9gCyuN1QE7QviI",
-                "paymentLinkUrl": "https://buy.stripe.com/7sY28q1Dq5tG5ah9TGfMA0P"
-              }
-            }
-          ]
-        },
-        {
-          "id": "live-streaming",
-          "name": "Live Streaming",
-          "summary": "Professional live broadcasts of your events, launches, services and classes, with a recording you keep.",
-          "offers": [
-            {
-              "id": "livestream-single",
-              "name": "Single-Camera Stream",
-              "kind": "One-time",
-              "priceLabel": "Starting at $900",
-              "priceNote": "per event",
-              "description": "A clean, reliable stream for talks, classes, services and smaller events.",
-              "includes": [
-                "1 camera operator and 1 HD camera",
-                "Up to 2 hours of live coverage, plus setup and a test before you go live",
-                "Audio from a wireless mic or your venue's sound system",
-                "Stream to 1 destination: YouTube, Facebook, Instagram or a private link",
-                "Branded title card and on-screen name graphics",
-                "Full recording delivered after the event"
-              ],
-              "notIncluded": "Venue internet (wired, at least 10 Mbps upload, is required) and cellular backup.",
-              "cta": "Request a livestream quote",
-              "specs": [
-                {
-                  "value": "1",
-                  "label": "Camera"
-                },
-                {
-                  "value": "2 hrs",
-                  "label": "Live coverage"
-                },
-                {
-                  "value": "1",
-                  "label": "Destination"
-                },
-                {
-                  "value": "2 business days",
-                  "label": "Recording delivered"
-                }
-              ],
-              "scale": {
-                "title": "Coverage",
-                "columns": [
-                  "Live coverage",
-                  "Price"
-                ],
-                "rows": [
-                  [
-                    "Up to 2 hrs",
-                    "$900"
-                  ],
-                  [
-                    "Up to 4 hrs",
-                    "$1,300"
-                  ],
-                  [
-                    "Up to 8 hrs",
-                    "$2,100"
-                  ]
-                ],
-                "note": "Setup and testing time is included on top of live coverage."
-              },
-              "handoff": [
-                "Full recording as a download, ready to upload or replay",
-                "The replay stays on your channel"
-              ],
-              "next": {
-                "label": "Monthly",
-                "offer": "livestream-recurring"
-              },
-              "pay": {
-                "type": "full"
-              },
-              "priceCents": 90000,
-              "bookUrl": "/book/livestream-single.html",
-              "stripe": {
-                "mode": "payment",
-                "kind": "full",
-                "amountCents": 90000,
-                "productName": "SWFT. Single-Camera Stream",
-                "ctaLabel": "Pay $900 to start",
-                "priceDisplay": "$900",
-                "billingNote": "Paid in full. $900 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
-                "priceId": "price_1UXYq4AF4d9gCyuNfSLTHyJl",
-                "paymentLinkUrl": "https://buy.stripe.com/dRmbJ081O5tG46d4zmfMA0Q"
-              }
-            },
-            {
-              "id": "livestream-multi",
-              "name": "Multi-Camera Production",
-              "kind": "One-time",
-              "priceLabel": "Starting at $2,500",
-              "priceNote": "per event",
-              "description": "A broadcast-style show for conferences, launches, performances and big moments.",
-              "includes": [
-                "Up to 3 cameras with 2 operators and a live director switching shots",
-                "Up to 4 hours of live coverage, plus setup and a pre-show test",
-                "Audio mixed from your venue's sound board or our mics",
-                "Stream to up to 3 platforms at once",
-                "Live graphics: logo, lower thirds, slides or screen share",
-                "Full recording plus 3 edited highlight clips"
-              ],
-              "notIncluded": "Venue internet requirements apply. Extra cameras, hours and cellular bonding are quoted separately.",
-              "cta": "Request a production quote",
-              "specs": [
-                {
-                  "value": "3",
-                  "label": "Cameras"
-                },
-                {
-                  "value": "3",
-                  "label": "Crew"
-                },
-                {
-                  "value": "4 hrs",
-                  "label": "Live coverage"
-                },
-                {
-                  "value": "3",
-                  "label": "Destinations at once"
-                },
-                {
-                  "value": "3",
-                  "label": "Highlight clips"
-                }
-              ],
-              "scale": {
-                "title": "Coverage",
-                "columns": [
-                  "Live coverage",
-                  "Price"
-                ],
-                "rows": [
-                  [
-                    "Up to 4 hrs",
-                    "$2,500"
-                  ],
-                  [
-                    "Up to 8 hrs",
-                    "$4,200"
-                  ],
-                  [
-                    "Multi-day or 4+ cameras",
-                    "Quote"
-                  ]
-                ]
-              },
-              "handoff": [
-                "Full program recording within 2 business days",
-                "3 edited highlight clips within 5 business days",
-                "Separate recordings from each camera, on request"
-              ],
-              "pay": {
-                "type": "deposit",
-                "percent": 50
-              },
-              "priceCents": 250000,
-              "bookUrl": "/book/livestream-multi.html",
-              "stripe": {
-                "mode": "payment",
-                "kind": "deposit",
-                "percent": 50,
-                "amountCents": 125000,
-                "productName": "SWFT. Multi-Camera Production (50% deposit)",
-                "ctaLabel": "Pay $1,250 deposit to start",
-                "priceDisplay": "$1,250 deposit",
-                "billingNote": "50% deposit on the $2,500 starting price. The balance is invoiced before delivery. Your deposit is fully refundable until work starts; extras are quoted before you pay for them.",
-                "priceId": "price_1UXYq9AF4d9gCyuNrqVHEQhQ",
-                "paymentLinkUrl": "https://buy.stripe.com/14A4gya9We0c9qxd5SfMA0R"
-              }
-            },
-            {
-              "id": "livestream-recurring",
-              "name": "Recurring Streams",
-              "kind": "Monthly",
-              "priceLabel": "Starting at $1,800/mo",
-              "priceNote": "per month",
-              "description": "Weekly services, classes or shows streamed by the same crew at the same venue, every time.",
-              "specs": [
-                {
-                  "value": "4",
-                  "label": "Streams / mo"
-                },
-                {
-                  "value": "2 hrs",
-                  "label": "Each stream"
-                },
-                {
-                  "value": "1",
-                  "label": "Camera"
-                },
-                {
-                  "value": "1",
-                  "label": "Clip per stream"
-                }
-              ],
-              "includes": [
-                "4 single-camera streams per month at the same venue, up to 2 hours each",
-                "The same operator and a saved setup, so every week starts on time",
-                "Stream to 1 destination, with your branded title card and name graphics",
-                "Full recording of every stream within 2 business days",
-                "1 short highlight clip from each stream for social",
-                "Month-to-month; unused streams do not roll over"
-              ],
-              "scale": {
-                "title": "Plan sizes",
-                "columns": [
-                  "Streams / mo",
-                  "Cameras",
-                  "Price"
-                ],
-                "rows": [
-                  [
-                    "4",
-                    "1",
-                    "$1,800/mo"
-                  ],
-                  [
-                    "4",
-                    "2",
-                    "$2,600/mo"
-                  ],
-                  [
-                    "8",
-                    "1",
-                    "$3,200/mo"
-                  ]
-                ]
-              },
-              "notIncluded": "Venue internet requirements apply. Equipment installs and training your own team are quoted separately.",
-              "cta": "Request a recurring stream quote",
-              "pay": {
-                "type": "monthly"
-              },
-              "priceCents": 180000,
-              "bookUrl": "/book/livestream-recurring.html",
-              "stripe": {
-                "mode": "subscription",
-                "kind": "monthly",
-                "amountCents": 180000,
-                "interval": "month",
-                "productName": "SWFT. Recurring Streams (monthly)",
-                "ctaLabel": "Start at $1,800/mo",
-                "priceDisplay": "$1,800/mo",
-                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $1,800/mo plan covers the monthly deliverables above; extras are quoted first.",
-                "priceId": "price_1UXYqDAF4d9gCyuNWsRuz1Ci",
-                "paymentLinkUrl": "https://buy.stripe.com/5kQcN41Dqf4gauB7LyfMA0S"
-              }
-            }
-          ]
         }
       ]
     },
     {
-      "id": "automate",
-      "label": "Automate",
-      "tagline": "Automate the rest.",
-      "intro": "Follow-up, booking and reporting systems that turn attention into appointments, even after hours.",
+      "id": "retired",
+      "label": "Retired",
+      "retired": true,
+      "intro": "No longer sold. Kept so existing clients' checkout and billing keep working until renewal. Not shown on the site.",
       "services": [
         {
-          "id": "automations",
-          "name": "Automations",
-          "summary": "Missed-call text-back, instant replies, reminders and review requests that turn interest into booked appointments while you work.",
+          "id": "web-design",
+          "name": "Web Design & Development",
+          "summary": "Fast, mobile-first websites on Webflow or Shopify that say what you do in seconds and make booking or buying the obvious next step.",
           "offers": [
             {
-              "id": "lead-follow-up",
-              "name": "Lead Follow-up Automation",
+              "id": "website-only",
+              "name": "Website Only",
               "kind": "One-time",
-              "priceLabel": "Starting at $750",
-              "priceNote": "one-time setup",
-              "description": "Stop losing leads to missed calls and slow replies. We set up the texts, emails and reminders that follow up for you.",
+              "priceLabel": "Starting at $400",
+              "priceNote": "one-time · up to 5 pages · base features",
+              "featured": false,
+              "description": "A responsive site of up to 5 pages using your content, with base features: one contact or booking path, basic SEO and launch support.",
+              "scopeDriver": "Exactly what's included in the starter scope is shown before you select optional extras.",
               "includes": [
-                "Missed-call text-back for 1 business phone number",
-                "Instant text and email reply to new form and booking leads",
-                "1 follow-up sequence (up to 3 emails and 2 texts) for leads who have not booked",
-                "Automatic review request after each completed job or order",
-                "Booking confirmations and reminders to cut no-shows",
-                "Simple lead pipeline so you can see every lead and its status",
-                "Setup on GoHighLevel or your existing CRM, plus a recorded walkthrough"
+                "Up to 5 responsive site pages (for example: Home, About, Services/Shop, Gallery and Contact)",
+                "Design and development in Webflow or Shopify using your supplied branding, copy and photos",
+                "1 standard contact/lead form or link to an existing booking system",
+                "Shopify option: entry of up to 5 client-supplied products and standard existing Shopify checkout",
+                "Basic SEO titles and descriptions on the included pages",
+                "Mobile testing and 1 consolidated revision round",
+                "Domain connection and launch assistance; platform and domain fees separate"
               ],
-              "notIncluded": "CRM subscription, phone numbers and message fees, billed by those platforms (for example GoHighLevel and Twilio).",
-              "cta": "Request an automation quote",
+              "notIncluded": "Photo/video shoot, copywriting, extra pages ($175 each), custom features, complex booking and integrations.",
+              "cta": "Start Website Only",
+              "checkoutNote": "Quote first. We confirm your pages, features and launch date before any payment.",
+              "baseScopeNote": "You provide your logo, copy, photos and any product details. No photo/video session is included. Extra pages, additional products, complex bookings, copywriting and integrations are quoted separately.",
+              "baseCounts": {
+                "photos": 0,
+                "videos": 0,
+                "pages": 5,
+                "shootMinutes": 0,
+                "locations": 0,
+                "profiles": 0,
+                "products": 5
+              },
               "specs": [
                 {
-                  "value": "1",
-                  "label": "Phone number"
+                  "value": "Up to 5",
+                  "label": "Pages"
+                },
+                {
+                  "value": "Up to 5",
+                  "label": "Shopify products"
                 },
                 {
                   "value": "1",
-                  "label": "Follow-up sequence"
+                  "label": "Revision round"
                 },
                 {
-                  "value": "5",
-                  "label": "Emails + texts"
-                },
-                {
-                  "value": "2 to 3 weeks",
-                  "label": "Typical timeline"
+                  "value": "1 to 2 weeks",
+                  "label": "Typical launch"
                 }
               ],
               "handoff": [
-                "Every automation built in your own CRM account",
-                "One-page map of each automation and what triggers it",
-                "Recorded walkthrough plus 14 days of tweaks after launch"
+                "Site built in, or transferred to, your own Webflow or Shopify account",
+                "Admin access plus a 30-minute training call",
+                "Recorded walkthrough on editing text, images and products",
+                "14 days of launch support for fixes"
               ],
               "next": {
-                "label": "Ongoing",
-                "offer": "automation-care"
+                "label": "Ongoing care",
+                "offer": "website-care"
               },
               "pay": {
                 "type": "full"
               },
-              "priceCents": 75000,
-              "bookUrl": "/book/lead-follow-up.html",
+              "priceCents": 40000,
+              "bookUrl": "/book/website-only.html",
               "stripe": {
                 "mode": "payment",
                 "kind": "full",
-                "amountCents": 75000,
-                "productName": "SWFT. Lead Follow-up Automation",
-                "ctaLabel": "Pay $750 to start",
-                "priceDisplay": "$750",
-                "billingNote": "Paid in full. $750 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
-                "priceId": "price_1UXYqGAF4d9gCyuNJHurrPM9",
-                "paymentLinkUrl": "https://buy.stripe.com/5kQbJ095Se0cgSZ2refMA0T"
+                "amountCents": 40000,
+                "productName": "SWFT. Website Only",
+                "ctaLabel": "Pay $400 to start",
+                "priceDisplay": "$400",
+                "billingNote": "Paid in full. $400 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
+                "priceId": "price_1UXYoKAF4d9gCyuNb4U2lhPw",
+                "paymentLinkUrl": "https://buy.stripe.com/cNibJ03LybS446d0j6fMA0B"
               }
             },
             {
-              "id": "automation-care",
-              "name": "Automation Care",
-              "kind": "Monthly",
-              "priceLabel": "Starting at $250/mo",
-              "priceNote": "per month · platform fees separate",
-              "description": "We watch your follow-up, booking and review automations, fix what breaks and tune messages from what is converting.",
+              "id": "website-content-half",
+              "name": "Website + Content Capture",
+              "kind": "One-time",
+              "crossover": "Includes photo + video",
+              "priceLabel": "Starting at $2,000",
+              "priceNote": "one-time · half-day shoot",
+              "featured": true,
+              "badge": "Signature package",
+              "description": "Up to 5 website pages plus a 3-hour shoot: 50 edited photos and 3 short-form videos included.",
+              "scopeDriver": "Exactly what's included in the starter scope is shown before you select optional extras.",
               "includes": [
-                "Monthly check of every automation, form and booking path",
-                "Fixes when a connected tool or integration changes",
-                "Up to 2 hours a month of message, sequence or pipeline edits",
-                "Short monthly note: leads in, replies, bookings and reviews"
+                "Up to 5 responsive website pages built in Webflow or Shopify",
+                "1 on-location photo + video session lasting up to 3 hours at 1 business location",
+                "50 edited high-resolution photos from the included session",
+                "3 edited vertical short-form videos (15 to 30 seconds each)",
+                "Website image/video placement plus upload of up to 10 photos to your existing Google Business Profile (if access is provided)",
+                "1 standard inquiry form or existing booking link",
+                "Basic on-page SEO, mobile checks and launch support",
+                "1 consolidated website/content revision round"
               ],
-              "notIncluded": "New automations or new integrations (quoted separately); CRM, phone number and message fees.",
-              "cta": "Request a care plan",
+              "notIncluded": "Copywriting, full Google Business Profile optimization, extra pages, filming hours and locations.",
+              "cta": "Start Website + Content",
+              "checkoutNote": "The exact starter scope and optional work are listed before you book.",
+              "baseScopeNote": "Your 50 photos and 3 short videos are INCLUDED at $2,000. You supply brand assets and initial site copy; extra photos, extra reels, added pages, filming hours and additional locations are separate. Full GBP optimization is not included.",
+              "baseCounts": {
+                "photos": 50,
+                "videos": 3,
+                "pages": 5,
+                "shootMinutes": 180,
+                "locations": 1,
+                "profiles": 0
+              },
               "specs": [
                 {
-                  "value": "2 hrs",
-                  "label": "Edits per month"
+                  "value": "Up to 5",
+                  "label": "Pages"
+                },
+                {
+                  "value": "3 hrs",
+                  "label": "Shoot"
+                },
+                {
+                  "value": "50",
+                  "label": "Edited photos"
+                },
+                {
+                  "value": "3",
+                  "label": "Short videos"
+                },
+                {
+                  "value": "1",
+                  "label": "Location"
+                },
+                {
+                  "value": "2 to 4 weeks",
+                  "label": "Typical launch"
+                }
+              ],
+              "handoff": [
+                "Site built in, or transferred to, your own Webflow or Shopify account",
+                "All 50 edited photos and 3 videos in a shared folder, licensed for your business marketing",
+                "Admin access, a 30-minute training call and a recorded walkthrough",
+                "30 days of launch support for fixes"
+              ],
+              "next": {
+                "label": "Ongoing care",
+                "offer": "website-care"
+              },
+              "pay": {
+                "type": "deposit",
+                "percent": 50
+              },
+              "priceCents": 200000,
+              "bookUrl": "/book/website-content-half.html",
+              "stripe": {
+                "mode": "payment",
+                "kind": "deposit",
+                "percent": 50,
+                "amountCents": 100000,
+                "productName": "SWFT. Website + Content Capture (50% deposit)",
+                "ctaLabel": "Pay $1,000 deposit to start",
+                "priceDisplay": "$1,000 deposit",
+                "billingNote": "50% deposit on the $2,000 starting price. The balance is invoiced before delivery. Your deposit is fully refundable until work starts; extras are quoted before you pay for them.",
+                "priceId": "price_1UXYoaAF4d9gCyuN73xBElMa",
+                "paymentLinkUrl": "https://buy.stripe.com/9B6fZgdm86xKfOV2refMA0C"
+              }
+            },
+            {
+              "id": "website-content-full",
+              "name": "Website + Extended Content",
+              "kind": "One-time",
+              "crossover": "Includes photo + video",
+              "priceLabel": "Starting at $3,000",
+              "priceNote": "one-time · full-day shoot",
+              "featured": false,
+              "description": "Up to 7 site pages and a 6-hour shoot covering up to 2 nearby locations, with 80 photos and 5 short videos.",
+              "scopeDriver": "Exactly what's included in the starter scope is shown before you select optional extras.",
+              "includes": [
+                "Up to 7 responsive website pages in Webflow or Shopify",
+                "1 full-day content session of up to 6 hours, including travel between up to 2 nearby locations",
+                "80 edited high-resolution photos from the included session",
+                "5 edited vertical short-form videos (15 to 30 seconds each)",
+                "Content placement across the included site plus upload of up to 15 photos to your existing Google Business Profile (with access)",
+                "1 standard lead/booking path and basic on-page SEO",
+                "Mobile testing, launch assistance and up to 2 consolidated revision rounds"
+              ],
+              "notIncluded": "Copywriting, full Google Business Profile optimization, extra pages, products, filming hours and locations.",
+              "cta": "Start Extended Project",
+              "checkoutNote": "The exact starter scope and optional work are listed before you book.",
+              "baseScopeNote": "The 6-hour production window includes local travel between the two approved shoot locations. You supply branding and initial copy. Additional pages, products, filming hours, locations or video edits are extras; full GBP optimization is not included.",
+              "baseCounts": {
+                "photos": 80,
+                "videos": 5,
+                "pages": 7,
+                "shootMinutes": 360,
+                "locations": 2,
+                "profiles": 0
+              },
+              "specs": [
+                {
+                  "value": "Up to 7",
+                  "label": "Pages"
+                },
+                {
+                  "value": "6 hrs",
+                  "label": "Shoot"
+                },
+                {
+                  "value": "80",
+                  "label": "Edited photos"
+                },
+                {
+                  "value": "5",
+                  "label": "Short videos"
+                },
+                {
+                  "value": "2",
+                  "label": "Locations"
+                },
+                {
+                  "value": "3 to 5 weeks",
+                  "label": "Typical launch"
+                }
+              ],
+              "handoff": [
+                "Site built in, or transferred to, your own Webflow or Shopify account",
+                "All 80 edited photos and 5 videos in a shared folder, licensed for your business marketing",
+                "Admin access, a 60-minute training call and a recorded walkthrough",
+                "30 days of launch support for fixes"
+              ],
+              "next": {
+                "label": "Ongoing care",
+                "offer": "website-care"
+              },
+              "pay": {
+                "type": "deposit",
+                "percent": 50
+              },
+              "priceCents": 300000,
+              "bookUrl": "/book/website-content-full.html",
+              "stripe": {
+                "mode": "payment",
+                "kind": "deposit",
+                "percent": 50,
+                "amountCents": 150000,
+                "productName": "SWFT. Website + Extended Content (50% deposit)",
+                "ctaLabel": "Pay $1,500 deposit to start",
+                "priceDisplay": "$1,500 deposit",
+                "billingNote": "50% deposit on the $3,000 starting price. The balance is invoiced before delivery. Your deposit is fully refundable until work starts; extras are quoted before you pay for them.",
+                "priceId": "price_1UXYodAF4d9gCyuNDHFdLPxh",
+                "paymentLinkUrl": "https://buy.stripe.com/6oU9AS5TGg8k8mtaXKfMA0D"
+              }
+            },
+            {
+              "id": "website-care",
+              "name": "Website Care",
+              "kind": "Monthly",
+              "priceLabel": "Starting at $150/mo",
+              "priceNote": "per month",
+              "description": "Keep your site fast, secure and current without learning the platform. We handle checks, updates and small edits every month.",
+              "specs": [
+                {
+                  "value": "1 hr",
+                  "label": "Edits / mo"
+                },
+                {
+                  "value": "2 business days",
+                  "label": "Response"
                 },
                 {
                   "value": "Monthly",
                   "label": "Health check"
-                },
-                {
-                  "value": "Month-to-month",
-                  "label": "Term"
                 }
               ],
-              "handoff": [
-                "Everything stays in your own CRM and accounts",
-                "Change log of every edit we make"
-              ],
-              "pay": {
-                "type": "monthly"
-              },
-              "priceCents": 25000,
-              "bookUrl": "/book/automation-care.html",
-              "stripe": {
-                "mode": "subscription",
-                "kind": "monthly",
-                "amountCents": 25000,
-                "interval": "month",
-                "productName": "SWFT. Automation Care (monthly)",
-                "ctaLabel": "Start at $250/mo",
-                "priceDisplay": "$250/mo",
-                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $250/mo plan covers the monthly deliverables above; extras are quoted first.",
-                "priceId": "price_1UXYqLAF4d9gCyuNANV4l3ja",
-                "paymentLinkUrl": "https://buy.stripe.com/aFa8wOci4aO07ipaXKfMA0U"
-              }
-            }
-          ]
-        },
-        {
-          "id": "analytics",
-          "name": "Tracking & Reporting",
-          "summary": "Tracking and reporting that show where every lead came from, what it cost and what to do next.",
-          "offers": [
-            {
-              "id": "analytics-setup",
-              "name": "Tracking Setup",
-              "kind": "One-time",
-              "priceLabel": "Starting at $500",
-              "priceNote": "one-time",
-              "description": "Connect your website, Google profile and ads so every call, form and sale is counted and has a source.",
               "includes": [
-                "Google Analytics 4 and Google Tag Manager set up on 1 website",
-                "Up to 5 conversion events tracked (for example calls, forms, bookings and purchases)",
-                "Meta Pixel installed, plus Conversions API where your platform supports it",
-                "Google Search Console connected and sitemap submitted",
-                "UTM link guide so social, email and ad traffic is labeled correctly",
-                "1 live Looker Studio dashboard with your key numbers",
-                "30-minute walkthrough call"
-              ],
-              "notIncluded": "Custom app tracking, server-side tagging and data warehouse work. Admin access to your site and accounts is required.",
-              "cta": "Request a tracking quote",
-              "specs": [
-                {
-                  "value": "1",
-                  "label": "Website"
-                },
-                {
-                  "value": "Up to 5",
-                  "label": "Conversion events"
-                },
-                {
-                  "value": "1",
-                  "label": "Dashboard"
-                },
-                {
-                  "value": "1 to 2 weeks",
-                  "label": "Typical timeline"
-                }
+                "Up to 1 hour of edits each month: text, photos, prices, menus, team or blog posts",
+                "Monthly health check: forms, booking links, checkout, mobile layout and page speed",
+                "Uptime monitoring, with us alerted if the site goes down",
+                "Platform, theme and app settings checked and updated",
+                "Monthly backup or export where your platform allows it",
+                "A short monthly note on what changed and anything that needs attention",
+                "Month-to-month; unused hours do not roll over"
               ],
               "scale": {
-                "title": "Setup sizes",
+                "title": "Care plans",
                 "columns": [
-                  "Scope",
-                  "Events",
+                  "Plan",
+                  "Edits / mo",
+                  "Response",
                   "Price"
                 ],
                 "rows": [
                   [
-                    "1 website",
-                    "Up to 5",
-                    "$500"
+                    "Care",
+                    "1 hr",
+                    "2 business days",
+                    "$150/mo"
                   ],
                   [
-                    "Website + online store",
-                    "Up to 10",
-                    "$850"
+                    "Care Plus",
+                    "3 hrs",
+                    "1 business day",
+                    "$350/mo"
                   ],
                   [
-                    "2+ sites or an app",
-                    "Custom",
-                    "Quote"
+                    "Care Pro",
+                    "6 hrs",
+                    "1 business day",
+                    "$650/mo"
                   ]
-                ]
+                ],
+                "note": "Care Pro hours can go toward new pages or landing pages. Sites we didn't build start with a one-time review, quoted first."
               },
-              "handoff": [
-                "Every account (GA4, Tag Manager, Search Console, Looker Studio) owned by you, with admin access",
-                "Tracking plan listing each event and where it fires",
-                "Recorded walkthrough of your dashboard"
-              ],
-              "next": {
-                "label": "Ongoing",
-                "offer": "analytics-reporting"
-              },
-              "pay": {
-                "type": "full"
-              },
-              "priceCents": 50000,
-              "bookUrl": "/book/analytics-setup.html",
-              "stripe": {
-                "mode": "payment",
-                "kind": "full",
-                "amountCents": 50000,
-                "productName": "SWFT. Tracking Setup",
-                "ctaLabel": "Pay $500 to start",
-                "priceDisplay": "$500",
-                "billingNote": "Paid in full. $500 covers the included scope above and is fully refundable until work starts; extras are quoted before you pay for them.",
-                "priceId": "price_1UXYqOAF4d9gCyuNs6wiGxQm",
-                "paymentLinkUrl": "https://buy.stripe.com/3cIbJ05TGaO07ipc1OfMA0V"
-              }
-            },
-            {
-              "id": "analytics-reporting",
-              "name": "Monthly Insights",
-              "kind": "Monthly",
-              "priceLabel": "Starting at $250/mo",
-              "priceNote": "per month",
-              "description": "A monthly read on what is working, what slipped and the three moves that matter next.",
-              "includes": [
-                "Dashboard kept current across your website, Google Business Profile, social and ads",
-                "Monthly written report: traffic, leads by source, conversion rate and top content",
-                "3 prioritized recommendations each month",
-                "Alerts when leads, bookings or response times drop below an agreed level",
-                "One 30-minute review call each month",
-                "Month-to-month service"
-              ],
-              "notIncluded": "Carrying out the recommendations. Tracking must already be in place (Tracking Setup or equivalent).",
-              "cta": "Request a reporting quote",
-              "specs": [
-                {
-                  "value": "1",
-                  "label": "Report / mo"
-                },
-                {
-                  "value": "3",
-                  "label": "Recommendations"
-                },
-                {
-                  "value": "30 min",
-                  "label": "Review call"
-                }
-              ],
+              "notIncluded": "Platform, domain and app subscriptions, redesigns and new features beyond your monthly hours.",
+              "cta": "Request Website Care",
               "pay": {
                 "type": "monthly"
               },
-              "priceCents": 25000,
-              "bookUrl": "/book/analytics-reporting.html",
+              "priceCents": 15000,
+              "bookUrl": "/book/website-care.html",
               "stripe": {
                 "mode": "subscription",
                 "kind": "monthly",
-                "amountCents": 25000,
+                "amountCents": 15000,
                 "interval": "month",
-                "productName": "SWFT. Monthly Insights",
-                "ctaLabel": "Start at $250/mo",
-                "priceDisplay": "$250/mo",
-                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $250/mo plan covers the monthly deliverables above; extras are quoted first.",
-                "priceId": "price_1UXYqRAF4d9gCyuNnODME01X",
-                "paymentLinkUrl": "https://buy.stripe.com/14A6oGci45tGeKR2refMA0W"
+                "productName": "SWFT. Website Care (monthly)",
+                "ctaLabel": "Start at $150/mo",
+                "priceDisplay": "$150/mo",
+                "billingNote": "Billed monthly, month-to-month. Cancel anytime. The $150/mo plan covers the monthly deliverables above; extras are quoted first.",
+                "priceId": "price_1UXYoiAF4d9gCyuN5zZdMZ9h",
+                "paymentLinkUrl": "https://buy.stripe.com/14A4gy5TG2hu329aXKfMA0E"
               }
             }
           ]
@@ -2097,67 +2408,51 @@
     }
   ],
   "bookCta": {
-    "headline": "Not sure which service you need?",
-    "quote": "A short fill-in-the-blank check of your website, content and follow-up. Do it yourself, or send us a few details and we’ll do it for you.",
-    "sub": "Free and personal. No call, no pressure to buy a bigger package.",
-    "button": "Get the free guide"
+    "headline": "Not sure where to start?",
+    "quote": "Get a $350 Teardown: a 2-minute video on your site and Google profile, plus a ranked fix list. The full $350 is credited toward any plan.",
+    "sub": "Or book a free 30-minute call with the founders.",
+    "button": "Get a teardown"
   },
   "faq": [
     {
-      "q": "How are your services organized?",
-      "a": "Three ways we help, matched to our motto. Build gets you seen: websites, apps and custom software. Grow gets you chosen: local SEO, ads, photo, video, social and live streaming. Automate gets you booked: follow-up, reminders, review requests and reporting. Most clients mix all three, and packages like Website + Content Capture already include a shoot."
+      "q": "Who is this for?",
+      "a": "Home-service contractors in New Jersey and New York City: roofers, deck and fence builders, remodelers, landscapers, HVAC and similar trades. Other local businesses are welcome to ask."
     },
     {
-      "q": "Which service should I start with?",
-      "a": "Start where you lose the most customers. If people can’t find you, start with Grow: Marketing & Local SEO or the GBP Content Refresh. If they find you but don’t reach out, start with Build and a website. If they reach out but don’t book, start with Automate and Lead Follow-up. Not sure? The Free SWFT Growth Guide will tell you."
+      "q": "Which offer should I start with?",
+      "a": "Most clients start with the Booked Site Plan. If you are not sure, start with a $350 Teardown: you get a short video and a ranked fix list, and the full $350 is credited toward any plan."
     },
     {
-      "q": "How much does it cost to get started?",
-      "a": "Build: websites start at $400 for up to 5 pages with base features, app design sprints at $1,500. Grow: social profile setup starts at $350, Google Business Profile work and product photography at $400, a brand photo session at $450, a short-form video pack at $600 and live streaming at $900 per event. Automate: tracking setup starts at $500 and lead follow-up automation at $750."
+      "q": "Why a monthly plan instead of a one-time site?",
+      "a": "A site that nobody updates stops bringing calls. A Site Plan keeps it hosted, fast and current, and on Booked and Pro it also sends review requests, follows up on leads and reports what is working. For most trades, one extra job a year covers the plan."
     },
     {
-      "q": "What monthly plans do you offer?",
-      "a": "Build: Website Care from $150/mo and App Care from $400/mo. Grow: Monthly Photo Plan from $400/mo, Content + Growth Retainer from $450/mo, Ads Management, Monthly Video Plan and Managed Social from $500/mo each, Full Growth Partner from $1,200/mo and Recurring Streams from $1,800/mo. Automate: Monthly Insights and Automation Care from $250/mo. All are month-to-month under the agreed scope."
+      "q": "Can I just buy a website once?",
+      "a": "Yes. The Launch Site is a one-time 5-page site for $1,500, live in 2 weeks. Hosting and edits are not included, so we still recommend a Site Plan."
     },
     {
-      "q": "Which offers can I book online?",
-      "a": "Five packages have online checkout: GBP Content Refresh, Website + Content Capture, Website + Extended Content, Content + Growth Retainer and Full Growth Partner. Every other offer, including the $400 Website Only, starts with a quick quote so we can confirm scope, dates and total first."
+      "q": "Who will I work with?",
+      "a": "The two founders. Elombe Kisala leads the call, the shoot and the design. Stephen Iezzi handles hosting, integrations and automations. No account managers or handoffs."
     },
     {
-      "q": "What do I get at handoff?",
-      "a": "You own what we make. Websites are built in, or moved to, your own Webflow or Shopify account. Apps ship with the code in a GitHub repository you own and hosting in your name. Photos and videos come licensed for your business marketing. Every project ends with a training call or recorded walkthrough and a support window for fixes; each offer lists its exact handoff."
+      "q": "Do you travel for shoots?",
+      "a": "Content Days, Content Plans and Pro shoots happen on location across North Jersey and New York City. Everything else is done remotely."
     },
     {
-      "q": "Do you maintain websites and apps after launch?",
-      "a": "Yes. Website Care starts at $150/mo and App Care & Support at $400/mo. Both include monitoring, updates and a set number of edit or development hours each month. Sites and apps we didn't build start with a one-time review."
+      "q": "What about apps, ads, CRMs or live streaming?",
+      "a": "We still take on mobile apps, custom software and CRMs, paid ads, tracking and reporting, live streaming and social media management. They are quoted on request; see Also available."
     },
     {
-      "q": "How do bigger shoots and more products change the price?",
-      "a": "More products, photos, videos or live hours take more time on site, so each offer shows its size table. For example, product photography is $400 for up to 10 products, $850 for up to 25 and $1,600 for up to 50."
+      "q": "Are ad spend and third-party fees included?",
+      "a": "Ad spend, domains and paid third-party tools are separate unless your written proposal says otherwise. Hosting is included in every Site Plan."
     },
     {
-      "q": "What does “starting at” mean?",
-      "a": "It is the minimum published price for the deliverables listed on that offer. The final quote depends on your pages, features, shoot time, locations and deliverables; we confirm the scope and total with you before starting."
+      "q": "Do I need a long-term contract?",
+      "a": "No long contracts. We confirm the scope and the term in writing before you pay anything."
     },
     {
-      "q": "Can you quote a $1,200 small-business website or a $2,500 website and shoot?",
-      "a": "Yes. Those are examples of expanded project scopes above the minimum. We discuss your goals and existing assets, then quote only the work you need."
-    },
-    {
-      "q": "Do I need a new website to work with SWFT?",
-      "a": "No. Start with any single service, like a photo session, a Google Business Profile refresh or a monthly content plan, if your existing site is already doing its job."
-    },
-    {
-      "q": "Are ads and third-party subscriptions included?",
-      "a": "Ad spend, Webflow or Shopify subscriptions, domains, hosting, CRM and messaging fees and other third-party costs are separate unless specifically included in your written proposal."
-    },
-    {
-      "q": "Do you require long-term contracts?",
-      "a": "No. One-time projects are scoped per engagement. Monthly plans are month-to-month under the agreed scope."
-    },
-    {
-      "q": "How long does a project take?",
-      "a": "Timing depends on the assets you supply, page count, features, shoot schedule, feedback and approval turnaround. We confirm a realistic timeline during intake."
+      "q": "I'm already a client on an older plan. What changes?",
+      "a": "Nothing until your renewal. You keep your current price and scope until then, and we'll talk through the best fit before anything changes."
     }
   ],
   "_payments": "`pay` decides how an offer is bought online: full (pay the starting price), deposit (percent of it now, balance invoiced before delivery), monthly (subscription). No `pay` = quote first. `priceCents` is the starting price. The `stripe` and `bookUrl` fields are written by `npm run stripe:sync` / `npm run build:payments` from data/stripe-catalog.json; don't edit them by hand."

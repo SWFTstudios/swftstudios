@@ -38,7 +38,7 @@ test("booked notification bubble opens the existing this-could-be-you dialog",()
 test("featured project names stay grouped during word animations",()=>{
   const homepage=read("index.html");
   const css=read("css/conversion-funnel.css");
-  for (const name of ["Built By Me EZ","Blurred Lines Entertainment","Brooklyn Steel Co."]) {
+  for (const name of ["Built By Me EZ","Blurred Lines Entertainment","Western HP"]) {
     assert.ok(homepage.includes('<span class="fnl-project__name">'+name+'</span>'));
   }
   assert.match(css, /\.fnl-project h3 \.fnl-project__name/);
@@ -68,4 +68,28 @@ test("navigation renders a magnifying-glass search field and single-line menu ac
   assert.doesNotMatch(searchCss, /\.sn-search span\{display:none\}/);
   assert.match(navCss, /\.sn-ptile--feature/);
   assert.match(navCss, /\.sn-panel-ghost > span:last-child/);
+});
+
+test("three offers with prices replace the package builder", () => {
+  const home = read("index.html");
+  const pricingPage = read("pricing.html");
+  const pricing = JSON.parse(read("data/pricing.json"));
+  const shown = pricing.categories.filter((c) => !c.retired && !c.alsoAvailable);
+  assert.deepEqual(shown.map((c) => c.id), ["site-plan", "content", "quick-wins"]);
+  for (const c of shown) {
+    assert.match(home, new RegExp(`id="home-${c.id}"`));
+    for (const o of c.services.flatMap((s) => s.offers)) {
+      assert.match(pricingPage, new RegExp(`id="${o.id}"`), "pricing card missing: " + o.id);
+      assert.ok(o.delivers && o.where && o.cta && o.ctaUrl, "offer needs who, where and a button: " + o.id);
+    }
+  }
+  for (const html of [home, pricingPage]) {
+    assert.doesNotMatch(html, /\/build\.html/);
+    assert.doesNotMatch(html, /\$400\b|\$2,000|\$3,000/);
+    assert.match(html, /Elombe Kisala/);
+    assert.match(html, /Stephen Iezzi/);
+  }
+  const retired = pricing.categories.find((c) => c.retired).services.flatMap((s) => s.offers).map((o) => o.id);
+  for (const id of retired) assert.doesNotMatch(pricingPage, new RegExp(`id="${id}"`));
+  assert.match(read("also-available.html"), /Quoted on request/);
 });

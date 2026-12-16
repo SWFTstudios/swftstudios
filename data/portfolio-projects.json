@@ -28,7 +28,7 @@
     "branding": true,
     "website": true,
     "film": false,
-    "public": true,
+    "public": false,
     "description": "How SWFT Studios built a Shopify store that sells a $499 espresso machine by teaching shoppers what it does, then raises order value with bundles and accessories.",
     "highlight": "Shopify launch: product education, bundle builder, Brew Guides",
     "snapshot": "Brooklyn Steel Co. is a kitchen appliance brand launching the Talos 20, ==a $499 home espresso machine== with a built-in grinder and milk frother. We built their Shopify store and shaped how the product is explained, merchandised and supported after the sale.",
@@ -66,7 +66,8 @@
       "challenge": "Higher price = more explaining",
       "approach": "Teach first, sell second",
       "takeaways": "Steal this one"
-    }
+    },
+    "hiddenFromGallery": true
   },
   {
     "order": 2,
@@ -97,7 +98,7 @@
     "branding": true,
     "website": true,
     "film": false,
-    "public": true,
+    "public": false,
     "description": "How SWFT Studios organized a fast moving drinkware catalog into a Shopify store built for seasonal drops, social traffic and repeat buyers.",
     "highlight": "Shopify store: seasonal drops, shop the look, blog and newsletter",
     "snapshot": "Manna Hydration sells colorful, affordable and sustainable drinkware, from color changing cups to workout bottles and everyday tumblers. We built their Shopify store around how customers actually shop: ==by use, by season and straight from Instagram==.",
@@ -134,75 +135,8 @@
     "notes": {
       "approach": "Post to cart in one tap",
       "takeaways": "Ask for the email!"
-    }
-  },
-  {
-    "order": 3,
-    "name": "Thyme & Table",
-    "slug": "thyme-and-table",
-    "category": "ecommerce",
-    "categoryLabel": "E-Commerce (Shopify)",
-    "breadcrumb": "E-Commerce (Shopify)",
-    "tag": "E-Commerce (Shopify)",
-    "image": "images/thyme-and-table-thumbnail.webp",
-    "liveUrl": "https://shopthymeandtable.com/",
-    "hubDetails": "How SWFT Studios made a wide kitchen and home catalog easy to shop with clear navigation, recipes and reviews that support bigger purchases.",
-    "challenge": [
-      "The catalog covers Prep, Cook, Serve, Drinkware, Appliances and Lifestyle, each with many subcategories.",
-      "Some people shop by category (a skillet) and others ((by moment (hosting dinner))), so navigation had to work both ways.",
-      "Appliances like espresso machines cost more and need proof before people buy.",
-      "Existing owners needed help with manuals, registration and replacement parts without calling support."
-    ],
-    "built": [
-      "Multi-level mega-menu navigation organized around Prep, Cook, Serve, Drinkware, Appliances, and Lifestyle.",
-      "Dedicated collection pages for Cookware series, Kitchen Appliances, Dinnerware, and more.",
-      "Original Recipes content section connecting products to real kitchen moments.",
-      "Customer testimonials for high-ticket appliance purchases.",
-      "Support hub with FAQ, How-tos, Product Registration, and Replacement Parts."
-    ],
-    "whyMatters": "When your catalog is wide, clarity is your advantage. We build stores that make a big range feel simple, so every product finds its buyer.",
-    "outcomeType": "storefront",
-    "branding": true,
-    "website": true,
-    "film": false,
-    "public": true,
-    "description": "How SWFT Studios made a wide kitchen and home catalog easy to shop with clear navigation, recipes and reviews that support bigger purchases.",
-    "highlight": "Shopify store: mega menu, recipes, support hub",
-    "snapshot": "Thyme & Table is a kitchen and home brand sold at Walmart, with cookware, bakeware, dinnerware, drinkware, appliances and lifestyle products. We built their direct online store and the structure that keeps a very large range easy to shop.",
-    "goal": "Help shoppers find the right product quickly ==across hundreds of items==, and give them the confidence to buy higher priced appliances online.",
-    "approach": [
-      {
-        "title": "A menu that mirrors the kitchen",
-        "detail": "A mega menu built around Prep, Cook, Serve, Drinkware, Appliances and Lifestyle gets shoppers to the right collection ==in one or two clicks==."
-      },
-      {
-        "title": "Recipes that sell the tools",
-        "detail": "An Original Recipes section shows the products in use, which gives people a reason to browse beyond the product grid and a reason to buy the pan in the photo."
-      },
-      {
-        "title": "Proof where the price is higher",
-        "detail": "Customer testimonials sit next to the appliances, ==where hesitation is highest==."
-      },
-      {
-        "title": "Self service support",
-        "detail": "A support hub with FAQs, how-tos, product registration and replacement parts answers common questions and keeps owners loyal."
-      }
-    ],
-    "measure": [
-      "Clicks from the menu into collections, and how many searches end with no result",
-      "Conversion rate on appliance pages compared with the store average",
-      "Visits from recipe pages to product pages, and support hub usage"
-    ],
-    "takeaways": [
-      "With a big catalog, ==navigation is your salesperson==. Group products __the way your customers think__, not the way your warehouse does.",
-      "Show your products in real life. Recipes, room photos and how-tos sell better than a white background.",
-      "==Put reviews right next to your most expensive items==. That is where buyers hesitate."
-    ],
-    "results": [],
-    "notes": {
-      "challenge": "Two ways to shop",
-      "takeaways": "Proof where the price is"
-    }
+    },
+    "hiddenFromGallery": true
   },
   {
     "order": 4,
@@ -233,7 +167,7 @@
     "branding": true,
     "website": true,
     "film": false,
-    "public": true,
+    "public": false,
     "description": "How SWFT Studios built a brand store for a Walmart hydration brand that showcases the full range, highlights its 2 in 1 bottle and still sends shoppers to Walmart.",
     "highlight": "Shopify store: product families, 2 in 1 story, Shop at Walmart links",
     "snapshot": "TAL Hydration is one of the most recognized hydration brands at Walmart, with water bottles, tumblers, travel mugs and kids' drinkware at accessible prices. We built a brand store that shows the full range and works alongside their retail partner instead of competing with it.",
@@ -270,74 +204,8 @@
     "notes": {
       "approach": "Lead with the one thing",
       "takeaways": "Don't fight your retailer"
-    }
-  },
-  {
-    "order": 5,
-    "name": "Scribble & Scribe",
-    "slug": "scribble-and-scribe",
-    "category": "ecommerce",
-    "categoryLabel": "E-Commerce (Webflow)",
-    "breadcrumb": "E-Commerce (Webflow)",
-    "tag": "E-Commerce (Webflow)",
-    "image": "images/scribble_scribe_thumbnsail.png",
-    "liveUrl": "https://scribbleandscribe.webflow.io/",
-    "hubDetails": "How SWFT Studios built a custom Webflow store for a creative stationery brand so the website feels as thoughtful as the products.",
-    "challenge": [
-      "((A generic template)) would have undercut a brand whose whole promise is thoughtful design.",
-      "Product pages had to inspire browsing and still make buying quick.",
-      "The site had to be both a brand showcase and a working store.",
-      "Most of the audience arrives from social media on their phones."
-    ],
-    "built": [
-      "Custom web design and development with brand-accurate typography, layout, and imagery.",
-      "Product-focused page structure optimized for visual discovery.",
-      "Responsive build tuned for mobile shopping and social traffic.",
-      "Clear calls to action that move visitors from inspiration to purchase."
-    ],
-    "whyMatters": "Creative brands lose sales when their website feels generic. We build stores that carry your identity through every page, so shopping online feels as special as what you make.",
-    "outcomeType": "website",
-    "branding": true,
-    "website": true,
-    "film": false,
-    "public": true,
-    "description": "How SWFT Studios built a custom Webflow store for a creative stationery brand so the website feels as thoughtful as the products.",
-    "highlight": "Custom Webflow store built for mobile and social traffic",
-    "snapshot": "Scribble & Scribe is a creative stationery and lifestyle brand for people who care about good materials and distinctive design. We designed and built a custom Webflow store that carries the brand into every page.",
-    "goal": "Sell online to a design conscious audience that ==judges the brand by how the website looks and feels==.",
-    "approach": [
-      {
-        "title": "Design from the brand out",
-        "detail": "Custom typography, layout and imagery built from the brand's own look instead of a theme, so the site feels like part of the product."
-      },
-      {
-        "title": "Built for visual discovery",
-        "detail": "Pages are arranged around large product imagery so browsing feels like flipping through a catalog."
-      },
-      {
-        "title": "Mobile first",
-        "detail": "Every page was tuned for phones, ==where social visitors land and decide==."
-      },
-      {
-        "title": "Clear next steps",
-        "detail": "Each page ends with an obvious action, moving visitors from inspiration to the cart."
-      }
-    ],
-    "measure": [
-      "Mobile conversion rate compared with desktop",
-      "Add to cart rate on product pages",
-      "Sales and visits from social referrals"
-    ],
-    "takeaways": [
-      "If design is what you sell, your website is part of the product. ==A template tells customers you cut corners==.",
-      "__Check your store on a phone first__. That is where most of your social traffic decides.",
-      "Every page needs ((one clear next step))."
-    ],
-    "results": [],
-    "notes": {
-      "challenge": "The site IS the product",
-      "takeaways": "Phone first!"
-    }
+    },
+    "hiddenFromGallery": true
   },
   {
     "order": 6,
