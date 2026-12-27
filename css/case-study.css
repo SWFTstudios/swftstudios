@@ -363,7 +363,7 @@
   padding: 0.875rem 1.25rem;
   border-radius: 999px;
   background: var(--green, #ffffff);
-  color: #000;
+  color: var(--mf-on-ink, #000);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
@@ -375,7 +375,7 @@
 .cs-floating-cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  color: #000;
+  color: var(--mf-on-ink, #000);
 }
 
 .cs-floating-cta:focus-visible {

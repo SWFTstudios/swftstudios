@@ -1,12 +1,12 @@
 /**
  * The notebook layer: highlighter and pen marks in body copy, handwritten margin
- * notes, and the paper "notes" sheet. Copy lives in data/notes.json, styles in
+ * notes, and the "notes" sheet: a dark glass board with white marker writing. Copy lives in data/notes.json, styles in
  * css/annotate.css, drawing in js/annotate.js.
  *
- *   ==phrase==  highlighter: how SWFT helps
- *   __phrase__  pen underline: worth remembering
- *   ((phrase))  pen circle: the result
- *   ~~phrase~~  struck out: the problem that goes away
+ *   ==phrase==  neon yellow highlighter: how SWFT helps
+ *   __phrase__  neon blue underline: worth remembering
+ *   ((phrase))  neon green circle: the result
+ *   ~~phrase~~  neon pink strike: the problem that goes away
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -32,7 +32,7 @@ const TICK = '<svg class="nb__tick" viewBox="0 0 28 24" aria-hidden="true"><path
 
 export const tickList = (items) => `<ul class="nb__ticks">${items.map((x) => `<li>${TICK}<span>${ink(x)}</span></li>`).join("")}</ul>`;
 
-/** The paper sheet: right now → what we do → what changes, then the do-it-yourself version. */
+/** The glass note board: right now → what we do → what changes, then the do-it-yourself version. */
 export function sheet(id, { level = 2, cls = "" } = {}) {
   const s = NOTES.sheets[id];
   if (!s) throw new Error(`data/notes.json: no sheet "${id}"`);

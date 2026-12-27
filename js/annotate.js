@@ -5,7 +5,7 @@
      .an-circle  pen loop is drawn around the word, then a looser second loop
      .an-strike  the problem is crossed out
      .an-note    handwritten margin note drops in
-     .nb         notes sheet: title, then arrows and ticks, in reading order
+     .nb         glass note board: title, then arrows and ticks, in reading order
    Long articles with several marks also get a "Just the highlights" button.
    Every pen mark gets its own slightly different path, so no two look alike.
    Nothing draws until the visitor first scrolls (or after a short pause for
@@ -90,7 +90,7 @@
       var ink = el.querySelector(".an-ink");
       if (ink) ink.remove();
       el.classList.remove("an-circle", "an-svg");
-      el.classList.add("an-ul");
+      el.classList.add("an-ul", "an-was-circle");
       el.offsetWidth; // so the underline still wipes in
     }
     // The strokes keep their width while the drawing stretches, so browsers measure

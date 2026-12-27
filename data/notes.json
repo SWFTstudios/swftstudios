@@ -1,5 +1,5 @@
 {
-  "_readme": "Notebook layer copy. sheets: the paper notes (right now, what we do, what changes, try it yourself). pages: marks and margin notes per page. ==highlight== ((circle)) __underline__ ~~strike~~. Then run: npm run build:notes (and the page's own generator, if it has one).",
+  "_readme": "Notebook layer copy. sheets: the glass note boards (right now, what we do, what changes, try it yourself). pages: marks and margin notes per page. ==highlight== ((circle)) __underline__ ~~strike~~. Then run: npm run build:notes (and the page's own generator, if it has one).",
   "sheets": {
     "home": {
       "title": "How we help, on one page",
