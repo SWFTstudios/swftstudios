@@ -115,6 +115,9 @@
           a.href = entry.item.href;
           a.tabIndex = -1;
           a.setAttribute("draggable", "false");
+          // The front card grows into the case study's cover (js/swft-page-transition.js)
+          a.setAttribute("data-cs-transition", "");
+          a.setAttribute("data-cs-cover", entry.item.img);
           if (entry.copy) a.setAttribute("aria-hidden", "true");
           a.innerHTML =
             '<img src="' + entry.item.img + '" alt="" draggable="false" loading="' + (i < 8 ? "eager" : "lazy") + '" decoding="async">' +

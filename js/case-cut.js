@@ -23,7 +23,7 @@
 
     set(108); // past the edge, so the slanted line starts out of sight
     var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return;
+      if (!es[es.length - 1].isIntersecting) return;
       io.disconnect();
       timer = setTimeout(function () {
         if (touched) return;
