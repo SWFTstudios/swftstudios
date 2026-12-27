@@ -1,5 +1,48 @@
 # Changelog
 
+## 2026-12-27: Faster pages, realistic 3D
+
+Phone test (390px, slowed processor, 1.6 Mbps, local server without compression): homepage 2,750 KB to 760 KB before scrolling, first text 3.0 s to 1.8 s, fully loaded 10.7 s to 4.2 s. Pricing and Work no longer shift while loading.
+
+### Changed
+- **One stylesheet**: pages link `css/swft-site.css`, a flat, minified build of `css/swft-nav.css` and everything it imports. Edit the sources, then `npm run build:css`.
+- **Fonts**: the handwritten font is split so a page fetches only the letters it uses (405 KB to 91 KB on most pages); the text font is preloaded, with an Arial fallback sized to match.
+- **Pictures**: project thumbnails and the footer skyline come in phone sizes, and the footer photo loads as you get near it.
+- **Scripts**: cart, search, finder and the call pop-up load after the page, or on the first touch (an early tap is kept and replayed). The hero video starts after the page has loaded. The 3D scene downloads only when a visitor scrolls toward it.
+- **3D models rebuilt** (`scripts/blender/build-scene.py`): laptop with keys and trackpad, phone, film camera with ribbed rings and coated glass, curled prints, wire-bound calendar, wrapped sword. Soft shadow is path traced once in Blender (`images/scene/ao.webp`); grain, leather and brushed metal are drawn in the browser (`src/scene/surfaces.js`). Models use a small packed format (`models/swft-scene.bin`, read by `src/scene/model.js`).
+- **Job photos** on the prints and laptop are Cycles renders of an example house, deck and fence (`scripts/blender/build-photos.py`), not client work.
+- `_headers`: images and models are cached; the service worker keeps models too.
+
+### Rebuild
+- Photos: `python3 scripts/blender/build-photos.py`, then `npm run build:faces`. Models: `python3 scripts/blender/build-scene.py [--blend] [--slash]` (needs `pip install bpy pillow`), then `npm run build:motion`.
+
+## 2026-12-27: The 3D river, page flow, and a cart for the current offers
+
+### Added
+- **3D homepage scene** (`src/scene/`, built to `js/swft-scene.js`): Three.js water with real waves and reflections, Manhattan on the horizon, and the pieces of a business modelled in Blender (`scripts/blender/build-scene.py`, output in `models/`). GSAP ScrollTrigger scrubs the preparation; the cut plays on its own. Fast motion is blurred like a film camera with a 180 degree shutter. Loads after the page is ready. Without WebGL 2, on low-memory devices, with data saver or reduced motion, the lighter scene from the entry below stays.
+- **Page flow** (`src/motion.js`, built to `js/swft-motion.js`): Barba.js opens 16 main pages without a reload. The page is cut along the blade's line (a Blender render) and the next one is underneath. Scripts that set up a page listen for the `swft:page` event. Case studies, forms, portal and admin keep normal navigation.
+- **"Tell us what you need"** (`js/swft-finder.js`, words in `data/needs.json`): on the homepage, the pricing page and inside site search. Plain words bring up the matching offers with the reason, the total and Add buttons. Nothing typed is sent anywhere.
+- **Cart for the current offers** (`js/cart.js`): add, drop and swap Site Plans, suggested extras, monthly and one-time totals. These offers have no Stripe price, so the cart sends the list through `/api/contact` and charges nothing. Older packages still check out with Stripe.
+
+### Changed
+- Site search no longer lists the unpublished packages behind "Also available"; their links led nowhere on the pricing page.
+- The free-call pop-up waits until the homepage scene is over, and stays off the cart.
+
+### Rebuild
+- `npm run build:motion` after changing `src/`. `python3 scripts/blender/build-scene.py --blend --slash` for the models and blade (needs `pip install bpy`). `npm run build:faces` for the pictures on the models.
+
+## 2026-12-27: One cut (site-wide motion)
+
+The idea in every animation: a long preparation, then one swift, precise cut that turns night into day.
+
+### Added
+- **Homepage scene** (`#how`, `css/swft-cut.css`, `js/swft-cut.js`): a contractor's scattered pieces line up as you scroll, then a half-second cut opens the finished business and the line "You dream it, we create it." The boards are illustrations, not a client. Without JavaScript or with reduced motion it is a plain before and after.
+- **Water** (`js/swft-water.js`, small WebGL surface, no library): the scene floats on a dark river that calms as the pieces line up, and the cut opens onto blue ocean. Drawn only while on screen; lowers its resolution if frames are slow; plain color without WebGL; a still picture with reduced motion.
+- **Skyline caption**: the hero video stays, with a line that says what it is (the view across the Hudson, Jersey City + New York City). The first-call steps run along a line that goes from choppy to calm.
+- **Case studies**: problem, cut and outcome at the top of all 8 public case studies, with a before/after you can drag or move with the arrow keys. Words live in `data/case-cuts.json`; run `npm run build:cuts` after editing.
+- **Page transition** (`css/swft-nav.css`): a blade crosses the screen and the next page opens along it. Chrome, Edge and Safari 18.2+; other browsers and reduced motion navigate normally. Off in the admin and client portal.
+- Project cards on the homepage and `/work.html` grow into the case study's cover (`js/swft-page-transition.js`, which no page was using on its cards).
+
 ## 2026-12-15: Three offers for NJ/NYC contractors
 
 ### Changed

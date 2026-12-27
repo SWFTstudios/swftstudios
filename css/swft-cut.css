@@ -1,0 +1,199 @@
+/* ============================================================
+   "One cut" (homepage #how, js/swft-cut.js)
+   The studio's idea as one scroll: a business in scattered pieces, a long
+   preparation that lines every piece up, then a single half-second cut
+   that turns night into day. The river from the hero runs under it: rough
+   while things are scattered, still before the cut, open blue ocean after.
+
+   Without JavaScript, or with reduced motion, it is a plain before and
+   after: the scattered board, then the finished one.
+   ============================================================ */
+.cut {
+  position: relative;
+  --cut-sea: #0b4aa3;
+  font-family: var(--mf-font);
+}
+.cut *, .cut *::before, .cut *::after { box-sizing: border-box; }
+.cut__stage { position: relative; }
+.cut__layer { position: relative; padding: clamp(3rem, 6vw, 5rem) 0; overflow: hidden; }
+.cut__grid {
+  width: 100%; max-width: var(--mf-max); margin: 0 auto; padding: 0 var(--mf-pad);
+  display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 3vw, 3rem);
+}
+/* Night and day keep their own colors in every site theme */
+.cut__layer--night {
+  --mf-ink: #fff; --mf-ink-rgb: 255, 255, 255; --mf-text: #f4f4f2; --mf-muted: #a3a3a3; --mf-bg: #050505; --mf-line: rgba(255, 255, 255, 0.14);
+  --mf-accent-color: #fff; background: #050505; color: #f4f4f2;
+}
+.cut__layer--day {
+  --mf-ink: #fff; --mf-ink-rgb: 255, 255, 255; --mf-text: #fff; --mf-muted: #eaf3ff; --mf-bg: #0b4aa3; --mf-on-ink: #07265a; --mf-line: rgba(255, 255, 255, 0.3);
+  --mf-accent-color: #fff; background: linear-gradient(#1a63c4, var(--cut-sea) 45%); color: #fff;
+}
+.cut__water { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cut__grid { position: relative; z-index: 1; }
+.cut__layer--day .mf-script { --mf-glow: none; }
+.cut__beat + .cut__beat { margin-top: 2.5rem; }
+.cut__title {
+  font-family: var(--mf-font); font-size: clamp(2.3rem, 1.1rem + 2.6vw, 3.75rem); font-weight: 500; line-height: 0.98;
+  letter-spacing: -0.045em; color: var(--mf-ink); margin: 0.9rem 0 1.7rem;
+}
+.cut__title .mf-script { margin-left: 0; }
+.cut__title .nw { white-space: nowrap; }
+.cut__text { font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.2rem); line-height: 1.5; color: var(--mf-muted); margin: 0; max-width: 36ch; }
+.cut .mf-label { color: var(--mf-muted); margin: 0; }
+.cut__layer--day .mf-actions { margin-top: 1.6rem; }
+.cut__layer--day .mf-btn { background: #fff; color: #07265a; border-color: #fff; }
+
+/* ---------- The board: pieces share the same slots night and day ---------- */
+.cut__board { position: relative; container-type: inline-size; aspect-ratio: 16 / 10.4; width: 100%; }
+.cut__board > * {
+  --u: 1cqw;
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
+  font-size: calc(var(--u) * 1.75); line-height: 1.3; margin: 0;
+}
+.cp-site { --x: 0%; --y: 0%; --w: 69%; --h: 47%; }
+.cp-pics { --x: 0%; --y: 49.5%; --w: 40%; --h: 26%; }
+.cp-word { --x: 0%; --y: 78%; --w: 40%; --h: 22%; }
+.cp-ask  { --x: 41.5%; --y: 49.5%; --w: 27.5%; --h: 50.5%; }
+.cp-call { --x: 71%; --y: 0%; --w: 29%; --h: 24%; }
+.cp-week { --x: 71%; --y: 26.5%; --w: 29%; --h: 47%; }
+.cp-pass { --x: 71%; --y: 76%; --w: 29%; --h: 24%; }
+
+/* Night: what the pieces look like before anyone sorts them */
+.cut__scrap {
+  transform: translate(calc(var(--dx, 0) * 1cqw), calc(var(--dy, 0) * 1cqw)) rotate(calc(var(--dr, 0) * 1deg)) scale(var(--ds, 1));
+  background: #232323; color: #dcdcd8; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: calc(var(--u) * 0.9);
+  padding: calc(var(--u) * 1.8); overflow: hidden; box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.55);
+}
+.cut__scrap b { font-weight: 600; color: #fff; }
+.cut__scrap small { font: 400 calc(var(--u) * 1.4)/1.4 var(--mf-mono); color: #9a9a9a; display: block; }
+.cut__scrap.is-hand { font-family: var(--mf-hand); font-size: calc(var(--u) * 3.6); line-height: 1; color: #111; background: #bdbab0; border-color: transparent; border-radius: 2px; }
+.cut__scrap.cp-site { padding: 0; font-family: "Times New Roman", Times, serif; background: #2b2b2b; border-radius: 3px; }
+.cp-site__bar { display: flex; gap: calc(var(--u) * 0.7); align-items: center; height: calc(var(--u) * 3.6); padding: 0 calc(var(--u) * 1.4); background: #3a3a3a; font: 400 calc(var(--u) * 1.3)/1 var(--mf-mono); color: #a9a9a9; }
+.cp-site__bar i { width: calc(var(--u) * 1); height: calc(var(--u) * 1); border-radius: 50%; background: #6a6a6a; }
+.cp-site__old { padding: calc(var(--u) * 2.6); text-align: center; font-size: calc(var(--u) * 3.1); color: #d0d0d0; }
+.cp-site__old u { color: #9fa6c9; font-size: calc(var(--u) * 1.9); }
+.cp-site__old small { font-family: inherit; margin-top: calc(var(--u) * 1.6); }
+.cp-site__x { display: grid; place-items: center; width: calc(var(--u) * 15); height: calc(var(--u) * 7.5); margin: calc(var(--u) * 1.5) auto; border: 1px dashed #777; font: 400 calc(var(--u) * 1.3)/1 var(--mf-mono); color: #999; }
+.cp-pics__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 0.8); height: 72%; }
+.cut__scrap .cp-pics__row { filter: grayscale(1) brightness(0.6); }
+.cp-pics__row svg { width: 100%; height: 100%; display: block; border-radius: calc(var(--u) * 0.6); }
+.cut__scrap.cp-pics small { margin-top: calc(var(--u) * 0.9); }
+.cp-ask__msg { background: #333; color: #eee; border-radius: calc(var(--u) * 1.8); padding: calc(var(--u) * 1.1) calc(var(--u) * 1.5); margin: calc(var(--u) * 1.2) 0 0; }
+.cp-call__n { float: right; display: grid; place-items: center; width: calc(var(--u) * 3.4); height: calc(var(--u) * 3.4); border-radius: 50%; background: var(--swft-signal, #ff5a36); color: #fff; font-weight: 700; }
+
+/* Day: the same pieces, put to work */
+.cut__piece { background: #fff; color: #121211; border: 1px solid rgba(11, 11, 11, 0.1); border-radius: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.8); overflow: hidden; box-shadow: 0 1.4rem 3rem rgba(3, 24, 66, 0.35); }
+.cut__piece b { font-weight: 600; }
+.cut__piece small { font: 400 calc(var(--u) * 1.4)/1.4 var(--mf-mono); color: #5c5c57; display: block; }
+.cut__piece.cp-site { padding: 0; background: #101010; color: #fff; border: 0; }
+.cut__piece .cp-site__bar { background: #fff; color: #5c5c57; border-bottom: 1px solid rgba(11, 11, 11, 0.1); }
+.cut__piece .cp-site__bar i { background: #d5d5cf; }
+.cp-site__new { position: absolute; inset: calc(var(--u) * 3.6) 0 0; }
+.cp-site__new > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cp-site__copy { position: absolute; left: calc(var(--u) * 2.8); bottom: calc(var(--u) * 2.6); }
+.cp-site__copy strong { display: block; font-size: calc(var(--u) * 5); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600; }
+.cp-btn { display: inline-block; margin-top: calc(var(--u) * 1.4); background: var(--swft-signal, #ff5a36); color: #14110f; font-weight: 600; font-size: calc(var(--u) * 1.6); line-height: 1; border-radius: 99px; padding: calc(var(--u) * 1.1) calc(var(--u) * 1.9); }
+.cut__piece.cp-pics { padding: calc(var(--u) * 1); }
+.cut__piece .cp-pics__row { height: 100%; }
+.cp-stars { color: var(--swft-signal, #ff5a36); letter-spacing: 0.1em; display: block; font-size: calc(var(--u) * 2.1); }
+.cp-field { display: block; border: 1px solid rgba(11, 11, 11, 0.18); border-radius: calc(var(--u) * 0.8); padding: calc(var(--u) * 0.95) calc(var(--u) * 1.1); margin-top: calc(var(--u) * 1); font-size: calc(var(--u) * 1.5); color: #3d3d3a; }
+.cp-ok { display: inline-grid; place-items: center; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); border-radius: 50%; background: #0b0b0b; color: #fff; font-size: calc(var(--u) * 1.5); margin-right: calc(var(--u) * 0.8); }
+.cp-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--u) * 0.6); margin-top: calc(var(--u) * 1.3); height: 72%; }
+.cp-days span { display: flex; flex-direction: column; gap: calc(var(--u) * 0.6); font: 400 calc(var(--u) * 1.2)/1 var(--mf-mono); color: #5c5c57; text-align: center; }
+.cp-days i { flex: 1; border-radius: calc(var(--u) * 0.5); background: #ecebe6; }
+.cp-days i.on { background: #0b0b0b; }
+.cp-days i.new { background: var(--swft-signal, #ff5a36); }
+
+/* ---------- Blade and preparation meter (only when the scene is live) ---------- */
+.cut__blade, .cut__meter { display: none; }
+
+@media (max-width: 860px) {
+  .cut__grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .cut__board { aspect-ratio: 10 / 11.4; }
+  .cut__board > * { --u: 1.62cqw; }
+  .cp-site { --w: 100%; --h: 38%; }
+  .cp-pics { --y: 40%; --w: 56%; --h: 19%; }
+  .cp-ask  { --x: 58%; --y: 40%; --w: 42%; --h: 37%; }
+  .cp-word { --y: 61%; --w: 56%; --h: 16%; }
+  .cp-call { --x: 0%; --y: 79%; --w: 56%; --h: 21%; }
+  .cp-week { display: none; }
+  .cp-pass { --x: 58%; --y: 79%; --w: 42%; --h: 21%; }
+}
+
+/* ---------- Live: pinned and driven by scroll ---------- */
+.cut.is-live { height: 460vh; }
+.cut.is-live .cut__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--cut-sea); }
+.cut.is-live .cut__layer { position: absolute; inset: 0; padding: var(--sn-height, 0px) 0 5rem; display: grid; align-items: center; }
+.cut.is-live .cut__layer--night { z-index: 2; }
+.cut.is-live .cut__board { max-width: calc((100svh - var(--sn-height, 0px) - 11rem) * 1.538); }
+.cut.is-live .cut__beats { display: grid; }
+.cut.is-live .cut__beat {
+  grid-area: 1 / 1; margin: 0; align-self: center;
+  opacity: 0; transform: translateY(1.4rem); visibility: hidden;
+  transition: opacity 0.35s ease, transform 0.5s var(--mf-ease, ease), visibility 0s 0.35s;
+}
+.cut.is-live .cut__beat.is-on { opacity: 1; transform: none; visibility: visible; transition-delay: 0.12s, 0.12s, 0s; }
+.cut.is-live .cut__scrap { will-change: transform; }
+.cut.is-live.is-cut .cut__stage > .cut__layer--night,
+.cut.is-live.is-cut .cut__stage > .cut__layer--night * { visibility: hidden; }
+.cut.is-live .cut__half { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.cut.is-live .cut__blade { display: block; position: absolute; inset: 0; z-index: 5; background: #fff; pointer-events: none; opacity: 0; clip-path: polygon(0 68%, 50% 49.6%, 100% 32%, 50% 50.4%); }
+/* The line you could cut along, shown while everything holds still */
+.cut__guide { display: none; }
+.cut.is-live .cut__guide { z-index: 2; display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s ease; }
+.cut.is-ready .cut__guide { opacity: 0.55; }
+
+.cut.is-live .cut__meter {
+  display: grid; grid-template-columns: 1fr 5.5rem; gap: 0.4rem; position: absolute; z-index: 6; left: 0; right: 0; bottom: 1.5rem;
+  width: 100%; max-width: var(--mf-max); margin: 0 auto; padding: 0 var(--mf-pad); color: #a3a3a3;
+  font: 400 0.72rem/1.3 var(--mf-mono); text-transform: uppercase; transition: color 0.3s;
+}
+.cut.is-cut .cut__meter { color: #fff; }
+.cut__meter div::before { content: ""; display: block; height: 2px; margin-bottom: 0.6rem; background: linear-gradient(currentColor, currentColor) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, rgba(140, 140, 140, 0.35); }
+.cut__meter div + div::before { background: rgba(140, 140, 140, 0.35); }
+.cut.is-cut .cut__meter div + div::before { background: var(--swft-signal, #ff5a36); }
+
+@media (max-width: 860px) {
+  .cut.is-live { height: 400vh; }
+  .cut.is-live .cut__layer { padding: calc(var(--sn-height, 66px) + 0.4rem) 0 8rem; }
+  .cut.is-live .cut__grid { height: 100%; grid-template-rows: auto minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .cut.is-live .cut__beat { align-self: start; }
+  .cut.is-live .cut__board { width: min(100%, calc((100svh - var(--sn-height, 66px) - 25.5rem) * 0.877)); max-width: none; margin: 0 auto; align-self: center; }
+  .cut__title { font-size: clamp(2.1rem, 9.6vw, 3rem); margin: 0.5rem 0 1.1rem; }
+  .cut__text { font-size: 1rem; line-height: 1.42; }
+  .cut__layer--day .mf-actions { margin-top: 0.9rem; }
+  .cut__layer--day .mf-actions .mf-link { display: none; }
+}
+/* Short phones: the picture matters more than the sentence */
+@media (max-width: 860px) and (max-height: 740px) {
+  .cut.is-live .cut__beat .cut__text, .cut.is-live .cut__layer--day .cut__text { display: none; }
+  .cut.is-live .cut__board { width: min(100%, calc((100svh - var(--sn-height, 66px) - 19.5rem) * 0.877)); }
+  .cut.is-live .cut__layer { padding-top: 1.4rem; }
+}
+/* Clear the app-style tab bar (js/swft-app.js) */
+@media (max-width: 1099px) { .cut.is-live .cut__meter { bottom: 5.9rem; } }
+/* A phone on its side has no room for a pinned scene */
+@media (max-height: 520px) {
+  .cut.is-live .cut__text { display: none; }
+  .cut.is-live .cut__title { font-size: 1.8rem; }
+}
+
+/* ---------- 3D version (js/swft-scene.js): the canvas is the picture ---------- */
+.cut__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+.cut.is-3d { height: 620vh; }
+.cut.is-3d .cut__stage { background: #04070d; }
+.cut.is-3d .cut__layer { background: none; pointer-events: none; }
+.cut.is-3d .cut__layer a { pointer-events: auto; }
+.cut.is-3d .cut__water, .cut.is-3d .cut__guide, .cut.is-3d .cut__blade { display: none; }
+.cut.is-3d .cut__board { visibility: hidden; }
+.cut.is-3d .cut__title, .cut.is-3d .cut__text, .cut.is-3d .mf-label { text-shadow: 0 0 1.6rem rgba(2, 8, 20, 0.45); }
+/* Words: the night's leave with the blade, the day's arrive behind it */
+.cut.is-3d .cut__layer--night .cut__text { color: #d9deea; }
+.cut.is-3d .cut__layer--day { z-index: 2; opacity: 0; transform: translateY(1.6rem); visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; }
+.cut.is-3d .cut__layer--night { transition: opacity 0.18s 0.12s; }
+.cut.is-3d.is-cut .cut__layer--night { opacity: 0; }
+.cut.is-3d.is-cut .cut__stage > .cut__layer--night, .cut.is-3d.is-cut .cut__stage > .cut__layer--night * { visibility: visible; }
+.cut.is-3d.is-cut .cut__beat:not(.is-on), .cut.is-3d.is-cut .cut__beat:not(.is-on) *, .cut.is-3d .cut__stage .cut__board, .cut.is-3d .cut__stage .cut__board * { visibility: hidden !important; }
+.cut.is-3d.is-cut .cut__layer--day { opacity: 1; transform: none; visibility: visible; transition: opacity 0.55s 0.5s, transform 0.9s 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.4s; }
+@media (max-width: 860px) { .cut.is-3d { height: 520vh; } }

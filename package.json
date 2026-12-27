@@ -24,10 +24,18 @@
     "test:funnel:browser": "node tests/funnel/journey.browser.mjs",
     "build:site-search": "node scripts/build-site-search.mjs",
     "test:commerce": "node --test tests/commerce/*.test.mjs",
-    "build:offers": "node scripts/build-offers.mjs"
+    "build:offers": "node scripts/build-offers.mjs",
+    "build:cuts": "node scripts/build-case-cuts.mjs",
+    "build:css": "node scripts/build-css.mjs",
+    "build:motion": "node scripts/build-motion.mjs",
+    "build:faces": "node scripts/build-scene-faces.mjs"
   },
   "devDependencies": {
+    "@barba/core": "^2.10.3",
     "@cloudflare/workers-types": "^4.20250525.0",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0",
     "typescript": "^5.8.3",
     "wrangler": "^4.45.0"
   }

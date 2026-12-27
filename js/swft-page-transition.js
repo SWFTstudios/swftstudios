@@ -93,12 +93,12 @@
       var img = match.querySelector("img");
       if (!img) return;
       img.style.viewTransitionName = NAME;
-      e.viewTransition.finished.finally(function () { img.style.viewTransitionName = ""; });
+      e.viewTransition.finished.catch(function () { /* the browser skipped it */ }).finally(function () { img.style.viewTransitionName = ""; });
     });
     // Leaving a page via the browser's own navigation: make sure only one element carries the name
     window.addEventListener("pageswap", function (e) {
       if (!e.viewTransition) return;
-      e.viewTransition.finished.finally(function () {
+      e.viewTransition.finished.catch(function () { /* the browser skipped it */ }).finally(function () {
         var named = document.querySelectorAll("a[data-cs-transition] img");
         for (var i = 0; i < named.length; i++) named[i].style.viewTransitionName = "";
       });
@@ -160,8 +160,11 @@
     var links = document.querySelectorAll("a[data-cs-transition]");
     if (!links.length) return;
 
-    // Warm the covers once the cards are near the viewport
-    if (window.IntersectionObserver) {
+    // Warm the covers once the cards are near the viewport. On phones, slow or
+    // metered connections that would cost more than it saves: a touch warms one.
+    var net = navigator.connection || {};
+    var roomy = window.matchMedia("(hover: hover) and (min-width: 861px)").matches && !net.saveData && !/2g|3g/.test(net.effectiveType || "");
+    if (roomy && window.IntersectionObserver) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting) { prefetch(en.target); io.unobserve(en.target); }

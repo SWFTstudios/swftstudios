@@ -7,6 +7,10 @@
   Cache-Control: public, max-age=0, must-revalidate
 /fonts/*
   Cache-Control: public, max-age=604800
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/models/*
+  Cache-Control: public, max-age=604800
 /admin/*
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow

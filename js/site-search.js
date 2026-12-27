@@ -54,8 +54,21 @@
       r.setAttribute("aria-selected",i===activeIndex?"true":"false");
     });
   }
+  // What we'd bring for what they typed (js/swft-finder.js), above the page results
+  function answers() {
+    var box=overlay.querySelector("#swft-search-answer"), q=input.value, f=window.SWFTFinder;
+    if(!f||!window.SWFTCart||q.trim().length<3){box.hidden=true;box.innerHTML="";return;}
+    f.load().then(function(d){
+      if(!overlay||input.value!==q)return;
+      var res=f.answer(f.read(q,d.data),d.cat), html=f.html(res,d.cat);
+      if(box.__html!==html){box.innerHTML=html?'<p class="mf-label">(What we’d bring)</p>'+html:"";box.__html=html;}
+      box.hidden=!html;
+      if(html&&!hits.length)resultList.innerHTML="";
+    }).catch(function(){box.hidden=true;});
+  }
   function paint() {
     if(!overlay)return;
+    answers();
     hits=queryMatches(input.value);
     activeIndex=-1;
     if(!index.length){resultList.innerHTML='<p class="swfts-status">Search results are unavailable right now. <a href="/services.html">Browse all services</a> or <a href="https://cal.com/swftstudios/swft-meeting">book a call</a>.</p>';highlight();return;}
@@ -66,7 +79,7 @@
   function close() {
     if(!overlay)return;
     overlay.remove();overlay=null;input=null;resultList=null;
-    if(lastFocus && lastFocus.isConnected) lastFocus.focus();
+    if(lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true});
   }
   function open() {
     if(overlay){input.focus();return;}
@@ -74,9 +87,9 @@
     overlay=document.createElement("div");overlay.className="swfts-overlay";
     overlay.innerHTML='<div class="swfts-backdrop" data-swfts-close></div><div class="swfts-dialog" role="dialog" aria-modal="true" aria-label="Search SWFT Studios">' +
       '<div class="swfts-top"><span class="mf-label">(Find what you need)</span><button type="button" data-swfts-close class="swfts-close" aria-label="Close search">×</button></div>' +
-      '<label class="swfts-searchbox"><span class="swfts-search-icon" aria-hidden="true">⌕</span><input id="swft-search-input" type="search" role="combobox" aria-label="Search services, packages and examples" aria-controls="swft-search-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off" placeholder="Search websites, photography, booking…" /><span class="swfts-keyhint">ESC</span></label>' +
-      '<div class="swfts-hints"><span>Try:</span><button type="button" data-swfts-hint="landing page">Landing page</button><button type="button" data-swfts-hint="product photos">Product photos</button><button type="button" data-swfts-hint="lead follow-up">Lead follow-up</button></div>' +
-      '<div class="swfts-list" id="swft-search-results" role="listbox" aria-label="Suggested results"><p class="swfts-status">Loading search…</p></div>' +
+      '<label class="swfts-searchbox"><span class="swfts-search-icon" aria-hidden="true">⌕</span><input id="swft-search-input" type="search" role="combobox" aria-label="Search services, packages and examples" aria-controls="swft-search-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off" placeholder="What do you need? Try “more calls”" /><span class="swfts-keyhint">ESC</span></label>' +
+      '<div class="swfts-hints"><span>Try:</span><button type="button" data-swfts-hint="my website is old">My website is old</button><button type="button" data-swfts-hint="photos of my work">Photos of my work</button><button type="button" data-swfts-hint="I keep missing calls">I keep missing calls</button></div>' +
+      '<div class="swfts-body"><div class="swfts-answer" id="swft-search-answer" aria-live="polite" hidden></div><div class="swfts-list" id="swft-search-results" role="listbox" aria-label="Suggested results"><p class="swfts-status">Loading search…</p></div></div>' +
       '<div class="swfts-bottom"><a href="/pricing.html">See plans and pricing ↗</a><a href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener">Not sure? Book a free call ↗</a></div>' +
       '</div>';
     document.body.appendChild(overlay);
@@ -106,6 +119,8 @@
     load().then(function(){if(overlay)paint();});
     if(window.SWFTAnalytics)window.SWFTAnalytics.track("site_search_open",{page_path:location.pathname});
   }
+  document.addEventListener("swft:page",close);
+  window.SWFTSearch={open:open};
   document.addEventListener("click",function(e){if(e.target.closest("[data-swft-search-open]")){e.preventDefault();open();}});
   document.addEventListener("keydown",function(e){
     var tag=document.activeElement&&document.activeElement.tagName;

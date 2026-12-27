@@ -678,10 +678,13 @@ html.sa-side-collapsed .mode-switch--side .mode-switch__btn[aria-checked="false"
   border-top: 0;
   background:
     linear-gradient(180deg, var(--mf-page) 0, rgba(5, 5, 5, 0.86) clamp(10rem, 22vw, 18rem), rgba(5, 5, 5, 0.93) 100%),
-    url("/images/hero-nyc-view-still.jpg") center 30% / cover no-repeat,
+    var(--sf-photo, none) center 30% / cover no-repeat,
     #050505;
   padding-top: clamp(6rem, 12vw, 10rem);
 }
+/* The photo is fetched as the footer comes near (js/swft-nav.js adds .is-near) */
+.sf-footer.is-near { --sf-photo: url("/images/hero/nyc-footer-1600.webp"); }
+@media (max-width: 860px) { .sf-footer.is-near { --sf-photo: url("/images/hero/nyc-footer-800.webp"); } }
 .sf-news { margin-top: 2rem; max-width: 30rem; display: grid; gap: 0.6rem; }
 .sf-news__row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .sf-news__row input[type="email"] {
@@ -780,4 +783,117 @@ html.sa-side-collapsed .mode-switch--side .mode-switch__btn[aria-checked="false"
   .sn-panel-top .sn-panel-brand { font-size:1.02rem; }
   .sn-ptile { font-size:.8rem;gap:.3rem; }
   .sn-panel-ghost { gap:.25rem;font-size:.76rem; }
+}
+
+/* ============================================================
+   Page transition: one cut (every public page).
+   A blade crosses the screen and the next page opens along it. Pure CSS
+   cross-document View Transitions (Chrome/Edge 126+, Safari 18.2+);
+   other browsers, and people who prefer reduced motion, just navigate.
+   The admin and client portal opt out in css/admin.css and css/portal.css.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  /* Nothing to see on the page itself: this only gives the blade its own layer */
+  html::after {
+    content: ""; position: fixed; inset: 0; z-index: 2147483000;
+    pointer-events: none; view-transition-name: swft-blade;
+  }
+  ::view-transition { background: #050505; }
+  ::view-transition-old(root) { animation: swft-cut-old 0.62s linear both; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: swft-cut-open 0.5s cubic-bezier(0.7, 0, 0.12, 1) 0.12s both; mix-blend-mode: normal; }
+  ::view-transition-group(swft-blade) {
+    z-index: 5; background: #fff;
+    animation: swft-cut-blade 0.34s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+  ::view-transition-image-pair(swft-blade) { display: none; }
+}
+@keyframes swft-cut-old { 60%, 100% { filter: brightness(0.45); } }
+@keyframes swft-cut-open {
+  from { clip-path: polygon(0 70%, 100% 30%, 100% 30%, 0 70%); }
+  to { clip-path: polygon(0 -40%, 100% -80%, 100% 140%, 0 180%); }
+}
+@keyframes swft-cut-blade {
+  0% { clip-path: polygon(0 70%, 0 70%, 0 70%, 0 70%); }
+  45% { clip-path: polygon(0 70%, 50% 49.6%, 100% 30%, 50% 50.4%); }
+  100% { clip-path: polygon(100% 30%, 100% 30%, 100% 30%, 100% 30%); }
+}
+
+/* ---------- Barba page transition (src/motion.js): two halves and the blade ---------- */
+.pt-old { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.pt-old .fd-card { animation: none; }
+.pt-seam { position: absolute; left: 0; top: 68%; height: 3px; margin-top: -1.5px; transform-origin: 0 50%; background: linear-gradient(90deg, #0f5bd8, #8fd0ff 45%, #fff); box-shadow: 0 0 14px 2px rgba(80, 160, 255, 0.75); }
+.pt-half { position: absolute; inset: 0; overflow: hidden; background: var(--mf-page, #0a0a0a); will-change: transform; filter: drop-shadow(0 0 2.5rem rgba(0, 0, 0, 0.55)); }
+.pt-blade { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; object-fit: fill; z-index: 2147483000; pointer-events: none; }
+html.pt-on { overflow-x: clip; }
+html.pt-on [data-barba="container"] { will-change: transform; }
+
+/* ---------- Cart for the current offers: add, drop, swap (js/cart.js) ---------- */
+.cart-pill__sum { padding-left: 0.55rem; border-left: 1px solid color-mix(in srgb, var(--mf-on-ink) 22%, transparent); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cart-toggle[aria-pressed="true"], .of-pick[aria-pressed="true"] i { background: var(--swft-signal); border-color: var(--swft-signal); color: #fff; }
+.mf-page .cart-toggle[aria-pressed="true"] { color: #fff; }
+.cart-toggle { min-width: 5.6rem; justify-content: center; }
+.cart-tray { position: fixed; z-index: 1041; right: calc(1.25rem + env(safe-area-inset-right, 0px)); bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); width: min(24rem, calc(100vw - 2.5rem)); box-sizing: border-box; padding: 1.1rem 1.15rem; border: 1px solid var(--mf-line); border-radius: 18px; background: var(--mf-surface, #111); color: var(--mf-text); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); opacity: 0; visibility: hidden; transform: translateY(1.2rem) scale(0.98); transform-origin: 100% 100%; transition: opacity 0.25s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.25s; font: 400 0.95rem/1.45 var(--mf-font, "Inter Tight", sans-serif); }
+.cart-tray.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.cart-tray__what { margin: 0 1.8rem 0 0; }
+.cart-tray__x { position: absolute; top: 0.35rem; right: 0.35rem; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--mf-muted); font-size: 1.3rem; cursor: pointer; }
+.cart-tray .cart-pop__label { margin-top: 0.95rem; }
+.cart-tray .cart-suggs { margin: 0; }
+.cart-sugg em { font-style: normal; font-weight: 400; color: var(--mf-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 1023px) { .cart-tray { bottom: calc(9.2rem + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .cart-tray { transform: none; transition: none; } }
+
+.cart-line__main p:not(.mf-label) { max-width: 46ch; line-height: 1.5; }
+.cart-line__money small { font-size: 0.95rem; font-weight: 400; color: var(--mf-muted); }
+.cart-what { margin-top: 0.8rem; }
+.cart-what summary { width: max-content; padding: 0.35rem 0; cursor: pointer; color: var(--mf-text); text-decoration: underline; text-decoration-color: var(--mf-line-strong); text-underline-offset: 0.3em; }
+.cart-what ul { margin: 0.5rem 0 0.9rem; padding-left: 1.1rem; display: grid; gap: 0.35rem; color: var(--mf-text); }
+.cart-what p + p { margin-top: 0.4rem; }
+.cart-line__remove { min-height: 2.75rem; }
+#cart-root:not(.is-request) .cart-phone, #cart-root.is-request .cart-fine__pay, #cart-root.is-request #cart-comp { display: none; }
+.cart-done { max-width: 44rem; outline: none; }
+.cart-done .mf-body { margin-top: 1rem; }
+.cart-done .mf-actions { margin-top: 1.75rem; }
+
+/* Tilted cards and the water never widen the page (clip keeps sticky working) */
+[data-barba="container"] { overflow-x: clip; }
+
+/* ---------- "Tell us what you need" (js/swft-finder.js), on the page and in search ---------- */
+.fd { min-width: 0; margin: 0 0 clamp(2.5rem, 5vw, 4.5rem); }
+.fd[hidden] { display: none; }
+.fd-ask { display: block; }
+.fd-ask input { display: block; width: 100%; box-sizing: border-box; margin-top: 0.6rem; padding: 0.35em 0 0.4em; border: 0; border-bottom: 1px solid var(--mf-line-strong); border-radius: 0; background: none; color: var(--mf-text); font: 500 clamp(1.35rem, 0.9rem + 2vw, 2.9rem)/1.2 var(--mf-font, "Inter Tight", sans-serif); letter-spacing: -0.035em; appearance: none; transition: border-color 0.3s; }
+.fd-ask input::placeholder { color: var(--mf-muted); opacity: 0.75; }
+.fd-ask input:focus { outline: none; border-bottom-color: var(--swft-signal); box-shadow: 0 1px 0 var(--swft-signal); }
+/* Hold the finder's place while its script loads (without JavaScript it stays hidden) */
+html[data-mode] .fd[hidden] { display: block !important; visibility: hidden; }
+.fd-chips { min-height: 3.15rem; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+.fd-chip { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--mf-line-strong); border-radius: 999px; background: none; color: var(--mf-soft, var(--mf-text)); font: 500 0.95rem/1.2 var(--mf-font, "Inter Tight", sans-serif); cursor: pointer; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.fd-chip:hover, .fd-chip.is-heard { border-color: var(--mf-ink); color: var(--mf-text); }
+.fd-chip[aria-pressed="true"] { background: var(--mf-ink); border-color: var(--mf-ink); color: var(--mf-on-ink); }
+.fd-chip:focus-visible, .of-pick:focus-visible { outline: 2px solid var(--swft-signal); outline-offset: 3px; }
+.fd-out:not(:empty) { margin-top: 1.6rem; }
+.fd-cards, .fd-why, .fd-also { list-style: none; margin: 0; padding: 0; }
+.fd-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+.fd-card { display: flex; flex-direction: column; gap: 0.9rem; padding: clamp(1.1rem, 2vw, 1.5rem); border-radius: 18px; background: linear-gradient(170deg, #0f3f9b, #0a2a6e 55%, #071d50); color: #fff; animation: fd-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--i) * 80ms); }
+@keyframes fd-rise { from { opacity: 0; transform: perspective(900px) translateY(3.2rem) rotateX(-22deg); filter: blur(6px); } }
+.fd-card__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+.fd-card h3 { margin: 0; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.03em; color: inherit; }
+.fd-card__price { margin: 0; font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; color: inherit; }
+.fd-why { display: grid; gap: 0.5rem; font-size: 0.97rem; line-height: 1.45; color: #dbe6ff; }
+.fd-card__act { display: flex; align-items: center; gap: 0.6rem 1.1rem; margin-top: auto; padding-top: 0.3rem; }
+.fd-card .cart-toggle:not([aria-pressed="true"]) { background: #fff; border-color: #fff; color: #0a2a6e; }
+.fd-card .mf-link { color: #fff; }
+.fd-also { margin-top: 1rem; display: grid; gap: 0.5rem; color: var(--mf-muted); }
+.fd-also b { color: var(--mf-text); }
+.fd-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; margin-top: 1rem; }
+.fd-total p { margin: 0; color: var(--mf-muted); font-size: 1.05rem; }
+.fd-total b { color: var(--mf-text); font-variant-numeric: tabular-nums; }
+.fd-none { margin: 0; color: var(--mf-muted); }
+@media (prefers-reduced-motion: reduce) { .fd-card { animation: none; } }
+@media (max-width: 640px) {
+  .fd-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(50% - 50vw); padding: 0.2rem 1.25rem; scrollbar-width: none; scroll-padding-inline: 1.25rem; }
+  .fd-chips::-webkit-scrollbar { display: none; }
+  .fd-chip { flex: none; }
 }

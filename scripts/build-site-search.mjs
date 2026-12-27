@@ -17,7 +17,7 @@ function buildIndex(services,pricing,work,builder){
  ];
  services.services.forEach(s=>index.push({id:"service-"+s.slug,kind:"Service",title:s.name,url:"/"+s.slug+".html",description:s.description,keywords:[s.menuLine,s.group,s.h1.replace(/<[^>]+>/g,"")].join(" ")}));
  const offerServiceId={};
- pricing.categories.filter(c=>!c.retired).forEach(c=>(c.services||[]).forEach(s=>(s.offers||[]).forEach(o=>{offerServiceId[o.id]=s.id;index.push({id:"offer-"+o.id,kind:"Package",title:o.name,url:o.bookUrl||"/pricing.html#"+o.id,description:[o.description,o.priceLabel].join(" "),keywords:[s.name,o.kind, ...(o.includes||[]).slice(0,3)].join(" ").slice(0,350)}); })));
+ pricing.categories.filter(c=>!c.retired&&!c.alsoAvailable).forEach(c=>(c.services||[]).forEach(s=>(s.offers||[]).forEach(o=>{offerServiceId[o.id]=s.id;index.push({id:"offer-"+o.id,kind:"Package",title:o.name,url:o.bookUrl||"/pricing.html#"+o.id,description:[o.description,o.priceLabel].join(" "),keywords:[s.name,o.kind, ...(o.includes||[]).slice(0,3)].join(" ").slice(0,350)}); })));
  work.filter(p=>p.public!==false).forEach(p=>index.push({id:"work-"+p.slug,kind:"Case study",title:p.name,url:"/case-study/"+p.slug+".html",description:p.highlight||p.hubDetails||p.description||"",keywords:[p.categoryLabel,p.tag,p.goal,p.outcomeType].join(" ").slice(0,380)}));
  return index;
 }

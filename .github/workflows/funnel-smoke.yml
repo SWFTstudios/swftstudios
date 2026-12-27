@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "case-study/**"
+      - "data/case-cuts.json"
+      - "scripts/build-case-cuts.mjs"
       - "campaigns/**"
       - "scripts/build-campaign-pages.mjs"
       - "js/funnel-attribution.js"
@@ -18,6 +21,16 @@ on:
       - "data/builder-paths.json"
       - "data/site-search.json"
       - "js/cart.js"
+      - "js/swft-finder.js"
+      - "js/swft-pricing.js"
+      - "data/needs.json"
+      - "src/**"
+      - "scripts/build-motion.mjs"
+      - "js/swft-motion.js"
+      - "css/**"
+      - "scripts/build-css.mjs"
+      - "js/swft-scene.js"
+      - "package-lock.json"
       - "js/site-search.js"
       - "js/builder.js"
       - "js/swft-nav.js"
@@ -45,6 +58,10 @@ jobs:
         run: |
           npm run build:offers
           git diff --exit-code -- index.html pricing.html also-available.html
+      - name: Verify case study before/after visuals are up to date
+        run: |
+          npm run build:cuts
+          git diff --exit-code -- case-study/
       - name: Verify indexed service pages regenerate with builder links and proof
         run: |
           npm run build:services
@@ -55,3 +72,9 @@ jobs:
         run: |
           npm run build:site-search
           git diff --exit-code -- data/site-search.json
+      - name: Verify motion and style bundles match their source
+        run: |
+          npm ci --ignore-scripts
+          npm run build:motion
+          npm run build:css
+          git diff --exit-code -- js/swft-motion.js js/swft-scene.js css/swft-site.css "*.html"

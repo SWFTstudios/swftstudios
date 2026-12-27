@@ -34,6 +34,7 @@
     "form", ".ga-form-card", ".book-flow", "[hidden]", "[aria-hidden='true']",
     ".visually-hidden", ".w-richtext figure", "nav", ".vz",
     ".mf-hero", ".mf-carousel", ".mf-list", ".mf-faq", ".mf-marquee", "[data-mf-reveal]",
+    ".cut", ".ccut__stage", ".fd", ".cart-grid", ".cart-empty", ".of-picks", // the cut scenes time their own text
   ].join(", ");
 
   function skip(el) {
@@ -71,7 +72,9 @@
     return words;
   }
 
+  var styled = false;
   function injectStyles() {
+    if (styled) return; styled = true;
     var css =
       ".tr-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:0.08em;margin-bottom:-0.08em}" +
       ".tr-word__in{display:inline-block;will-change:transform}";
@@ -80,8 +83,8 @@
     document.head.appendChild(style);
   }
 
-  function run(gsap) {
-    var all = Array.prototype.slice.call(document.querySelectorAll(HEADINGS + ", " + TEXT));
+  function run(gsap, root) {
+    var all = Array.prototype.slice.call((root || document).querySelectorAll(HEADINGS + ", " + TEXT));
     var picked = all.filter(function (el) { return !skip(el); });
     // Don't animate something whose ancestor is already animating (e.g. a <p> inside an <li>)
     var set = new Set(picked);
@@ -96,7 +99,7 @@
       var heading = el.matches(HEADINGS);
       var words = heading ? splitWords(el) : null;
       if (heading) gsap.set(words, { yPercent: 110 });
-      else gsap.set(el, { autoAlpha: 0, y: 18 });
+      else gsap.set(el, { opacity: 0, y: 18 });
       return { el: el, heading: heading, words: words };
     });
     var byEl = new Map(items.map(function (it) { return [it.el, it]; }));
@@ -117,8 +120,8 @@
           });
         } else {
           gsap.to(it.el, {
-            autoAlpha: 1, y: 0, duration: 0.85, ease: "power3.out", delay: delay,
-            clearProps: "transform,opacity,visibility",
+            opacity: 1, y: 0, duration: 0.85, ease: "power3.out", delay: delay,
+            clearProps: "transform,opacity",
           });
         }
       });
@@ -136,8 +139,11 @@
     items.forEach(function (it) { io.observe(it.el); });
   }
 
+  var waited = 0;
   function start() {
     if (window.gsap) { run(window.gsap); return; }
+    // js/swft-motion.js brings GSAP along; only fetch another copy if it doesn't arrive
+    if (document.querySelector('[data-barba="container"]') && waited < 2500) { waited += 60; setTimeout(start, 60); return; }
     var s = document.createElement("script");
     s.src = GSAP_URL;
     s.async = true;
@@ -145,6 +151,7 @@
     document.head.appendChild(s);
   }
 
+  document.addEventListener("swft:page", function (e) { if (window.gsap) run(window.gsap, e.detail.container); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

@@ -269,7 +269,8 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
   <meta property="og:type" content="website"><meta property="og:title" content="${escapeHTML(ownerTitle)}">
   <meta property="og:description" content="${escapeHTML(desc)}">
   <meta property="og:image" content="https://www.swftstudios.com/images/swft-thumbnail.webp">
-  <link rel="stylesheet" href="/css/swft-nav.css?v=20261105-r4">
+  <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
   <link rel="stylesheet" href="/css/conversion-funnel.css?v=20261115">
   <link rel="icon" href="/images/favicon.webp" type="image/webp">
 </head>

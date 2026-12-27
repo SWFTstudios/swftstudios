@@ -44,7 +44,8 @@
         label: t.getAttribute("data-label") || "",
         summary: t.getAttribute("data-summary") || "",
         name: title ? title.textContent.trim() : "",
-        img: img ? img.getAttribute("src") : ""
+        img: img ? img.getAttribute("src") : "",
+        small: img ? ((img.getAttribute("srcset") || "").match(/(\S+) 800w/) || [0, img.getAttribute("src")])[1] : "" // the ring never shows them larger
       };
     });
 
@@ -115,9 +116,12 @@
           a.href = entry.item.href;
           a.tabIndex = -1;
           a.setAttribute("draggable", "false");
+          // The front card grows into the case study's cover (js/swft-page-transition.js)
+          a.setAttribute("data-cs-transition", "");
+          a.setAttribute("data-cs-cover", entry.item.img);
           if (entry.copy) a.setAttribute("aria-hidden", "true");
           a.innerHTML =
-            '<img src="' + entry.item.img + '" alt="" draggable="false" loading="' + (i < 8 ? "eager" : "lazy") + '" decoding="async">' +
+            '<img src="' + entry.item.small + '" alt="" draggable="false" loading="' + (i < 8 ? "eager" : "lazy") + '" decoding="async">' +
             '<span class="mf-card3d__meta"><span class="mf-label">' + escapeHtml(entry.item.label) + "</span>" +
             '<span class="mf-card3d__name">' + escapeHtml(entry.item.name) + "</span></span>";
           ring.appendChild(a);

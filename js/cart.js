@@ -15,7 +15,7 @@
   if (window.SWFTCart) return;
   var KEY = "swft-cart";
   var INTENT_KEY = "swft-cart-brief";
-  var PRICING_SRC = "/js/swft-pricing.js?v=20261116";
+  var PRICING_SRC = "/js/swft-pricing.js?v=20261227";
   var CAL = "https://cal.com/swftstudios/swft-meeting";
 
   // What to suggest after adding each service (only services you can buy online)
@@ -36,6 +36,17 @@
     "livestream-multi": ["short-form-pack", "brand-film"],
     "lead-follow-up": ["automation-care", "analytics-setup"],
     "analytics-setup": ["analytics-reporting", "lead-follow-up"]
+  };
+  // Suggestions for the current offers, each with the reason (only what the offer includes)
+  var PAIRS = {
+    "site-plan-starter": [["site-plan-booked", "Adds a booking form, review requests and lead follow-up."], ["content-day", "Real photos and videos of your work for the new site."]],
+    "site-plan-booked": [["content-day", "Real photos and videos of your work for the new site."], ["site-plan-pro", "Adds a shoot and a new landing page every quarter."]],
+    "site-plan-pro": [["landing-page", "One more page, for a promo that can't wait for the quarter."]],
+    "content-day": [["site-plan-booked", "Gives the new photos a site that books jobs."], ["landing-page", "One page to put the new videos to work."]],
+    "content-plan": [["site-plan-booked", "Turns the people who watch into booked jobs."], ["landing-page", "Somewhere to send people from your posts."]],
+    "teardown": [["site-plan-booked", "We fix what the Teardown finds. Your $350 is credited."]],
+    "landing-page": [["site-plan-booked", "Includes hosting, edits and lead follow-up."], ["content-day", "Fresh photos and videos for the page."]],
+    "launch-site": [["site-plan-starter", "Hosting and edits, which the Launch Site doesn't include."], ["content-day", "Real photos and videos of your work for the new site."]]
   };
   var DEFAULT_UPSELLS = ["lead-follow-up", "analytics-setup", "gbp-refresh"];
 
@@ -64,6 +75,8 @@
       catalogP = Promise.all([pricingLib()].concat(["/data/pricing.json", "/data/addons.json"].map(function (url) { return fetch(url, { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw Error("Catalog unavailable"); return r.json(); }); }))).then(function (data) {
         var map = data[0].buildCatalog(data[1], data[2]);
         Object.keys(map).forEach(function (id) { if (map[id].addon) map[id].priceLabel = usd(map[id].priceCents) + " one-time"; });
+        var ask = data[0].buildRequestCatalog(data[1]);
+        Object.keys(ask).forEach(function (id) { if (!map[id]) map[id] = ask[id]; });
         cachedCatalog = map;
         return map;
       }).catch(function () { catalogP = null; return cachedCatalog; });
@@ -81,13 +94,22 @@
   }
 
   function eligible(id, list, cat) {
+    if (cat[id] && cat[id].request) return true;
     return window.SWFTPricing ? window.SWFTPricing.eligible(id, list, cat) : !!cat[id] && !cat[id].addon;
   }
   function add(id) {
     var a = items().slice();
     if (cachedCatalog[id] && !eligible(id, a, cachedCatalog)) return false;
-    if (a.indexOf(id) === -1 && a.length < 12) a.push(id);
+    if (a.indexOf(id) !== -1) return true;
+    var swapped = "", at = -1, o = cachedCatalog[id];
+    if (o && o.group) a = a.filter(function (x, i) { // one Site Plan at a time
+      var same = cachedCatalog[x] && cachedCatalog[x].group === o.group;
+      if (same) { swapped = cachedCatalog[x].name; at = i; }
+      return !same;
+    });
+    if (a.length < 12) a.splice(at < 0 ? a.length : at, 0, id);
     write(a);
+    if (o && o.request) nudge(o, swapped);
     track("cart_add", { item: id });
     return true;
   }
@@ -124,12 +146,91 @@
     write(next);
   }
 
+  /* ---------- Current offers: add, drop, swap ---------- */
+  function has(id) { return items().indexOf(id) !== -1; }
+  function totals(ids) {
+    var t = { once: 0, monthly: 0, request: false };
+    ids.forEach(function (id) { var o = cachedCatalog[id]; if (!o) return; if (o.request) t.request = true; t[o.monthly ? "monthly" : "once"] += o.priceCents; });
+    // "The full $350 is credited toward any Site Plan or Content offer"
+    t.credit = ids.indexOf("teardown") !== -1 && cachedCatalog.teardown && ids.some(function (id) { return /^(site-plan|content)-/.test(id); }) ? cachedCatalog.teardown.priceCents : 0;
+    return t;
+  }
+  function totalLabel(ids) {
+    var t = totals(ids);
+    return [t.monthly ? usd(t.monthly) + "/mo" : "", t.once ? usd(t.once) + " once" : ""].filter(Boolean).join(" + ");
+  }
+  function toggleInner(on) { return on ? '<span aria-hidden="true">✓</span> Added' : '<span aria-hidden="true">+</span> Add'; }
+  function toggle(id, on) {
+    var o = cachedCatalog[id] || { name: id };
+    return '<button type="button" class="mf-btn mf-btn--sm cart-toggle" data-cart-toggle="' + esc(id) + '" aria-pressed="' + !!on + '" aria-label="' + esc((on ? "Remove " : "Add ") + o.name) + '">' + toggleInner(on) + "</button>";
+  }
+  function paintToggles() {
+    document.querySelectorAll("[data-cart-toggle]").forEach(function (b) {
+      var id = b.getAttribute("data-cart-toggle"), on = has(id);
+      if (b.getAttribute("aria-pressed") === String(on) && b.__painted) return;
+      b.__painted = true; b.setAttribute("aria-pressed", String(on));
+      var name = b.getAttribute("data-name") || (cachedCatalog[id] || {}).name;
+      if (name) b.setAttribute("aria-label", (on ? "Remove " : "Add ") + name);
+      (b.querySelector("[data-toggle-mark]") || b).innerHTML = b.querySelector("[data-toggle-mark]") ? (on ? "✓" : "+") : toggleInner(on);
+    });
+  }
+  function addAll(ids) { catalog().then(function () { var last; ids.forEach(function (id) { quiet = true; add(id); quiet = false; last = id; }); if (last && cachedCatalog[last]) nudge(cachedCatalog[ids[0]], "", ids.length); }); }
+
+  // A small note above the cart button: what changed, and one thing that goes well with it
+  var tray = null, trayTimer = 0, quiet = false;
+  function hideTray() { if (tray) { tray.classList.remove("is-open"); } }
+  function pairsFor(ids) {
+    var out = [], held = ids.map(function (id) { return cachedCatalog[id]; }).filter(Boolean);
+    var plan = held.filter(function (o) { return o.group; })[0];
+    ids.forEach(function (id) { (PAIRS[id] || []).forEach(function (p) {
+      var o = cachedCatalog[p[0]];
+      if (!o || ids.indexOf(p[0]) !== -1 || out.some(function (x) { return x.o.id === o.id; })) return;
+      if (o.group && plan && o.rank <= plan.rank) return; // never suggest a step down
+      var more = o.group && plan ? "+" + usd(o.priceCents - plan.priceCents) + "/mo" : "";
+      out.push({ o: o, why: p[1], price: more || o.priceLabel, act: more ? "Upgrade" : "Add" });
+    }); });
+    return out;
+  }
+  function pairHTML(p) {
+    return '<li class="cart-sugg"><div><b>' + esc(p.o.name) + ' <em>' + esc(p.price) + "</em></b><span>" + esc(p.why) + "</span></div>" +
+      '<button type="button" class="mf-btn mf-btn--sm mf-btn--ghost" data-cart-pair="' + esc(p.o.id) + '" aria-label="' + p.act + " " + esc(p.o.name) + '">' + p.act + "</button></li>";
+  }
+  function onCartPage() { return /^\/cart(\.html)?$/.test(location.pathname); }
+  function nudge(o, swapped, count) {
+    if (quiet || onCartPage()) return;
+    if (!tray) {
+      tray = document.createElement("div"); tray.className = "cart-tray"; tray.setAttribute("role", "status");
+      tray.addEventListener("pointerenter", function () { clearTimeout(trayTimer); });
+      tray.addEventListener("click", function (e) { if (e.target.closest("[data-tray-close]")) hideTray(); });
+      document.body.appendChild(tray);
+    }
+    var p = pairsFor(items())[0];
+    tray.innerHTML = '<button type="button" class="cart-tray__x" data-tray-close aria-label="Close">×</button><p class="cart-tray__what">' +
+      (count > 1 ? count + " things added." : swapped ? "Swapped " + esc(swapped) + " for <b>" + esc(o.name) + "</b>." : "<b>" + esc(o.name) + "</b> added.") + " Nothing is charged yet.</p>" +
+      (p ? '<p class="cart-pop__label">Goes well with it</p><ul class="cart-suggs">' + pairHTML(p) + "</ul>" : "");
+    requestAnimationFrame(function () { tray.classList.add("is-open"); });
+    clearTimeout(trayTimer); trayTimer = setTimeout(hideTray, 9000);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-cart-toggle], [data-cart-pair]");
+    if (!b) return;
+    e.preventDefault();
+    var pair = b.getAttribute("data-cart-pair"), id = pair || b.getAttribute("data-cart-toggle");
+    catalog().then(function () {
+      if (!pair && has(id)) { remove(id); hideTray(); track("cart_remove", { item: id }); }
+      else { add(id); if (pair) track("cart_upsell_add", { item: id }); }
+      document.dispatchEvent(new CustomEvent("swft:cart"));
+    });
+  });
+
   /* ---------- Floating cart pill ---------- */
-  var pill;
+  var pill, lastCount = null;
   function paint() {
     var n = items().length;
     document.querySelectorAll("[data-cart-count]").forEach(function (el) { el.textContent = String(n); });
-    if (/^\/cart(\.html)?$/.test(location.pathname)) return;
+    paintToggles();
+    document.documentElement.classList.toggle("has-cart", !!n);
+    if (onCartPage()) { if (pill) pill.hidden = true; if (tray) { tray.remove(); tray = null; } return; }
     if (!pill) {
       pill = document.createElement("a");
       pill.className = "cart-pill";
@@ -139,6 +240,11 @@
     pill.hidden = !n;
     pill.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>' +
       "<span>Cart</span><b>" + n + '</b><span class="mf-visually-hidden"> items</span>';
+    var t = n && Object.keys(cachedCatalog).length ? totalLabel(items()) : "";
+    if (t) pill.insertAdjacentHTML("beforeend", '<span class="cart-pill__sum">' + esc(t) + "</span>");
+    else if (n && !catalogP) catalog().then(paint);
+    if (n > lastCount && lastCount !== null && pill.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) pill.animate([{ transform: "scale(1)" }, { transform: "scale(1.12) translateY(-4px)" }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" });
+    lastCount = n;
   }
 
   /* ---------- Added + suggestions pop-up ---------- */
@@ -237,6 +343,8 @@
         var ids = items().filter(function (id) { return cat[id]; });
         empty.hidden = !!ids.length; full.hidden = !ids.length;
         if (!ids.length) return;
+        if (ids.some(function (id) { return cat[id].request; })) { drawRequest(ids, cat); return; }
+        root.classList.remove("is-request");
         var q = quote(ids, cat);
         list.innerHTML = q.lines.map(function (l) {
           var o = cat[l.id];
@@ -260,6 +368,51 @@
         sug.innerHTML = pool.slice(0, 4).map(function (x) { return suggestionHTML(cat[x]); }).join("");
       });
     }
+    // Current offers: nothing is charged here. The list is sent to us, we confirm in writing.
+    function drawRequest(ids, cat) {
+      root.classList.add("is-request");
+      list.innerHTML = ids.map(function (id) {
+        var o = cat[id], more = (o.includes || []).length;
+        return '<li class="cart-line"><div class="cart-line__main"><p class="mf-label mf-label--muted">' + esc(o.category) + (o.monthly ? " · Monthly" : " · One-time") + "</p>" +
+          '<h3><a href="' + esc(o.url) + '">' + esc(o.name) + "</a></h3><p>" + esc(o.desc) + "</p>" +
+          (more ? '<details class="cart-what"><summary>What you get</summary><ul>' + o.includes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+            "<p><b>Who delivers:</b> " + esc(o.delivers) + ". <b>Where:</b> " + esc(o.where) + ".</p>" + (o.notIncluded ? "<p><b>Not included:</b> " + esc(o.notIncluded) + "</p>" : "") + "</details>" : "") + "</div>" +
+          '<div class="cart-line__money"><b>' + usd(o.priceCents) + (o.monthly ? "<small>/mo</small>" : "") + "</b><span>" + (o.monthly ? "per month" : "one-time") + "</span>" +
+          '<button type="button" class="cart-line__remove" data-cart-remove="' + esc(id) + '" aria-label="Remove ' + esc(o.name) + '">Remove</button></div></li>';
+      }).join("");
+      var t = totals(ids), row = function (l, v, c) { return '<div class="cart-sum__row ' + (c || "") + '"><span>' + l + "</span><b>" + v + "</b></div>"; };
+      sum.innerHTML = (t.monthly ? row("Every month", usd(t.monthly) + "/mo") : "") + (t.once ? row("One-time", usd(t.once)) : "") +
+        (t.credit ? row("Teardown credit toward your plan or content", "−" + usd(t.credit)) : "") + row("Due today", "$0", "cart-sum__row--due") +
+        '<p class="cart-sum__note">Send us your list. We confirm the scope and the term in writing before you pay anything. No long contracts.</p>';
+      var pay = root.querySelector("#cart-pay");
+      pay.innerHTML = 'Send my list <span class="mf-arrow" aria-hidden="true">↗</span>';
+      var pairs = pairsFor(ids).slice(0, 3);
+      sug.parentNode.hidden = !pairs.length; sug.innerHTML = pairs.map(pairHTML).join("");
+    }
+    function sendRequest() {
+      var v = function (n) { return form.elements[n] ? (form.elements[n].value || "").trim() : ""; }, ids = items().filter(function (id) { return cachedCatalog[id]; });
+      var bad = function (n, m) { status.hidden = false; status.className = "mf-status is-error"; status.textContent = m; form.elements[n].focus(); };
+      if (!v("name")) return bad("name", "Add your name so we know who to ask for.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return bad("email", "Enter a valid email address.");
+      var btn = root.querySelector("#cart-pay"); btn.disabled = true;
+      status.hidden = false; status.className = "mf-status is-info"; status.textContent = "Sending your list…";
+      var utm = {}; try { utm = JSON.parse(sessionStorage.getItem("swft_utm") || "{}") || {}; } catch (e) { /* optional */ }
+      var picks = ids.map(function (id) { var o = cachedCatalog[id]; return o.name + " (" + (o.priceLabel || usd(o.priceCents)) + ")"; });
+      if (!sendRequest.id) sendRequest.id = "cart-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({
+        name: v("name"), email: v("email"), phone: v("phone"), businessName: v("business"), businessType: picks.join(", ").slice(0, 200),
+        budget: totalLabel(ids), details: "Cart request (nothing charged):\n- " + picks.join("\n- ") + "\nTotal: " + totalLabel(ids) + (v("notes") ? "\n\nNotes: " + v("notes") : ""),
+        sourcePage: "/cart.html", utmSource: utm.utm_source, utmMedium: utm.utm_medium, utmCampaign: utm.utm_campaign, submissionId: sendRequest.id
+      }) }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (d) {
+        btn.disabled = false;
+        if (!d.ok) { status.className = "mf-status is-error"; status.innerHTML = 'That didn\'t send. Try again in a moment, or <a class="mf-link" href="' + CAL + '" target="_blank" rel="noopener">book a call</a> and we\'ll go through it together. Your list is saved.'; return; }
+        track("cart_request", { items: ids.length }); track("generate_lead", { form: "cart_request" });
+        full.innerHTML = '<div class="cart-done" tabindex="-1"><p class="mf-label">(Sent)</p><h2 class="mf-h2">We\'ve got your <span class="mf-script">list.</span></h2><p class="mf-body">' + esc(picks.join(", ")) + '.</p><p class="mf-body">Next, we confirm the scope and the term with you in writing. Nothing is charged until you say yes. Want to move faster? Pick a time now.</p><div class="mf-actions"><a class="mf-btn" href="' + CAL + '" target="_blank" rel="noopener">Book your free call <span class="mf-arrow" aria-hidden="true">↗</span></a><a class="mf-btn mf-btn--ghost" href="/work.html">See our work</a></div></div>';
+        write([]); full.firstChild.focus(); full.scrollIntoView({ block: "center" });
+      }, function () { btn.disabled = false; status.className = "mf-status is-error"; status.textContent = "You look offline. Your list is saved. Try again in a moment."; });
+    }
+    var redraw = function () { if (root.isConnected) draw(); else document.removeEventListener("swft:cart", redraw); };
+    document.addEventListener("swft:cart", redraw);
     root.addEventListener("click", function (e) {
       var r = e.target.closest("[data-cart-remove]");
       if (r) { remove(r.getAttribute("data-cart-remove")); draw(); return; }
@@ -291,7 +444,7 @@
           (d.code === "checkout_invalid" ? "" : ' <a class="mf-link" href="' + CAL + '" target="_blank" rel="noopener">Book a call</a>');
       }, function () { btns.forEach(function (b) { b.disabled = false; }); status.className = "mf-status is-error"; status.textContent = "You look offline. Try again in a moment."; });
     }
-    form.addEventListener("submit", function (e) { e.preventDefault(); submit(false); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); if (root.classList.contains("is-request")) sendRequest(); else submit(false); });
     if (compBtn) {
       compBtn.addEventListener("click", function () { submit(true); });
       fetch("/api/portal/me", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; })
@@ -301,13 +454,16 @@
     draw();
   }
 
-  window.SWFTCart = { add: add, addMany: addMany, remove: remove, items: items, catalog: catalog, quote: quote, open: openPop };
+  window.SWFTCart = { add: add, addMany: addMany, remove: remove, items: items, catalog: catalog, quote: quote, open: openPop,
+    has: has, toggle: toggle, addAll: addAll, totalLabel: totalLabel };
   function init() {
     paint();
     var root = document.getElementById("cart-root");
-    if (root) renderCartPage(root);
+    if (root && !root.__cart) { root.__cart = true; renderCartPage(root); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+  document.addEventListener("swft:page", init);
+  document.dispatchEvent(new CustomEvent("swft:cart-ready"));
   window.addEventListener("storage", function (e) { if (e.key === KEY) paint(); });
 })();

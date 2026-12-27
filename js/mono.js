@@ -62,7 +62,7 @@
 
   /* ---------- Reveal ---------- */
   function initReveal() {
-    var items = document.querySelectorAll("[data-mf-reveal]");
+    var items = document.querySelectorAll("[data-mf-reveal]:not(.mf-pre):not(.is-in)");
     if (!items.length) return;
     if (reduce || !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
@@ -83,9 +83,12 @@
   }
 
   /* ---------- Cursor ---------- */
+  var cursorOn = false;
   function initCursor() {
+    if (cursorOn) return;
     if (reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (!document.querySelector("[data-mf-cursor]")) return;
+    cursorOn = true;
     var c = document.createElement("div");
     c.className = "mf-cursor";
     c.setAttribute("aria-hidden", "true");
@@ -110,6 +113,7 @@
   /* ---------- Expanding rows (services list) ---------- */
   function initRows() {
     document.querySelectorAll("button.mf-row[aria-controls]").forEach(function (btn) {
+      if (btn.__row) return; btn.__row = true;
       var panel = document.getElementById(btn.getAttribute("aria-controls"));
       if (!panel) return;
       btn.addEventListener("click", function () {
@@ -255,6 +259,7 @@
   // visitor picks one. Without JS every stage is listed and the first picture shows.
   function initStages() {
     document.querySelectorAll("[data-mf-stages]").forEach(function (root) {
+      if (root.__stages) return; root.__stages = true;
       var btns = Array.prototype.slice.call(root.querySelectorAll(".mf-stage"));
       var shots = root.querySelectorAll(".mf-stages__shot");
       if (!btns.length) return;
@@ -287,6 +292,7 @@
     initCursor();
   }
 
+  document.addEventListener("swft:page", init); // a page opened without a reload (js/swft-motion.js)
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

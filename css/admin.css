@@ -211,3 +211,6 @@
 .admin-login-link { margin: 0.75rem 0 1rem; padding: 0.9rem 1rem; border-radius: 14px; border: 1px solid var(--swft-border); background: rgba(var(--mf-ink-rgb), 0.04); }
 .admin-login-link p { margin: 0 0 0.6rem; }
 .admin-login-link input { flex: 1 1 16rem; min-width: 0; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+
+/* Work tools load plainly: no page-cut transition here (css/swft-nav.css) */
+@view-transition { navigation: none; }

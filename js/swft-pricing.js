@@ -50,6 +50,30 @@
     return map;
   }
 
+  /**
+   * Current offers that aren't sold through Stripe: they go in the cart as a
+   * request, and nothing is charged. Offers in one `group` replace each other
+   * (one Site Plan at a time); a higher `rank` includes the lower one.
+   */
+  function buildRequestCatalog(pricing) {
+    var map = {};
+    ((pricing && pricing.categories) || []).forEach(function (cat) {
+      if (cat.retired || cat.alsoAvailable) return;
+      (cat.services || []).forEach(function (s) {
+        (s.offers || []).forEach(function (o, i) {
+          var cents = Number(String(o.priceLabel || "").replace(/[^0-9.]/g, "")) * 100;
+          if (!cents || (o.pay && o.priceCents && o.stripe)) return;
+          map[o.id] = {
+            id: o.id, name: cat.id === "site-plan" ? "Site Plan: " + o.name : o.name, kind: "request", request: true, monthly: /\/mo$/.test(o.priceLabel),
+            priceCents: cents, priceLabel: o.priceLabel, desc: o.description || "", category: cat.label, url: "/pricing.html#" + o.id,
+            group: cat.id === "site-plan" ? "site-plan" : "", rank: i, includes: o.includes || [], delivers: o.delivers || "", where: o.where || "", notIncluded: o.notIncluded || ""
+          };
+        });
+      });
+    });
+    return map;
+  }
+
   /** True when `id` can be bought alongside the other ids in `list`. */
   function eligible(id, list, catalog) {
     var e = catalog[id];
@@ -115,5 +139,5 @@
     return "paid in full today";
   }
 
-  return { buildCatalog: buildCatalog, eligible: eligible, quote: quote, termsLabel: termsLabel };
+  return { buildCatalog: buildCatalog, buildRequestCatalog: buildRequestCatalog, eligible: eligible, quote: quote, termsLabel: termsLabel };
 });

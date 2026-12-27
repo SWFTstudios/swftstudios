@@ -41,10 +41,14 @@ function fromLabel(c) {
 // Home card copy; prices in the bullets come from the offers themselves.
 const tail = (o) => o.priceNote.replace(/^one-time · /, "");
 const HOME_COPY = {
-  "site-plan": { num: "01 / Core", bullets: (os) => ["Your website designed, hosted and kept current", "Booking forms, review requests and lead follow-up on Booked", os.map((o) => `${o.name} ${price(o)}`).join(" · ") + " a month"], cta: "Book a call", href: CAL },
+  "site-plan": { num: "01 / Core", bullets: (os) => ["Your website designed, hosted and kept current", "Booking forms, review requests and lead follow-up on Booked"], cta: "Book a call", href: CAL },
   content: { num: "02 / Content", bullets: (os) => ["Photo and vertical video shot on your job sites", ...os.map((o) => `${o.name} ${o.priceLabel}: ${o.includes.slice(1, 3).map((x) => x.replace(/^./, (c) => c.toLowerCase())).join(", ")}`)], cta: "Book a Content Day", href: "/contact.html?service=content-day" },
   "quick-wins": { num: "03 / Fixed price", bullets: (os) => os.map((o) => `${o.name} ${o.priceLabel}, ${tail(o)}`), cta: "Get a teardown", href: "/contact.html?service=teardown" },
 };
+
+// Add or drop an offer without leaving the page (js/cart.js)
+const toggle = (o) => `<button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="${esc(o.id)}" data-name="${esc(o.name)}" aria-pressed="false" aria-label="Add ${esc(o.name)}"><span aria-hidden="true">+</span> Add</button>`;
+const picks = (os) => `<div class="of-picks" role="group" aria-label="Add to your cart">${os.map((o) => `<button type="button" class="of-pick" data-cart-toggle="${esc(o.id)}" data-name="${esc(o.name)}" aria-pressed="false" aria-label="Add ${esc(o.name)}"><span>${esc(o.name)}</span><span class="of-pick__price">${esc(o.priceLabel)}</span><i data-toggle-mark aria-hidden="true">+</i></button>`).join("")}</div>`;
 
 function homeBlock() {
   return `<div class="of-cards of-cards--home">\n` + publicCats.map((c) => {
@@ -56,6 +60,7 @@ function homeBlock() {
     <p class="of-card__lead">${esc(c.tagline)}</p>
     <p class="of-card__price"><span>From</span> <b>${esc(f.amount)}</b>${f.per ? `<span>${f.per}</span>` : ""}</p>
     <ul class="of-list">${h.bullets(offersOf(c)).map((b) => `<li>${check}<span>${esc(b)}</span></li>`).join("")}</ul>
+    ${picks(offersOf(c))}
     <div class="of-card__actions"><a class="mf-btn mf-btn--sm" href="${esc(h.href)}"${ext(h.href)}>${esc(h.cta)} <span class="mf-arrow" aria-hidden="true">↗</span></a><a class="mf-link" href="/pricing.html#${esc(c.id)}">What you get</a></div>
   </article>`;
   }).join("\n") + `\n</div>`;
@@ -75,7 +80,7 @@ function tierCard(o) {
         <div><dt>Where</dt><dd>${esc(o.where)}</dd></div>
       </dl>
       ${o.notIncluded ? `<p class="of-card__fine"><b>Not included:</b> ${esc(o.notIncluded)}</p>` : ""}
-      <div class="of-card__actions"><a class="mf-btn mf-btn--sm${o.featured ? "" : " mf-btn--ghost"}" href="${esc(o.ctaUrl)}"${ext(o.ctaUrl)}>${esc(o.cta)} <span class="mf-arrow" aria-hidden="true">↗</span></a></div>
+      <div class="of-card__actions"><a class="mf-btn mf-btn--sm${o.featured ? "" : " mf-btn--ghost"}" href="${esc(o.ctaUrl)}"${ext(o.ctaUrl)}>${esc(o.cta)} <span class="mf-arrow" aria-hidden="true">↗</span></a>${toggle(o)}</div>
     </article>`.replace(/\n\s*\n/g, "\n");
 }
 

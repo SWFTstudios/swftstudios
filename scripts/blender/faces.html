@@ -1,0 +1,52 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Faces for the 3D objects (scripts/build-scene-faces.mjs)</title>
+<link rel="stylesheet" href="/css/swft-fonts.css"><link rel="stylesheet" href="/css/mono.css">
+<style>
+body{margin:0;background:#888}.face{position:relative;overflow:hidden;font-family:var(--mf-font,"Inter Tight",sans-serif);color:#121211;background:#fff;margin:0 0 10px}
+.face *{box-sizing:border-box}.face>svg{width:100%;height:100%;display:block}.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.veil{position:absolute;inset:0;background:linear-gradient(75deg,rgba(12,10,8,.86) 8%,rgba(12,10,8,.35) 48%,transparent 70%)}
+/* The before pictures: a dim, soft phone snap */.grey{filter:none}.grey .shot{filter:grayscale(.75) brightness(.42) contrast(.8) blur(2.5px);transform:scale(1.25) rotate(-3deg)}
+.old{height:100%;background:#c9c7bd;font-family:"Times New Roman",serif;text-align:center;padding-top:80px;color:#222}.old h1{font:400 66px "Times New Roman",serif;margin:0 0 40px}.old .x{display:grid;place-items:center;width:330px;height:170px;margin:0 auto 34px;border:3px dashed #777;font:24px monospace;color:#555}.old p{font-size:40px;margin:0;color:#22309c}.old .tiny{font-size:24px;color:#555;margin-top:34px}
+.new svg{position:absolute;inset:0;width:100%;height:100%}.new h1{position:absolute;left:56px;bottom:138px;margin:0;color:#fff;font-size:104px;line-height:.94;letter-spacing:-.05em;font-weight:600}
+.btn{background:#ff5a36;color:#14110f;border-radius:99px;padding:12px 24px;font-weight:600;font-size:22px;display:inline-block}.btn.big{font-size:32px;padding:20px 38px}.new .big{position:absolute;left:56px;bottom:46px}
+.nav{position:absolute;inset:0 0 auto;height:76px;background:#fff;display:flex;align-items:center;gap:36px;padding:0 40px;font-size:24px}.nav b{margin-right:auto;font-size:28px;letter-spacing:-.03em}
+.ph{height:100%;padding:84px 28px 0;background:linear-gradient(#e9f3ff,#fff 60%)}.ph.dark{background:#17181b;color:#eee}.ph time{position:absolute;top:24px;left:44px;font-weight:600;font-size:24px}
+.ph h2{font-size:46px;letter-spacing:-.04em;margin:36px 0 14px}.ph em{display:block;font-style:normal;border:2px solid #cfd3da;border-radius:16px;padding:17px 20px;font-size:25px;margin-bottom:12px;background:#fff}
+.ph .n{position:relative;background:#2a2c31;border-radius:26px;padding:24px;margin-bottom:22px;font-size:27px}.ph .n.ok{background:#fff;box-shadow:0 8px 30px rgba(20,60,120,.18);padding-left:84px}.ph .btn.big{margin:8px 0 34px}.ph small{display:block;font-size:21px;opacity:.65;margin-top:6px}.ph i{position:absolute;right:22px;top:20px;width:42px;height:42px;border-radius:50%;background:#ff5a36;color:#fff;display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:700}.ph .ok i{left:22px;right:auto;background:#0b0b0b}
+.ph.dark p{background:#34373d;border-radius:26px;padding:20px 24px;font-size:27px;margin:0 40px 14px 0}.ph.dark p+.n{margin-top:26px}
+.hand{height:100%;background:#cfccc0;display:grid;place-content:center;text-align:center;font:400 86px/.95 var(--mf-hand,"Skylight Graffiti",cursive)}.hand small{font-size:52px}.hand.cal{font-size:104px}
+.rev{height:100%;padding:52px 56px}.rev span{display:block;color:#ff5a36;font-size:58px;letter-spacing:.1em}.rev b{display:block;font-size:54px;letter-spacing:-.04em;margin:22px 0}.rev small{font-size:28px;color:#5c5c57}
+.week{height:100%;padding:34px 40px}.week b{font-size:46px;letter-spacing:-.04em}.week section{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:24px;height:360px}.week div{display:flex;flex-direction:column;gap:14px;text-align:center;font-size:24px;color:#5c5c57}.week i{flex:1;border-radius:14px;background:#e6e5df}.week i.on{background:#0b0b0b}.week i.new{background:#ff5a36}
+.keys{background:#0b0b0d}.keys span{position:absolute;display:grid;place-items:center;color:#e9e9ec;font:500 19px var(--mf-font)}.keys .s{font-size:13px;place-items:end start;padding:0 0 7px 9px}.keys .r{place-items:end;padding:0 9px 7px 0}
+.ring{background:#101012}.ring text{fill:#d9d9dc;font:500 15px "Inter Tight",sans-serif;letter-spacing:.14em}.badge{background:none;color:#f2f2f2;display:grid;place-items:center;font-weight:700;font-size:58px;letter-spacing:.12em}
+</style>
+<div class="face " id="laptop-old" style="width:1024px;height:640px"><div class="old"><h1>Welcome to our website!</h1><span class="x">image not found</span><p><u>Click here to e-mail us</u></p><p class="tiny">Best viewed in 2009. Visitors: 000147</p></div></div>
+<div class="face " id="laptop-new" style="width:1024px;height:640px"><div class="new"><img class="shot" src="photos/house.jpg" style="object-position:50% 62%"><i class="veil"></i><div class="nav"><b>Your Business</b><span>Work</span><span>Reviews</span><span class="btn">Get a quote</span></div><h1>Decks built<br>to last.</h1><span class="btn big">Get a quote</span></div></div>
+<div class="face " id="phone-old" style="width:420px;height:904px"><div class="ph dark"><time>9:41</time><div class="n"><i class="r">3</i><b>Missed calls</b><small>No voicemail left</small></div><p>hey how much for a deck</p><p>got any pics of your work?</p><p>hello?</p><div class="n"><b>Who has the website login?</b><small>Draft, never sent</small></div></div></div>
+<div class="face " id="phone-new" style="width:420px;height:904px"><div class="ph"><time>9:41</time><div class="n ok"><i>✓</i><b>New booking</b><small>Deck estimate<br>Thursday, 9:00 AM</small></div><h2>Get a quote</h2><em>New deck</em><em>12 x 16 ft</em><em>This spring</em><span class="btn big">Send</span><div class="n ok"><i>✓</i><b>Review request sent</b><small>After today's job</small></div></div></div>
+<div class="face grey" id="print1-old" style="width:600px;height:400px"><img class="shot" src="photos/house.jpg"></div>
+<div class="face " id="print1-new" style="width:600px;height:400px"><img class="shot" src="photos/house.jpg"></div>
+<div class="face grey" id="print2-old" style="width:600px;height:400px"><img class="shot" src="photos/deck.jpg"></div>
+<div class="face " id="print2-new" style="width:600px;height:400px"><img class="shot" src="photos/deck.jpg"></div>
+<div class="face grey" id="print3-old" style="width:600px;height:400px"><img class="shot" src="photos/fence.jpg"></div>
+<div class="face " id="print3-new" style="width:600px;height:400px"><img class="shot" src="photos/fence.jpg"></div>
+<div class="face " id="card-old" style="width:712px;height:376px"><div class="hand">&ldquo;best crew<br>we've had&rdquo;<br><small>(ask her for a review!!)</small></div></div>
+<div class="face " id="card-new" style="width:712px;height:376px"><div class="rev"><span>★★★★★</span><b>&ldquo;Best crew we've had.&rdquo;</b><small>Now a review on your site</small></div></div>
+<div class="face " id="calendar-old" style="width:600px;height:522px"><div class="hand cal">call back<br>deck guy,<br>thurs??<br>or fri</div></div>
+<div class="face " id="calendar-new" style="width:600px;height:522px"><div class="week"><b>This week</b><section><div>M<i class="on"></i><i class="on"></i><i class=""></i></div><div>T<i class=""></i><i class="on"></i><i class="on"></i></div><div>W<i class="on"></i><i class=""></i><i class="on"></i></div><div>T<i class="new"></i><i class="on"></i><i class="on"></i></div><div>F<i class="on"></i><i class="on"></i><i class=""></i></div></section></div></div>
+<div class="face keys" id="keys" style="width:1024px;height:390px"></div>
+<div class="face ring" id="lensring" style="width:440px;height:440px"><svg viewBox="0 0 440 440"><defs><path id="c" d="M220 220m-181 0a181 181 0 1 1 362 0a181 181 0 1 1 -362 0"/></defs><text><textPath href="#c" startOffset="4%">SWFT STUDIOS LENS 35mm 1:1.4</textPath></text><text><textPath href="#c" startOffset="62%">MADE FOR THE JOB SITE</textPath></text></svg></div>
+<div class="face badge" id="badge" style="width:300px;height:100px">SWFT</div>
+<script>
+/* Legends for the laptop keys: the same rows and widths as ROWS in build-scene.py */
+(function () {
+  var L = ["esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 ·", "` 1 2 3 4 5 6 7 8 9 0 - = delete", "tab Q W E R T Y U I O P [ ] \\", "caps A S D F G H J K L ; ' return", "shift Z X C V B N M , . / shift", "fn ctrl opt cmd _ cmd opt ← ↕ →"].map(function (r) { return r.split(" "); });
+  var one = function (n) { return Array(n).fill(1); };
+  var W = [[one(14), .62], [one(13).concat(1.5), 1], [[1.5].concat(one(13)), 1], [[1.8].concat(one(11), 1.8), 1], [[2.35].concat(one(10), 2.35), 1], [[1, 1, 1, 1.25, 5.2, 1.25, 1, 1, 1, 1], 1]];
+  var box = document.getElementById("keys"), px = 1024 / 2.78, m = .012 * px, H = 390 - 2 * m, y = m, th = W.reduce(function (a, r) { return a + r[1]; }, 0);
+  W.forEach(function (r, i) {
+    var h = H * r[1] / th, tot = r[0].reduce(function (a, b) { return a + b; }, 0), x = m;
+    r[0].forEach(function (k, j) { var w = (1024 - 2 * m) * k / tot, s = document.createElement("span"), t = L[i][j]; s.textContent = t === "_" || t === "·" ? "" : t;
+      if (t.length > 1) s.className = j > r[0].length / 2 && i < 5 && i ? "s r" : "s"; if (!i) s.style.cssText = "place-items:center;padding:0;font-size:12px;"; s.style.cssText += "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px"; box.appendChild(s); x += w; });
+    y += h;
+  });
+})();
+</script>

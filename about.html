@@ -13,7 +13,8 @@
   <meta property="og:url" content="https://www.swftstudios.com/about.html">
   <meta property="og:image" content="https://www.swftstudios.com/images/swft-thumbnail.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/css/swft-nav.css?v=20261105-r4">
+  <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
   <script type="application/ld+json">
   {
@@ -33,10 +34,10 @@
   }
   </script>
 </head>
-<body class="mf-page">
+<body data-barba="wrapper" class="mf-page">
   <div id="swft-nav" data-active="about"></div>
 
-  <main id="main">
+  <main id="main" data-barba="container" data-barba-namespace="about">
     <section class="mf-hero mf-hero--page" aria-labelledby="about-title">
       <div class="mf-wrap">
         <div class="mf-hero__top">
