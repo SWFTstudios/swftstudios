@@ -50,7 +50,8 @@ function pageShell({ title, description, canonical, active, jsonLd, body, cssExt
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <link rel="stylesheet" href="/css/swft-nav.css?v=20261105-r4">
+  <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
   <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
   <link rel="stylesheet" href="/css/locations-page.css?v=20261105-r2">
   ${cssExtra}

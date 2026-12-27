@@ -44,6 +44,13 @@ export function publicProjects(projects) {
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 }
 
+// Smaller copies live next to each picture (name-p-500.webp, name-p-800.webp)
+const srcset = (img) => {
+  const at = (w) => img.replace(/\.webp$/, `-p-${w}.webp`);
+  const sizes = [500, 800].filter((w) => at(w) !== img && existsSync(at(w)));
+  return sizes.length ? ` srcset="${sizes.map((w) => `/${esc(at(w))} ${w}w`).join(", ")}, /${esc(img)} 1440w"` : "";
+};
+
 function projectTiles(projects) {
   return publicProjects(projects)
     .map((p, i) => {
@@ -51,7 +58,7 @@ function projectTiles(projects) {
       const summary = p.highlight || p.description || "";
       return [
         `<a class="mf-tile" href="/case-study/${esc(p.slug)}.html" data-category="${esc(p.category)}" data-label="${esc(label)}" data-summary="${esc(summary)}" data-mf-cursor="View" data-cs-transition data-cs-cover="/${esc(p.image)}">`,
-        `  <div class="mf-tile__media"><img src="/${esc(p.image)}" alt="${esc(p.name)} project preview" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"></div>`,
+        `  <div class="mf-tile__media"><img src="/${esc(p.image)}"${srcset(p.image)} sizes="(max-width: 860px) 62vw, 640px" alt="${esc(p.name)} project preview" loading="${i < 1 ? "eager" : "lazy"}" decoding="async"></div>`,
         `  <div class="mf-tile__row"><h3 class="mf-tile__title">${esc(p.name)}</h3><span class="mf-label mf-label--muted">${esc(label)}</span></div>`,
         `  <p>${esc(summary)}</p>`,
         `</a>`,
@@ -166,7 +173,7 @@ function projectIndex(projects) {
         `    <span class="mf-row__title">${esc(p.name)}</span>`,
         `    <span class="mf-row__desc">${esc(p.highlight || p.description || "")}</span>`,
         `    <span class="mf-row__meta"><span class="mf-row__price">${esc(label)}</span><span class="mf-row__icon" aria-hidden="true">↗</span></span>`,
-        `    <span class="mf-index-row__thumb" aria-hidden="true"><img src="/${esc(p.image)}" alt="" loading="lazy" decoding="async"></span>`,
+        `    <span class="mf-index-row__thumb" aria-hidden="true"><img src="/${esc(p.image)}"${srcset(p.image)} sizes="320px" alt="" loading="lazy" decoding="async"></span>`,
         `  </a>`,
         `</li>`,
       ].join("\n");

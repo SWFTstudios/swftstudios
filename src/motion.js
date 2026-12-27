@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 window.gsap = window.gsap || gsap; window.ScrollTrigger = window.ScrollTrigger || ScrollTrigger;
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-const SCENE = "/js/swft-scene.js?v=20261227";
+const SCENE = "/js/swft-scene.js?v=20261227-real";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clean = (p) => p.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/(.)\/$/, "$1") || "/";
 // Pages built as Barba containers (scripts/build-motion.mjs keeps this list and the HTML in step)
@@ -40,12 +40,11 @@ function startScene(container) {
     if (sceneRoot !== root) { s.destroy(); return; }
     scene = s; window.__swftScene = s; ScrollTrigger.refresh();
   }).catch((e) => { console.warn("3D scene off:", e && e.message); });
-  // After the page itself is ready, or as soon as the visitor gets close
-  let begun = false; const once = () => { if (!begun) { begun = true; io.disconnect(); go(); } };
-  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) once(); }, { rootMargin: "150% 0px" });
-  io.observe(root);
-  const idle = () => (window.requestIdleCallback ? requestIdleCallback(once, { timeout: 4000 }) : setTimeout(once, 1500));
-  if (document.readyState === "complete") idle(); else addEventListener("load", idle, { once: true });
+  // It is heavy, so it waits: the page itself first, then a visitor who starts to move down it
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); if (sceneRoot === root) go(); } }, { rootMargin: "120% 0px" });
+  const watch = () => io.observe(root);
+  const loaded = () => { if (scrollY > 8) return watch(); addEventListener("scroll", watch, { once: true, passive: true }); };
+  if (document.readyState === "complete") loaded(); else addEventListener("load", loaded, { once: true });
 }
 
 /* ---------- Scroll: things surface ---------- */
@@ -68,14 +67,23 @@ function stopPage() { if (ctx) ctx.revert(); ctx = null; if (scene) scene.destro
 /* ---------- Page transition ---------- */
 const COLS = 3, FRAMES = 12;
 const sheet = new Image(); let sheetReady = false;
-function warm() { if (!sheet.src && !reduce) { sheet.src = "/images/scene/slash.webp"; sheet.decode().then(() => { sheetReady = true; }, () => {}); } }
+const FW = innerWidth <= 860 ? 480 : 960, FH = FW * 9 / 16;
+function warm() { if (!sheet.src && !reduce) { sheet.src = `/images/scene/slash${FW === 480 ? "-s" : ""}.webp?v=20261227-real`; sheet.decode().then(() => { sheetReady = true; }, () => {}); } }
+// Fetched when someone reaches for a link, or once the page has been quiet for a while
+function warmLater() {
+  const hint = (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a && a.origin === location.origin) { warm(); ["pointerover", "touchstart", "focusin"].forEach((t) => removeEventListener(t, hint, true)); } };
+  ["pointerover", "touchstart", "focusin"].forEach((t) => addEventListener(t, hint, { capture: true, passive: true }));
+  const quiet = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm) : warm()), 3500);
+  if (navigator.connection && navigator.connection.saveData) return;
+  if (document.readyState === "complete") quiet(); else addEventListener("load", quiet, { once: true });
+}
 function slash(tl, at) {
   if (!sheetReady) return;
-  const c = document.createElement("canvas"); c.width = 960; c.height = 540; c.className = "pt-blade"; document.body.appendChild(c);
+  const c = document.createElement("canvas"); c.width = FW; c.height = FH; c.className = "pt-blade"; document.body.appendChild(c);
   const g = c.getContext("2d"), o = { f: 0 }; let shown = -1;
   tl.to(o, { f: FRAMES - 0.01, duration: 0.46, ease: "none", onUpdate() {
     const f = Math.floor(o.f); if (f === shown) return; shown = f;
-    g.clearRect(0, 0, 960, 540); g.drawImage(sheet, (f % COLS) * 960, Math.floor(f / COLS) * 540, 960, 540, 0, 0, 960, 540);
+    g.clearRect(0, 0, FW, FH); g.drawImage(sheet, (f % COLS) * FW, Math.floor(f / COLS) * FH, FW, FH, 0, 0, FW, FH);
   }, onComplete() { c.remove(); } }, at);
 }
 // Two halves of the page being left, frozen exactly where they were
@@ -197,7 +205,7 @@ function startBarba() {
       }
     }]
   });
-  warm();
+  warmLater();
 }
 function startPage(container) { startScroll(container); startScene(container); }
 

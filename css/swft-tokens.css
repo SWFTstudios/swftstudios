@@ -27,8 +27,8 @@
   --swft-card: #0a0a0a;
 
   /* Font */
-  --swft-font: "Inter Tight", Inter, system-ui, sans-serif;
-  --swft-font-display: "Inter Tight", Inter, system-ui, sans-serif;
+  --swft-font: "Inter Tight", "Inter Tight Fallback", Inter, system-ui, sans-serif;
+  --swft-font-display: "Inter Tight", "Inter Tight Fallback", Inter, system-ui, sans-serif;
   --swft-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --swft-font-script: "SWFT Script", "Segoe Print", "Bradley Hand", cursive;
 

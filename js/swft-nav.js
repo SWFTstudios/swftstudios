@@ -519,6 +519,39 @@
     document.head.appendChild(s);
   }
 
+  function afterPage(run) {
+    var begun = false, early = null, wake = ["pointerdown", "keydown", "touchstart", "scroll"];
+    var TOOLS = "[data-swft-search-open], [data-cart-toggle], [data-cart-add], [data-cart-open]";
+    function ready(b) { return b.matches("[data-swft-search-open]") ? window.SWFTSearch : window.SWFTCart; }
+    function keep(e) {
+      var b = e.target.closest && e.target.closest(TOOLS);
+      if (!b || ready(b)) return;
+      e.preventDefault(); e.stopPropagation(); early = b;
+    }
+    function go() {
+      if (begun) return; begun = true;
+      wake.forEach(function (t) { window.removeEventListener(t, go, true); });
+      run();
+      var n = 0, t = setInterval(function () {
+        if (window.SWFTCart && window.SWFTSearch || ++n > 100) {
+          clearInterval(t); document.removeEventListener("click", keep, true);
+          if (early && document.contains(early)) early.click();
+        }
+      }, 50);
+    }
+    document.addEventListener("click", keep, true);
+    wake.forEach(function (t) { window.addEventListener(t, go, { capture: true, passive: true }); });
+    if (document.readyState === "complete") go();
+    else { window.addEventListener("load", go, { once: true }); setTimeout(go, 6000); }
+  }
+  function footerPhoto() {
+    var f = document.querySelector(".sf-footer"); if (!f) return;
+    var show = function () { f.classList.add("is-near"); };
+    if (!("IntersectionObserver" in window)) return show();
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); show(); } }, { rootMargin: "900px 0px" });
+    io.observe(f);
+  }
+
   function init() {
     ensureMainId();
     initNav();
@@ -530,14 +563,19 @@
     // already includes this script.
     // Analytics on every page, including older templates that never linked it
     if (!document.querySelector('script[src*="swft-analytics.js"]')) loadOnce("/js/swft-analytics.js?v=20261104-ga4", "data-swft-analytics");
-    if (document.querySelector('[data-barba="container"]')) loadOnce("/js/swft-motion.js?v=20261227", "data-swft-motion");
+    if (document.querySelector('[data-barba="container"]')) loadOnce("/js/swft-motion.js?v=20261227-fast", "data-swft-motion");
     loadOnce("/js/text-reveal.js?v=20261227-flow", "data-swft-text-reveal");
     loadOnce("/js/mono.js?v=20261227", "data-swft-mono");
-    loadOnce("/js/strategy-call.js?v=20261227", "data-swft-strategy");
     loadOnce("/js/swft-app.js?v=20261116-search", "data-swft-app");
-    loadOnce("/js/cart.js?v=20261227", "data-swft-cart");
-    loadOnce("/js/site-search.js?v=20261227", "data-swft-search");
-    loadOnce("/js/swft-finder.js?v=20261227", "data-swft-finder");
+    // Cart, search, finder and the call prompt wait until the page itself is up,
+    // or until someone reaches for the page. A tap that comes too early is kept.
+    afterPage(function () {
+      loadOnce("/js/cart.js?v=20261227-fast", "data-swft-cart");
+      loadOnce("/js/site-search.js?v=20261227-fast", "data-swft-search");
+      loadOnce("/js/swft-finder.js?v=20261227-fast", "data-swft-finder");
+      loadOnce("/js/strategy-call.js?v=20261227", "data-swft-strategy");
+    });
+    footerPhoto();
     var annotate = function () { if (document.querySelector(".an-hl, .an-ul, .an-circle, .an-note")) loadOnce("/js/annotate.js?v=20261227", "data-swft-annotate"); };
     annotate();
     window.addEventListener("load", function () { setTimeout(annotate, 300); }); // marks rendered by scripts (pricing)

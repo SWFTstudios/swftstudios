@@ -26,6 +26,7 @@
     "test:commerce": "node --test tests/commerce/*.test.mjs",
     "build:offers": "node scripts/build-offers.mjs",
     "build:cuts": "node scripts/build-case-cuts.mjs",
+    "build:css": "node scripts/build-css.mjs",
     "build:motion": "node scripts/build-motion.mjs",
     "build:faces": "node scripts/build-scene-faces.mjs"
   },

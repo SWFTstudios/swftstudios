@@ -1,6 +1,16 @@
 /* Listomania (Envato) faces + vars. @import must come before every other
    rule or browsers ignore it. Used by the notebook annotations (css/annotate.css). */
 @import url("listomania.css?v=20261104-annotate");
+/* Arial, sized to take up the same room as Inter Tight, so nothing on the page
+   moves when the real font arrives. */
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 97.2%;
+  ascent-override: 99.7%;
+  descent-override: 24.8%;
+  line-gap-override: 0%;
+}
 /* SWFT global typography (Astrox type system): Inter Tight for display,
    headings and body; Space Mono for labels and eyebrows. Both self-hosted
    from Google Fonts (OFL), latin + latin-ext subsets. */
@@ -75,7 +85,7 @@ html {
 }
 
 body {
-  font-family: "Inter Tight", Inter, system-ui, sans-serif;
+  font-family: "Inter Tight", "Inter Tight Fallback", Inter, system-ui, sans-serif;
   font-size: var(--swft-text-body, 1.125rem);
   line-height: 1.6;
 }
@@ -88,7 +98,7 @@ select {
 }
 
 :root {
-  --swft-font-display: "Inter Tight", Inter, system-ui, sans-serif;
+  --swft-font-display: "Inter Tight", "Inter Tight Fallback", Inter, system-ui, sans-serif;
   --swft-font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 

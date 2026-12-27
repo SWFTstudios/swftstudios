@@ -678,10 +678,13 @@ html.sa-side-collapsed .mode-switch--side .mode-switch__btn[aria-checked="false"
   border-top: 0;
   background:
     linear-gradient(180deg, var(--mf-page) 0, rgba(5, 5, 5, 0.86) clamp(10rem, 22vw, 18rem), rgba(5, 5, 5, 0.93) 100%),
-    url("/images/hero-nyc-view-still.jpg") center 30% / cover no-repeat,
+    var(--sf-photo, none) center 30% / cover no-repeat,
     #050505;
   padding-top: clamp(6rem, 12vw, 10rem);
 }
+/* The photo is fetched as the footer comes near (js/swft-nav.js adds .is-near) */
+.sf-footer.is-near { --sf-photo: url("/images/hero/nyc-footer-1600.webp"); }
+@media (max-width: 860px) { .sf-footer.is-near { --sf-photo: url("/images/hero/nyc-footer-800.webp"); } }
 .sf-news { margin-top: 2rem; max-width: 30rem; display: grid; gap: 0.6rem; }
 .sf-news__row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .sf-news__row input[type="email"] {
@@ -863,7 +866,9 @@ html.pt-on [data-barba="container"] { will-change: transform; }
 .fd-ask input { display: block; width: 100%; box-sizing: border-box; margin-top: 0.6rem; padding: 0.35em 0 0.4em; border: 0; border-bottom: 1px solid var(--mf-line-strong); border-radius: 0; background: none; color: var(--mf-text); font: 500 clamp(1.35rem, 0.9rem + 2vw, 2.9rem)/1.2 var(--mf-font, "Inter Tight", sans-serif); letter-spacing: -0.035em; appearance: none; transition: border-color 0.3s; }
 .fd-ask input::placeholder { color: var(--mf-muted); opacity: 0.75; }
 .fd-ask input:focus { outline: none; border-bottom-color: var(--swft-signal); box-shadow: 0 1px 0 var(--swft-signal); }
-.fd-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+/* Hold the finder's place while its script loads (without JavaScript it stays hidden) */
+html[data-mode] .fd[hidden] { display: block !important; visibility: hidden; }
+.fd-chips { min-height: 3.15rem; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
 .fd-chip { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--mf-line-strong); border-radius: 999px; background: none; color: var(--mf-soft, var(--mf-text)); font: 500 0.95rem/1.2 var(--mf-font, "Inter Tight", sans-serif); cursor: pointer; transition: background 0.25s, color 0.25s, border-color 0.25s; }
 .fd-chip:hover, .fd-chip.is-heard { border-color: var(--mf-ink); color: var(--mf-text); }
 .fd-chip[aria-pressed="true"] { background: var(--mf-ink); border-color: var(--mf-ink); color: var(--mf-on-ink); }

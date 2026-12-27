@@ -120,6 +120,7 @@
     if(window.SWFTAnalytics)window.SWFTAnalytics.track("site_search_open",{page_path:location.pathname});
   }
   document.addEventListener("swft:page",close);
+  window.SWFTSearch={open:open};
   document.addEventListener("click",function(e){if(e.target.closest("[data-swft-search-open]")){e.preventDefault();open();}});
   document.addEventListener("keydown",function(e){
     var tag=document.activeElement&&document.activeElement.tagName;

@@ -46,7 +46,7 @@ for (const [slug, c] of Object.entries(cases)) {
   if (html.includes(START)) html = html.slice(0, html.indexOf(START)) + block + html.slice(html.indexOf(END) + END.length);
   else html = html.replace(/(<header class="cs-hero-head">[\s\S]*?<\/header>\n)(\s*)/, (m, head, pad) => `${head}${pad}${block}\n${pad}`);
   if (!html.includes("css/case-cut.css")) {
-    html = html.replace(/(\s*<link href="\/css\/swft-nav\.css[^>]*>)/, `$1\n  <link href="/css/case-cut.css?v=${V}" rel="stylesheet" type="text/css">\n  <script src="/js/case-cut.js?v=${V}" defer></script>`);
+    html = html.replace(/(\s*<link href="\/css\/swft-site\.css[^>]*>)/, `$1\n  <link href="/css/case-cut.css?v=${V}" rel="stylesheet" type="text/css">\n  <script src="/js/case-cut.js?v=${V}" defer></script>`);
   }
   if (!html.includes("css/case-cut.css") || !html.includes(START)) throw new Error("Couldn't place the cut in " + slug);
   if (html !== before) { writeFileSync(file, html); console.log("updated", slug); }

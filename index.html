@@ -20,7 +20,7 @@
   <link rel="preload" href="/fonts/NanumPenScript-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://media.swftstudios.com" crossorigin>
   <link rel="preload" href="https://media.swftstudios.com/swft/site/hero/nyc_view_poster.jpg" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="/css/swft-nav.css?v=20261105-r4">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
   <link rel="stylesheet" href="/css/conversion-funnel.css?v=20261227-river">
   <link rel="stylesheet" href="/css/offers.css?v=20261215">
   <link rel="stylesheet" href="/css/swft-cut.css?v=20261227-river">
@@ -55,16 +55,17 @@
   <!-- Keep the existing cinematic SWFT hero and brand motion. -->
   <section class="mf-hero mf-hero--video fnl-home-hero" aria-labelledby="hero-title">
     <div class="mf-hero__media" aria-hidden="true">
-      <video class="mf-hero__video" autoplay muted loop playsinline preload="metadata" poster="https://media.swftstudios.com/swft/site/hero/nyc_view_poster.jpg" data-mf-hero-video>
+      <!-- The poster is the first picture; the film starts once the page itself is ready -->
+      <video class="mf-hero__video" muted loop playsinline preload="none" poster="https://media.swftstudios.com/swft/site/hero/nyc_view_poster.jpg" data-mf-hero-video>
         <source src="https://media.swftstudios.com/swft/site/hero/nyc_view_720.mp4" type="video/mp4" media="(max-width: 860px)">
         <source src="https://media.swftstudios.com/swft/site/hero/nyc_view_1080.mp4" type="video/mp4">
       </video>
       <script>
         (function () {
-          var v = document.querySelector("[data-mf-hero-video]");
-          if (v && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            v.removeAttribute("autoplay"); v.preload = "none"; v.pause();
-          }
+          var v = document.querySelector("[data-mf-hero-video]"), c = navigator.connection;
+          if (!v || (c && c.saveData) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+          var play = function () { v.muted = true; v.autoplay = true; v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+          if (document.readyState === "complete") play(); else window.addEventListener("load", play, { once: true });
         })();
       </script>
     </div>
@@ -80,9 +81,9 @@
       <div class="mf-hero__foot">
         <div class="mf-proof">
           <div class="mf-avatars" aria-hidden="true">
-            <img src="/images/Hawthorne_Global_Ministries_thumbnail.webp" alt="" width="48" height="48">
-            <img src="/images/BLE_SWFT_thumbnail.webp" alt="" width="48" height="48">
-            <img src="/images/built_by_me_ez_thumbnail.webp" alt="" width="48" height="48">
+            <img src="/images/avatars/Hawthorne_Global_Ministries_thumbnail.webp" alt="" width="48" height="48">
+            <img src="/images/avatars/BLE_SWFT_thumbnail.webp" alt="" width="48" height="48">
+            <img src="/images/avatars/built_by_me_ez_thumbnail.webp" alt="" width="48" height="48">
             <span>8+</span>
           </div>
           <p class="mf-label mf-label--muted">Projects showcased<br>from Brooklyn to Jersey City</p>
@@ -117,19 +118,19 @@
       </div>
       <div class="fnl-projects" aria-label="Featured SWFT Studios projects">
         <a class="fnl-project" href="/case-study/built-by-me-ez.html" data-cs-transition data-cs-cover="/images/built_by_me_ez_thumbnail.webp">
-          <div class="fnl-project__image"><img src="/images/built_by_me_ez_thumbnail.webp" alt="Built By Me EZ website project" width="800" height="560" loading="eager" decoding="async"></div>
+          <div class="fnl-project__image"><img src="/images/built_by_me_ez_thumbnail.webp" srcset="/images/built_by_me_ez_thumbnail-p-500.webp 500w, /images/built_by_me_ez_thumbnail-p-800.webp 800w, /images/built_by_me_ez_thumbnail.webp 1440w" sizes="(max-width: 860px) 62vw, 400px" alt="Built By Me EZ website project" width="800" height="560" loading="lazy" decoding="async"></div>
           <span class="mf-label mf-label--muted">Website / Booking</span>
           <h3><span class="fnl-project__name">Built By Me EZ</span><span class="fnl-project__arrow" aria-hidden="true">↗</span></h3>
           <p>From social traffic to training bookings and online course sales.</p>
         </a>
         <a class="fnl-project" href="/case-study/blurred-lines-entertainment.html" data-cs-transition data-cs-cover="/images/BLE_SWFT_thumbnail.webp">
-          <div class="fnl-project__image"><img src="/images/BLE_SWFT_thumbnail.webp" alt="Blurred Lines Entertainment film and website project" width="800" height="560" loading="lazy" decoding="async"></div>
+          <div class="fnl-project__image"><img src="/images/BLE_SWFT_thumbnail.webp" srcset="/images/BLE_SWFT_thumbnail-p-500.webp 500w, /images/BLE_SWFT_thumbnail-p-800.webp 800w, /images/BLE_SWFT_thumbnail.webp 1440w" sizes="(max-width: 860px) 62vw, 400px" alt="Blurred Lines Entertainment film and website project" width="800" height="560" loading="lazy" decoding="async"></div>
           <span class="mf-label mf-label--muted">Video / Ads / Web</span>
           <h3><span class="fnl-project__name">Blurred Lines Entertainment</span><span class="fnl-project__arrow" aria-hidden="true">↗</span></h3>
           <p>Wedding films, Instagram ads, and a homepage built around inquiries.</p>
         </a>
         <a class="fnl-project" href="/case-study/western-hp.html" data-cs-transition data-cs-cover="/images/whp_desktop_screenshot.webp">
-          <div class="fnl-project__image"><img src="/images/whp_desktop_screenshot.webp" alt="Western HP website project" width="800" height="560" loading="lazy" decoding="async"></div>
+          <div class="fnl-project__image"><img src="/images/whp_desktop_screenshot.webp" srcset="/images/whp_desktop_screenshot-p-500.webp 500w, /images/whp_desktop_screenshot-p-800.webp 800w, /images/whp_desktop_screenshot.webp 1440w" sizes="(max-width: 860px) 62vw, 400px" alt="Western HP website project" width="800" height="560" loading="lazy" decoding="async"></div>
           <span class="mf-label mf-label--muted">Website / Inquiries</span>
           <h3><span class="fnl-project__name">Western HP</span><span class="fnl-project__arrow" aria-hidden="true">↗</span></h3>
           <p>A service website built to turn visits into inquiries.</p>
@@ -284,7 +285,7 @@
         </figure>
         <a class="mf-link" href="/case-study/blurred-lines-entertainment.html">See the project behind the story ↗</a>
       </div>
-      <a class="fnl-testimonial__visual" href="/case-study/blurred-lines-entertainment.html"><img src="/images/BLE_SWFT_thumbnail-p-1600.webp" alt="Blurred Lines Entertainment wedding film still" width="960" height="700" loading="lazy" decoding="async"><span>Video + web + ads <span aria-hidden="true">↗</span></span></a>
+      <a class="fnl-testimonial__visual" href="/case-study/blurred-lines-entertainment.html"><img src="/images/BLE_SWFT_thumbnail-p-1600.webp" srcset="/images/BLE_SWFT_thumbnail-p-800.webp 800w, /images/BLE_SWFT_thumbnail-p-1600.webp 1600w" sizes="(max-width: 860px) 62vw, 640px" alt="Blurred Lines Entertainment wedding film still" width="960" height="700" loading="lazy" decoding="async"><span>Video + web + ads <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
 

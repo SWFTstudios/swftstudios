@@ -80,12 +80,21 @@
     return out;
   }
 
+  // The words and prices are fetched as the finder comes near, or when it is used
+  function near(root) {
+    return new Promise(function (go) {
+      if (!("IntersectionObserver" in window)) return go();
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: "800px 0px" });
+      io.observe(root); root.addEventListener("focusin", go, { once: true });
+    });
+  }
+
   function mount(root) {
     if (root.__finder) return; root.__finder = true;
     var input = root.querySelector("input"), chips = root.querySelector("[data-fd-chips]"), out = root.querySelector("[data-fd-out]"), say = root.querySelector("[data-fd-say]");
     var picked = [], shown = "", sent;
     root.hidden = false;
-    load().then(function (d) {
+    near(root).then(load).then(function (d) {
       chips.innerHTML = d.data.chips.map(function (id) {
         var n = d.data.needs.filter(function (x) { return x.id === id; })[0];
         return n ? '<button type="button" class="fd-chip" aria-pressed="false" data-need="' + esc(id) + '">' + esc(n.label) + "</button>" : "";
