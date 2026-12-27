@@ -2,15 +2,15 @@
    "One cut" (homepage #how, js/swft-cut.js)
    The studio's idea as one scroll: a business in scattered pieces, a long
    preparation that lines every piece up, then a single half-second cut
-   that turns night into day.
+   that turns night into day. The river from the hero runs under it: rough
+   while things are scattered, still before the cut, open blue ocean after.
 
    Without JavaScript, or with reduced motion, it is a plain before and
    after: the scattered board, then the finished one.
    ============================================================ */
 .cut {
   position: relative;
-  --cut-paper: #f6f6f3;
-  --cut-ink: #0b0b0b;
+  --cut-sea: #0b4aa3;
   font-family: var(--mf-font);
 }
 .cut *, .cut *::before, .cut *::after { box-sizing: border-box; }
@@ -26,9 +26,12 @@
   --mf-accent-color: #fff; background: #050505; color: #f4f4f2;
 }
 .cut__layer--day {
-  --mf-ink: #0b0b0b; --mf-ink-rgb: 11, 11, 11; --mf-text: #121211; --mf-muted: #55554f; --mf-bg: #f6f6f3; --mf-on-ink: #fafaf8; --mf-line: rgba(11, 11, 11, 0.14);
-  --mf-accent-color: #0b0b0b; background: var(--cut-paper); color: var(--cut-ink);
+  --mf-ink: #fff; --mf-ink-rgb: 255, 255, 255; --mf-text: #fff; --mf-muted: #eaf3ff; --mf-bg: #0b4aa3; --mf-on-ink: #07265a; --mf-line: rgba(255, 255, 255, 0.3);
+  --mf-accent-color: #fff; background: linear-gradient(#1a63c4, var(--cut-sea) 45%); color: #fff;
 }
+.cut__water { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cut__grid { position: relative; z-index: 1; }
+.cut__layer--day .mf-script { --mf-glow: none; }
 .cut__beat + .cut__beat { margin-top: 2.5rem; }
 .cut__title {
   font-family: var(--mf-font); font-size: clamp(2.3rem, 1.1rem + 2.6vw, 3.75rem); font-weight: 500; line-height: 0.98;
@@ -39,7 +42,7 @@
 .cut__text { font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.2rem); line-height: 1.5; color: var(--mf-muted); margin: 0; max-width: 36ch; }
 .cut .mf-label { color: var(--mf-muted); margin: 0; }
 .cut__layer--day .mf-actions { margin-top: 1.6rem; }
-.cut__layer--day .mf-btn { background: var(--cut-ink); color: #fff; border-color: var(--cut-ink); }
+.cut__layer--day .mf-btn { background: #fff; color: #07265a; border-color: #fff; }
 
 /* ---------- The board: pieces share the same slots night and day ---------- */
 .cut__board { position: relative; container-type: inline-size; aspect-ratio: 16 / 10.4; width: 100%; }
@@ -80,7 +83,7 @@
 .cp-call__n { float: right; display: grid; place-items: center; width: calc(var(--u) * 3.4); height: calc(var(--u) * 3.4); border-radius: 50%; background: var(--swft-signal, #ff5a36); color: #fff; font-weight: 700; }
 
 /* Day: the same pieces, put to work */
-.cut__piece { background: #fff; color: #121211; border: 1px solid rgba(11, 11, 11, 0.1); border-radius: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.8); overflow: hidden; box-shadow: 0 0.9rem 2.4rem rgba(11, 11, 11, 0.09); }
+.cut__piece { background: #fff; color: #121211; border: 1px solid rgba(11, 11, 11, 0.1); border-radius: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.8); overflow: hidden; box-shadow: 0 1.4rem 3rem rgba(3, 24, 66, 0.35); }
 .cut__piece b { font-weight: 600; }
 .cut__piece small { font: 400 calc(var(--u) * 1.4)/1.4 var(--mf-mono); color: #5c5c57; display: block; }
 .cut__piece.cp-site { padding: 0; background: #101010; color: #fff; border: 0; }
@@ -120,7 +123,7 @@
 
 /* ---------- Live: pinned and driven by scroll ---------- */
 .cut.is-live { height: 460vh; }
-.cut.is-live .cut__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--cut-paper); }
+.cut.is-live .cut__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--cut-sea); }
 .cut.is-live .cut__layer { position: absolute; inset: 0; padding: var(--sn-height, 0px) 0 5rem; display: grid; align-items: center; }
 .cut.is-live .cut__layer--night { z-index: 2; }
 .cut.is-live .cut__board { max-width: calc((100svh - var(--sn-height, 0px) - 11rem) * 1.538); }
@@ -138,7 +141,7 @@
 .cut.is-live .cut__blade { display: block; position: absolute; inset: 0; z-index: 5; background: #fff; pointer-events: none; opacity: 0; clip-path: polygon(0 68%, 50% 49.6%, 100% 32%, 50% 50.4%); }
 /* The line you could cut along, shown while everything holds still */
 .cut__guide { display: none; }
-.cut.is-live .cut__guide { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s ease; }
+.cut.is-live .cut__guide { z-index: 2; display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s ease; }
 .cut.is-ready .cut__guide { opacity: 0.55; }
 
 .cut.is-live .cut__meter {
@@ -146,7 +149,7 @@
   width: 100%; max-width: var(--mf-max); margin: 0 auto; padding: 0 var(--mf-pad); color: #a3a3a3;
   font: 400 0.72rem/1.3 var(--mf-mono); text-transform: uppercase; transition: color 0.3s;
 }
-.cut.is-cut .cut__meter { color: #55554f; }
+.cut.is-cut .cut__meter { color: #fff; }
 .cut__meter div::before { content: ""; display: block; height: 2px; margin-bottom: 0.6rem; background: linear-gradient(currentColor, currentColor) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, rgba(140, 140, 140, 0.35); }
 .cut__meter div + div::before { background: rgba(140, 140, 140, 0.35); }
 .cut.is-cut .cut__meter div + div::before { background: var(--swft-signal, #ff5a36); }

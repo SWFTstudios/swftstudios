@@ -100,6 +100,12 @@ test("the one-cut scene sits between the work and the offers, and works without 
   assert.ok(home.indexOf('id="how"') < home.indexOf('id="services"'));
   assert.doesNotMatch(home, /class="cut is-live/); // pinned only once js/swft-cut.js runs
   assert.match(read("js/swft-cut.js"), /prefers-reduced-motion: reduce/);
+  // The water is decoration: hidden from screen readers, loaded before the scene that draws it
+  assert.equal((home.match(/<canvas class="cut__water" aria-hidden="true">/g) || []).length, 2);
+  assert.match(home, /js\/swft-water\.js[^\n]*\n[^\n]*js\/swft-cut\.js/);
+  // The skyline video stays, with a caption that says why it is there
+  assert.match(home, /data-mf-hero-video/);
+  assert.match(home, /class="fnl-river"[\s\S]*Hudson[\s\S]*Jersey City/);
   assert.match(read("css/swft-nav.css"), /prefers-reduced-motion: no-preference\) \{\s*@view-transition/);
   for (const f of ["admin", "portal"]) assert.match(read("css/" + f + ".css"), /@view-transition \{ navigation: none; \}/);
 });

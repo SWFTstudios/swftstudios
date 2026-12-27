@@ -6,6 +6,8 @@ The idea in every animation: a long preparation, then one swift, precise cut tha
 
 ### Added
 - **Homepage scene** (`#how`, `css/swft-cut.css`, `js/swft-cut.js`): a contractor's scattered pieces line up as you scroll, then a half-second cut opens the finished business and the line "You dream it, we create it." The boards are illustrations, not a client. Without JavaScript or with reduced motion it is a plain before and after.
+- **Water** (`js/swft-water.js`, small WebGL surface, no library): the scene floats on a dark river that calms as the pieces line up, and the cut opens onto blue ocean. Drawn only while on screen; lowers its resolution if frames are slow; plain color without WebGL; a still picture with reduced motion.
+- **Skyline caption**: the hero video stays, with a line that says what it is (the view across the Hudson, Jersey City + New York City). The first-call steps run along a line that goes from choppy to calm.
 - **Case studies**: problem, cut and outcome at the top of all 8 public case studies, with a before/after you can drag or move with the arrow keys. Words live in `data/case-cuts.json`; run `npm run build:cuts` after editing.
 - **Page transition** (`css/swft-nav.css`): a blade crosses the screen and the next page opens along it. Chrome, Edge and Safari 18.2+; other browsers and reduced motion navigate normally. Off in the admin and client portal.
 - Project cards on the homepage and `/work.html` grow into the case study's cover (`js/swft-page-transition.js`, which no page was using on its cards).

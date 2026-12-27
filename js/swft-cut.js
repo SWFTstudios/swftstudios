@@ -1,6 +1,7 @@
 /* ============================================================
    "One cut" scene on the homepage (#how, css/swft-cut.css).
-   Scroll does the preparing: scattered pieces line up one by one. The cut
+   Scroll does the preparing: scattered pieces line up one by one while the
+   river under them (js/swft-water.js) goes from restless to still. The cut
    does not follow the scroll. Once everything is in place it fires on its
    own and takes half a second. Scrolling back up closes it again.
    Reduced motion or no JavaScript: a plain before and after.
@@ -16,6 +17,8 @@
   var day = root.querySelector(".cut__layer--day");
   var blade = root.querySelector(".cut__blade");
   var meter = root.querySelector(".cut__meter div");
+  var nightSea = night.querySelector(".cut__water"), daySea = day.querySelector(".cut__water");
+  var water = window.SwftWater ? window.SwftWater() : null;
   var beats = Array.prototype.slice.call(root.querySelectorAll(".cut__beat"));
   var CUT_AT = 0.8, LINE = [68, 32]; // where the cut fires; the blade's height in % at the left and right edge
 
@@ -28,6 +31,17 @@
     return { el: el, x: v[0], y: v[1], r: v[2], s: v[3], start: 0.14 + i * 0.065, seed: i * 1.7 };
   });
 
+  // The sky stays above the words: shallow on phones, short windows and the static version
+  function horizon() { return narrow && window.innerHeight < 720 ? 0 : narrow || calm || window.innerHeight < 760 ? 0.06 : 0.17; }
+  function sea(p, time, wake) {
+    if (!water) return;
+    var t = time / 1000;
+    if (isCut) water.draw(daySea, { day: 1, chop: 0.55, time: t, horizon: horizon(), wake: wake });
+    // The river settles as the pieces do, and is flat by the time the blade is due
+    else water.draw(nightSea, { day: 0, chop: 1.15 * (1 - ease(clamp((p - 0.1) / 0.62))) + 0.05, time: t, horizon: horizon() });
+  }
+
+  var cutAt = 0, slow = 0, lastT = 0;
   var isCut = false, busy = [], halves = [], raf = 0, seen = false;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -53,7 +67,13 @@
   }
 
   // No motion: leave the "before" board scattered, above the finished one
-  if (calm) { place(0, 0); return; }
+  if (calm) {
+    place(0, 0);
+    var still = function () { sea(0, 9000); isCut = true; sea(0, 9000); isCut = false; };
+    still();
+    window.addEventListener("resize", still);
+    return;
+  }
   root.classList.add("is-live");
 
   function clean() {
@@ -72,6 +92,8 @@
       h.setAttribute("aria-hidden", "true");
       h.style.clipPath = clip;
       copy.className = "cut__layer cut__layer--night";
+      var c = copy.querySelector(".cut__water"); // a cloned canvas is blank: copy the picture too
+      if (water && nightSea.width) { c.width = nightSea.width; c.height = nightSea.height; c.getContext("2d").drawImage(nightSea, 0, 0); }
       Array.prototype.forEach.call(copy.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
       h.appendChild(copy);
       return h;
@@ -82,6 +104,7 @@
     if (open === isCut) return;
     clean();
     isCut = open;
+    cutAt = open && !instant ? performance.now() + 130 : 0;
     if (instant) { root.classList.toggle("is-cut", open); return; }
     root.classList.remove("is-cut");
     split();
@@ -116,6 +139,9 @@
     // Hysteresis, so resting right on the line never flickers
     if (!isCut && p >= CUT_AT) cut(true);
     else if (isCut && p < CUT_AT - 0.03) cut(false);
+    sea(p, time, cutAt && time > cutAt && time - cutAt < 5000 ? (time - cutAt) / 1000 : -1);
+    if (time - lastT > 26 && time - lastT < 200) { if (++slow > 20 && water) { water.slower(); slow = 0; } } else if (slow > 0) slow -= 0.5;
+    lastT = time;
     if (seen) raf = requestAnimationFrame(frame);
   }
 
@@ -137,4 +163,18 @@
 
   place(progress(), 0);
   if (progress() >= CUT_AT) cut(true, true);
+})();
+
+/* The stream over the first-call steps draws itself once, on scroll */
+(function () {
+  "use strict";
+  var flow = document.querySelector("[data-flow]");
+  if (!flow || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  flow.classList.add("is-dry");
+  new IntersectionObserver(function (es, io) {
+    if (!es[es.length - 1].isIntersecting) return;
+    io.disconnect();
+    flow.classList.add("is-running");
+    flow.classList.remove("is-dry");
+  }, { threshold: 0.8 }).observe(flow);
 })();

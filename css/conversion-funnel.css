@@ -196,3 +196,31 @@
   .fnl-home-hero .mf-hero__title { font-size: 11.5vw; }
   .fnl-home-hero .mf-hero__foot { margin-top: clamp(8.5rem, 25svh, 12rem); }
 }
+
+/* The river: a caption that says what the hero video is, and a line that
+   carries the first-call steps from choppy to calm. */
+.fnl-river {
+  position: absolute; left: var(--mf-pad); right: var(--mf-pad); bottom: clamp(-5.6rem, -6.6vw, -4rem);
+  display: flex; align-items: center; gap: 1.2rem; color: #e1e1dc;
+  font: 400 .72rem/1.3 var(--mf-mono, monospace); text-transform: uppercase; white-space: nowrap;
+}
+/* Shorter fade into the page, so the caption stays on dark water in light mode */
+@media (min-width: 761px) {
+  .fnl-home-hero .mf-hero__media::after {
+    background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.45) 40%, rgba(0,0,0,.66) calc(100% - 2.2rem), var(--mf-page) 100%);
+  }
+}
+.fnl-river svg { flex: 1; min-width: 0; height: 12px; overflow: hidden; }
+.fnl-river path { fill: none; stroke: #7fb6ee; stroke-width: 1.5; animation: fnl-river 3.2s linear infinite; }
+@keyframes fnl-river { to { transform: translateX(40px); } }
+.fnl-flow { display: block; width: 100%; height: 60px; margin: 1.6rem 0 -.2rem; overflow: visible; }
+.fnl-flow path { fill: none; stroke: #4c9be8; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fnl-flow.is-dry path { stroke-dashoffset: 1; }
+.fnl-flow.is-running path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.5, 0, .1, 1); }
+.fnl-steps--flow { margin-top: 0; }
+.fnl-steps--flow li { border-top: 0; padding-top: .6rem; }
+@media (max-width: 760px) {
+  .fnl-river { position: static; margin-inline: calc(-1 * var(--mf-pad, 1.5rem)); padding: 0 var(--mf-pad, 1.5rem) 2.4rem; background: rgba(0,0,0,.9); gap: .8rem; font-size: .62rem; flex-wrap: wrap; justify-content: space-between; }
+  .fnl-river svg { order: 3; flex: 1 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .fnl-river path { animation: none; } }

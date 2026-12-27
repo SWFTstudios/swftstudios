@@ -21,9 +21,9 @@
   <link rel="preconnect" href="https://media.swftstudios.com" crossorigin>
   <link rel="preload" href="https://media.swftstudios.com/swft/site/hero/nyc_view_poster.jpg" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/css/swft-nav.css?v=20261105-r4">
-  <link rel="stylesheet" href="/css/conversion-funnel.css?v=20261115-mobilerescene">
+  <link rel="stylesheet" href="/css/conversion-funnel.css?v=20261227-river">
   <link rel="stylesheet" href="/css/offers.css?v=20261215">
-  <link rel="stylesheet" href="/css/swft-cut.css?v=20261227">
+  <link rel="stylesheet" href="/css/swft-cut.css?v=20261227-river">
   <link rel="stylesheet" href="/css/swft-page-transition.css?v=20261227">
   <script src="/js/swft-page-transition.js?v=20260930b"></script>
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
@@ -96,6 +96,12 @@
           <p class="fnl-fine fnl-hero-note">No pressure to purchase &middot; 30-minute calls &middot; <a href="#work" style="color:inherit">See real projects ↓</a></p>
         </div>
       </div>
+      <!-- Why the skyline is here: it's the view from our side of the river -->
+      <div class="fnl-river">
+        <span>(The view from our side of the Hudson)</span>
+        <svg viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M-80 6q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" vector-effect="non-scaling-stroke"/></svg>
+        <span>(Jersey City + New York City)</span>
+      </div>
     </div>
   </section>
 
@@ -141,22 +147,23 @@
   <section class="cut" id="how" data-cut aria-labelledby="cut-title">
     <div class="cut__stage">
       <div class="cut__layer cut__layer--night">
+        <canvas class="cut__water" aria-hidden="true"></canvas>
         <div class="cut__grid">
           <div class="cut__beats">
             <div class="cut__beat is-on">
-              <p class="mf-label">(How we work / Before)</p>
+              <p class="mf-label">(How we work / Adrift)</p>
               <h2 class="cut__title" id="cut-title">You have the pieces. They're just <span class="mf-script">everywhere.</span></h2>
               <p class="cut__text">Missed calls. Job photos stuck on your phone. A website nobody has touched in years.</p>
             </div>
             <div class="cut__beat">
               <p class="mf-label">(The preparation)</p>
               <h3 class="cut__title">First, we line <span class="mf-script">everything up.</span></h3>
-              <p class="cut__text">You talk, we listen. We sort your goals, photos, calls and tools until there's one clear move to make.</p>
+              <p class="cut__text">You talk, we listen. We sort your goals, photos, calls and tools until the water settles and the next move is clear.</p>
             </div>
             <div class="cut__beat">
               <p class="mf-label">(The cut)</p>
               <h3 class="cut__title">Then it takes <span class="mf-script">one swing.</span></h3>
-              <p class="cut__text">Every piece is in place. All that's left is a precise, swift move.</p>
+              <p class="cut__text">Still water. Every piece in place. All that's left is one precise, swift move.</p>
             </div>
           </div>
           <div class="cut__board" aria-hidden="true">
@@ -172,11 +179,12 @@
         <svg class="cut__guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="68" x2="100" y2="32" stroke="#fff" stroke-width="1" stroke-dasharray="3 9" vector-effect="non-scaling-stroke"/></svg>
       </div>
       <div class="cut__layer cut__layer--day">
+        <canvas class="cut__water" aria-hidden="true"></canvas>
         <div class="cut__grid">
           <div>
-            <p class="mf-label">(SWFT / After)</p>
+            <p class="mf-label">(SWFT / Your blue ocean)</p>
             <h3 class="cut__title"><span class="nw">You dream it,</span> <span class="mf-script">we create it.</span></h3>
-            <p class="cut__text">Same business, same pieces, now working together to get you booked.</p>
+            <p class="cut__text">Same business, same pieces, now flowing as one. And it's built around you, so you're out in open water instead of fighting the crowd.</p>
             <div class="mf-actions">
               <a class="mf-btn" href="https://cal.com/swftstudios/swft-meeting" data-funnel-cta="calendar" target="_blank" rel="noopener">Book a free call <span class="mf-arrow" aria-hidden="true">↗</span></a>
               <a class="mf-link" href="/work.html">See real transformations</a>
@@ -274,7 +282,9 @@
     <div class="mf-wrap">
       <p class="mf-label">(05 / The first step)</p>
       <h2 class="mf-h2" id="process-title">A conversation, not a <span class="mf-script">sales pitch.</span></h2>
-      <ol class="fnl-steps">
+      <!-- Path of least resistance: choppy at the first step, calm by the last -->
+      <svg class="fnl-flow" data-flow viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30C20 0 34 0 52 30S88 62 108 30 144 2 164 30 202 56 224 30 264 8 288 30 332 50 360 30 412 15 444 30 504 42 544 30 616 22 664 30 760 34 820 30 960 30 1200 30" vector-effect="non-scaling-stroke"/></svg>
+      <ol class="fnl-steps fnl-steps--flow">
         <li><span class="mf-label">(01)</span><strong>Tell us your goal.</strong><p>What's working, what's not, and what you'd like your customers to do.</p></li>
         <li><span class="mf-label">(02)</span><strong>Get a clear direction.</strong><p>We recommend a practical starting point and discuss timeline and budget.</p></li>
         <li><span class="mf-label">(03)</span><strong>Decide what happens next.</strong><p>If we're a fit, we'll outline a scope. No commitment on the call.</p></li>
@@ -312,7 +322,8 @@
 
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
   <script src="/js/swft-nav.js?v=20261105-r4" defer></script>
-  <script src="/js/swft-cut.js?v=20261227" defer></script>
+  <script src="/js/swft-water.js?v=20261227" defer></script>
+  <script src="/js/swft-cut.js?v=20261227-river" defer></script>
   <script src="/js/funnel-attribution.js?v=20261115" defer></script>
 </body>
 </html>
