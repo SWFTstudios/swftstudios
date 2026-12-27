@@ -301,6 +301,7 @@ function renderHtmlSitemap(data, locations) {
     { href: "/services.html", label: "Services", note: "Build (websites, apps, software), Grow (ads, SEO, content) and Automate (follow-up, reporting)" },
     { href: "/pricing.html", label: "Pricing", note: "Site Plans, Content and Quick Wins: prices and deliverables" },
     { href: "/also-available.html", label: "Also available", note: "Apps, CRMs, paid ads, tracking, live streaming and social, quoted on request" },
+    { href: "/workflows.html", label: "Workflows", note: "Every workflow we use, step by step and free to copy" },
     { href: "/work.html", label: "Work", note: "Every project in a 3D carousel, plus the full index" },
     { href: "/visuals.html", label: "Films", note: "Brand films, reels and live work" },
     { href: "/blog.html", label: "Blog", note: "Marketing guides for local businesses" },

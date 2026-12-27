@@ -113,6 +113,166 @@
       "keywords": "Know what brings in customers automate Know what works."
     },
     {
+      "id": "page-workflows",
+      "kind": "Page",
+      "title": "Every workflow, drawn out",
+      "url": "/workflows.html",
+      "description": "Find your problem, see the workflow that solves it, and how to do it yourself",
+      "keywords": "workflow workflows how method steps free diy help solution"
+    },
+    {
+      "id": "workflow-calls",
+      "kind": "Workflow",
+      "title": "Turn strangers into booked jobs",
+      "url": "/workflows.html#calls",
+      "description": "One clear path from “who is this?” to “when can we start?”",
+      "keywords": "Build one clear path Make it quick on a phone Send people to it"
+    },
+    {
+      "id": "workflow-follow-up",
+      "kind": "Workflow",
+      "title": "Answer every lead, even when you're busy",
+      "url": "/workflows.html#follow-up",
+      "description": "The reply goes out while you're still working.",
+      "keywords": "Catch every lead in one place Reply right away Let it run"
+    },
+    {
+      "id": "workflow-better-website",
+      "kind": "Workflow",
+      "title": "Replace the old site with one that sells",
+      "url": "/workflows.html#better-website",
+      "description": "Your work is good. The site should make that obvious.",
+      "keywords": "Map the pages Design and build Test and publish"
+    },
+    {
+      "id": "workflow-first-website",
+      "kind": "Workflow",
+      "title": "Go from no website to open for business",
+      "url": "/workflows.html#first-website",
+      "description": "A small site that answers the big questions.",
+      "keywords": "Pick the pages Design and build Test and publish"
+    },
+    {
+      "id": "workflow-reviews",
+      "kind": "Workflow",
+      "title": "Turn finished jobs into Google reviews",
+      "url": "/workflows.html#reviews",
+      "description": "Ask everyone, at the right moment, with one link.",
+      "keywords": "Make one short link Ask after every job Reply to each one"
+    },
+    {
+      "id": "workflow-google",
+      "kind": "Workflow",
+      "title": "Show up when people search nearby",
+      "url": "/workflows.html#google",
+      "description": "Tell Google exactly what you do and where.",
+      "keywords": "Complete your profile Give each service a page Keep it alive"
+    },
+    {
+      "id": "workflow-booking",
+      "kind": "Workflow",
+      "title": "Let people book and pay while you work",
+      "url": "/workflows.html#booking",
+      "description": "From “I'm interested” to a paid job, without a phone call.",
+      "keywords": "Link straight to booking Take payment as they book Confirm it for everyone"
+    },
+    {
+      "id": "workflow-photos-video",
+      "kind": "Workflow",
+      "title": "Turn one day of shooting into months of proof",
+      "url": "/workflows.html#photos-video",
+      "description": "Show the work, so you don't have to explain it.",
+      "keywords": "Plan the shots Shoot and edit Put it to work"
+    },
+    {
+      "id": "workflow-social",
+      "kind": "Workflow",
+      "title": "Post every week without thinking about it",
+      "url": "/workflows.html#social",
+      "description": "Make it once a month. Let it post itself.",
+      "keywords": "Pick three themes Make a month at once Put it on a schedule"
+    },
+    {
+      "id": "workflow-one-page",
+      "kind": "Workflow",
+      "title": "Launch one offer on one page",
+      "url": "/workflows.html#one-page",
+      "description": "One idea, one page, one button.",
+      "keywords": "Say it in one line Build one page Give it one button"
+    },
+    {
+      "id": "workflow-get-involved",
+      "kind": "Workflow",
+      "title": "Turn interest into people who show up",
+      "url": "/workflows.html#get-involved",
+      "description": "Make the mission clear, then make helping easy.",
+      "keywords": "Say the mission first Make each step obvious Keep in touch"
+    },
+    {
+      "id": "workflow-sell-online",
+      "kind": "Workflow",
+      "title": "Sell online without losing people at checkout",
+      "url": "/workflows.html#sell-online",
+      "description": "Answer the doubt, make paying easy, bring them back.",
+      "keywords": "Make the product page answer Shorten the checkout Bring them back"
+    },
+    {
+      "id": "workflow-less-admin",
+      "kind": "Workflow",
+      "title": "Get the paperwork to run itself",
+      "url": "/workflows.html#less-admin",
+      "description": "Booked, paid, confirmed and filed without you.",
+      "keywords": "Map one job, start to end Connect the steps Send the updates by themselves"
+    },
+    {
+      "id": "workflow-app",
+      "kind": "Workflow",
+      "title": "Turn your idea into an app people use",
+      "url": "/workflows.html#app",
+      "description": "Prove it small, then build it.",
+      "keywords": "Prototype it Build and test Release it"
+    },
+    {
+      "id": "workflow-ads",
+      "kind": "Workflow",
+      "title": "Know which ads bring jobs",
+      "url": "/workflows.html#ads",
+      "description": "Test small, count the real results, then spend more.",
+      "keywords": "Set one test Make a few versions Launch with tracking"
+    },
+    {
+      "id": "workflow-stay-current",
+      "kind": "Workflow",
+      "title": "Keep your site fresh without touching it",
+      "url": "/workflows.html#stay-current",
+      "description": "Small changes, often, on a schedule.",
+      "keywords": "Make it easy to change Keep one running list Check it every month"
+    },
+    {
+      "id": "workflow-all-of-it",
+      "kind": "Workflow",
+      "title": "Hand over the whole thing",
+      "url": "/workflows.html#all-of-it",
+      "description": "One team, from first impression to repeat customer.",
+      "keywords": "Build the home base Fill it with real work Bring people in, follow up"
+    },
+    {
+      "id": "workflow-first-step",
+      "kind": "Workflow",
+      "title": "Find the one thing to fix first",
+      "url": "/workflows.html#first-step",
+      "description": "You don't need the answer. You need the order.",
+      "keywords": "Look at it like a stranger Find where people stop Rank the fixes"
+    },
+    {
+      "id": "workflow-live-stream",
+      "kind": "Workflow",
+      "title": "Bring the room to people who can't be there",
+      "url": "/workflows.html#live-stream",
+      "description": "Test before, stream once, use it for weeks.",
+      "keywords": "Plan and test Go live Cut it up"
+    },
+    {
       "id": "offer-site-plan-starter",
       "kind": "Package",
       "title": "Starter",

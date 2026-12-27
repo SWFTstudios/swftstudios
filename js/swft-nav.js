@@ -571,8 +571,8 @@
     // or until someone reaches for the page. A tap that comes too early is kept.
     afterPage(function () {
       loadOnce("/js/cart.js?v=20261227-fast", "data-swft-cart");
-      loadOnce("/js/site-search.js?v=20261227-fast", "data-swft-search");
-      loadOnce("/js/swft-finder.js?v=20261227-fast", "data-swft-finder");
+      loadOnce("/js/site-search.js?v=20261227-flow", "data-swft-search");
+      loadOnce("/js/swft-finder.js?v=20261227-flow", "data-swft-finder");
       loadOnce("/js/strategy-call.js?v=20261227", "data-swft-strategy");
     });
     footerPhoto();
