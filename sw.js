@@ -8,7 +8,7 @@
  * - Offline with nothing cached: /offline.html.
  * Bump VERSION to drop every old cache.
  */
-const VERSION = "swft-20261105-r2";
+const VERSION = "swft-20261227-fast";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/images/app/icon-192.png", "/css/swft-fonts.css?v=20261027-mono"];
 const PRIVATE = /^\/(api|admin|portal)\/|^\/account\.html/;
@@ -63,6 +63,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (request.mode === "navigate") { event.respondWith(networkFirst(request, true)); return; }
-  if (/^\/(fonts|images)\//.test(url.pathname)) { event.respondWith(cacheFirst(request)); return; }
+  if (/^\/(fonts|images|models)\//.test(url.pathname)) { event.respondWith(cacheFirst(request)); return; }
   if (/^\/(css|js|data)\//.test(url.pathname)) { event.respondWith(networkFirst(request, true)); return; }
 });

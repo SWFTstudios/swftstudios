@@ -27,6 +27,8 @@ on:
       - "src/**"
       - "scripts/build-motion.mjs"
       - "js/swft-motion.js"
+      - "css/**"
+      - "scripts/build-css.mjs"
       - "js/swft-scene.js"
       - "package-lock.json"
       - "js/site-search.js"
@@ -70,8 +72,9 @@ jobs:
         run: |
           npm run build:site-search
           git diff --exit-code -- data/site-search.json
-      - name: Verify motion bundles match their source
+      - name: Verify motion and style bundles match their source
         run: |
           npm ci --ignore-scripts
           npm run build:motion
-          git diff --exit-code -- js/swft-motion.js js/swft-scene.js "*.html"
+          npm run build:css
+          git diff --exit-code -- js/swft-motion.js js/swft-scene.js css/swft-site.css "*.html"

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-27: Faster pages, realistic 3D
+
+Phone test (390px, slowed processor, 1.6 Mbps, local server without compression): homepage 2,750 KB to 760 KB before scrolling, first text 3.0 s to 1.8 s, fully loaded 10.7 s to 4.2 s. Pricing and Work no longer shift while loading.
+
+### Changed
+- **One stylesheet**: pages link `css/swft-site.css`, a flat, minified build of `css/swft-nav.css` and everything it imports. Edit the sources, then `npm run build:css`.
+- **Fonts**: the handwritten font is split so a page fetches only the letters it uses (405 KB to 91 KB on most pages); the text font is preloaded, with an Arial fallback sized to match.
+- **Pictures**: project thumbnails and the footer skyline come in phone sizes, and the footer photo loads as you get near it.
+- **Scripts**: cart, search, finder and the call pop-up load after the page, or on the first touch (an early tap is kept and replayed). The hero video starts after the page has loaded. The 3D scene downloads only when a visitor scrolls toward it.
+- **3D models rebuilt** (`scripts/blender/build-scene.py`): laptop with keys and trackpad, phone, film camera with ribbed rings and coated glass, curled prints, wire-bound calendar, wrapped sword. Soft shadow is path traced once in Blender (`images/scene/ao.webp`); grain, leather and brushed metal are drawn in the browser (`src/scene/surfaces.js`). Models use a small packed format (`models/swft-scene.bin`, read by `src/scene/model.js`).
+- **Job photos** on the prints and laptop are Cycles renders of an example house, deck and fence (`scripts/blender/build-photos.py`), not client work.
+- `_headers`: images and models are cached; the service worker keeps models too.
+
+### Rebuild
+- Photos: `python3 scripts/blender/build-photos.py`, then `npm run build:faces`. Models: `python3 scripts/blender/build-scene.py [--blend] [--slash]` (needs `pip install bpy pillow`), then `npm run build:motion`.
+
 ## 2026-12-27: The 3D river, page flow, and a cart for the current offers
 
 ### Added
