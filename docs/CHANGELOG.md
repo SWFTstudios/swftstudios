@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27: Say what hurts, watch the workflow get drawn
+
+### Added
+- **Workflow board** (`js/swft-workflow.js`, `css/swft-workflow.css`): pick or type a problem in "Tell us what you need" or in site search and the workflow that solves it draws itself in the SWFT Method shape (three things we start with, three steps, the result, the loop that keeps it working). Where a public case study covers it, the client's version draws first, then their name is crossed out and the boxes are rewritten for the visitor's kind of business. Under it: "Do it yourself, free" beside "Or have us do it". Nothing typed is sent anywhere. Reduced motion shows the finished drawing.
+- **Workflows page** (`/workflows.html`, built by `scripts/build-workflows.mjs`): all of them in one place. Links can open one already filled in: `/workflows.html?who=coach#booking`.
+- **`data/workflows.json`**: every workflow as data. Edit it, then `npm run build:workflows`. Client lines only restate the public case studies; a workflow with no case study says nothing about a client.
+- `npm run test:workflows`, also run on every pull request.
+
 ## 2026-12-27: Faster pages, realistic 3D
 
 Phone test (390px, slowed processor, 1.6 Mbps, local server without compression): homepage 2,750 KB to 760 KB before scrolling, first text 3.0 s to 1.8 s, fully loaded 10.7 s to 4.2 s. Pricing and Work no longer shift while loading.

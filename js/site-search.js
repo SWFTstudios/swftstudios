@@ -60,10 +60,14 @@
     if(!f||!window.SWFTCart||q.trim().length<3){box.hidden=true;box.innerHTML="";return;}
     f.load().then(function(d){
       if(!overlay||input.value!==q)return;
-      var res=f.answer(f.read(q,d.data),d.cat), html=f.html(res,d.cat);
-      if(box.__html!==html){box.innerHTML=html?'<p class="mf-label">(What we’d bring)</p>'+html:"";box.__html=html;}
-      box.hidden=!html;
-      if(html&&!hits.length)resultList.innerHTML="";
+      var needs=f.read(q,d.data), res=f.answer(needs,d.cat), html=f.html(res,d.cat);
+      return (needs.length?f.strip(needs,q):Promise.resolve("")).then(function(top){
+        if(!overlay||input.value!==q)return;
+        html=(top?'<p class="mf-label">(Your workflow)</p>'+top:"")+(html?'<p class="mf-label">(What we’d bring)</p>'+html:"");
+        if(box.__html!==html){box.innerHTML=html;box.__html=html;}
+        box.hidden=!html;
+        if(html&&!hits.length)resultList.innerHTML="";
+      });
     }).catch(function(){box.hidden=true;});
   }
   function paint() {

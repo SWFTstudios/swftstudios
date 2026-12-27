@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: "22"
       - run: npm run test:commerce
+      - run: npm run test:workflows
       - run: npm run test:forms
       - run: npm run test:funnel
       - run: npm run test:admin
