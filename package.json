@@ -22,6 +22,8 @@
     "build:campaigns": "node scripts/build-campaign-pages.mjs",
     "test:funnel": "node --test tests/funnel/*.test.mjs",
     "test:funnel:browser": "node tests/funnel/journey.browser.mjs",
+    "build:workflows": "node scripts/build-workflows.mjs && node scripts/build-site-search.mjs",
+    "test:workflows": "node --test tests/workflows/*.test.mjs",
     "build:site-search": "node scripts/build-site-search.mjs",
     "test:commerce": "node --test tests/commerce/*.test.mjs",
     "build:notes": "node scripts/build-notes.mjs",

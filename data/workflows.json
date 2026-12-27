@@ -1,0 +1,1694 @@
+{
+  "_readme": "Every SWFT workflow, in the shape of the SWFT Method diagrams in Excalidraw (index: Drive doc 'SWFT Method — Diagram Index'): 3 inputs -> 3 steps -> outcome -> 2-part learning loop -> back to step 1. Read by js/swft-workflow.js (the animation), js/swft-finder.js (needs[] matches ids in data/needs.json) and scripts/build-workflows.mjs (/workflows.html). {customer} {customers} {job} {jobs}, or with a capital, are filled in from people[].say. `method` = which Excalidraw diagram it follows. `diy` = how to do it yourself, free. `story` = the same workflow at a real client: every line restates that client's public case study page, and null means the page says nothing about that box. No story means no public client example yet; never invent one. Run `npm run build:workflows` after editing.",
+  "version": 1,
+  "shape": {
+    "inputs": [
+      "who you are",
+      "what they need",
+      "where you are now"
+    ],
+    "to_outcome": "so",
+    "results": "results",
+    "loop": "next round"
+  },
+  "methods": {
+    "websites": {
+      "name": "Websites"
+    },
+    "content": {
+      "name": "Content Creation"
+    },
+    "ads": {
+      "name": "Paid Ads"
+    },
+    "mobile-apps": {
+      "name": "Mobile Apps"
+    },
+    "web-apps": {
+      "name": "Web Apps"
+    }
+  },
+  "clients": {
+    "built-by-me-ez": {
+      "name": "Built By Me EZ",
+      "first": "Omar",
+      "who": "a personal trainer",
+      "url": "/case-study/built-by-me-ez.html",
+      "person": "coach"
+    },
+    "blurred-lines-entertainment": {
+      "name": "Blurred Lines Entertainment",
+      "first": "Yanko",
+      "who": "a wedding entertainer",
+      "url": "/case-study/blurred-lines-entertainment.html",
+      "person": "events"
+    },
+    "roller-reels": {
+      "name": "Roller Reels",
+      "first": "Roller Reels",
+      "who": "a video production company",
+      "url": "/case-study/roller-reels.html",
+      "person": "creative"
+    },
+    "western-hp": {
+      "name": "Western HP",
+      "first": "Western HP",
+      "who": "a service business",
+      "url": "/case-study/western-hp.html",
+      "person": "professional"
+    },
+    "snooze-lane": {
+      "name": "Snooze Lane",
+      "first": "Snooze Lane",
+      "who": "an app for commuters",
+      "url": "/case-study/snooze-lane.html",
+      "person": "founder"
+    },
+    "hawthorne-global-ministries": {
+      "name": "Hawthorne Global Ministries",
+      "first": "Hawthorne",
+      "who": "a global ministry",
+      "url": "/case-study/hawthorne-global-ministries.html",
+      "person": "community"
+    }
+  },
+  "people": [
+    {
+      "id": "any",
+      "label": "any business",
+      "words": "",
+      "say": {
+        "customer": "customer",
+        "customers": "customers",
+        "job": "job",
+        "jobs": "jobs"
+      }
+    },
+    {
+      "id": "contractor",
+      "label": "a contractor",
+      "words": "contractor contractors roofer roofing deck decks fence remodeler remodeling landscaper landscaping hvac plumber plumbing electrician painter painting construction handyman builder trade trades estimates",
+      "say": {
+        "customer": "homeowner",
+        "customers": "homeowners",
+        "job": "job",
+        "jobs": "jobs"
+      }
+    },
+    {
+      "id": "coach",
+      "label": "a trainer or coach",
+      "words": "trainer trainers coach coaching fitness gym yoga personal pilates tutor teacher instructor classes",
+      "say": {
+        "customer": "client",
+        "customers": "clients",
+        "job": "session",
+        "jobs": "sessions"
+      }
+    },
+    {
+      "id": "events",
+      "label": "an events business",
+      "words": "wedding weddings dj entertainer event events planner mc band venue catering caterer party",
+      "say": {
+        "customer": "client",
+        "customers": "clients",
+        "job": "event",
+        "jobs": "events"
+      }
+    },
+    {
+      "id": "creative",
+      "label": "a creative or studio",
+      "words": "photographer videographer designer artist creative creator studio filmmaker musician producer agency freelance freelancer",
+      "say": {
+        "customer": "client",
+        "customers": "clients",
+        "job": "project",
+        "jobs": "projects"
+      }
+    },
+    {
+      "id": "beauty",
+      "label": "a beauty or wellness business",
+      "words": "salon barber barbershop hair nails nail spa lashes beauty massage therapist wellness esthetician",
+      "say": {
+        "customer": "client",
+        "customers": "clients",
+        "job": "appointment",
+        "jobs": "appointments"
+      }
+    },
+    {
+      "id": "food",
+      "label": "a restaurant or café",
+      "words": "restaurant restaurants cafe coffee bar food bakery chef truck pizza",
+      "say": {
+        "customer": "guest",
+        "customers": "guests",
+        "job": "order",
+        "jobs": "orders"
+      }
+    },
+    {
+      "id": "shop",
+      "label": "a shop or brand",
+      "words": "shop store ecommerce boutique brand product products merch clothing retail",
+      "say": {
+        "customer": "shopper",
+        "customers": "shoppers",
+        "job": "order",
+        "jobs": "orders"
+      }
+    },
+    {
+      "id": "professional",
+      "label": "a professional firm",
+      "words": "lawyer attorney accountant consultant realtor broker insurance dentist doctor clinic firm advisor bookkeeper",
+      "say": {
+        "customer": "client",
+        "customers": "clients",
+        "job": "consult",
+        "jobs": "consults"
+      }
+    },
+    {
+      "id": "community",
+      "label": "a church or nonprofit",
+      "words": "church ministry nonprofit charity foundation community congregation pastor volunteers mosque temple school",
+      "say": {
+        "customer": "supporter",
+        "customers": "supporters",
+        "job": "visit",
+        "jobs": "visits"
+      }
+    },
+    {
+      "id": "founder",
+      "label": "a new idea",
+      "words": "startup founder idea entrepreneur launching saas",
+      "say": {
+        "customer": "user",
+        "customers": "users",
+        "job": "sign-up",
+        "jobs": "sign-ups"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "calls",
+      "needs": [
+        "calls"
+      ],
+      "title": "Turn strangers into booked {jobs}",
+      "promise": "One clear path from “who is this?” to “when can we start?”",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "What you're known for",
+          "text": "Your best work, your reviews, the way you talk."
+        },
+        {
+          "title": "What {customers} ask",
+          "text": "How much, how soon, and can I trust you?"
+        },
+        {
+          "title": "Where you lose them",
+          "text": "Calls, forms and visits as they are today."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Build one clear path",
+          "text": "One offer on the first screen, one button to act on it."
+        },
+        {
+          "title": "Make it quick on a phone",
+          "text": "Fast pages, real photos, a short form that reaches you."
+        },
+        {
+          "title": "Send people to it",
+          "text": "Your videos, Google profile and ads all point to that page."
+        }
+      ],
+      "outcome": {
+        "title": "{Customers} reach out",
+        "text": "A call, a form or a booked {job}."
+      },
+      "loop": [
+        {
+          "title": "Read the numbers",
+          "text": "Which page and which post brought them?"
+        },
+        {
+          "title": "Fix the weakest spot",
+          "text": "One change, then measure again."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Write one sentence: what you do, for whom, and where. Put it at the top of your homepage."
+        },
+        {
+          "text": "Under it, put one button: call, book or get a quote. Repeat that same button on every page."
+        },
+        {
+          "text": "Open your site on your phone and try to reach yourself. Remove every step that slows you down."
+        },
+        {
+          "text": "Ask every new caller how they found you, and write it down for a month."
+        }
+      ],
+      "story": {
+        "case": "blurred-lines-entertainment",
+        "inputs": [
+          "The energy Yanko brings to a wedding.",
+          "Couples compare a lot of entertainers and need to feel sure.",
+          "No clear picture of who visited the site."
+        ],
+        "steps": [
+          "A homepage built around his wedding films, with several ways to book.",
+          "Pages that load fast on phones.",
+          "Instagram ads run the same footage and send people to the site."
+        ],
+        "outcome": "When someone is ready, booking Yanko takes no extra steps.",
+        "loop": [
+          "He watches his traffic live, and where it comes from.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "follow-up",
+      "needs": [
+        "missed"
+      ],
+      "title": "Answer every lead, even when you're busy",
+      "promise": "The reply goes out while you're still working.",
+      "method": "web-apps",
+      "inputs": [
+        {
+          "title": "How you talk",
+          "text": "The words you'd send if you had a free hand."
+        },
+        {
+          "title": "What {customers} want to know",
+          "text": "Did you get my message, and what happens next?"
+        },
+        {
+          "title": "Where leads slip away",
+          "text": "Missed calls, old texts, forms nobody answered."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Catch every lead in one place",
+          "text": "Calls, forms and messages land in one list, and you get an alert."
+        },
+        {
+          "title": "Reply right away",
+          "text": "A text or email goes out by itself: got it, here's my calendar."
+        },
+        {
+          "title": "Let it run",
+          "text": "Reminders go out on their own and stop when they answer."
+        }
+      ],
+      "outcome": {
+        "title": "No lead goes cold",
+        "text": "They hear from you first, and they book."
+      },
+      "loop": [
+        {
+          "title": "See who booked",
+          "text": "Leads in, replies, booked {jobs}."
+        },
+        {
+          "title": "Rewrite the weak message",
+          "text": "Keep the ones that get answers."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Write one reply you can send to every new lead: thanks, what happens next, and your booking link. Save it as a shortcut on your phone."
+        },
+        {
+          "text": "Set your voicemail and your email auto-reply to say the same thing."
+        },
+        {
+          "text": "Put a daily reminder on your calendar to answer anyone who hasn't booked: next day, then three days later, then a week."
+        },
+        {
+          "text": "Before software texts people for you, get their written permission and register your number with the texting service.",
+          "link": {
+            "label": "What registration means",
+            "href": "https://www.constantcontact.com/blog/10dlc/"
+          }
+        }
+      ],
+      "story": {
+        "case": "built-by-me-ez",
+        "inputs": [
+          "Personal training people already follow on Instagram.",
+          "The right dates and payment details, every time.",
+          "Followers had no direct path to a session."
+        ],
+        "steps": [
+          "Every booking lands on one calendar.",
+          "Omar and the client both get a notice with the dates and the payment.",
+          "Nobody has to chase a confirmation."
+        ],
+        "outcome": "His calendar stays booked on autopilot.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "better-website",
+      "needs": [
+        "old-site"
+      ],
+      "title": "Replace the old site with one that sells",
+      "promise": "Your work is good. The site should make that obvious.",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "What you're known for",
+          "text": "Your style, your voice, proof of your work."
+        },
+        {
+          "title": "What {customers} came for",
+          "text": "Their question, and the next step they want."
+        },
+        {
+          "title": "What the old site does",
+          "text": "Traffic, speed, and where people leave."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Map the pages",
+          "text": "What goes where, what it says, what to tap next."
+        },
+        {
+          "title": "Design and build",
+          "text": "Phone first, with forms that reach you."
+        },
+        {
+          "title": "Test and publish",
+          "text": "Speed, search and every form checked before it goes live."
+        }
+      ],
+      "outcome": {
+        "title": "Visitors take the next step",
+        "text": "A call, a message or a booked {job}."
+      },
+      "loop": [
+        {
+          "title": "Find where people get stuck",
+          "text": "Button taps and finished forms."
+        },
+        {
+          "title": "Fix the next thing",
+          "text": "Words, page, form or speed."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Ask three people who don't know you to open your site for five seconds. Can they say what you do?"
+        },
+        {
+          "text": "Cut the menu to five links or fewer, and give every page one next step."
+        },
+        {
+          "text": "Replace stock photos with real pictures of your own work."
+        },
+        {
+          "text": "Run your site through Google's free speed test and start with its biggest suggestion.",
+          "link": {
+            "label": "PageSpeed Insights",
+            "href": "https://pagespeed.web.dev/"
+          }
+        }
+      ],
+      "story": {
+        "case": "roller-reels",
+        "inputs": [
+          "Strong video production work.",
+          "The type of project they need, found in seconds.",
+          "Great work, presented poorly. Projects were hard to browse."
+        ],
+        "steps": [
+          "Portfolio first, with context around every project.",
+          "Sharp video that still loads fast on phones.",
+          "Every page leads to an inquiry."
+        ],
+        "outcome": "The work sells itself, and prospects know how to start a project.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "first-website",
+      "needs": [
+        "no-site",
+        "once"
+      ],
+      "title": "Go from no website to open for business",
+      "promise": "A small site that answers the big questions.",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "What you're known for",
+          "text": "What you do, your name, your look."
+        },
+        {
+          "title": "What {customers} need to see",
+          "text": "What it is, who it's for, what they get."
+        },
+        {
+          "title": "What you have now",
+          "text": "A social page, a listing, word of mouth."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pick the pages",
+          "text": "Home, one per service, about, contact."
+        },
+        {
+          "title": "Design and build",
+          "text": "Made for phones, with a form that reaches your inbox."
+        },
+        {
+          "title": "Test and publish",
+          "text": "Your own address, checked on real phones."
+        }
+      ],
+      "outcome": {
+        "title": "People can find you and ask",
+        "text": "A call, a message or a booked {job}."
+      },
+      "loop": [
+        {
+          "title": "See what they read",
+          "text": "Which pages get visits and which get messages."
+        },
+        {
+          "title": "Add what's missing",
+          "text": "The next page your {customers} ask for."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Buy your own web address, in your own name, and keep the login."
+        },
+        {
+          "text": "Write one page per service: what it is, who it's for and what they get."
+        },
+        {
+          "text": "Gather ten real photos and three short quotes from happy {customers}."
+        },
+        {
+          "text": "Put your phone number and a three-question form on every page."
+        }
+      ],
+      "story": {
+        "case": "western-hp",
+        "inputs": [
+          "Real expertise, without a site to show it.",
+          "What each service is, who it's for and the result.",
+          "Prospects needed to see professionalism quickly."
+        ],
+        "steps": [
+          "One page per service.",
+          "A custom design that looks right on phones, tablets and desktops.",
+          "Short forms in reach from every page."
+        ],
+        "outcome": "Visitors understand the services and can ask right away.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "reviews",
+      "needs": [
+        "reviews"
+      ],
+      "title": "Turn finished {jobs} into Google reviews",
+      "promise": "Ask everyone, at the right moment, with one link.",
+      "method": "content",
+      "inputs": [
+        {
+          "title": "How you talk",
+          "text": "A thank-you that sounds like you."
+        },
+        {
+          "title": "When {customers} are happiest",
+          "text": "Right after the {job} is done."
+        },
+        {
+          "title": "Your reviews today",
+          "text": "How many, how recent, how many answered."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Make one short link",
+          "text": "It opens your Google review box in a tap."
+        },
+        {
+          "title": "Ask after every {job}",
+          "text": "A short text or email goes out by itself."
+        },
+        {
+          "title": "Reply to each one",
+          "text": "Thank the good, answer the bad calmly."
+        }
+      ],
+      "outcome": {
+        "title": "New reviews keep coming",
+        "text": "The next person sees them before they call."
+      },
+      "loop": [
+        {
+          "title": "Count them each month",
+          "text": "Asked, received, answered."
+        },
+        {
+          "title": "Change when you ask",
+          "text": "Same day or next day: keep what works."
+        }
+      ],
+      "diy": [
+        {
+          "text": "On a computer, open your Google Business Profile, choose Read reviews, then Get more reviews, and copy the link or QR code.",
+          "link": {
+            "label": "Google's steps",
+            "href": "https://support.google.com/business/answer/16816815?hl=en"
+          }
+        },
+        {
+          "text": "Text it to your last ten {customers} today, with their name and one line about the {job}."
+        },
+        {
+          "text": "Print the QR code on your invoices, cards or front desk."
+        },
+        {
+          "text": "Ask everyone the same way, and never offer a discount or gift for a review. Google doesn't allow it.",
+          "link": {
+            "label": "Google's tips",
+            "href": "https://support.google.com/business/answer/7035772"
+          }
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "needs": [
+        "found"
+      ],
+      "title": "Show up when people search nearby",
+      "promise": "Tell Google exactly what you do and where.",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "What you're known for",
+          "text": "Your services, in your {customers}' words."
+        },
+        {
+          "title": "What {customers} type",
+          "text": "The service, the town, “near me”."
+        },
+        {
+          "title": "How you show up today",
+          "text": "Search yourself from a phone, signed out."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Complete your profile",
+          "text": "Hours, services, photos and area on Google."
+        },
+        {
+          "title": "Give each service a page",
+          "text": "One page each, naming the places you cover."
+        },
+        {
+          "title": "Keep it alive",
+          "text": "New photos, new reviews, answered questions."
+        }
+      ],
+      "outcome": {
+        "title": "You're there when they look",
+        "text": "They tap your name, then call or visit."
+      },
+      "loop": [
+        {
+          "title": "Check what people searched",
+          "text": "Google shows the words that found you."
+        },
+        {
+          "title": "Write the next page",
+          "text": "Answer the search you're missing."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Claim and verify your free Google Business Profile, then fill in every field that applies.",
+          "link": {
+            "label": "What Google looks at",
+            "href": "https://support.google.com/business/answer/7091?hl=en"
+          }
+        },
+        {
+          "text": "Use the same name, address and phone number everywhere you're listed."
+        },
+        {
+          "text": "Add new photos of real {jobs} every month."
+        },
+        {
+          "text": "Give each service its own page, with the towns you serve written in plain text."
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "needs": [
+        "booking"
+      ],
+      "title": "Let people book and pay while you work",
+      "promise": "From “I'm interested” to a paid {job}, without a phone call.",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "What you offer",
+          "text": "Your services, times and prices."
+        },
+        {
+          "title": "What {customers} want",
+          "text": "To pick a time and be sure it's theirs."
+        },
+        {
+          "title": "How you book now",
+          "text": "Calls, texts, back and forth."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Link straight to booking",
+          "text": "One button from your profile and every page."
+        },
+        {
+          "title": "Take payment as they book",
+          "text": "A deposit or the full price, by card."
+        },
+        {
+          "title": "Confirm it for everyone",
+          "text": "You both get the date and the receipt."
+        }
+      ],
+      "outcome": {
+        "title": "{Jobs} fill your calendar",
+        "text": "Booked, paid and confirmed."
+      },
+      "loop": [
+        {
+          "title": "Watch the open spots",
+          "text": "Booked {jobs} against empty times."
+        },
+        {
+          "title": "Open the times people want",
+          "text": "Move hours, add a package."
+        }
+      ],
+      "diy": [
+        {
+          "text": "List what you offer with a length and a price for each."
+        },
+        {
+          "text": "Set up a booking page and connect Stripe, so people pay when they book.",
+          "link": {
+            "label": "How Cal.com does it",
+            "href": "https://cal.com/help/event-types/how-to-receive-payments"
+          }
+        },
+        {
+          "text": "Put that link in your Instagram bio, your Google profile and your email signature."
+        },
+        {
+          "text": "Write down your cancellation rule, and show it before they pay."
+        }
+      ],
+      "story": {
+        "case": "built-by-me-ez",
+        "inputs": [
+          "Personal training and online courses.",
+          "Several sessions booked at once, and paid securely.",
+          "Instagram interest with no direct path to a session."
+        ],
+        "steps": [
+          "From his profile straight to booking on his site.",
+          "Stripe takes the payment, for one date or several.",
+          "Omar and the client are notified of the dates and the payment."
+        ],
+        "outcome": "Every session is confirmed and paid. Omar focuses on training.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "photos-video",
+      "needs": [
+        "photos"
+      ],
+      "title": "Turn one day of shooting into months of proof",
+      "promise": "Show the work, so you don't have to explain it.",
+      "method": "content",
+      "inputs": [
+        {
+          "title": "What you're known for",
+          "text": "The part of the work people remember."
+        },
+        {
+          "title": "What {customers} want to feel",
+          "text": "“That's what I want, and they can do it.”"
+        },
+        {
+          "title": "What you have now",
+          "text": "Phone pictures, old posts, nothing recent."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Plan the shots",
+          "text": "Before, during, after, and the people."
+        },
+        {
+          "title": "Shoot and edit",
+          "text": "One day, cut for phones and for your site."
+        },
+        {
+          "title": "Put it to work",
+          "text": "Website, Google, social and quotes."
+        }
+      ],
+      "outcome": {
+        "title": "People see it and get it",
+        "text": "They save it, share it or ask about their own."
+      },
+      "loop": [
+        {
+          "title": "See what gets watched",
+          "text": "Views, saves and questions."
+        },
+        {
+          "title": "Shoot more of that",
+          "text": "Plan the next day around it."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Pick one {job} this month to document from start to finish."
+        },
+        {
+          "text": "Shoot three things every time: the before, the hands at work, the finished result."
+        },
+        {
+          "text": "Film upright, in daylight, ten seconds per shot. Hold still."
+        },
+        {
+          "text": "Get written permission from anyone whose face or home is in the picture."
+        }
+      ],
+      "story": {
+        "case": "blurred-lines-entertainment",
+        "inputs": [
+          "The energy Yanko brings to a wedding.",
+          "Couples want to feel their own night before they book.",
+          "That energy was hard to put into words or photos."
+        ],
+        "steps": [
+          "Real weddings: the dance floor filling up, the crowd reacting.",
+          "Filmed there, then edited for his website and social media.",
+          "On the homepage, on Instagram and in the ads."
+        ],
+        "outcome": "Couples see the night they want, and know they want to book him.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "social",
+      "needs": [
+        "social"
+      ],
+      "title": "Post every week without thinking about it",
+      "promise": "Make it once a month. Let it post itself.",
+      "method": "content",
+      "inputs": [
+        {
+          "title": "How you talk",
+          "text": "Your look, your voice, what you won't say."
+        },
+        {
+          "title": "What {customers} stop for",
+          "text": "Their questions, and work like theirs."
+        },
+        {
+          "title": "What you've posted",
+          "text": "What worked, what's missing."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pick three themes",
+          "text": "For example: the work, the people, the answers."
+        },
+        {
+          "title": "Make a month at once",
+          "text": "One day of shooting and editing."
+        },
+        {
+          "title": "Put it on a schedule",
+          "text": "Approved once, then posted for you."
+        }
+      ],
+      "outcome": {
+        "title": "Followers become {customers}",
+        "text": "They save it, click it and write to you."
+      },
+      "loop": [
+        {
+          "title": "Read the signals",
+          "text": "Watch time, saves and real questions."
+        },
+        {
+          "title": "Keep the strongest ideas",
+          "text": "New first lines, same winning topics."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Write down the ten questions {customers} ask you most. Each one is a post."
+        },
+        {
+          "text": "Record five answers in one sitting. Your phone is enough."
+        },
+        {
+          "text": "Schedule them ahead with the free tools inside Instagram and Facebook."
+        },
+        {
+          "text": "Once a month, look at what got saved and make two more like it."
+        }
+      ],
+      "story": {
+        "case": "blurred-lines-entertainment",
+        "inputs": [
+          "One thing to show: the energy he brings.",
+          "Couples picturing their own wedding.",
+          "Social got attention, but not steady visits to the site."
+        ],
+        "steps": [
+          "The dance floor and the crowd.",
+          "One shoot became the site, the Instagram and the ads.",
+          "The videos were, and still are, used on his social media."
+        ],
+        "outcome": "His account works like a salesperson, bringing customers to his website.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "one-page",
+      "needs": [
+        "promo"
+      ],
+      "title": "Launch one offer on one page",
+      "promise": "One idea, one page, one button.",
+      "method": "ads",
+      "inputs": [
+        {
+          "title": "What you're offering",
+          "text": "One thing, said in one line."
+        },
+        {
+          "title": "What {customers} will ask",
+          "text": "What is it, can I trust it, how do I get it?"
+        },
+        {
+          "title": "What stands in the way",
+          "text": "New offer, short season, little time."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Say it in one line",
+          "text": "The problem and your answer, at the top."
+        },
+        {
+          "title": "Build one page",
+          "text": "Only what helps them decide."
+        },
+        {
+          "title": "Give it one button",
+          "text": "Call, book, buy or download."
+        }
+      ],
+      "outcome": {
+        "title": "People get it in seconds",
+        "text": "And they know exactly what to tap."
+      },
+      "loop": [
+        {
+          "title": "Compare visits to taps",
+          "text": "Is it the page, or the people coming?"
+        },
+        {
+          "title": "Change one thing",
+          "text": "The headline first, then the offer."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Finish this sentence: “Get [result] by [date], without [worry].” That's your headline."
+        },
+        {
+          "text": "Take the menu off the page. The only way forward is your button."
+        },
+        {
+          "text": "Answer the three questions you always get, right above the button."
+        },
+        {
+          "text": "Use a different link for each place you share it, so you know what worked."
+        }
+      ],
+      "story": {
+        "case": "snooze-lane",
+        "inputs": [
+          "An app that helps commuters plan their sleep around transit.",
+          "What does it do, and can I trust it?",
+          "A brand new kind of app nobody had heard of."
+        ],
+        "steps": [
+          "A clear headline shows the problem and the solution in seconds.",
+          "Mobile first, since people download apps on their phones.",
+          "Straight to the App Store."
+        ],
+        "outcome": "Commuters get the idea in seconds and know where to download it.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "get-involved",
+      "needs": [
+        "involve"
+      ],
+      "title": "Turn interest into people who show up",
+      "promise": "Make the mission clear, then make helping easy.",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "Your mission",
+          "text": "Who you serve, and why."
+        },
+        {
+          "title": "What {customers} want to know",
+          "text": "How do I help, and where does it go?"
+        },
+        {
+          "title": "Where they get lost",
+          "text": "Too many pages, events hard to find."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Say the mission first",
+          "text": "One screen that explains who you serve."
+        },
+        {
+          "title": "Make each step obvious",
+          "text": "Give, join, volunteer, come to an event."
+        },
+        {
+          "title": "Keep in touch",
+          "text": "News and events, sent and posted regularly."
+        }
+      ],
+      "outcome": {
+        "title": "People get involved",
+        "text": "They give, sign up or come through the door."
+      },
+      "loop": [
+        {
+          "title": "See which step they take",
+          "text": "Gifts, sign-ups and event visits."
+        },
+        {
+          "title": "Clear the next hurdle",
+          "text": "One step at a time."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Write who you serve and why in two sentences. Put them at the top of your homepage."
+        },
+        {
+          "text": "Put one Donate button and one Events link in the same place on every page."
+        },
+        {
+          "text": "Tell one true story a month about someone you helped, with their permission."
+        },
+        {
+          "text": "Collect emails at every event, and send a short update every month."
+        }
+      ],
+      "story": {
+        "case": "hawthorne-global-ministries",
+        "inputs": [
+          "Powerful stories to tell.",
+          "Clear ways to learn more, stay updated and get involved.",
+          "Strong stories got lost because the old site was hard to follow."
+        ],
+        "steps": [
+          "The homepage says who Hawthorne serves and why, in the first screen.",
+          "From first visit to prayer, newsletter and giving, each step made obvious.",
+          "A site the team can update with news and events."
+        ],
+        "outcome": "Newcomers get it right away, and supporters see how to help.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "sell-online",
+      "needs": [
+        "sell"
+      ],
+      "title": "Sell online without losing people at checkout",
+      "promise": "Answer the doubt, make paying easy, bring them back.",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "What you sell",
+          "text": "Your products, your story, your look."
+        },
+        {
+          "title": "What {customers} worry about",
+          "text": "Will it fit, will it last, can I return it?"
+        },
+        {
+          "title": "Where they give up",
+          "text": "Product page, cart or checkout."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Make the product page answer",
+          "text": "Clear photos, sizes, reviews and returns."
+        },
+        {
+          "title": "Shorten the checkout",
+          "text": "Fewer steps, more ways to pay."
+        },
+        {
+          "title": "Bring them back",
+          "text": "A cart reminder, then a reorder email."
+        }
+      ],
+      "outcome": {
+        "title": "They buy, then buy again",
+        "text": "An order today and another later."
+      },
+      "loop": [
+        {
+          "title": "Follow the drop-off",
+          "text": "Product views, carts and paid orders."
+        },
+        {
+          "title": "Fix the leakiest step",
+          "text": "One change, then compare."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Buy something from your own store on your phone. Write down every moment you hesitate."
+        },
+        {
+          "text": "Put shipping cost and return rules on the product page, not at the end."
+        },
+        {
+          "text": "Show the product in use and next to something for size."
+        },
+        {
+          "text": "Email everyone who bought last month and ask what almost stopped them."
+        }
+      ]
+    },
+    {
+      "id": "less-admin",
+      "needs": [
+        "admin"
+      ],
+      "title": "Get the paperwork to run itself",
+      "promise": "Booked, paid, confirmed and filed without you.",
+      "method": "web-apps",
+      "inputs": [
+        {
+          "title": "How you work",
+          "text": "Your rules, your prices, your way."
+        },
+        {
+          "title": "Who touches each {job}",
+          "text": "You, your team and your {customers}."
+        },
+        {
+          "title": "Where time goes",
+          "text": "Retyping, chasing and looking things up."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Map one {job}, start to end",
+          "text": "Every step, who does it, what they need."
+        },
+        {
+          "title": "Connect the steps",
+          "text": "Calendar, payments and messages work as one."
+        },
+        {
+          "title": "Send the updates by themselves",
+          "text": "Everyone knows without asking you."
+        }
+      ],
+      "outcome": {
+        "title": "The work moves without you",
+        "text": "You do the part only you can do."
+      },
+      "loop": [
+        {
+          "title": "Count what still needs you",
+          "text": "Steps by hand, and mistakes."
+        },
+        {
+          "title": "Automate the next one",
+          "text": "Start with the one you repeat most."
+        }
+      ],
+      "diy": [
+        {
+          "text": "For one week, write down every task you do twice."
+        },
+        {
+          "text": "Pick the one you repeat most, and write its steps on one page."
+        },
+        {
+          "text": "Use one calendar and one place for {customer} details. Close the others."
+        },
+        {
+          "text": "Send confirmations and invoices from a template instead of typing them."
+        }
+      ],
+      "story": {
+        "case": "built-by-me-ez",
+        "inputs": [
+          "Omar's training calendar.",
+          "Omar and his clients.",
+          "Dates and payments confirmed by hand."
+        ],
+        "steps": [
+          "From follower to booked and paid session.",
+          "Stripe payments tied to a custom Cal.com calendar.",
+          "Automatic notices of the dates and the payment."
+        ],
+        "outcome": "Omar gets to focus 100% on each client.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "app",
+      "needs": [
+        "apps"
+      ],
+      "title": "Turn your idea into an app people use",
+      "promise": "Prove it small, then build it.",
+      "method": "mobile-apps",
+      "inputs": [
+        {
+          "title": "What you want it to feel like",
+          "text": "Your look, your tone, why people trust you."
+        },
+        {
+          "title": "What people need to do",
+          "text": "The one task that matters, and where they are."
+        },
+        {
+          "title": "What you know already",
+          "text": "Feedback, limits and numbers."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Prototype it",
+          "text": "Screens you can tap, before any code."
+        },
+        {
+          "title": "Build and test",
+          "text": "The one task first, on real phones."
+        },
+        {
+          "title": "Release it",
+          "text": "A small group, then everyone."
+        }
+      ],
+      "outcome": {
+        "title": "People get value the first time",
+        "text": "They finish the task and come back."
+      },
+      "loop": [
+        {
+          "title": "See who returns",
+          "text": "First use, repeat use and crashes."
+        },
+        {
+          "title": "Plan the next release",
+          "text": "Fix the sticking point first."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Finish this sentence: “It helps [who] do [what] without [pain].”"
+        },
+        {
+          "text": "Draw the five screens that do only that, on paper."
+        },
+        {
+          "text": "Hand the drawing to five people and ask them to use it. Stay quiet and watch."
+        },
+        {
+          "text": "Check whether a booking page, form or spreadsheet could do it first. Sometimes it can."
+        }
+      ]
+    },
+    {
+      "id": "ads",
+      "needs": [
+        "ads"
+      ],
+      "title": "Know which ads bring {jobs}",
+      "promise": "Test small, count the real results, then spend more.",
+      "method": "ads",
+      "inputs": [
+        {
+          "title": "What you'll promise",
+          "text": "Your offer, and what you won't claim."
+        },
+        {
+          "title": "Who should see it",
+          "text": "The right {customers}, in the right place."
+        },
+        {
+          "title": "Your starting point",
+          "text": "Budget, past ads, and what a {job} is worth."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Set one test",
+          "text": "One goal, one number to watch, one budget."
+        },
+        {
+          "title": "Make a few versions",
+          "text": "Different first lines and pictures, same offer."
+        },
+        {
+          "title": "Launch with tracking",
+          "text": "Every call and form counted before you spend."
+        }
+      ],
+      "outcome": {
+        "title": "A click becomes a {job}",
+        "text": "A real lead, not just a view."
+      },
+      "loop": [
+        {
+          "title": "Check cost and quality",
+          "text": "What did each good lead cost?"
+        },
+        {
+          "title": "Spend more, change or stop",
+          "text": "Decide from the numbers."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Decide the most you'd pay for one new {customer}. That's your limit."
+        },
+        {
+          "text": "Send ads to one page about that one offer, never to your homepage."
+        },
+        {
+          "text": "Test two pictures with the same words, so you learn one thing at a time."
+        },
+        {
+          "text": "Ask every lead what they saw. Your notes will catch what tracking misses."
+        }
+      ],
+      "story": {
+        "case": "blurred-lines-entertainment",
+        "inputs": [
+          "The energy Yanko brings.",
+          "Couples and event hosts.",
+          null
+        ],
+        "steps": [
+          null,
+          "Ads made from real wedding footage.",
+          "Google Analytics linked, so he sees visits as they happen."
+        ],
+        "outcome": "New customers reach his website, where booking is easy.",
+        "loop": [
+          "He sees which areas his visitors come from.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "stay-current",
+      "needs": [
+        "updates"
+      ],
+      "title": "Keep your site fresh without touching it",
+      "promise": "Small changes, often, on a schedule.",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "What you're known for",
+          "text": "What's true about you this month."
+        },
+        {
+          "title": "What {customers} look for",
+          "text": "Is this current? Are they still open?"
+        },
+        {
+          "title": "What's out of date",
+          "text": "Prices, photos, people and hours."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Make it easy to change",
+          "text": "Pages you can edit without breaking them."
+        },
+        {
+          "title": "Keep one running list",
+          "text": "News, photos and fixes in one place."
+        },
+        {
+          "title": "Check it every month",
+          "text": "Forms, links, speed and backups."
+        }
+      ],
+      "outcome": {
+        "title": "The site always looks open",
+        "text": "People trust it, and reach out."
+      },
+      "loop": [
+        {
+          "title": "See what they read",
+          "text": "The pages people actually use."
+        },
+        {
+          "title": "Refresh those first",
+          "text": "Leave the rest for later."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Put a monthly reminder on your calendar: hours, prices, photos and team."
+        },
+        {
+          "text": "Send yourself a message through every form. Did it arrive?"
+        },
+        {
+          "text": "Turn on automatic backups, and find out how to restore one."
+        },
+        {
+          "text": "Remove anything with a past date on it."
+        }
+      ],
+      "story": {
+        "case": "hawthorne-global-ministries",
+        "inputs": [
+          "Its mission, and the people it serves.",
+          "News, events and how to help.",
+          "A site that was hard to keep updated."
+        ],
+        "steps": [
+          "A structure the team can update themselves.",
+          "News and events.",
+          null
+        ],
+        "outcome": "The site stays alive between campaigns.",
+        "loop": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "all-of-it",
+      "needs": [
+        "all"
+      ],
+      "title": "Hand over the whole thing",
+      "promise": "One team, from first impression to repeat {customer}.",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "What you're known for",
+          "text": "Your work, your voice, your proof."
+        },
+        {
+          "title": "What {customers} need",
+          "text": "To see it, trust it and act on it."
+        },
+        {
+          "title": "Where things stand",
+          "text": "Site, social, reviews and follow-up today."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Build the home base",
+          "text": "A site with one clear next step."
+        },
+        {
+          "title": "Fill it with real work",
+          "text": "One shoot feeds the site, social and ads."
+        },
+        {
+          "title": "Bring people in, follow up",
+          "text": "Ads, search and replies that run themselves."
+        }
+      ],
+      "outcome": {
+        "title": "A business that runs together",
+        "text": "People find you, book you and come back."
+      },
+      "loop": [
+        {
+          "title": "One report a month",
+          "text": "Calls, bookings and reviews."
+        },
+        {
+          "title": "Pick the next move",
+          "text": "The one that matters most."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Start with the site. Everything else sends people there."
+        },
+        {
+          "text": "Then get real photos and video. They make every other step work better."
+        },
+        {
+          "text": "Then set up follow-up and reviews, so new {customers} aren't wasted."
+        },
+        {
+          "text": "Run ads last, once the first three work."
+        }
+      ],
+      "story": {
+        "case": "blurred-lines-entertainment",
+        "inputs": [
+          "The energy Yanko brings to a wedding.",
+          "Couples need to feel sure before they reach out.",
+          "Social got attention, not steady bookings."
+        ],
+        "steps": [
+          "A website built around his wedding films.",
+          "One shoot became the site, the Instagram and the ads.",
+          "Instagram ads send new customers to the site."
+        ],
+        "outcome": "Couples feel the night first, and booking takes no extra steps.",
+        "loop": [
+          "He watches his traffic live.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "first-step",
+      "needs": [
+        "unsure"
+      ],
+      "title": "Find the one thing to fix first",
+      "promise": "You don't need the answer. You need the order.",
+      "method": "websites",
+      "inputs": [
+        {
+          "title": "What you want",
+          "text": "More {customers}, better ones, or your time back."
+        },
+        {
+          "title": "What {customers} see",
+          "text": "Your site and Google profile, through their eyes."
+        },
+        {
+          "title": "What you've tried",
+          "text": "What worked, what didn't, what's unfinished."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Look at it like a stranger",
+          "text": "From search to contact, on a phone."
+        },
+        {
+          "title": "Find where people stop",
+          "text": "The first place that confuses them."
+        },
+        {
+          "title": "Rank the fixes",
+          "text": "What to change first, and why."
+        }
+      ],
+      "outcome": {
+        "title": "You know your next move",
+        "text": "One list, in the right order."
+      },
+      "loop": [
+        {
+          "title": "Fix the first one",
+          "text": "Just that one."
+        },
+        {
+          "title": "Look again",
+          "text": "Did it help? Then the next."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Search for what you do, plus your town, on your phone. Are you there?"
+        },
+        {
+          "text": "Open your site and try to book yourself. Where do you get annoyed?"
+        },
+        {
+          "text": "Ask your last three {customers} what almost stopped them."
+        },
+        {
+          "text": "Write down the first problem you hit. That's the one to fix first."
+        }
+      ]
+    },
+    {
+      "id": "live-stream",
+      "needs": [
+        "stream"
+      ],
+      "title": "Bring the room to people who can't be there",
+      "promise": "Test before, stream once, use it for weeks.",
+      "method": "content",
+      "inputs": [
+        {
+          "title": "What's happening",
+          "text": "The event, and the moment that matters."
+        },
+        {
+          "title": "Who's watching",
+          "text": "Where they are, and what they'll watch on."
+        },
+        {
+          "title": "What the room gives you",
+          "text": "Internet, power, sound and light."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Plan and test",
+          "text": "Cameras, sound and connection, before the day."
+        },
+        {
+          "title": "Go live",
+          "text": "A person watching the stream the whole time."
+        },
+        {
+          "title": "Cut it up",
+          "text": "The recording, then short clips."
+        }
+      ],
+      "outcome": {
+        "title": "People watch, live or later",
+        "text": "And they come to the next one."
+      },
+      "loop": [
+        {
+          "title": "See when they left",
+          "text": "The minute people stopped watching."
+        },
+        {
+          "title": "Tighten the next one",
+          "text": "Start faster, sound better."
+        }
+      ],
+      "diy": [
+        {
+          "text": "Test the upload speed in the exact spot you'll stream from, at the same time of day."
+        },
+        {
+          "text": "Spend on sound first. People forgive a soft picture, not bad audio."
+        },
+        {
+          "text": "Use a wired internet connection if there is one, and bring a backup."
+        },
+        {
+          "text": "Record a copy on the camera too, in case the stream drops."
+        }
+      ]
+    }
+  ]
+}

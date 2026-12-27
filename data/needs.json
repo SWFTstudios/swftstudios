@@ -1,10 +1,10 @@
 {
-  "_readme": "What people say they need, in their words, mapped to the current offers in data/pricing.json. `words` are matched against what they type (js/swft-finder.js). Each `why` only restates what that offer includes. weight: how strongly the need points at the offer.",
+  "_readme": "What people say they need, in their words, mapped to the current offers in data/pricing.json. `words` are matched against what they type (js/swft-finder.js). Each `why` only restates what that offer includes. strong: words that settle it even when others match too. weight: how strongly the need points at the offer.",
   "needs": [
     { "id": "calls", "label": "More calls and jobs", "words": "more calls call jobs job leads lead customers customer clients client work busy slow ring grow growth sales business estimates enough", "offers": [
       { "id": "site-plan-booked", "weight": 3, "why": "A quote or booking form, instant lead alerts and follow-up, so a visit turns into a booked job." },
       { "id": "content-day", "weight": 1, "why": "Real photos and videos of your work, so people trust you before they call." }] },
-    { "id": "missed", "label": "I miss calls and forget to follow up", "words": "miss missed missing forget forgot follow followup up voicemail text texts reply respond answer chasing chase lost losing", "offers": [
+    { "id": "missed", "label": "I miss calls and forget to follow up", "strong": "miss missed missing forget forgot", "words": "miss missed missing forget forgot follow followup up voicemail text texts reply respond answer chasing chase lost losing", "offers": [
       { "id": "site-plan-booked", "weight": 3, "why": "Follow-up texts and emails go out on their own, and you get an alert the moment a lead comes in." }] },
     { "id": "old-site", "label": "My website is old", "words": "old outdated ugly website site web redesign redo refresh dated broken embarrassing phone mobile slow modern better", "offers": [
       { "id": "site-plan-starter", "weight": 2, "why": "Up to 5 pages, designed phone-first, then hosted and looked after every month." },
@@ -33,9 +33,13 @@
       { "id": "site-plan-pro", "weight": 4, "why": "The site, the systems, a shoot every quarter and a new landing page to match." }] },
     { "id": "unsure", "label": "I'm not sure yet", "words": "not sure unsure know idea help advice wrong where start audit check opinion maybe problem confused working", "offers": [
       { "id": "teardown", "weight": 3, "why": "A short video of what to fix first. The full $350 is credited toward any plan." }] },
+    { "id": "involve", "label": "More people giving or showing up", "words": "donate donation donations giving give volunteer volunteers members membership attendance attend supporters mission church ministry nonprofit fundraiser fundraising involved", "offers": [
+      { "id": "site-plan-booked", "weight": 2, "why": "A clear site with a form that reaches you, plus follow-up emails that go out on their own." }] },
+    { "id": "sell", "label": "Sell products online", "words": "sell selling store shop ecommerce shopify product products cart checkout order orders merch online", "also": { "name": "Online stores", "url": "/websites.html", "why": "We build these too. They are quoted on request." } },
+    { "id": "admin", "label": "Too much admin and paperwork", "words": "admin paperwork spreadsheet spreadsheets invoice invoices invoicing organize organized organised manual hand busywork repeat repetitive track tracking hours", "also": { "name": "Standalone automations", "url": "/also-available.html#also-automations", "why": "Follow-up, reminders and review requests that run on their own, quoted on request." } },
     { "id": "apps", "label": "An app, CRM or custom software", "words": "app apps ios android iphone mobile crm software dashboard custom tool system database automation automations integrate integration", "also": { "name": "Apps, CRMs and custom software", "url": "/also-available.html", "why": "We build these too. They are quoted on request." } },
     { "id": "ads", "label": "Paid ads", "words": "ads ad advertising advertise meta ppc adwords marketing", "also": { "name": "Paid ads", "url": "/also-available.html#also-marketing", "why": "Meta and Google ads, quoted on request." } },
     { "id": "stream", "label": "Live streaming", "words": "live stream streaming livestream broadcast", "also": { "name": "Live streaming", "url": "/also-available.html#also-live-streaming", "why": "Single and multi-camera streams, quoted on request." } }
   ],
-  "chips": ["calls", "old-site", "photos", "reviews", "missed", "found", "social", "booking", "once", "unsure"]
+  "chips": ["calls", "old-site", "photos", "reviews", "missed", "found", "social", "booking", "admin", "once", "unsure"]
 }
