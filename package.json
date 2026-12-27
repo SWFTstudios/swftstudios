@@ -24,7 +24,8 @@
     "test:funnel:browser": "node tests/funnel/journey.browser.mjs",
     "build:site-search": "node scripts/build-site-search.mjs",
     "test:commerce": "node --test tests/commerce/*.test.mjs",
-    "build:offers": "node scripts/build-offers.mjs"
+    "build:offers": "node scripts/build-offers.mjs",
+    "build:cuts": "node scripts/build-case-cuts.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250525.0",

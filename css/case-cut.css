@@ -1,0 +1,66 @@
+/* ============================================================
+   Case studies: the problem, the cut, the outcome.
+   Markup: scripts/build-case-cuts.mjs. Behavior: js/case-cut.js.
+   --c is where the cut sits, 0 (all after) to 100 (all before).
+   ============================================================ */
+.ccut { --c: 50; margin: 0 0 clamp(3rem, 6vw, 5rem); }
+.ccut *, .ccut *::before { box-sizing: border-box; }
+.ccut__story { list-style: none; margin: 0 0 clamp(1.8rem, 3vw, 2.8rem); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.5rem); }
+.ccut__story li { margin: 0; }
+.ccut__story p { margin: 0.8rem 0 0; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); font-weight: 500; line-height: 1.16; letter-spacing: -0.03em; color: var(--mf-ink); text-wrap: pretty; }
+.ccut__story li:first-child p { color: var(--mf-muted); }
+
+.ccut__stage {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--mf-line);
+  background: #0b0b0b; container-type: inline-size; touch-action: pan-y;
+}
+.ccut__before, .ccut__after { position: absolute; inset: 0; isolation: isolate; }
+.ccut__stage ul { list-style: none; margin: 0; padding: 0; }
+.ccut__stage li { margin: 0; }
+.ccut__after img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.ccut__after::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.62)); }
+.ccut__after ul { position: absolute; z-index: 1; right: 3%; bottom: 5%; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+.ccut__after li { background: #fff; color: #0b0b0b; border-radius: 99px; padding: 0.6rem 1rem; font-size: clamp(0.84rem, 1.5cqw, 1.05rem); font-weight: 500; line-height: 1.15; }
+.ccut__after li::before { content: "✓"; margin-right: 0.5rem; }
+
+.ccut__before {
+  background: #0d0d0d; color: #111;
+  clip-path: polygon(0 0, calc((var(--c) + 8) * 1%) 0, calc((var(--c) - 8) * 1%) 100%, 0 100%);
+}
+.ccut__before li {
+  position: absolute; width: 27%; padding: 1.6cqw; background: #bdbab0; color: #111;
+  font-family: var(--swft-font-script, cursive); font-size: clamp(1.1rem, 2.9cqw, 2.1rem); line-height: 1; box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, 0.6);
+}
+.ccut__before li:nth-child(1) { left: 6%; top: 15%; transform: rotate(-6deg); }
+.ccut__before li:nth-child(2) { left: 38%; top: 38%; transform: rotate(4deg); background: #8f8d86; }
+.ccut__before li:nth-child(3) { left: 11%; top: 62%; transform: rotate(3deg); background: #d6d3ca; }
+
+.ccut__tag { position: absolute; top: 1rem; z-index: 2; padding: 0.4rem 0.7rem; border-radius: 99px; font: 400 0.72rem/1 var(--mf-mono, monospace); text-transform: uppercase; background: rgba(0, 0, 0, 0.78); color: #fff; pointer-events: none; }
+.ccut__tag--before { left: 1rem; }
+.ccut__tag--after { right: 1rem; }
+
+/* The blade: thin at the ends, with a grip in the middle */
+.ccut__line { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ccut__line::before {
+  content: ""; position: absolute; inset: 0; background: #fff;
+  clip-path: polygon(calc((var(--c) + 8) * 1%) 0, calc(var(--c) * 1% + 2px) 50%, calc((var(--c) - 8) * 1%) 100%, calc(var(--c) * 1% - 2px) 50%);
+}
+.ccut__line::after {
+  content: "↔"; position: absolute; top: 50%; left: calc(var(--c) * 1%); width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  display: grid; place-items: center; border-radius: 50%; background: #fff; color: #0b0b0b; font: 500 1.1rem/1 var(--mf-font, sans-serif);
+}
+.ccut__range { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.ccut__stage:has(.ccut__range:focus-visible) { outline: 2px solid var(--mf-ink); outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .ccut__story { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .ccut__story p { margin-top: 0.4rem; }
+  .ccut__stage { aspect-ratio: 4 / 5; }
+  .ccut__after img { height: 62%; object-fit: cover; }
+  .ccut__after { background: #f6f6f3; }
+  .ccut__after::after { display: none; }
+  .ccut__after ul { left: auto; right: 4%; bottom: 4%; }
+  .ccut__after li { background: #0b0b0b; color: #fff; }
+  .ccut__before li { width: 58%; padding: 1rem; font-size: 1.5rem; }
+  .ccut__before li:nth-child(2) { left: 30%; }
+}

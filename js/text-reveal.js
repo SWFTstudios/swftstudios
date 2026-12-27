@@ -34,6 +34,7 @@
     "form", ".ga-form-card", ".book-flow", "[hidden]", "[aria-hidden='true']",
     ".visually-hidden", ".w-richtext figure", "nav", ".vz",
     ".mf-hero", ".mf-carousel", ".mf-list", ".mf-faq", ".mf-marquee", "[data-mf-reveal]",
+    ".cut", ".ccut__stage", // the cut scenes time their own text
   ].join(", ");
 
   function skip(el) {

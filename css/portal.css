@@ -461,3 +461,6 @@
   .portal-cal__grid--week .portal-cal__step { font-size: 0.82rem; padding: 0.35rem 0.55rem; }
   .portal-cal__grid--week .portal-cal__empty { align-self: center; }
 }
+
+/* Work tools load plainly: no page-cut transition here (css/swft-nav.css) */
+@view-transition { navigation: none; }

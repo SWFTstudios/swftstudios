@@ -1,0 +1,61 @@
+{
+  "_about": "The problem / the cut / the outcome visual at the top of each case study. Every line restates that page's own copy: no numbers or results that aren't on the page. Run `npm run build:cuts` after editing. loose = up to 3 short problem notes; outcomes = up to 3 short results.",
+  "cases": {
+    "blurred-lines-entertainment": {
+      "problem": "The energy Yanko brings to a wedding is hard to put into words or photos.",
+      "cut": "One shoot became the site, the Instagram and the ads.",
+      "outcome": "Couples feel the night first, and booking takes no extra steps.",
+      "loose": ["Hard to put the energy into words", "No clear picture of who visits the site", "Social gets attention, not bookings"],
+      "outcomes": ["Wedding films front and center", "Live view of traffic", "Several ways to book"]
+    },
+    "built-by-me-ez": {
+      "problem": "Instagram followers were interested, with no direct path to a session.",
+      "cut": "One path from Omar's profile to a booked, paid session.",
+      "outcome": "The calendar runs on autopilot, so Omar can focus on training.",
+      "loose": ["Followers with nowhere to book", "One session at a time", "Dates and payments confirmed by hand"],
+      "outcomes": ["Paid when booked", "One date or several at once", "Everyone notified"]
+    },
+    "roller-reels": {
+      "problem": "The work was strong, but the old site made it hard to see.",
+      "cut": "Portfolio first, with context around every project.",
+      "outcome": "Prospects find their kind of project fast and know how to start one.",
+      "loose": ["Great work, poorly presented", "Projects hard to browse", "Heavy video, slow pages"],
+      "outcomes": ["Work you can browse", "Clear services", "Every page leads to an inquiry"]
+    },
+    "hawthorne-global-ministries": {
+      "problem": "Powerful stories were getting lost on a site that was hard to follow.",
+      "cut": "Put the mission in the first screen, then map every step after it.",
+      "outcome": "Newcomers get it right away, and supporters see how to help.",
+      "loose": ["Strong stories, lost", "No clear way to get involved", "Hard to keep updated"],
+      "outcomes": ["Mission in one screen", "Prayer, giving and contact made obvious", "Easy to keep current"]
+    },
+    "alpha-ministries-international": {
+      "problem": "Several ministries, and visitors couldn't see them as one organization.",
+      "cut": "One menu built around the mission, one page per ministry.",
+      "outcome": "The whole ministry in one place, with events and giving easy to find.",
+      "loose": ["Four ministries, no single home", "Events hard to find", "No dependable newsletter signup"],
+      "outcomes": ["One clear menu", "Donate and events where you need them", "Signup built in"]
+    },
+    "western-hp": {
+      "problem": "Real expertise, without a professional site to show it.",
+      "cut": "One page per service, and contact in reach from every page.",
+      "outcome": "Visitors understand the services quickly and can ask right away.",
+      "loose": ["Expertise nobody can see", "Services hard to explain", "Where do I get in touch?"],
+      "outcomes": ["Looks established", "Each service explained", "Short forms on every page"]
+    },
+    "snooze-lane": {
+      "problem": "A brand new kind of app that nobody had heard of.",
+      "cut": "Explain it in one line, then go straight to the App Store.",
+      "outcome": "Commuters get the idea in seconds and know where to download it.",
+      "loose": ["What does it do?", "Can I trust it?", "Where do I get it?"],
+      "outcomes": ["One clear headline", "Features explained", "App Store button in reach"]
+    },
+    "hamper": {
+      "problem": "A confusing first page meant people left before trying the service.",
+      "cut": "One everyday problem, one clear solution, a few easy steps.",
+      "outcome": "It feels like a dependable service you can use this week.",
+      "loose": ["Is this finished?", "How do I schedule?", "Who has my clothes?"],
+      "outcomes": ["A simple story", "Easy first order", "Same message on web and app"]
+    }
+  }
+}

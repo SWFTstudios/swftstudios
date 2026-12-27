@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-27: One cut (site-wide motion)
+
+The idea in every animation: a long preparation, then one swift, precise cut that turns night into day.
+
+### Added
+- **Homepage scene** (`#how`, `css/swft-cut.css`, `js/swft-cut.js`): a contractor's scattered pieces line up as you scroll, then a half-second cut opens the finished business and the line "You dream it, we create it." The boards are illustrations, not a client. Without JavaScript or with reduced motion it is a plain before and after.
+- **Case studies**: problem, cut and outcome at the top of all 8 public case studies, with a before/after you can drag or move with the arrow keys. Words live in `data/case-cuts.json`; run `npm run build:cuts` after editing.
+- **Page transition** (`css/swft-nav.css`): a blade crosses the screen and the next page opens along it. Chrome, Edge and Safari 18.2+; other browsers and reduced motion navigate normally. Off in the admin and client portal.
+- Project cards on the homepage and `/work.html` grow into the case study's cover (`js/swft-page-transition.js`, which no page was using on its cards).
+
 ## 2026-12-15: Three offers for NJ/NYC contractors
 
 ### Changed

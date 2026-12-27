@@ -1,0 +1,140 @@
+/* ============================================================
+   "One cut" scene on the homepage (#how, css/swft-cut.css).
+   Scroll does the preparing: scattered pieces line up one by one. The cut
+   does not follow the scroll. Once everything is in place it fires on its
+   own and takes half a second. Scrolling back up closes it again.
+   Reduced motion or no JavaScript: a plain before and after.
+   ============================================================ */
+(function () {
+  "use strict";
+  var root = document.querySelector("[data-cut]");
+  if (!root) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.animate || !window.IntersectionObserver;
+
+  var stage = root.querySelector(".cut__stage");
+  var night = root.querySelector(".cut__layer--night");
+  var day = root.querySelector(".cut__layer--day");
+  var blade = root.querySelector(".cut__blade");
+  var meter = root.querySelector(".cut__meter div");
+  var beats = Array.prototype.slice.call(root.querySelectorAll(".cut__beat"));
+  var CUT_AT = 0.8, LINE = [68, 32]; // where the cut fires; the blade's height in % at the left and right edge
+
+  var narrow = window.matchMedia("(max-width: 860px)").matches;
+
+  // Scattered positions, as offsets from each piece's place (dx, dy in % of the
+  // board width, r in degrees). "s" is how big it looks while it's loose.
+  var pieces = Array.prototype.slice.call(root.querySelectorAll(".cut__scrap")).map(function (el, i) {
+    var v = (el.getAttribute(narrow ? "data-loose-m" : "data-loose") || "0 0 0 1").split(" ").map(Number);
+    return { el: el, x: v[0], y: v[1], r: v[2], s: v[3], start: 0.14 + i * 0.065, seed: i * 1.7 };
+  });
+
+  var isCut = false, busy = [], halves = [], raf = 0, seen = false;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function progress() {
+    var r = root.getBoundingClientRect();
+    return clamp(-r.top / Math.max(1, r.height - stage.offsetHeight));
+  }
+
+  function place(p, time) {
+    pieces.forEach(function (o) {
+      var loose = 1 - ease(clamp((p - o.start) / 0.17));
+      var sway = loose * Math.sin(time / 1400 + o.seed);
+      var st = o.el.style;
+      st.setProperty("--dx", (o.x * loose + sway * 0.5).toFixed(3));
+      st.setProperty("--dy", (o.y * loose + sway * 0.8).toFixed(3));
+      st.setProperty("--dr", (o.r * loose + sway * 1.2).toFixed(3));
+      st.setProperty("--ds", (1 + (o.s - 1) * loose).toFixed(3));
+    });
+    var beat = p < 0.16 ? 0 : p < 0.7 ? 1 : 2;
+    beats.forEach(function (b, i) { b.classList.toggle("is-on", i === beat); });
+    root.classList.toggle("is-ready", p >= 0.7);
+    meter.style.setProperty("--p", clamp(p / CUT_AT).toFixed(4));
+  }
+
+  // No motion: leave the "before" board scattered, above the finished one
+  if (calm) { place(0, 0); return; }
+  root.classList.add("is-live");
+
+  function clean() {
+    busy.forEach(function (a) { a.onfinish = null; a.cancel(); });
+    halves.forEach(function (h) { h.remove(); });
+    busy = []; halves = [];
+  }
+
+  // Two copies of the night, one on each side of the blade
+  function split() {
+    var top = "polygon(0 0, 100% 0, 100% " + LINE[1] + "%, 0 " + LINE[0] + "%)";
+    var low = "polygon(0 " + LINE[0] + "%, 100% " + LINE[1] + "%, 100% 100%, 0 100%)";
+    halves = [top, low].map(function (clip) {
+      var h = document.createElement("div"), copy = night.cloneNode(true);
+      h.className = "cut__half";
+      h.setAttribute("aria-hidden", "true");
+      h.style.clipPath = clip;
+      copy.className = "cut__layer cut__layer--night";
+      Array.prototype.forEach.call(copy.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+      h.appendChild(copy);
+      return h;
+    });
+  }
+
+  function cut(open, instant) {
+    if (open === isCut) return;
+    clean();
+    isCut = open;
+    if (instant) { root.classList.toggle("is-cut", open); return; }
+    root.classList.remove("is-cut");
+    split();
+    halves.forEach(function (h) { stage.appendChild(h); });
+    root.classList.add("is-cut");
+    var away = ["translate(-9%, -78%) rotate(-5deg)", "translate(9%, 78%) rotate(-5deg)"];
+    halves.forEach(function (h, i) {
+      var frames = [{ transform: "none" }, { transform: away[i] }];
+      busy.push(h.animate(open ? frames : frames.reverse(), {
+        duration: open ? 560 : 380, delay: open ? 130 : 0, fill: "both",
+        easing: open ? "cubic-bezier(0.75, 0, 0.1, 1)" : "cubic-bezier(0.3, 0, 0.2, 1)"
+      }));
+    });
+    if (open) {
+      var a = "0 68%", b = "100% 32%";
+      blade.animate([
+        { opacity: 1, clipPath: "polygon(" + [a, a, a, a].join(",") + ")" },
+        { opacity: 1, clipPath: "polygon(" + [a, "50% 49.5%", b, "50% 50.5%"].join(",") + ")", offset: 0.45 },
+        { opacity: 1, clipPath: "polygon(" + [b, b, b, b].join(",") + ")" }
+      ], { duration: 320, easing: "cubic-bezier(0.5, 0, 0.2, 1)" });
+    }
+    busy[1].onfinish = function () {
+      clean();
+      if (!isCut) root.classList.remove("is-cut");
+    };
+  }
+
+  function frame(time) {
+    raf = 0;
+    var p = progress();
+    if (!isCut || p < CUT_AT) place(p, time);
+    // Hysteresis, so resting right on the line never flickers
+    if (!isCut && p >= CUT_AT) cut(true);
+    else if (isCut && p < CUT_AT - 0.03) cut(false);
+    if (seen) raf = requestAnimationFrame(frame);
+  }
+
+  new IntersectionObserver(function (es) {
+    seen = es[es.length - 1].isIntersecting;
+    if (seen) { if (!raf) raf = requestAnimationFrame(frame); return; }
+    // Off screen: settle on the right side without playing it
+    var p = progress();
+    place(p, 0);
+    cut(p >= CUT_AT, true);
+  }).observe(root);
+
+  // Tabbing to the button in the finished half brings that half into view
+  day.addEventListener("focusin", function () {
+    if (isCut) return;
+    var r = root.getBoundingClientRect();
+    window.scrollTo(0, window.pageYOffset + r.bottom - stage.offsetHeight - 2);
+  });
+
+  place(progress(), 0);
+  if (progress() >= CUT_AT) cut(true, true);
+})();

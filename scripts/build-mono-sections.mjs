@@ -50,7 +50,7 @@ function projectTiles(projects) {
       const label = CATEGORY_LABELS[p.category] || p.categoryLabel || "";
       const summary = p.highlight || p.description || "";
       return [
-        `<a class="mf-tile" href="/case-study/${esc(p.slug)}.html" data-category="${esc(p.category)}" data-label="${esc(label)}" data-summary="${esc(summary)}" data-mf-cursor="View">`,
+        `<a class="mf-tile" href="/case-study/${esc(p.slug)}.html" data-category="${esc(p.category)}" data-label="${esc(label)}" data-summary="${esc(summary)}" data-mf-cursor="View" data-cs-transition data-cs-cover="/${esc(p.image)}">`,
         `  <div class="mf-tile__media"><img src="/${esc(p.image)}" alt="${esc(p.name)} project preview" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"></div>`,
         `  <div class="mf-tile__row"><h3 class="mf-tile__title">${esc(p.name)}</h3><span class="mf-label mf-label--muted">${esc(label)}</span></div>`,
         `  <p>${esc(summary)}</p>`,

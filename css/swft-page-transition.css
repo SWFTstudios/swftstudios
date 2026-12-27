@@ -1,15 +1,11 @@
 /* ============================================================
    Card → case-study hero page transition.
-   Loaded on the homepage and on project case-study pages, with
+   Loaded on the homepage, work.html and project case-study pages, with
    js/swft-page-transition.js. Browsers with cross-document View
    Transitions (Chrome/Edge 126+, Safari 18.2+) morph the clicked card
-   image into the case study's cover; others get the JS fallback.
+   image into the case study's cover while the page is cut open around it
+   (the page cut itself is in css/swft-nav.css); others get the JS fallback.
    ============================================================ */
-
-/* Opt both pages in to cross-document view transitions (same-origin only) */
-@view-transition {
-  navigation: auto;
-}
 
 /* The destination: the case study's full-width cover image */
 .cs-cover img {
@@ -28,11 +24,6 @@
   height: 100%;
   object-fit: cover;
   overflow: clip;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.45s;
 }
 
 /* JS fallback: hide the case study until the flying image has landed */

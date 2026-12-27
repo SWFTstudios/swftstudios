@@ -93,3 +93,23 @@ test("three offers with prices replace the package builder", () => {
   for (const id of retired) assert.doesNotMatch(pricingPage, new RegExp(`id="${id}"`));
   assert.match(read("also-available.html"), /Quoted on request/);
 });
+
+test("the one-cut scene sits between the work and the offers, and works without scripts", () => {
+  const home = read("index.html");
+  assert.ok(home.indexOf('id="work"') < home.indexOf('id="how"'));
+  assert.ok(home.indexOf('id="how"') < home.indexOf('id="services"'));
+  assert.doesNotMatch(home, /class="cut is-live/); // pinned only once js/swft-cut.js runs
+  assert.match(read("js/swft-cut.js"), /prefers-reduced-motion: reduce/);
+  assert.match(read("css/swft-nav.css"), /prefers-reduced-motion: no-preference\) \{\s*@view-transition/);
+  for (const f of ["admin", "portal"]) assert.match(read("css/" + f + ".css"), /@view-transition \{ navigation: none; \}/);
+});
+test("every public case study opens with the problem, the cut and the outcome", () => {
+  const { cases } = JSON.parse(read("data/case-cuts.json"));
+  const projects = JSON.parse(read("data/portfolio-projects.json")).filter((p) => p.public !== false);
+  for (const p of projects) {
+    assert.ok(cases[p.slug], "no cut for " + p.slug);
+    const html = read("case-study/" + p.slug + ".html");
+    assert.equal((html.match(/data-ccut/g) || []).length, 1, p.slug);
+    assert.match(html, /css\/case-cut\.css[\s\S]*js\/case-cut\.js/);
+  }
+});
