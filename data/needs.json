@@ -1,0 +1,41 @@
+{
+  "_readme": "What people say they need, in their words, mapped to the current offers in data/pricing.json. `words` are matched against what they type (js/swft-finder.js). Each `why` only restates what that offer includes. weight: how strongly the need points at the offer.",
+  "needs": [
+    { "id": "calls", "label": "More calls and jobs", "words": "more calls call jobs job leads lead customers customer clients client work busy slow ring grow growth sales business estimates enough", "offers": [
+      { "id": "site-plan-booked", "weight": 3, "why": "A quote or booking form, instant lead alerts and follow-up, so a visit turns into a booked job." },
+      { "id": "content-day", "weight": 1, "why": "Real photos and videos of your work, so people trust you before they call." }] },
+    { "id": "missed", "label": "I miss calls and forget to follow up", "words": "miss missed missing forget forgot follow followup up voicemail text texts reply respond answer chasing chase lost losing", "offers": [
+      { "id": "site-plan-booked", "weight": 3, "why": "Follow-up texts and emails go out on their own, and you get an alert the moment a lead comes in." }] },
+    { "id": "old-site", "label": "My website is old", "words": "old outdated ugly website site web redesign redo refresh dated broken embarrassing phone mobile slow modern better", "offers": [
+      { "id": "site-plan-starter", "weight": 2, "why": "Up to 5 pages, designed phone-first, then hosted and looked after every month." },
+      { "id": "launch-site", "weight": 1, "why": "Would you rather own it outright? A 5-page site, live within 2 weeks." }] },
+    { "id": "no-site", "label": "I don't have a website", "words": "no website dont have need site web page build create make new first starting start from scratch", "offers": [
+      { "id": "site-plan-starter", "weight": 2, "why": "Up to 5 pages, hosting and a contact form that reaches your inbox. No setup fee." },
+      { "id": "launch-site", "weight": 1, "why": "Would you rather own it outright? A 5-page site, live within 2 weeks." }] },
+    { "id": "reviews", "label": "More Google reviews", "words": "review reviews stars star rating ratings reputation testimonials feedback", "offers": [
+      { "id": "site-plan-booked", "weight": 3, "why": "Asks every customer for a Google review automatically after each job." }] },
+    { "id": "found", "label": "I don't show up on Google", "words": "google seo found find search rank ranking show maps map near local nobody invisible visible profile", "offers": [
+      { "id": "site-plan-starter", "weight": 2, "why": "Basic local SEO, so you show up for your trade and towns." },
+      { "id": "teardown", "weight": 2, "why": "We look at your site and Google profile and rank what to fix first." }] },
+    { "id": "booking", "label": "Customers can book and pay a deposit online", "words": "book booking bookings schedule scheduling appointment appointments calendar deposit deposits online pay payment payments quote quotes form forms portal invoice", "offers": [
+      { "id": "site-plan-booked", "weight": 3, "why": "A quote or booking form that can take deposits, plus a portal for your customers." }] },
+    { "id": "photos", "label": "Photos and videos of my work", "words": "photo photos picture pictures pics video videos reel reels film filming shoot shooting camera gallery portfolio content footage photographer photography videographer show", "offers": [
+      { "id": "content-day", "weight": 3, "why": "Half a day on your job site: 20 edited photos and 4 vertical videos within 5 business days." }] },
+    { "id": "social", "label": "I never have time to post", "words": "post posts posting instagram tiktok facebook social media shorts youtube consistent followers time never every month monthly", "offers": [
+      { "id": "content-plan", "weight": 3, "why": "A shoot every month, 6 videos and 20 photos, posted for you on two platforms." }] },
+    { "id": "promo", "label": "A page for one promo or season", "words": "landing page promo promotion promotions season seasonal sale special offer campaign event launch spring summer fall winter flyer", "offers": [
+      { "id": "landing-page", "weight": 3, "why": "One focused page with a call or booking button, built and live within 7 days." }] },
+    { "id": "updates", "label": "Someone to keep my site up to date", "words": "update updates updated edit edits change changes maintain maintenance hosting host security backup backups manage managed care fix", "offers": [
+      { "id": "site-plan-booked", "weight": 2, "why": "Unlimited small edits, done within 48 hours, with hosting and backups included." }] },
+    { "id": "once", "label": "I want to pay once and own it", "words": "once one time own outright no monthly subscription buy flat fee single", "offers": [
+      { "id": "launch-site", "weight": 4, "why": "One price for a 5-page site, live within 2 weeks. No monthly plan." }] },
+    { "id": "all", "label": "Just handle all of it", "words": "all everything handle whole full complete done me package total entire both", "offers": [
+      { "id": "site-plan-pro", "weight": 4, "why": "The site, the systems, a shoot every quarter and a new landing page to match." }] },
+    { "id": "unsure", "label": "I'm not sure yet", "words": "not sure unsure know idea help advice wrong where start audit check opinion maybe problem confused working", "offers": [
+      { "id": "teardown", "weight": 3, "why": "A short video of what to fix first. The full $350 is credited toward any plan." }] },
+    { "id": "apps", "label": "An app, CRM or custom software", "words": "app apps ios android iphone mobile crm software dashboard custom tool system database automation automations integrate integration", "also": { "name": "Apps, CRMs and custom software", "url": "/also-available.html", "why": "We build these too. They are quoted on request." } },
+    { "id": "ads", "label": "Paid ads", "words": "ads ad advertising advertise meta ppc adwords marketing", "also": { "name": "Paid ads", "url": "/also-available.html#also-marketing", "why": "Meta and Google ads, quoted on request." } },
+    { "id": "stream", "label": "Live streaming", "words": "live stream streaming livestream broadcast", "also": { "name": "Live streaming", "url": "/also-available.html#also-live-streaming", "why": "Single and multi-camera streams, quoted on request." } }
+  ],
+  "chips": ["calls", "old-site", "photos", "reviews", "missed", "found", "social", "booking", "once", "unsure"]
+}

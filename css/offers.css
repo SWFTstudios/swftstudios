@@ -47,3 +47,10 @@
 .of-also__row .of-also__price { margin: 0; font: 400 .74rem/1.4 var(--mf-mono, monospace); color: var(--mf-muted); text-transform: uppercase; letter-spacing: .03em; }
 .of-also__row .of-card__actions { margin: 0; padding: 0; }
 @media (max-width: 760px) { .of-also__row { grid-template-columns: 1fr; } }
+
+/* Add an offer straight from the home cards */
+.of-picks { display: grid; gap: .4rem; margin-top: .9rem; }
+.of-pick { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .7rem; min-height: 2.75rem; padding: .35rem .45rem .35rem .95rem; border: 1px solid var(--mf-line-strong); border-radius: 999px; background: none; color: inherit; font: 500 .95rem/1.2 var(--mf-font, "Inter Tight", sans-serif); text-align: left; cursor: pointer; transition: border-color .25s; }
+.of-pick:hover, .of-pick[aria-pressed="true"] { border-color: currentColor; }
+.of-pick__price { font-variant-numeric: tabular-nums; opacity: .72; }
+.of-pick i { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--mf-line-strong); border-radius: 50%; font-style: normal; box-sizing: border-box; transition: background .25s, color .25s; }

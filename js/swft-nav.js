@@ -530,16 +530,20 @@
     // already includes this script.
     // Analytics on every page, including older templates that never linked it
     if (!document.querySelector('script[src*="swft-analytics.js"]')) loadOnce("/js/swft-analytics.js?v=20261104-ga4", "data-swft-analytics");
-    loadOnce("/js/text-reveal.js?v=20261227-cut", "data-swft-text-reveal");
-    loadOnce("/js/mono.js?v=20261105-r2", "data-swft-mono");
-    loadOnce("/js/strategy-call.js?v=20261103-notify", "data-swft-strategy");
+    if (document.querySelector('[data-barba="container"]')) loadOnce("/js/swft-motion.js?v=20261227", "data-swft-motion");
+    loadOnce("/js/text-reveal.js?v=20261227-flow", "data-swft-text-reveal");
+    loadOnce("/js/mono.js?v=20261227", "data-swft-mono");
+    loadOnce("/js/strategy-call.js?v=20261227", "data-swft-strategy");
     loadOnce("/js/swft-app.js?v=20261116-search", "data-swft-app");
-    loadOnce("/js/cart.js?v=20261117-errors", "data-swft-cart");
-    loadOnce("/js/site-search.js?v=20261115", "data-swft-search");
-    var annotate = function () { if (document.querySelector(".an-hl, .an-ul, .an-circle, .an-note")) loadOnce("/js/annotate.js?v=20261105-sketch", "data-swft-annotate"); };
+    loadOnce("/js/cart.js?v=20261227", "data-swft-cart");
+    loadOnce("/js/site-search.js?v=20261227", "data-swft-search");
+    loadOnce("/js/swft-finder.js?v=20261227", "data-swft-finder");
+    var annotate = function () { if (document.querySelector(".an-hl, .an-ul, .an-circle, .an-note")) loadOnce("/js/annotate.js?v=20261227", "data-swft-annotate"); };
     annotate();
     window.addEventListener("load", function () { setTimeout(annotate, 300); }); // marks rendered by scripts (pricing)
-    if (document.querySelector("[data-mf-notify]")) loadOnce("/js/notify-badge.js?v=20261105-r2", "data-swft-notify");
+    var notify = function () { if (document.querySelector("[data-mf-notify]")) loadOnce("/js/notify-badge.js?v=20261227", "data-swft-notify"); };
+    notify();
+    document.addEventListener("swft:page", function () { annotate(); notify(); }); // the next page arrived without a reload
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

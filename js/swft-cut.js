@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   var root = document.querySelector("[data-cut]");
-  if (!root) return;
+  if (!root || root.classList.contains("is-3d")) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.animate || !window.IntersectionObserver;
 
   var stage = root.querySelector(".cut__stage");
@@ -41,7 +41,7 @@
     else water.draw(nightSea, { day: 0, chop: 1.15 * (1 - ease(clamp((p - 0.1) / 0.62))) + 0.05, time: t, horizon: horizon() });
   }
 
-  var cutAt = 0, slow = 0, lastT = 0;
+  var gone = false, cutAt = 0, slow = 0, lastT = 0;
   var isCut = false, busy = [], halves = [], raf = 0, seen = false;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -134,6 +134,7 @@
 
   function frame(time) {
     raf = 0;
+    if (gone) return;
     var p = progress();
     if (!isCut || p < CUT_AT) place(p, time);
     // Hysteresis, so resting right on the line never flickers
@@ -145,18 +146,25 @@
     if (seen) raf = requestAnimationFrame(frame);
   }
 
-  new IntersectionObserver(function (es) {
+  var io = new IntersectionObserver(function (es) {
     seen = es[es.length - 1].isIntersecting;
     if (seen) { if (!raf) raf = requestAnimationFrame(frame); return; }
     // Off screen: settle on the right side without playing it
     var p = progress();
     place(p, 0);
     cut(p >= CUT_AT, true);
-  }).observe(root);
+  });
+  io.observe(root);
+
+  // The 3D scene (src/scene) takes over when the device can run it
+  root.__cut2d = function () {
+    gone = true; io.disconnect(); cancelAnimationFrame(raf); clean();
+    root.classList.remove("is-live", "is-cut", "is-ready");
+  };
 
   // Tabbing to the button in the finished half brings that half into view
   day.addEventListener("focusin", function () {
-    if (isCut) return;
+    if (isCut || gone) return;
     var r = root.getBoundingClientRect();
     window.scrollTo(0, window.pageYOffset + r.bottom - stage.offsetHeight - 2);
   });

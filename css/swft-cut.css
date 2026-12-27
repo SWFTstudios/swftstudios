@@ -178,3 +178,22 @@
   .cut.is-live .cut__text { display: none; }
   .cut.is-live .cut__title { font-size: 1.8rem; }
 }
+
+/* ---------- 3D version (js/swft-scene.js): the canvas is the picture ---------- */
+.cut__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+.cut.is-3d { height: 620vh; }
+.cut.is-3d .cut__stage { background: #04070d; }
+.cut.is-3d .cut__layer { background: none; pointer-events: none; }
+.cut.is-3d .cut__layer a { pointer-events: auto; }
+.cut.is-3d .cut__water, .cut.is-3d .cut__guide, .cut.is-3d .cut__blade { display: none; }
+.cut.is-3d .cut__board { visibility: hidden; }
+.cut.is-3d .cut__title, .cut.is-3d .cut__text, .cut.is-3d .mf-label { text-shadow: 0 0 1.6rem rgba(2, 8, 20, 0.45); }
+/* Words: the night's leave with the blade, the day's arrive behind it */
+.cut.is-3d .cut__layer--night .cut__text { color: #d9deea; }
+.cut.is-3d .cut__layer--day { z-index: 2; opacity: 0; transform: translateY(1.6rem); visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; }
+.cut.is-3d .cut__layer--night { transition: opacity 0.18s 0.12s; }
+.cut.is-3d.is-cut .cut__layer--night { opacity: 0; }
+.cut.is-3d.is-cut .cut__stage > .cut__layer--night, .cut.is-3d.is-cut .cut__stage > .cut__layer--night * { visibility: visible; }
+.cut.is-3d.is-cut .cut__beat:not(.is-on), .cut.is-3d.is-cut .cut__beat:not(.is-on) *, .cut.is-3d .cut__stage .cut__board, .cut.is-3d .cut__stage .cut__board * { visibility: hidden !important; }
+.cut.is-3d.is-cut .cut__layer--day { opacity: 1; transform: none; visibility: visible; transition: opacity 0.55s 0.5s, transform 0.9s 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.4s; }
+@media (max-width: 860px) { .cut.is-3d { height: 520vh; } }

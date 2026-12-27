@@ -11,15 +11,15 @@
   <link rel="stylesheet" href="/css/swft-nav.css?v=20261105-r4">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
 </head>
-<body class="mf-page">
+<body data-barba="wrapper" class="mf-page">
   <div id="swft-nav" data-active="pricing"></div>
 
-  <main id="main">
+  <main id="main" data-barba="container" data-barba-namespace="cart">
     <section class="mf-hero mf-hero--page" aria-labelledby="cart-title">
       <div class="mf-wrap">
         <div class="mf-hero__top"><p class="mf-label">(Your cart)</p></div>
         <h1 class="mf-h1" id="cart-title">Ready to <span class="mf-script">start.</span></h1>
-        <p class="mf-lead">Review exactly what&rsquo;s due today. Some packages are paid in full, larger projects start with a deposit. <span class="is-muted">After you pay, you&rsquo;ll pick a time for your kickoff call to go through the details.</span></p>
+        <p class="mf-lead">Everything you picked, what it costs and what you get. <span class="is-muted">Add or drop anything until it&rsquo;s exactly right.</span></p>
       </div>
     </section>
 
@@ -60,6 +60,10 @@
                   <input type="text" id="cart-business" name="business" autocomplete="organization" maxlength="200">
                 </div>
               </div>
+              <div class="mf-field cart-phone">
+                <label for="cart-phone">Phone <span class="is-muted">(optional)</span></label>
+                <input type="tel" id="cart-phone" name="phone" autocomplete="tel" maxlength="40">
+              </div>
               <div class="mf-field">
                 <label for="cart-notes">Anything we should know</label>
                 <textarea id="cart-notes" name="notes" maxlength="1500" rows="3"></textarea>
@@ -67,7 +71,7 @@
               <p class="mf-status" id="cart-status" role="status" hidden></p>
               <button type="submit" class="mf-btn cart-pay" id="cart-pay">Pay deposit &amp; continue <span class="mf-arrow" aria-hidden="true">↗</span></button>
               <button type="button" class="mf-btn mf-btn--ghost" id="cart-comp" hidden>Create free order (admin)</button>
-              <p class="cart-fine">Secure payment by Stripe. Questions first? <a class="mf-link" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener">Book a free call</a>.</p>
+              <p class="cart-fine"><span class="cart-fine__pay">Secure payment by Stripe. </span>Questions first? <a class="mf-link" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener">Book a free call</a>.</p>
             </form>
           </aside>
         </div>
@@ -76,7 +80,7 @@
   </main>
 
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-pricing.js?v=20261116" defer></script>
+  <script src="/js/swft-pricing.js?v=20261227" defer></script>
   <script src="/js/swft-nav.js?v=20261105-r4" defer></script>
 </body>
 </html>

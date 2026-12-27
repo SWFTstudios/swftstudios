@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-27: The 3D river, page flow, and a cart for the current offers
+
+### Added
+- **3D homepage scene** (`src/scene/`, built to `js/swft-scene.js`): Three.js water with real waves and reflections, Manhattan on the horizon, and the pieces of a business modelled in Blender (`scripts/blender/build-scene.py`, output in `models/`). GSAP ScrollTrigger scrubs the preparation; the cut plays on its own. Fast motion is blurred like a film camera with a 180 degree shutter. Loads after the page is ready. Without WebGL 2, on low-memory devices, with data saver or reduced motion, the lighter scene from the entry below stays.
+- **Page flow** (`src/motion.js`, built to `js/swft-motion.js`): Barba.js opens 16 main pages without a reload. The page is cut along the blade's line (a Blender render) and the next one is underneath. Scripts that set up a page listen for the `swft:page` event. Case studies, forms, portal and admin keep normal navigation.
+- **"Tell us what you need"** (`js/swft-finder.js`, words in `data/needs.json`): on the homepage, the pricing page and inside site search. Plain words bring up the matching offers with the reason, the total and Add buttons. Nothing typed is sent anywhere.
+- **Cart for the current offers** (`js/cart.js`): add, drop and swap Site Plans, suggested extras, monthly and one-time totals. These offers have no Stripe price, so the cart sends the list through `/api/contact` and charges nothing. Older packages still check out with Stripe.
+
+### Changed
+- Site search no longer lists the unpublished packages behind "Also available"; their links led nowhere on the pricing page.
+- The free-call pop-up waits until the homepage scene is over, and stays off the cart.
+
+### Rebuild
+- `npm run build:motion` after changing `src/`. `python3 scripts/blender/build-scene.py --blend --slash` for the models and blade (needs `pip install bpy`). `npm run build:faces` for the pictures on the models.
+
 ## 2026-12-27: One cut (site-wide motion)
 
 The idea in every animation: a long preparation, then one swift, precise cut that turns night into day.

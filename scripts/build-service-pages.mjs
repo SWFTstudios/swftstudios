@@ -206,10 +206,10 @@ function page(s, data, offers) {
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body class="mf-page">
+<body data-barba="wrapper" class="mf-page">
   <div id="swft-nav" data-active="services"></div>
 
-  <main id="main">
+  <main id="main" data-barba="container" data-barba-namespace="${s.slug}">
     <section class="mf-hero mf-hero--page" aria-labelledby="svc-title">
       <div class="mf-wrap">
         <div class="mf-hero__top">

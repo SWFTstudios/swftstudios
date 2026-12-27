@@ -21,10 +21,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who is this for?","acceptedAnswer":{"@type":"Answer","text":"Home-service contractors in New Jersey and New York City: roofers, deck and fence builders, remodelers, landscapers, HVAC and similar trades. Other local businesses are welcome to ask."}},{"@type":"Question","name":"Which offer should I start with?","acceptedAnswer":{"@type":"Answer","text":"Most clients start with the Booked Site Plan. If you are not sure, start with a $350 Teardown: you get a short video and a ranked fix list, and the full $350 is credited toward any plan."}},{"@type":"Question","name":"Why a monthly plan instead of a one-time site?","acceptedAnswer":{"@type":"Answer","text":"A site that nobody updates stops bringing calls. A Site Plan keeps it hosted, fast and current, and on Booked and Pro it also sends review requests, follows up on leads and reports what is working. For most trades, one extra job a year covers the plan."}},{"@type":"Question","name":"Can I just buy a website once?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Launch Site is a one-time 5-page site for $1,500, live in 2 weeks. Hosting and edits are not included, so we still recommend a Site Plan."}},{"@type":"Question","name":"Who will I work with?","acceptedAnswer":{"@type":"Answer","text":"The two founders. Elombe Kisala leads the call, the shoot and the design. Stephen Iezzi handles hosting, integrations and automations. No account managers or handoffs."}},{"@type":"Question","name":"Do you travel for shoots?","acceptedAnswer":{"@type":"Answer","text":"Content Days, Content Plans and Pro shoots happen on location across North Jersey and New York City. Everything else is done remotely."}},{"@type":"Question","name":"What about apps, ads, CRMs or live streaming?","acceptedAnswer":{"@type":"Answer","text":"We still take on mobile apps, custom software and CRMs, paid ads, tracking and reporting, live streaming and social media management. They are quoted on request; see Also available."}},{"@type":"Question","name":"Are ad spend and third-party fees included?","acceptedAnswer":{"@type":"Answer","text":"Ad spend, domains and paid third-party tools are separate unless your written proposal says otherwise. Hosting is included in every Site Plan."}},{"@type":"Question","name":"Do I need a long-term contract?","acceptedAnswer":{"@type":"Answer","text":"No long contracts. We confirm the scope and the term in writing before you pay anything."}},{"@type":"Question","name":"I'm already a client on an older plan. What changes?","acceptedAnswer":{"@type":"Answer","text":"Nothing until your renewal. You keep your current price and scope until then, and we'll talk through the best fit before anything changes."}}]}</script>
 <!-- offers:faq-schema:end -->
 </head>
-<body class="mf-page">
+<body data-barba="wrapper" class="mf-page">
   <div id="swft-nav" data-active="pricing"></div>
 
-  <main id="main">
+  <main id="main" data-barba="container" data-barba-namespace="pricing">
     <section class="mf-hero mf-hero--page" aria-labelledby="pricing-title">
       <div class="mf-wrap">
         <div class="mf-hero__top">
@@ -41,6 +41,13 @@
     </section>
 
     <div class="mf-wrap of-plans">
+      <form class="fd" data-finder role="search" aria-label="Tell us what you need" hidden>
+        <label class="fd-ask" for="finder-pricing"><span class="mf-label">(Tell us what you need)</span>
+          <input id="finder-pricing" type="search" autocomplete="off" enterkeyhint="search" maxlength="160" placeholder="My website is old and I keep missing calls"></label>
+        <div class="fd-chips" data-fd-chips role="group" aria-label="Or pick what sounds like you"></div>
+        <div class="fd-out" data-fd-out></div>
+        <p class="mf-visually-hidden" data-fd-say aria-live="polite"></p>
+      </form>
 <!-- offers:plans:start -->
 <section class="of-group" id="site-plan" aria-labelledby="site-plan-title">
   <div class="of-group__head">
@@ -60,7 +67,7 @@
         <div><dt>Where</dt><dd>Remote</dd></div>
       </dl>
       <p class="of-card__fine"><b>Not included:</b> Booking or quote forms, automations, photo or video shoots and new pages beyond 5.</p>
-      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener" data-funnel-cta="calendar">Book a call <span class="mf-arrow" aria-hidden="true">↗</span></a></div>
+      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener" data-funnel-cta="calendar">Book a call <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="site-plan-starter" data-name="Starter" aria-pressed="false" aria-label="Add Starter"><span aria-hidden="true">+</span> Add</button></div>
     </article>
     <article class="of-card of-card--featured" id="site-plan-booked">
       <p class="of-card__badge">Most popular</p>
@@ -75,7 +82,7 @@
         <div><dt>Where</dt><dd>Remote</dd></div>
       </dl>
       <p class="of-card__fine"><b>Not included:</b> Photo or video shoots, ad spend and new landing pages.</p>
-      <div class="of-card__actions"><a class="mf-btn mf-btn--sm" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener" data-funnel-cta="calendar">Book a call <span class="mf-arrow" aria-hidden="true">↗</span></a></div>
+      <div class="of-card__actions"><a class="mf-btn mf-btn--sm" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener" data-funnel-cta="calendar">Book a call <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="site-plan-booked" data-name="Booked" aria-pressed="false" aria-label="Add Booked"><span aria-hidden="true">+</span> Add</button></div>
     </article>
     <article class="of-card" id="site-plan-pro">
       <p class="of-card__num">Monthly</p>
@@ -89,7 +96,7 @@
         <div><dt>Where</dt><dd>Remote, plus one shoot a quarter on site</dd></div>
       </dl>
       <p class="of-card__fine"><b>Not included:</b> Ad spend and shoots beyond one half day a quarter.</p>
-      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener" data-funnel-cta="calendar">Book a call <span class="mf-arrow" aria-hidden="true">↗</span></a></div>
+      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener" data-funnel-cta="calendar">Book a call <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="site-plan-pro" data-name="Pro" aria-pressed="false" aria-label="Add Pro"><span aria-hidden="true">+</span> Add</button></div>
     </article>
   </div>
 </section>
@@ -111,7 +118,7 @@
         <div><dt>Where</dt><dd>On location in NJ/NYC</dd></div>
       </dl>
       <p class="of-card__fine"><b>Not included:</b> Posting, ad management and travel outside NJ and NYC.</p>
-      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/contact.html?service=content-day">Book a Content Day <span class="mf-arrow" aria-hidden="true">↗</span></a></div>
+      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/contact.html?service=content-day">Book a Content Day <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="content-day" data-name="Content Day" aria-pressed="false" aria-label="Add Content Day"><span aria-hidden="true">+</span> Add</button></div>
     </article>
     <article class="of-card" id="content-plan">
       <p class="of-card__num">Monthly</p>
@@ -125,7 +132,7 @@
         <div><dt>Where</dt><dd>On location, one day a month</dd></div>
       </dl>
       <p class="of-card__fine"><b>Not included:</b> Ad spend, community management and platforms beyond two.</p>
-      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener" data-funnel-cta="calendar">Book a call <span class="mf-arrow" aria-hidden="true">↗</span></a></div>
+      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener" data-funnel-cta="calendar">Book a call <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="content-plan" data-name="Content Plan" aria-pressed="false" aria-label="Add Content Plan"><span aria-hidden="true">+</span> Add</button></div>
     </article>
   </div>
 </section>
@@ -146,7 +153,7 @@
         <div><dt>Who delivers</dt><dd>Elombe</dd></div>
         <div><dt>Where</dt><dd>Remote</dd></div>
       </dl>
-      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/contact.html?service=teardown">Get a teardown <span class="mf-arrow" aria-hidden="true">↗</span></a></div>
+      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/contact.html?service=teardown">Get a teardown <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="teardown" data-name="Teardown" aria-pressed="false" aria-label="Add Teardown"><span aria-hidden="true">+</span> Add</button></div>
     </article>
     <article class="of-card" id="landing-page">
       <p class="of-card__num">One-time</p>
@@ -160,7 +167,7 @@
         <div><dt>Where</dt><dd>Remote</dd></div>
       </dl>
       <p class="of-card__fine"><b>Not included:</b> Hosting and edits after launch (included in a Site Plan), ad spend and photo shoots.</p>
-      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/contact.html?service=landing-page">Get a landing page <span class="mf-arrow" aria-hidden="true">↗</span></a></div>
+      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/contact.html?service=landing-page">Get a landing page <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="landing-page" data-name="Landing page" aria-pressed="false" aria-label="Add Landing page"><span aria-hidden="true">+</span> Add</button></div>
     </article>
     <article class="of-card" id="launch-site">
       <p class="of-card__num">One-time</p>
@@ -174,7 +181,7 @@
         <div><dt>Where</dt><dd>Remote</dd></div>
       </dl>
       <p class="of-card__fine"><b>Not included:</b> Hosting and edits after launch. We recommend a Site Plan so the site keeps working for you.</p>
-      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/contact.html?service=launch-site">Get a Launch Site <span class="mf-arrow" aria-hidden="true">↗</span></a></div>
+      <div class="of-card__actions"><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/contact.html?service=launch-site">Get a Launch Site <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="launch-site" data-name="Launch Site" aria-pressed="false" aria-label="Add Launch Site"><span aria-hidden="true">+</span> Add</button></div>
     </article>
   </div>
 </section>

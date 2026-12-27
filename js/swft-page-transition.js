@@ -93,12 +93,12 @@
       var img = match.querySelector("img");
       if (!img) return;
       img.style.viewTransitionName = NAME;
-      e.viewTransition.finished.finally(function () { img.style.viewTransitionName = ""; });
+      e.viewTransition.finished.catch(function () { /* the browser skipped it */ }).finally(function () { img.style.viewTransitionName = ""; });
     });
     // Leaving a page via the browser's own navigation: make sure only one element carries the name
     window.addEventListener("pageswap", function (e) {
       if (!e.viewTransition) return;
-      e.viewTransition.finished.finally(function () {
+      e.viewTransition.finished.catch(function () { /* the browser skipped it */ }).finally(function () {
         var named = document.querySelectorAll("a[data-cs-transition] img");
         for (var i = 0; i < named.length; i++) named[i].style.viewTransitionName = "";
       });

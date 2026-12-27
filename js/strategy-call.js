@@ -94,6 +94,12 @@
   }
 
   function busy() {
+    // Pages change without a reload: check the page the visitor is on now.
+    if (SKIP.test(location.pathname) || /^\/cart(\.html)?$/.test(location.pathname)) return true;
+    // Let the homepage scene and a page transition finish.
+    var scene = document.querySelector(".cut.is-live"), r = scene && scene.getBoundingClientRect();
+    if (r && r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5) return true;
+    if (document.documentElement.classList.contains("pt-on") || document.querySelector("dialog[open]")) return true;
     // Don't interrupt the open phone menu, the mega-menu or a typing visitor.
     var root = document.documentElement;
     if (root.classList.contains("sn-locked") || document.querySelector(".sc-overlay")) return true;

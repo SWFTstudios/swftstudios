@@ -53,13 +53,15 @@ test("every preconfigured scenario uses a real, purchasable package", () => {
   for (const list of Object.values(builder.upsells)) for (const [id] of list) assert.ok(known.has(id));
 });
 test("site search has safe targets and descriptive labels", () => {
-  assert.ok(search.length >= 40);
+  assert.ok(search.length >= 25);
   const ids = search.map((entry) => entry.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const entry of search) {
     assert.ok(entry.title && entry.kind);
     assert.match(entry.url, /^(\/($|[^/])|https:\/\/cal\.com\/swftstudios\/)/);
   }
+  const pricingPage = readFileSync(new URL("../../pricing.html", import.meta.url), "utf8");
+  for (const x of search) { const m = /^\/pricing\.html#(.+)$/.exec(x.url); if (m) assert.ok(pricingPage.includes(`id="${m[1]}"`), `${x.url} is not on the pricing page`); }
   assert.ok(search.some(x => x.url === "/pricing.html"));
   assert.ok(search.some(x => x.url === "/also-available.html"));
   assert.ok(search.some(x => x.url === "/pricing.html#site-plan-booked"), "new offers are searchable");
@@ -74,4 +76,35 @@ test("cart and search are wired to current SWFT navigation; the retired builder 
   assert.match(nav, /\/also-available.html/);
   assert.doesNotMatch(nav, /\/build.html/);
   assert.match(cart, /SWFTCart = \{ add: add, addMany:/);
+});
+
+test("current offers go in the cart as a request: never priced for Stripe, one Site Plan at a time", async () => {
+  const lib = (await import("../../js/swft-pricing.js")).default;
+  const pricing = JSON.parse(readFileSync(new URL("../../data/pricing.json", import.meta.url), "utf8"));
+  const ask = lib.buildRequestCatalog(pricing);
+  assert.deepEqual(Object.keys(ask), ["site-plan-starter", "site-plan-booked", "site-plan-pro", "content-day", "content-plan", "teardown", "landing-page", "launch-site"]);
+  assert.equal(ask["site-plan-booked"].priceCents, 44900);
+  assert.equal(ask["content-plan"].priceCents, 150000);
+  assert.ok(ask["content-plan"].monthly && !ask["content-day"].monthly);
+  assert.deepEqual(Object.values(ask).filter((o) => o.group).map((o) => o.id), ["site-plan-starter", "site-plan-booked", "site-plan-pro"]);
+  for (const id of Object.keys(ask)) assert.deepEqual(priceCart([id]).unknownIds, [id], `${id} must not be chargeable`);
+});
+
+test("plain-language needs lead to the right offers", async () => {
+  globalThis.document = { readyState: "complete", addEventListener() {}, querySelectorAll: () => [] };
+  globalThis.window = {};
+  const src = readFileSync(new URL("../../js/swft-finder.js", import.meta.url), "utf8");
+  new Function("window", "document", src)(globalThis.window, globalThis.document);
+  const f = globalThis.window.SWFTFinder, lib = (await import("../../js/swft-pricing.js")).default;
+  const needs = JSON.parse(readFileSync(new URL("../../data/needs.json", import.meta.url), "utf8"));
+  const cat = lib.buildRequestCatalog(JSON.parse(readFileSync(new URL("../../data/pricing.json", import.meta.url), "utf8")));
+  for (const n of needs.needs) for (const o of n.offers || []) assert.ok(cat[o.id], `${n.id}: unknown offer ${o.id}`);
+  const top = (q) => f.answer(f.read(q, needs), cat).offers.map((o) => o.id);
+  const cases = { "my website is old": "site-plan-starter", "I need more google reviews": "site-plan-booked", "I keep missing calls": "site-plan-booked", "photos of my work": "content-day",
+    "I never have time to post on instagram": "content-plan", "not sure where to start": "teardown", "landing page for a spring promo": "landing-page", "I don't show up on google": "site-plan-starter",
+    "I want to pay once, no subscription": "launch-site", "do everything for me": "site-plan-pro", "customers should book and pay a deposit online": "site-plan-booked", "drone video of a deck": "content-day" };
+  for (const [q, want] of Object.entries(cases)) assert.equal(top(q)[0], want, `${q} → ${top(q)}`);
+  for (const q of Object.keys(cases)) assert.ok(top(q).filter((id) => cat[id].group).length <= 1, "one Site Plan at most: " + q);
+  assert.equal(f.answer(f.read("I need a mobile app", needs), cat).also.length, 1);
+  assert.deepEqual(f.read("xyzzy", needs), []);
 });

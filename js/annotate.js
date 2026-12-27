@@ -13,8 +13,10 @@
    ============================================================ */
 (function () {
   "use strict";
-  var marks = Array.prototype.slice.call(document.querySelectorAll(".an-hl, .an-ul, .an-circle, .an-note"));
+  function setup() {
+  var marks = Array.prototype.slice.call(document.querySelectorAll(".an-hl, .an-ul, .an-circle, .an-note")).filter(function (m) { return !m.__an; });
   if (!marks.length) return;
+  marks.forEach(function (m) { m.__an = true; });
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) return; // CSS shows them drawn
 
@@ -99,5 +101,7 @@
   }
   window.addEventListener("scroll", start, { passive: true });
   setTimeout(start, 1200);
-
+  }
+  setup();
+  document.addEventListener("swft:page", setup);
 })();

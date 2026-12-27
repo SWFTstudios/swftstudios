@@ -194,6 +194,15 @@
       }
     });
 
+    pageViews();
+    document.addEventListener("swft:page", function () { // pages that open without a reload
+      // GA4 counts these itself (enhanced measurement, history changes)
+      if (global.posthog && global.posthog.capture) global.posthog.capture("$pageview");
+      pageViews();
+    });
+  }
+
+  function pageViews() {
     var path = location.pathname;
     if (path.indexOf("website-pricing") !== -1 || path.indexOf("pricing") !== -1) {
       track("pricing_view", { page_path: path });
