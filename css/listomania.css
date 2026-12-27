@@ -34,44 +34,62 @@
   font-display: swap;
 }
 
-/* Split in two so pages fetch only the letters they use: "core" is lowercase,
-   the letters of SWFT and Get, and sentence marks. Made with pyftsubset; the full file stays alongside. */
+/* Split so a page fetches only the letters it uses: "core" is lowercase, G, O and
+   sentence marks. Made with pyftsubset from the full file, which stays alongside. */
 @font-face {
   font-family: "Listomania One";
   src: url("../fonts/listomania/regular/ListomaniaOne-core.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0020, U+0046-0047, U+0053-0054, U+0057, U+0061-007A, U+0021, U+0027, U+002C-002E, U+003F, U+2019;
+  unicode-range: U+0020, U+0021, U+0027, U+002C-002E, U+003F, U+0047, U+004F, U+0061-007A, U+2019;
 }
 
 @font-face {
   font-family: "Listomania One";
-  src: url("../fonts/listomania/regular/ListomaniaOne-rest.woff2") format("woff2");
+  src: url("../fonts/listomania/regular/ListomaniaOne-caps.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0022-0026, U+0028-002B, U+002F-003E, U+0040-0045, U+0048-0052, U+0055-0056, U+0058-0060, U+007B-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018, U+201C-201D, U+2022, U+2026, U+20AC, U+2122;
+  unicode-range: U+0041-0046, U+0048-004E, U+0050-005A;
 }
 
-/* Split in two so pages fetch only the letters they use: "core" is lowercase,
-   the letters of SWFT and Get, and sentence marks. Made with pyftsubset; the full file stays alongside. */
+@font-face {
+  font-family: "Listomania One";
+  src: url("../fonts/listomania/regular/ListomaniaOne-more.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0022-0026, U+0028-002B, U+002F-003E, U+0040, U+005B-0060, U+007B-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018, U+201C-201D, U+2022, U+2026, U+20AC, U+2122;
+}
+
+/* Split so a page fetches only the letters it uses: "core" is lowercase, G, O and
+   sentence marks. Made with pyftsubset from the full file, which stays alongside. */
 @font-face {
   font-family: "Listomania One All Caps";
   src: url("../fonts/listomania/regular/ListomaniaOneAllCaps-core.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0020, U+0046-0047, U+0053-0054, U+0057, U+0061-007A, U+0021, U+0027, U+002C-002E, U+003F, U+2019;
+  unicode-range: U+0020, U+0021, U+0027, U+002C-002E, U+003F, U+0047, U+004F, U+0061-007A, U+2019;
 }
 
 @font-face {
   font-family: "Listomania One All Caps";
-  src: url("../fonts/listomania/regular/ListomaniaOneAllCaps-rest.woff2") format("woff2");
+  src: url("../fonts/listomania/regular/ListomaniaOneAllCaps-caps.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0022-0026, U+0028-002B, U+002F-003E, U+0040-0045, U+0048-0052, U+0055-0056, U+0058-0060, U+007B-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018, U+201C-201D, U+2022, U+2026, U+20AC, U+2122;
+  unicode-range: U+0041-0046, U+0048-004E, U+0050-005A;
+}
+
+@font-face {
+  font-family: "Listomania One All Caps";
+  src: url("../fonts/listomania/regular/ListomaniaOneAllCaps-more.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0022-0026, U+0028-002B, U+002F-003E, U+0040, U+005B-0060, U+007B-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018, U+201C-201D, U+2022, U+2026, U+20AC, U+2122;
 }
 
 @font-face {
