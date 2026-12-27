@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ink } from "./lib/notes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const V = "20261227";
@@ -14,9 +15,9 @@ function section(c, img, name) {
   return `${START}
               <section class="ccut" data-ccut aria-label="${esc(name)}: the problem, the cut and the outcome">
                 <ol class="ccut__story">
-                  <li><span class="mf-label">(The problem)</span><p>${esc(c.problem)}</p></li>
-                  <li><span class="mf-label">(The cut)</span><p>${esc(c.cut)}</p></li>
-                  <li><span class="mf-label">(The outcome)</span><p>${esc(c.outcome)}</p></li>
+                  <li><span class="mf-label">(The problem)</span><p>${ink(c.problem)}</p></li>
+                  <li><span class="mf-label">(The cut)</span><p>${ink(c.cut)}</p></li>
+                  <li><span class="mf-label">(The outcome)</span><p>${ink(c.outcome)}</p></li>
                 </ol>
                 <div class="ccut__stage">
                   <div class="ccut__after">

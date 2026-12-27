@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-27: Highlighter and notebook notes, site-wide
+
+### Added
+- **Notes sheet** (`.nb`): a page of notebook paper with the problem crossed out, what we do highlighted, the result circled, and three things to try yourself first. On the homepage, every service page and every campaign page. Case studies show "Lessons you can use" on the same paper.
+- **`data/notes.json`** holds the sheets plus the highlights and margin notes per page. `npm run build:notes` applies them; every page generator applies them too (`scripts/lib/notes.mjs`), so rebuilds keep the ink.
+- **`~~crossed out~~`** joins `==highlight==`, `((circle))` and `__underline__`. Used in the problem / cut / outcome line on each case study (`data/case-cuts.json`) and on town pages (`data/locations.json`).
+- **Just the highlights**: a button on case studies and blog posts that dims everything but the marks.
+- Case studies end with "Do it yourself with these notes. Or we'll do it for you." and a "Get a project like this" button.
+
+### Fixed
+- `js/case-study-scroll.js` rebuilt each paragraph as plain words, which erased every highlight, pen mark and link in the case study text. Marked-up text now fades in whole.
+- Pen circles and underlines stopped partway on wide phrases; stroke length is now measured on screen. Circles that wrap onto two lines become underlines.
+- Marks a visitor scrolled past quickly stayed undrawn.
+
 ## 2026-12-27: Faster pages, realistic 3D
 
 Phone test (390px, slowed processor, 1.6 Mbps, local server without compression): homepage 2,750 KB to 760 KB before scrolling, first text 3.0 s to 1.8 s, fully loaded 10.7 s to 4.2 s. Pricing and Work no longer shift while loading.

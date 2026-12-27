@@ -2,16 +2,35 @@
   'use strict';
 
   function splitAndReveal(selector) {
-    if (!window.gsap || !window.ScrollTrigger) return;
+    if (!window.gsap || !('IntersectionObserver' in window)) return;
 
-    gsap.registerPlugin(ScrollTrigger);
+    // Watches the real position, so late pictures or an inserted button can't
+    // leave a paragraph hidden.
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+        io.unobserve(e.target);
+        e.target.__reveal.play();
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    function reveal(el, targets, vars) {
+      el.__reveal = gsap.from(targets, Object.assign({ opacity: 0, y: 18, duration: 0.6, ease: 'power2.out', paused: true, immediateRender: true }, vars));
+      io.observe(el);
+    }
 
     document.querySelectorAll(selector).forEach(function (el) {
-      if (el.closest('.cs-cta-block')) return;
+      if (el.closest('.cs-cta-block, .nb') || el.classList.contains('an-note')) return;
       if (el.querySelector('.cs-word')) return;
 
       var text = el.textContent.trim();
       if (!text) return;
+
+      // Text with links, highlights or pen marks in it moves as one piece:
+      // splitting it into words would throw that markup away.
+      if (el.firstElementChild) {
+        reveal(el, el, { clearProps: 'all' });
+        return;
+      }
 
       var words = text.split(/\s+/).map(function (word) {
         var span = document.createElement('span');
@@ -28,18 +47,7 @@
         }
       });
 
-      gsap.from(words, {
-        opacity: 0,
-        y: 18,
-        duration: 0.6,
-        stagger: 0.025,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          toggleActions: 'play none none none',
-        },
-      });
+      reveal(el, words, { stagger: 0.025 });
     });
   }
 

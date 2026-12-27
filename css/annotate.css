@@ -5,7 +5,11 @@
      <mark class="an an-hl">key phrase</mark>          ice highlighter
      <span class="an an-circle">word</span>            signal pen circle
      <span class="an an-ul">phrase</span>              signal pen underline
+     <span class="an an-strike">phrase</span>          struck out: the problem that goes away
      <p class="an-note" role="note">Short note</p>     handwritten aside
+     <article class="nb">…</article>                   paper notes sheet (scripts/lib/notes.mjs)
+
+   Site pages get theirs from data/notes.json (npm run build:notes).
 
    Case studies write them in data/portfolio-projects.json as ==hl==,
    ((circle)), __underline__ and a `notes` object (see
@@ -122,7 +126,6 @@ mark.an-hl, .an-hl {
 .an-stroke {
   fill: none; stroke: var(--an-ink); stroke-width: 2.8px; stroke-linecap: round; stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1; stroke-dashoffset: 0;
 }
 .an-stroke--2 { opacity: 0.75; }
 
@@ -131,11 +134,106 @@ html.an-js :is(h1, h2, .mf-h1, .mf-h2, .mf-display) .an-hl:not(.is-drawn) { back
 html.an-js .an-ul:not(.an-svg):not(.is-drawn) { background-size: 0% 0.42em; }
 html.an-js .an-circle:not(.an-svg):not(.is-drawn)::before { clip-path: inset(0 100% 0 0); }
 html.an-js .an-note:not(.is-drawn) { opacity: 0; transform: rotate(-3deg) translateY(-0.4em); }
-html.an-js .an-stroke { stroke-dashoffset: 1; transition: stroke-dashoffset 0.75s cubic-bezier(0.55, 0.05, 0.35, 1); }
+html.an-js .an:not(.is-drawn) > .an-ink { visibility: hidden; }
+html.an-js .an-stroke { stroke-dasharray: var(--len, 1px); stroke-dashoffset: var(--len, 1px); transition: stroke-dashoffset 0.75s cubic-bezier(0.55, 0.05, 0.35, 1); }
 html.an-js .an-ul .an-stroke { transition-duration: 0.55s; }
 html.an-js .an-stroke--2 { transition-duration: 0.45s; transition-delay: 0.65s; }
 html.an-js .an-circle .an-stroke--2 { transition-duration: 0.6s; transition-delay: 0.7s; }
 html.an-js .is-drawn .an-stroke { stroke-dashoffset: 0; }
+html.an-js .is-inked .an-stroke { stroke-dasharray: none; }
 @media (prefers-reduced-motion: reduce) {
   .an-stroke { transition: none !important; stroke-dashoffset: 0 !important; }
 }
+
+/* ---------- Struck out: the problem that goes away ---------- */
+.an-strike {
+  background-image: linear-gradient(var(--an-ink), var(--an-ink));
+  background-repeat: no-repeat; background-position: 0 56%; background-size: 100% 0.11em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+html.an-js .an-strike:not(.is-drawn) { background-size: 0% 0.11em; }
+
+/* Margin notes added to a section heading (data/notes.json): under it, never over it */
+.an-note.an-note.an-note[data-n] { margin: 0.7rem 0 0; width: fit-content; max-width: 100%; text-align: left; transform: rotate(-2deg); transform-origin: left center; }
+.an-note.an-note.an-note[data-n]::before { content: none; }
+.an-note.an-note.an-note[data-n]::after { content: "\00a0\2199"; }
+.mf-head > .an-note.an-note.an-note[data-n] { grid-column: 2; margin: -0.6rem 0 0; }
+.uui-text-rich-text :is(ul, ol) { overflow: visible; } /* Webflow clips lists, which cuts pen circles off */
+.an-note.an-note.an-note { font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.9rem); }
+@media (max-width: 860px) { .mf-head > .an-note.an-note.an-note[data-n] { grid-column: 1; } }
+
+/* ---------- The notes sheet: a page out of the notebook ---------- */
+.nb {
+  --an-hl: #b9c6ff; --nb-ink: #17171a; --nb-soft: #55534c; --nb-rule: rgba(60, 80, 150, 0.13); --nb-line: 2rem;
+  position: relative; box-sizing: border-box; color: var(--nb-ink);
+  padding: clamp(1.6rem, 3.4vw, 3rem) clamp(1.3rem, 3.6vw, 3.4rem) clamp(1.6rem, 3.4vw, 2.8rem) clamp(2.9rem, 6.4vw, 6rem);
+  background:
+    repeating-linear-gradient(transparent 0 calc(var(--nb-line) - 1px), var(--nb-rule) 0 var(--nb-line)),
+    #efece2;
+  border-radius: 3px 5px 4px 6px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 1.6rem 3.4rem -1.2rem rgba(0, 0, 0, 0.55), 0 0.3rem 0.8rem rgba(0, 0, 0, 0.18);
+  transform: rotate(-0.45deg);
+}
+.nb::before { /* a strip of tape */
+  content: ""; position: absolute; top: -0.8rem; left: 50%; width: 7.5rem; height: 1.7rem; transform: translateX(-50%) rotate(1.4deg);
+  background: rgba(205, 208, 222, 0.62); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+.nb::after { content: ""; position: absolute; top: 0; bottom: 0; left: clamp(2rem, 4.6vw, 4.4rem); width: 1.5px; background: rgba(255, 90, 54, 0.55); pointer-events: none; }
+.nb.nb :is(h2, h3, h4, p, li, a, strong) { color: var(--nb-ink); }
+.nb.nb .nb__title {
+  font-family: var(--an-hand); font-weight: 400; font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.05; letter-spacing: 0.01em;
+  margin: 0 0 clamp(1.2rem, 2.4vw, 2rem); max-width: none; color: #d93f1c; transform: rotate(-1deg); transform-origin: left center;
+}
+.nb__flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) 3.4rem minmax(0, 1fr) 3.4rem minmax(0, 1fr); gap: clamp(0.6rem, 1.4vw, 1.3rem); align-items: start; }
+.nb__step, .nb__gap { margin: 0; padding: 0; }
+.nb__step::before, .nb__gap::before { content: none; }
+.nb.nb .nb__tag { font: 400 0.78rem/1.3 var(--mf-mono, monospace); text-transform: uppercase; letter-spacing: 0.03em; color: var(--nb-soft); margin: 0 0 0.55rem; }
+.nb.nb .nb__line { font-size: clamp(1.12rem, 0.95rem + 0.6vw, 1.42rem); line-height: 1.36; letter-spacing: -0.015em; font-weight: 500; margin: 0; text-wrap: pretty; }
+.nb__gap { padding-top: 2.1rem; }
+.nb__arrow { width: 100%; max-width: 3.6rem; display: block; overflow: visible; }
+.nb svg path { fill: none; stroke: #e24a26; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.nb__diy { margin-top: clamp(1.6rem, 3vw, 2.6rem); padding-top: clamp(1.2rem, 2.4vw, 1.8rem); border-top: 1.5px dashed rgba(23, 23, 26, 0.26); }
+.nb.nb .nb__sub { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; margin: 0 0 0.9rem; }
+.nb.nb .nb__ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem clamp(1.4rem, 3vw, 2.6rem); }
+.nb__diy .nb__ticks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nb.nb .nb__ticks li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.6rem; margin: 0; padding: 0; font-size: 1rem; line-height: 1.5; }
+.nb__ticks li::before, .nb__ticks li::marker { content: none; }
+.nb__tick { width: 1.4rem; height: 1.2rem; margin-top: 0.15rem; overflow: visible; }
+.nb.nb .nb__or { margin: 1.5rem 0 0; font-size: 1rem; line-height: 1.5; }
+.nb.nb .nb__or a { font-weight: 600; color: var(--nb-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; display: inline-block; padding: 0.4rem 0; }
+.nb.nb .nb__or a:hover { color: #c0330f; }
+.nb-section .mf-wrap { padding-top: 0.8rem; }
+@media (max-width: 860px) {
+  .nb__flow { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+  .nb__gap { padding: 0; }
+  .nb__arrow { width: 3rem; transform: rotate(74deg); margin: 0.4rem 0 0.5rem 0.4rem; }
+  .nb__diy .nb__ticks { grid-template-columns: minmax(0, 1fr); }
+}
+/* Case studies: "Lessons you can use" as a page to tear out */
+.cs-body .nb--steal { margin: 3rem 0 2.4rem; padding-top: clamp(1.8rem, 3vw, 2.4rem); }
+.cs-body .nb--steal.nb .nb__title { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); margin: 0 0 0.3rem; }
+.cs-body .nb--steal.nb h2 { margin: 0 0 1.1rem; }
+
+html.an-js .nb:not(.is-drawn) .nb__title { opacity: 0; transform: rotate(-3deg) translateY(-0.3em); }
+.nb .nb__title { transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+html.an-js .nb svg path { stroke-dashoffset: 1; transition: stroke-dashoffset 0.45s cubic-bezier(0.55, 0.05, 0.35, 1); }
+html.an-js .nb svg path + path { transition-delay: 0.4s; transition-duration: 0.25s; }
+html.an-js .nb .is-drawn svg path { stroke-dashoffset: 0; }
+
+/* ---------- "Just the highlights": dims the rest of an article ---------- */
+.an-skim {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0 1.1rem; margin: 0 0 1.6rem;
+  border: 1px solid rgba(var(--mf-ink-rgb), 0.28); border-radius: 99px; background: transparent; color: var(--mf-text);
+  font: 500 0.95rem/1 var(--swft-font-body, "Inter Tight", sans-serif); cursor: pointer;
+}
+.an-skim i { width: 1.5rem; height: 0.8rem; border-radius: 0.3em 0.12em 0.34em 0.16em; background: var(--an-hl); transform: skewX(-10deg); transform-origin: left; transition: width 0.35s ease; }
+.an-skim:hover i, .an-skim[aria-pressed="true"] i { width: 2.3rem; }
+.an-skim:focus-visible { outline: 2px solid var(--an-hl); outline-offset: 3px; }
+.an-only :is(p, li, strong, em, a, td):not(.an-note, .nb *) { transition: color 0.4s ease; }
+.an-only.an-only.an-only :is(p, li, strong, em, td, a:not(.swft-btn)):not(.an-note, .nb *, .cs-cta-block *) { color: rgba(var(--mf-ink-rgb), 0.36); }
+.an-only.an-only.an-only :is(.an-ul, .an-circle, .an-strike) { color: var(--mf-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .an-strike, .nb .nb__title, .nb svg path, .an-skim i, .an-only * { transition: none !important; }
+}
+@media print { .nb { box-shadow: none; transform: none; } .nb::before, .an-skim { display: none; } }

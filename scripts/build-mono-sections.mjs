@@ -18,6 +18,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { withNotes } from "./lib/notes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
@@ -199,6 +200,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     let html = readFileSync(path, "utf8");
     const before = html;
     for (const [name, build] of Object.entries(BLOCKS)) html = splice(html, name, build());
+    html = withNotes(file, html);
     if (html !== before) {
       writeFileSync(path, html);
       console.log("updated", file);

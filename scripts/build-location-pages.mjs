@@ -6,6 +6,7 @@
  *
  * Run: node scripts/build-location-pages.mjs
  */
+import { ink } from "./lib/notes.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -51,7 +52,7 @@ function pageShell({ title, description, canonical, active, jsonLd, body, cssExt
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-notes">
   <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
   <link rel="stylesheet" href="/css/locations-page.css?v=20261105-r2">
   ${cssExtra}
@@ -66,7 +67,7 @@ ${body}
     </div>
   </main>
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20261105-r4" defer></script>
+  <script src="/js/swft-nav.js?v=20261227-notes" defer></script>
 </body>
 </html>
 `;
@@ -169,7 +170,7 @@ function renderLocationPage(loc, data, locations) {
 
       <section class="loc-angle" aria-labelledby="loc-angle-heading">
         <h2 id="loc-angle-heading">Why local businesses in ${escapeHtml(loc.name)} work with us</h2>
-        <p>${escapeHtml(loc.localAngle)}</p>
+        <p>${ink(loc.localAngle)}</p>
       </section>
 
       ${
