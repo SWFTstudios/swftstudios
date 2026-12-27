@@ -12,12 +12,13 @@ const SIZE = 2048;
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const p = await b.newPage({ viewport: { width: 1100, height: 900 } });
 await p.goto((process.env.BASE || "http://localhost:8123") + "/scripts/blender/faces.html");
+await p.addStyleTag({ content: "body{background:none!important}" });
 await p.evaluate(() => Promise.all([...document.fonts].map((f) => f.load().catch(() => 0))));
 await p.waitForTimeout(300);
 const shots = [];
 for (const el of await p.locator(".face").all()) {
   const box = await el.boundingBox();
-  shots.push({ id: await el.getAttribute("id"), w: Math.round(box.width), h: Math.round(box.height), png: (await el.screenshot()).toString("base64") });
+  shots.push({ id: await el.getAttribute("id"), w: Math.round(box.width), h: Math.round(box.height), png: (await el.screenshot({ omitBackground: true })).toString("base64") });
 }
 // Simple shelf packing, tallest first
 shots.sort((a, c) => c.h - a.h);
@@ -28,13 +29,15 @@ for (const s of shots) {
 }
 const H = y + row;
 if (H > SIZE * 2) throw new Error("Atlas too tall: " + H);
-const url = await p.evaluate(async ({ shots, SIZE, H }) => {
+const urls = await p.evaluate(async ({ shots, SIZE, H }) => {
   const c = document.createElement("canvas"); c.width = SIZE; c.height = H; const g = c.getContext("2d");
   for (const s of shots) { const i = new Image(); i.src = "data:image/png;base64," + s.png; await i.decode(); g.drawImage(i, s.x, s.y); }
-  return c.toDataURL("image/webp", 0.82);
+  // Phones get the same sheet at 60%
+  const s = document.createElement("canvas"); s.width = SIZE * 0.6; s.height = H * 0.6; const k = s.getContext("2d"); k.imageSmoothingQuality = "high"; k.drawImage(c, 0, 0, s.width, s.height);
+  return [c.toDataURL("image/webp", 0.74), s.toDataURL("image/webp", 0.74)];
 }, { shots, SIZE, H });
 mkdirSync("images/scene", { recursive: true });
-writeFileSync("images/scene/faces.webp", Buffer.from(url.split(",")[1], "base64"));
+["faces", "faces-s"].forEach((n, i) => writeFileSync(`images/scene/${n}.webp`, Buffer.from(urls[i].split(",")[1], "base64")));
 writeFileSync("src/scene/faces.json", JSON.stringify({ size: [SIZE, H], faces: map }) + "\n");
 console.log("faces", SIZE + "x" + H, Object.keys(map).length);
 await b.close();

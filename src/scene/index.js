@@ -10,11 +10,14 @@
    frame is the average of several moments across half of one 24 fps frame.
    ============================================================ */
 import * as T from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadModel } from "./model.js";
+import { surfaces } from "./surfaces.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import * as S from "./shaders.js";
 import atlas from "./faces.json";
 
+const VERSION = "?v=20261227-real";
+const STEADY = /[?&]gl=1/.test(location.search); // for screenshots: never drop resolution
 const SHUTTER = 0.5 / 24;          // seconds the shutter is open
 const CUT_AT = 0.76;               // scroll progress where the swing fires
 const V = (x, y, z) => new T.Vector3(x, y, z);
@@ -25,14 +28,14 @@ const mix = (a, b, t) => a + (b - a) * t;
 // Where each thing drifts at first, and its place once it is lined up:
 // x, y, z, turn (degrees, around the up axis), size.  "m" is the phone layout.
 const PIECES = {
-  laptop:   { loose: [1.6, 0.25, -1.6, [-52, 34, 16]], set: [0.1, 0.25, 0, -4, 1.12], m: [0, 1.95, 0, -4, 1] },
-  phone:    { loose: [3.9, 0.1, 0.6, [-74, -20, 28]], set: [2.62, 1.3, 0.75, -16, 1.06], m: [1.12, 1.12, 1.1, -12, 0.95] },
-  print1:   { loose: [-0.9, 0.05, -3.4, [-80, 10, -30]], set: [-1.15, 3.35, -0.35, 7, 0.95], m: [-1.2, 4.72, 0, 8, 0.78] },
-  print2:   { loose: [2.4, 0.05, 1.7, [-84, -30, 42]], set: [0.28, 3.5, -0.45, 0, 0.95], m: [0, 4.82, -0.1, 0, 0.78] },
-  print3:   { loose: [5.2, 0.05, -2.6, [-78, 40, -14]], set: [1.72, 3.35, -0.35, -8, 0.95], m: [1.2, 4.72, 0, -8, 0.78] },
-  card:     { loose: [0.4, 0.05, 1.1, [-82, 8, -24]], set: [-2.55, 2.42, 0.1, 15, 0.92], m: [-0.92, 1.72, 1.15, 12, 0.72] },
+  laptop:   { loose: [2.9, 0.02, -2.9, [-16, -22, -10]], set: [0.1, 0.42, -0.2, -4, 1.12], m: [0, 2.3, -1.2, -4, 1.05] },
+  phone:    { loose: [3.9, 0.1, 0.6, [-74, -20, 28]], set: [2.62, 1.3, 0.75, -16, 1.06], m: [1.18, 1.5, 1.5, -12, 0.8] },
+  print1:   { loose: [-0.9, 0.05, -3.4, [-80, 10, -30]], set: [-1.15, 3.35, -0.35, 7, 0.95], m: [-1.2, 5.02, -0.4, 8, 0.78] },
+  print2:   { loose: [-0.6, 0.05, 1.5, [-84, -30, 42]], set: [0.28, 3.5, -0.45, 0, 0.95], m: [0, 5.12, -0.5, 0, 0.78] },
+  print3:   { loose: [5.2, 0.05, -2.6, [-78, 40, -14]], set: [1.72, 3.35, -0.35, -8, 0.95], m: [1.2, 5.02, -0.4, -8, 0.78] },
+  card:     { loose: [0.4, 0.05, 1.1, [-82, 8, -24]], set: [-2.55, 2.42, 0.1, 15, 0.92], m: [-0.98, 2.02, 1.35, 12, 0.58] },
   calendar: { loose: [4.7, 0.2, -0.9, [-60, -34, 20]], set: [-2.55, 0.98, 0.35, 17, 0.95], m: null },
-  camera:   { loose: [-0.3, 0.12, -0.4, [-24, 40, -26]], set: [-1.45, 0.42, 1.7, 26, 0.72], m: [-0.98, 0.62, 1.6, 24, 0.72] }
+  camera:   { loose: [1.9, 0.16, 1.3, [-24, 34, -22]], set: [-1.45, 0.42, 1.7, 26, 0.72], m: [-0.72, 1.2, 1.7, 24, 0.7] }
 };
 const ORDER = ["laptop", "calendar", "print1", "phone", "print2", "card", "print3", "camera"];
 
@@ -52,15 +55,13 @@ export async function mount(root, { gsap, ScrollTrigger, before }) {
   const own = (x) => { trash.push(x); return x; };
 
   /* ---------- Load ---------- */
-  const [gltf, tex] = await Promise.all([
-    new GLTFLoader().loadAsync("/models/swft-scene.glb?v=20261227"),
-    new T.TextureLoader().loadAsync("/images/scene/faces.webp?v=20261227")
-  ]);
-  tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4; own(tex);
+  const pic = (u) => new T.TextureLoader().loadAsync(u + VERSION);
+  const [model, tex, ao] = await Promise.all([loadModel("/models/swft-scene.bin" + VERSION), pic(`/images/scene/faces${innerWidth <= 860 ? "-s" : ""}.webp`), pic("/images/scene/ao.webp")]);
+  tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = coarse ? 4 : 8; own(tex); ao.channel = 1; own(ao);
   const [aw, ah] = atlas.size;
   function picture(id) {
     const [x, y, w, h] = atlas.faces[id], t = tex.clone();
-    t.repeat.set(w / aw, -h / ah); t.offset.set(x / aw, 1 - y / ah); // glTF counts V from the top t.needsUpdate = true;
+    t.repeat.set(w / aw, h / ah); t.offset.set(x / aw, 1 - (y + h) / ah); t.needsUpdate = true;
     return own(t);
   }
 
@@ -86,32 +87,40 @@ export async function mount(root, { gsap, ScrollTrigger, before }) {
   const spray = new T.Points(sg, shader(S.sprayVert, S.sprayFrag, { transparent: true, depthWrite: false, premultipliedAlpha: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor }));
   spray.frustumCulled = false; spray.visible = false; scene.add(spray);
 
-  // Light for the objects comes from the same two skies
+  // Light for the objects: the same two skies, plus the softboxes a product
+  // photographer would hang just out of frame
   const pm = new T.PMREMGenerator(gl), envScene = new T.Scene(); envScene.add(dome.clone());
-  const envs = [0, 1].map((d) => { U.uDay.value = d; return own(pm.fromScene(envScene, 0.02, 0.1, 500)); });
+  const boxes = [ // where, size, night light, day light
+    [[-7, 9, 6], [7, 4], [2.6, 3.3, 5.2], [3.2, 3.1, 2.9]], [[9, 5, 4], [1.2, 9], [3.4, 2.1, 1.2], [2.6, 2.4, 2.1]],
+    [[-10, 3, -2], [1.4, 8], [1.6, 2.6, 5.0], [1.6, 1.9, 2.3]], [[1, 13, 0], [9, 2.2], [1.7, 2.1, 3.1], [2.5, 2.6, 2.7]], [[4, 1.2, -12], [16, 1.1], [3.4, 1.7, 0.7], [0, 0, 0]]
+  ].map(([at, size, night, day2]) => { const m = new T.Mesh(own(new T.PlaneGeometry(...size)), own(new T.MeshBasicMaterial({ side: T.DoubleSide }))); m.position.set(...at); m.lookAt(0, 1, 0); envScene.add(m); return { m, c: [night, day2] }; });
+  const envs = [0, 1].map((d) => { U.uDay.value = d; for (const b of boxes) { b.m.material.color.setRGB(...b.c[d]); b.m.visible = b.c[d][0] > 0; } return own(pm.fromScene(envScene, 0.015, 0.1, 500)); });
   const studio = own(pm.fromScene(new RoomEnvironment(), 0.01));
   pm.dispose(); U.uDay.value = 0;
   const key = new T.DirectionalLight(0xffffff, 1), fill = new T.DirectionalLight(0xffffff, 1);
-  scene.add(key, fill);
+  scene.add(key, key.target, fill);
+  // Things shade each other. Drawn once a frame, however many moments the shutter averages.
+  gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.shadowMap.autoUpdate = false;
+  key.castShadow = true; key.shadow.mapSize.setScalar(coarse ? 1024 : 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.018; key.shadow.radius = 3;
+  Object.assign(key.shadow.camera, { left: -7, right: 7, top: 6, bottom: -4, near: 1, far: 26 }); trash.push(key.shadow);
 
-  const mats = {}, faces = [];
-  const pieces = {}; let sword, city;
-  gltf.scene.updateMatrixWorld(true);
-  for (const o of [...gltf.scene.children]) {
-    o.traverse((m) => {
-      if (!m.isMesh) return;
-      own(m.geometry); const src = m.material;
-      if (src.name.startsWith("face_")) {
-        const id = src.name.slice(5), pair = [picture(id + "-old"), picture(id + "-new")];
-        const lit = id === "laptop" || id === "phone";
-        m.material = own(new T.MeshStandardMaterial({ roughness: lit ? 0.22 : 0.75, map: pair[0], emissiveMap: pair[0], emissive: 0xffffff }));
-        faces.push({ m: m.material, pair, glow: lit ? [id === "phone" ? 0.5 : 0.16, 0.42] : [0.05, 0.10], base: lit ? [0.2, 0.8] : [0.62, 0.72] });
-      } else m.material = mats[src.name] || (mats[src.name] = own(src.clone()));
-    });
-    if (o.name === "skyline") { city = o; o.traverse((m) => { if (m.isMesh) m.material = shader(S.cityVert, S.cityFrag); }); }
-    else if (o.name === "sword") sword = o;
-    else if (PIECES[o.name]) pieces[o.name] = o;
+  const mats = surfaces(own, ao, picture), faces = [], pieces = {};
+  const SCREEN = { laptop: { glow: [0.30, 0.62], base: [0.03, 0.10], rough: 0.09 }, phone: { glow: [0.62, 0.62], base: [0.03, 0.10], rough: 0.06 } };
+  const GLOSSY = { glow: [0.03, 0.05], base: [0.75, 0.95], rough: 0.34 }, MATTE = { glow: [0.03, 0.05], base: [0.62, 0.86], rough: 0.82 };
+  for (const [name, g] of Object.entries(model)) {
+    for (const m of g.children) {
+      own(m.geometry); m.castShadow = m.receiveShadow = name !== "sword" && name !== "skyline";
+      if (m.name === "city") m.material = shader(S.cityVert, S.cityFrag);
+      else if (m.name.startsWith("face_")) {
+        const id = m.name.slice(5), look2 = SCREEN[id] || (/^print/.test(id) ? GLOSSY : MATTE), pair = [picture(id + "-old"), picture(id + "-new")];
+        m.material = own(new T.MeshStandardMaterial({ roughness: look2.rough, map: pair[0], emissiveMap: pair[0], emissive: 0xffffff })); m.castShadow = false;
+        faces.push({ m: m.material, pair, ...look2 });
+      } else m.material = mats[m.name] || mats.black;
+      if (m.name === "lens" || m.name === "img_badge") { m.castShadow = false; m.renderOrder = 2; }
+    }
+    if (PIECES[name]) pieces[name] = g;
   }
+  const sword = model.sword, city = model.skyline;
   city.position.set(3, 0, -74); city.scale.setScalar(1.02); scene.add(city);
   const fleet = new T.Group(); scene.add(fleet);
   const list = ORDER.map((name, i) => {
@@ -183,7 +192,7 @@ export async function mount(root, { gsap, ScrollTrigger, before }) {
     for (const o of list) {
       const to = narrow ? o.p.m : o.p.set; o.g.visible = !!to; if (!to) continue;
       const k = ease(clamp((p - o.start) / 0.2)), L = o.p.loose;
-      const lx = narrow ? (L[0] - 2.1) * 0.62 : L[0] * 1.02, lz = narrow ? L[2] * 0.9 - 0.4 : L[2];
+      const lx = narrow ? (L[0] - 2.1) * 0.62 + 0.95 : L[0] * 1.02, lz = narrow ? L[2] * 0.9 - 0.4 : L[2];
       const [h, gx, gz] = S.waveAt(lx, lz, t, chop);
       const drift = Math.sin(t * 0.35 + o.i * 1.9) * 0.16;
       const arc = Math.sin(k * Math.PI) * 0.7;
@@ -196,11 +205,10 @@ export async function mount(root, { gsap, ScrollTrigger, before }) {
     }
   }
   function dress(d) { // night and day pictures, colors and light
-    scene.environment = envs[d].texture; scene.environmentIntensity = d ? 0.62 : 2.6;
-    key.position.set(...(d ? [4.5, 6, 5] : [-5, 6, 4])); key.color.set(d ? 0xfff1d8 : 0xa9c4ff); key.intensity = d ? 1.75 : 1.0;
+    scene.environment = envs[d].texture; scene.environmentIntensity = d ? 0.62 : 1.15;
+    key.position.set(...(d ? [4.5, 6, 5] : [-5, 6, 4])); key.color.set(d ? 0xfff1d8 : 0xa9c4ff); key.intensity = d ? 2.3 : 1.7;
     fill.position.set(...(d ? [-6, 3, 6] : [5, 2, -6])); fill.color.set(d ? 0x9fd0ff : 0xffb27a); fill.intensity = d ? 0.7 : 0.9;
     for (const f of faces) { f.m.map = f.m.emissiveMap = f.pair[d]; f.m.color.setScalar(f.base[d]); f.m.emissiveIntensity = f.glow[d]; }
-    mats.paper.color.setScalar(d ? 0.86 : 0.42); mats.signal.color.setRGB(1, d ? 0.1 : 0.075, 0.035).multiplyScalar(d ? 1 : 0.5);
   }
 
   function renderMirror() {
@@ -208,6 +216,7 @@ export async function mount(root, { gsap, ScrollTrigger, before }) {
     mirrorCam.lookAt(look.x, -look.y, look.z); mirrorCam.updateMatrixWorld(); mirrorCam.projectionMatrix.copy(cam.projectionMatrix);
     U.uMirror.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(mirrorCam.projectionMatrix).multiply(mirrorCam.matrixWorldInverse);
     const sv = spray.visible; water.visible = dome.visible = spray.visible = false;
+    gl.shadowMap.needsUpdate = true;
     gl.setRenderTarget(mirror); gl.setClearColor(0, 0); gl.clear(); gl.render(scene, mirrorCam);
     water.visible = dome.visible = true; spray.visible = sv;
   }
@@ -275,7 +284,7 @@ export async function mount(root, { gsap, ScrollTrigger, before }) {
     lastBlade = cut.blade; F.uTime.value = t; F.tMain.value = sum.texture;
     pass(final, null);
     // Keep it smooth: drop resolution on slow devices, before anyone notices
-    if (!splitting && dt > 0.03) { if (++slowFor > 24 && quality > 0.45) { quality *= 0.8; slowFor = 0; layout(); } } else slowFor = Math.max(0, slowFor - 0.5);
+    if (!splitting && !STEADY && dt > 0.03) { if (++slowFor > 24 && quality > 0.45) { quality *= 0.8; slowFor = 0; layout(); } } else slowFor = Math.max(0, slowFor - 0.5);
   }
   const tick = () => { if (seen && !dead && !document.hidden) draw(); };
 

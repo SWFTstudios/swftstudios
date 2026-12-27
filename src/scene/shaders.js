@@ -37,8 +37,8 @@ vec3 sky(vec3 d, float clouds){
   n+=vec3(.20,.105,.060)*exp(-h*11.)*exp(-pow((d.x-.08)*1.7,2.))*.75;
   float m=max(dot(d,normalize(MOON)),0.);
   n+=vec3(.50,.60,.80)*(smoothstep(.99955,.9998,m)*1.6+pow(m,420.)*.35+pow(m,14.)*.045);
-  if(clouds>0.){ vec2 s=d.xz/(d.y+.12)*46.; float st=hash(floor(s)); vec2 f=fract(s)-.5;
-    n+=step(.985,st)*smoothstep(.16,.0,length(f))*smoothstep(.04,.3,h)*.55*(.6+.4*sin(uTime*2.+st*900.)); }
+  if(clouds>0.){ vec2 s=vec2(atan(d.x,-d.z)*sqrt(1.-h*h),asin(h))*62.; float st=hash(floor(s)+7.); vec2 f=fract(s)-.5;
+    n+=step(.975,st)*smoothstep(.055,.0,length(f+(st-.985)*20.))*smoothstep(.06,.4,h)*(st-.975)*40.*(.6+.4*sin(uTime*2.+st*900.)); }
   // Day: clear, with a warm sun low on the right
   vec3 y=mix(vec3(.36,.66,.92),vec3(.020,.145,.52),pow(h,.42));
   float s=max(dot(d,normalize(SUN)),0.);
@@ -102,10 +102,15 @@ export const cityVert = `varying vec3 vP,vN; void main(){ vP=position; vN=normal
 export const cityFrag = `precision highp float; varying vec3 vP,vN; uniform float uTime; ${NOISE}
 void main(){
   vec2 q=vec2(abs(vN.x)>.6?vP.z:vP.x,vP.y); vec2 g=q*vec2(5.2,4.2), id=floor(g), f=fract(g);
-  float on=step(.66,hash(id+floor(vP.x*.7)*13.)), w=smoothstep(.10,.2,f.x)*smoothstep(.9,.8,f.x)*smoothstep(.2,.3,f.y)*smoothstep(.85,.75,f.y);
+  // Every building keeps its own hours, and whole floors stay lit together
+  float b=hash(vec2(floor(vP.x*.62),3.)), fl=hash(vec2(id.y,b*91.)), on=step(mix(.52,.95,b)-step(.88,fl)*.32,hash(id+floor(vP.x*.7)*13.)), w=smoothstep(.10,.2,f.x)*smoothstep(.9,.8,f.x)*smoothstep(.2,.3,f.y)*smoothstep(.85,.75,f.y);
   vec3 warm=mix(vec3(1.,.62,.28),vec3(.72,.84,1.),step(.72,hash(id*1.7+3.)));
   vec3 c=mix(vec3(.030,.036,.058),vec3(.012,.016,.028),clamp(vP.y*.08,0.,1.));
-  if(abs(vN.y)<.5) c+=warm*on*w*(.35+.65*hash(id+9.))*1.05;
+  if(abs(vN.y)<.5) c+=warm*on*w*(.12+.95*pow(hash(id+9.),2.2));
+  else c*=.6;
+  // Glass faces hold a little of the sky, and the river air softens the feet
+  c+=vec3(.020,.026,.044)*step(.55,b)*smoothstep(0.,14.,vP.y)*(1.-w*.4);
+  c=mix(c,vec3(.105,.078,.082),.55*exp(-max(vP.y,0.)*.30));
   if(vP.y>19.) c=vec3(1.,.12,.05)*(1.4+sin(uTime*2.4));
   gl_FragColor=vec4(c,1.);
 }`;

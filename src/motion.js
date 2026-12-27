@@ -28,7 +28,7 @@ const PER_PAGE = /\/(project-carousel|swft-flow|funnel-attribution|swft-cut|grow
 /* ---------- The 3D scene ---------- */
 let scene = null, sceneRoot = null;
 function canRun3D() {
-  if (reduce || (navigator.connection && navigator.connection.saveData)) return false;
+  if (reduce || !("DecompressionStream" in window) || (navigator.connection && navigator.connection.saveData)) return false;
   if (navigator.deviceMemory && navigator.deviceMemory < 3) return false;
   try { const g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: !/[?&]gl=1/.test(location.search) }); if (!g) return false; const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); return true; } catch (e) { return false; }
 }
