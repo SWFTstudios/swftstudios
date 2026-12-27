@@ -431,6 +431,7 @@
 
 .cs-floating-cta.swft-btn {
   border-radius: 999px;
+  color: var(--mf-on-ink) !important;
 }
 
 @media screen and (max-width: 767px) {
