@@ -13,12 +13,14 @@
  *      reorder_milestones { projectId, ids: [every step id, in the new order] }
  *      schedule_milestones { projectId, start, end? }  (target dates for the steps not done yet, sized by
  *                                             their default lengths; no end = the default lengths decide)
+ *      add_client { email, name, websiteId?, steps: "new"|"live", invite? (default false: nobody is emailed) }
  */
-import { requireAdmin } from "../../_lib/admin-auth.js";
-import { json, str } from "../../_lib/portal-auth.js";
+import { isAdminEmail, requireAdmin } from "../../_lib/admin-auth.js";
+import { isValidEmail, json, str } from "../../_lib/portal-auth.js";
 import { fetchHostMetrics } from "../../_lib/posthog-metrics.js";
 import { emailUpdate } from "../../_lib/notifications.js";
 import { sendLoginLink } from "../../_lib/login-links.js";
+import { addClient } from "../../_lib/clients.js";
 import {
   addMilestone, addUpdate, deleteMilestone, deleteUpdate, editMilestone, getProjectView, isFutureDate, isValidDate,
   MILESTONE_STATUSES, moveMilestone, renameProject, reorderMilestones, scheduleMilestones, setMilestoneDate, setMilestoneStatus,
@@ -87,6 +89,16 @@ export async function onRequestPost(context) {
       if (!ids.length) return json({ ok: false, error: "ids is required." }, 400);
       ok = await reorderMilestones(db, str(b.projectId, 64), ids);
       if (!ok) return json({ ok: false, error: "The steps changed since this page loaded. Refresh and try again." }, 409);
+    } else if (action === "add_client") {
+      const email = str(b.email, 200).toLowerCase(), name = str(b.name, 120);
+      if (!isValidEmail(email)) return json({ ok: false, error: "Check the email address." }, 400);
+      if (isAdminEmail(context.env, email)) return json({ ok: false, error: "That's an admin account. Use the client's own email." }, 400);
+      if (!name) return json({ ok: false, error: "Give the project a name. The client sees it." }, 400);
+      if (b.steps !== "new" && b.steps !== "live") return json({ ok: false, error: "Choose a new project or a website that's already live." }, 400);
+      const r = await addClient(db, { email, name, websiteId: str(b.websiteId, 64), steps: b.steps });
+      if (r.error) return json({ ok: false, error: r.error }, r.status);
+      const emailed = b.invite === true && (await sendLoginLink(context.env, db, r.user)).sent;
+      return json({ ok: true, id: r.projectId, emailed, hadPassword: r.hadPassword });
     } else if (action === "send_login_link") {
       const user = await db
         .prepare("SELECT u.* FROM projects p JOIN users u ON u.id = p.user_id WHERE p.id = ?")

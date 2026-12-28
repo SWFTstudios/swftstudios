@@ -606,9 +606,57 @@
     listBody.replaceChildren(el("ul", { class: "admin-pcards" }, shown.map(projectCard)));
   }
 
+  /* Add a client who didn't pay through the site. Nobody is emailed unless the box is ticked. */
+  function addClientForm() {
+    function field(label, input) { return el("label", { class: "admin-field" }, [el("span", { text: label }), input]); }
+    var name = el("input", { type: "text", maxlength: "120", required: "required", placeholder: "Bright Dental website" });
+    var email = el("input", { type: "email", maxlength: "200", required: "required", autocomplete: "off" });
+    var site = el("select", {}, [el("option", { value: "", text: "No website yet" })]);
+    var steps = el("select", {}, [
+      el("option", { value: "live", text: "Already live (no steps)" }),
+      el("option", { value: "new", text: "New project (default steps)" }),
+    ]);
+    var invite = el("input", { type: "checkbox", class: "portal-switch" });
+    var msg = el("p", { class: "portal-msg portal-msg--error", role: "alert", hidden: "hidden" });
+    var save = el("button", { class: "mf-btn mf-btn--sm", type: "submit", text: "Add Client" });
+    var form = el("form", { class: "admin-addclient", onsubmit: function (e) {
+      e.preventDefault();
+      save.disabled = true; msg.hidden = true;
+      P.api("/api/admin/project", { method: "POST", body: JSON.stringify({ action: "add_client", name: name.value, email: email.value.trim(), websiteId: site.value, steps: steps.value, invite: invite.checked }) })
+        .catch(function () { return { res: {}, data: {} }; })
+        .then(function (r) {
+          save.disabled = false;
+          var d = r.data || {};
+          if (!r.res.ok || !d.ok) { msg.textContent = d.error || "Could not add the client."; msg.hidden = false; return; }
+          if (invite.checked && !d.emailed) alert("The client was added, but the email didn't go out. Use Send login link on their project.");
+          else if (d.hadPassword) alert("That email already had an account with a password, so they can see this project now.");
+          return P.api("/api/admin/overview").then(function (o) {
+            if (o.res.ok && o.data.ok) state = o.data;
+            renderListCard();
+            location.hash = "clients/" + encodeURIComponent(d.id);
+          });
+        });
+    } }, [
+      field("Project name (the client sees it)", name), field("Client's email", email), field("Their website", site), field("Where it stands", steps),
+      el("label", { class: "admin-addclient__invite" }, [invite, el("span", { text: "Email them a link to set their password now" })]),
+      msg, el("div", {}, [save]),
+    ]);
+    var box = el("details", { class: "admin-addclient__box" }, [el("summary", { class: "admin-row-btn", text: "Add a Client" }), form]);
+    box.addEventListener("toggle", function () {
+      if (!box.open || site.options.length > 1) return;
+      name.focus();
+      P.api("/api/admin/websites").then(function (r) {
+        ((r.data && r.data.sites) || []).filter(function (s) { return !s.projectId && s.status !== "hidden"; }).forEach(function (s) {
+          site.appendChild(el("option", { value: s.id, text: s.name + " (" + hostOf(s.url) + ")" }));
+        });
+      });
+    });
+    return box;
+  }
+
   function renderListCard() {
     listBody = el("div");
-    listCard.replaceChildren(el("p", { class: "portal-stat-label", text: "Client projects" }), projectControls(), listBody);
+    listCard.replaceChildren(el("p", { class: "portal-stat-label", text: "Client projects" }), addClientForm(), projectControls(), listBody);
     drawList();
   }
 

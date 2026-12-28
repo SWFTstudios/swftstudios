@@ -490,3 +490,8 @@
 .portal-photos a:hover span { text-decoration: underline; }
 .portal-photos__group { margin: 1.5rem 0 0; font-size: 1rem; font-weight: 600; }
 @media (max-width: 640px) { .portal-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Signing in from the saved portal app: the public site's menus would lead out of it. */
+@media (display-mode: standalone) {
+  .portal-page #swft-nav, .portal-page .sa-tabs, .portal-page .sd { display: none; }
+}

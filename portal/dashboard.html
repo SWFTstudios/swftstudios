@@ -1,553 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script id="swft-mode">(function(){var m;try{m=localStorage.getItem("swft-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m==="light"||m==="system"?m:"dark")})();</script>
+  <script id="swft-mode">(function(){var m;try{m=localStorage.getItem("swft-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m==="light"||m==="system"?m:"dark");try{if(localStorage.getItem("swft-big")==="1")document.documentElement.classList.add("pa-big")}catch(e){}})();</script>
   <meta charset="utf-8">
-  <title>Client Dashboard | SWFT Studios</title>
+  <title>Your Portal | SWFT Studios</title>
   <meta name="robots" content="noindex">
-  <meta name="description" content="Your SWFT project status and site performance.">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your website, project, files and help from SWFT Studios.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="canonical" href="https://www.swftstudios.com/portal/dashboard.html">
+  <!-- The portal is its own app: saved to a phone, it opens here and not on the public home page. -->
+  <link rel="manifest" href="/portal/app.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="SWFT">
+  <meta name="theme-color" content="#010101">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
-  <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
-  <link rel="stylesheet" href="/css/portal.css?v=20261228-ask">
+  <link rel="stylesheet" href="/css/portal.css?v=20261228-app">
+  <link rel="stylesheet" href="/css/portal-app.css?v=20261228-app">
+  <link rel="stylesheet" href="/css/portal-help.css?v=20261228-app">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
 </head>
-<body class="ps-page portal-page">
-  <div id="swft-nav" data-active=""></div>
-  <main>
-    <div class="portal-shell portal-shell--wide">
-      <div class="portal-topbar">
-        <header class="ps-hero ps-hero--left" style="margin-bottom:0;">
-          <p class="ps-eyebrow">Client portal</p>
-          <h1 class="ps-title">Dashboard</h1>
-          <p class="ps-lead" id="welcome">Loading your account…</p>
-        </header>
-        <button type="button" class="portal-btn-ghost" id="logout-btn">Sign out</button>
-      </div>
+<body class="portal-page pa" data-view="home">
+  <!-- One menu: the portal has no site header or site tab bar. js/portal-app.js fills the page in. -->
+  <nav class="pa-nav" id="nav" aria-label="Portal">
+    <p class="pa-brand sn-brand" aria-label="SWFT Studios">SWFT<span class="sn-brand__script">studios</span></p>
+    <a class="pa-tab" id="tab-home" href="#home" data-go="home"><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a class="pa-tab" id="tab-website" href="#website" data-go="website"><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6 6.8h.01M8.6 6.8h.01"/></svg><span>Website</span></a>
+    <a class="pa-tab" id="tab-files" href="#files" data-go="files"><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18V6.5A1.5 1.5 0 0 1 5 5h4.5l2 2.5H19A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/></svg><span>Files</span></a>
+    <a class="pa-tab" id="tab-help" href="#help" data-go="help"><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M8.5 9.5h7M8.5 12.7h4.5"/></svg><span>Help</span></a>
+    <button type="button" class="pa-save-side" data-save hidden><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Save this to your computer</span></button>
+  </nav>
 
-      <p class="portal-preview" id="preview-banner" role="status" hidden></p>
+  <div class="pa-main">
+    <header class="pa-top">
+      <p class="pa-brand sn-brand" aria-hidden="true">SWFT<span class="sn-brand__script">studios</span></p>
+      <a class="pa-round" id="bell" href="#updates" data-go="updates" aria-label="Updates from SWFT"><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4"/></svg><span class="pa-dot" id="unread-badge" aria-hidden="true" hidden></span></a>
+      <button type="button" class="pa-round" id="account-btn" aria-label="Your account" aria-haspopup="dialog"><span id="account-letter" aria-hidden="true"></span></button>
+    </header>
+    <p class="portal-preview pa-preview" id="preview-banner" role="status" hidden></p>
 
-      <div class="portal-tabs" role="tablist" aria-label="Dashboard sections">
-        <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
-        <button type="button" role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false" tabindex="-1">Notifications <span class="portal-tabs__badge" id="unread-badge" hidden></span></button>
-        <button type="button" role="tab" id="tab-question" aria-controls="panel-question" aria-selected="false" tabindex="-1" hidden>Ask a Question</button>
-      </div>
-
-      <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
-
-      <section class="portal-card portal-site" id="editor-card" hidden aria-labelledby="editor-title">
-        <div class="portal-site__top">
-          <div>
-            <p class="portal-stat-label" id="editor-title">Your website</p>
-            <h2 class="portal-site__host" id="editor-host"></h2>
+    <main id="view" tabindex="-1">
+      <!-- ===== Home ===== -->
+      <section class="pa-view" id="view-home">
+        <h1 class="pa-title" id="hello">Loading…</h1>
+        <p class="pa-sub" id="welcome"></p>
+        <div class="pa-cols">
+          <div class="pa-stack">
+            <div class="pa-card pa-site" id="home-site" hidden>
+              <div class="pa-shot" data-shot></div>
+              <div class="pa-site__in">
+                <p class="pa-ok" id="site-state"></p>
+                <div class="pa-row" data-site-actions></div>
+              </div>
+            </div>
+            <section class="pa-card" id="metrics-card" aria-labelledby="visitors-say" hidden>
+              <p class="pa-num" id="visitors"></p>
+              <p class="pa-say" id="visitors-say"></p>
+              <svg class="pa-spark" id="spark" aria-hidden="true"></svg>
+              <details class="pa-more" id="pages-box"><summary>What they looked at</summary><ul class="pa-pages" id="pages"></ul><p class="pa-small">From PostHog, last 30 days. Someone on both a phone and a computer can count twice.</p></details>
+            </section>
           </div>
-          <button type="button" class="mf-btn mf-btn--sm" id="editor-btn">Edit Website</button>
+          <div class="pa-stack">
+            <section class="pa-card" id="project-card" aria-labelledby="tier-name">
+              <div class="pa-between"><p class="pa-label">Your project</p><span id="status-badge" class="portal-badge" hidden></span></div>
+              <h2 id="tier-name">Loading…</h2>
+              <div id="progress-bar"></div>
+              <p class="pa-soft" id="project-meta" hidden></p>
+              <div class="pa-row" id="project-actions" hidden></div>
+              <p class="pa-bill" id="billing-row" hidden><span>Billing</span><strong id="billing-status"></strong></p>
+              <a class="pa-notice" id="new-updates" href="#updates" data-go="updates" hidden></a>
+            </section>
+            <button type="button" class="pa-card pa-item" id="save-card" data-save hidden>
+              <img src="/images/app/icon-192.png" alt="" width="52" height="52"><span><strong>Put this on your phone</strong><small>Opens with one tap, like any app</small></span><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
-        <p class="portal-msg portal-msg--error" id="editor-msg" role="alert" hidden></p>
-        <div class="portal-site__view" id="site-view"></div>
-        <p class="portal-muted portal-site__hint">Click anything on the page to change it. Nothing goes live until you publish.</p>
-        <div id="site-photos" hidden>
-          <div class="portal-site__top">
-            <h3 class="portal-site__photos-title" id="photos-title">Photos</h3>
-            <button type="button" class="portal-btn-ghost" id="photos-all" aria-controls="photos-list" aria-expanded="false" hidden></button>
+        <div class="pa-cols pa-cols--even">
+          <section class="pa-card" id="progress-card" aria-labelledby="progress-title" hidden>
+            <h2 id="progress-title">Steps</h2>
+            <ol class="pa-steps" id="timeline"></ol>
+          </section>
+          <section class="pa-card portal-cal" id="schedule-card" aria-labelledby="schedule-title" hidden>
+            <div class="portal-cal__head">
+              <div>
+                <h2 id="schedule-title">Schedule</h2>
+                <p class="portal-cal__eta" id="schedule-eta"></p>
+                <p class="portal-muted portal-cal__sub" id="schedule-sub"></p>
+              </div>
+            </div>
+            <div id="schedule-cal"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ===== Website ===== -->
+      <section class="pa-view" id="view-website" hidden>
+        <h1 class="pa-title">Your website</h1>
+        <p class="pa-sub" id="editor-host"></p>
+        <div class="pa-cols">
+          <div class="pa-stack">
+            <div class="pa-card pa-site" id="editor-card" hidden>
+              <div class="pa-shot" id="site-view" data-shot></div>
+              <div class="pa-site__in">
+                <p class="pa-soft" id="editor-hint" hidden>Click any words or photo to change them. Nothing goes live until you publish.</p>
+                <div class="pa-row" id="site-actions" data-site-actions></div>
+              </div>
+            </div>
+            <div class="pa-card" id="no-site" hidden><h2>Your website shows up here</h2><p class="pa-soft">Once it's connected you'll see it, open it and ask for changes from this page.</p></div>
           </div>
+          <div class="pa-stack">
+            <a class="pa-card pa-item" id="request-link" href="/portal/request.html" hidden>
+              <svg class="pa-i pa-i--big" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/></svg><span><strong>Want us to do it?</strong><small>Tell us what to change and we'll email you when it's live</small></span><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </a>
+            <section class="pa-card" id="requests-card" aria-labelledby="requests-title" hidden>
+              <h2 id="requests-title">What you asked for</h2>
+              <ul class="pa-list" id="requests"></ul>
+            </section>
+          </div>
+        </div>
+        <section class="pa-card" id="site-photos" aria-labelledby="photos-title" hidden>
+          <div class="pa-between"><h2 id="photos-title">Photos on your website</h2><button type="button" class="pa-text-btn" id="photos-all" aria-controls="photos-list" aria-expanded="false" hidden></button></div>
           <div id="photos-list"></div>
-        </div>
-      </section>
-
-      <section class="portal-card portal-site__top" id="request-card" style="flex-wrap:wrap;" hidden aria-labelledby="request-title">
-        <div style="flex:1 1 14rem;">
-          <p class="portal-stat-label" id="request-title">Need something changed?</p>
-          <p class="portal-muted" style="margin:0.35rem 0 0;">Tell us what to update. We'll email you when it's live.</p>
-        </div>
-        <a class="mf-btn mf-btn--sm" id="request-link" href="/portal/request.html">Request a change</a>
-      </section>
-
-      <section class="portal-card portal-overview" id="project-card" aria-label="Project overview">
-        <div class="portal-overview__top">
-          <p class="portal-stat-label">Project</p>
-          <span id="status-badge" class="portal-badge portal-badge--muted">Loading…</span>
-        </div>
-        <h2 id="tier-name" class="portal-overview__name">Loading…</h2>
-        <div class="portal-progress" id="progress-bar"></div>
-        <p class="portal-muted portal-overview__meta" id="project-meta"></p>
-        <p class="portal-overview__bill"><span class="portal-stat-label">Billing</span><strong id="billing-status">Loading…</strong></p>
-        <button type="button" class="portal-overview__notice" id="new-updates" hidden></button>
-      </section>
-
-      <section class="portal-card portal-cal" id="schedule-card" style="margin-top:1.25rem;" hidden aria-labelledby="schedule-title">
-        <div class="portal-cal__head">
-          <div>
-            <p class="portal-stat-label" id="schedule-title">Schedule</p>
-            <p class="portal-cal__eta" id="schedule-eta"></p>
-            <p class="portal-muted portal-cal__sub" id="schedule-sub"></p>
-          </div>
-          <ul class="portal-cal__legend" aria-label="Legend">
-            <li class="is-done">Done</li>
-            <li class="is-in_progress">In progress</li>
-            <li class="is-upcoming">Up next</li>
-            <li class="is-today">Today</li>
-          </ul>
-        </div>
-        <div id="schedule-cal"></div>
-      </section>
-
-      <section class="portal-card" id="progress-card" style="margin-top:1.25rem;" hidden aria-labelledby="progress-title">
-        <p class="portal-stat-label" id="progress-title">Steps</p>
-        <ol class="portal-timeline" id="timeline"></ol>
-      </section>
-
-      <section class="portal-card" id="files-card" style="margin-top:1.25rem;" hidden aria-labelledby="files-title">
-        <p class="portal-stat-label" id="files-title">Project files</p>
-        <p class="portal-muted">Send us logos, photos, copy and anything else for your site. Files from SWFT show up here too.</p>
-        <div id="files-box"></div>
-      </section>
-
-      <section class="portal-card" id="metrics-card" style="margin-top:1.25rem;">
-        <p class="portal-stat-label">Site performance (last 30 days)</p>
-        <div id="metrics-body">
-          <p class="portal-muted">Loading metrics…</p>
-        </div>
-      </section>
-      </div>
-
-      <div id="panel-notifications" role="tabpanel" aria-labelledby="tab-notifications" hidden>
-        <section class="portal-card portal-notify" aria-labelledby="notify-title">
-          <p class="portal-stat-label" id="notify-title">Updates from SWFT</p>
-          <ul class="portal-notes" id="notes"><li class="portal-muted">Loading…</li></ul>
         </section>
-        <section class="portal-card" id="notify-email" style="margin-top:1rem;" hidden>
-          <p class="portal-stat-label">Email</p>
-          <ul class="portal-prefs">
-            <li class="portal-pref">
-              <label class="portal-pref__text" for="email-updates"><strong>Email me when there's an update</strong><small class="portal-muted">We send one email per update. Turn it off any time.</small></label>
-              <input type="checkbox" class="portal-switch" id="email-updates" role="switch">
-            </li>
-          </ul>
-          <p style="margin:0.75rem 0 0;"><a class="portal-link" id="prefs-link" href="#">All email preferences</a></p>
-        </section>
-      </div>
+      </section>
 
-      <div id="panel-question" role="tabpanel" aria-labelledby="tab-question" hidden>
-        <section class="portal-card" aria-labelledby="question-title">
-          <h2 class="portal-overview__name" id="question-title">Ask us anything</h2>
-          <p class="portal-muted">Stuck on something, or want a change made for you? Send it here and we'll reply to <strong id="question-email"></strong>.</p>
-          <form class="portal-form" id="question-form" novalidate>
-            <label>
-              Your question
+      <!-- ===== Files ===== -->
+      <section class="pa-view" id="view-files" hidden>
+        <h1 class="pa-title">Your files</h1>
+        <p class="pa-sub">Send us logos, photos, copy and anything else. Files from SWFT show up here too.</p>
+        <div class="pa-card" id="files-card" hidden><div id="files-box"></div></div>
+        <div class="pa-card" id="no-files"><p class="pa-soft">File sharing opens when your project starts.</p></div>
+      </section>
+
+      <!-- ===== Help ===== -->
+      <section class="pa-view" id="view-help" hidden>
+        <h1 class="pa-title">How can we help?</h1>
+        <p class="pa-sub">Find a quick answer, or write to us. It goes straight to Elombe.</p>
+        <div class="pa-pick" id="kinds">
+          <a id="kind-change" href="/portal/request.html" hidden><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/></svg>Change something</a>
+          <button type="button" id="kind-broken" data-ask="Something looks wrong on my website: " hidden><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3h.01"/></svg>Something looks wrong</button>
+          <button type="button" id="kind-ask" data-ask="" hidden><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.7a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.7M12 16.7h.01"/></svg>I have a question</button>
+          <a href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener"><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/></svg>Book a call</a>
+        </div>
+        <div class="pa-cols pa-cols--even">
+          <section class="pa-card" id="help-guide" aria-label="Quick answers"></section>
+          <section class="pa-card" id="question-card" aria-labelledby="question-title" hidden>
+            <h2 id="question-title">Ask us anything</h2>
+            <p class="pa-soft">Write it the way you'd say it. We'll reply to <strong id="question-email"></strong>.</p>
+            <form class="portal-form" id="question-form" novalidate>
+              <label for="question-text">Your message</label>
               <textarea id="question-text" rows="5" maxlength="4000" required></textarea>
-            </label>
-            <div class="portal-actions"><button type="submit" class="mf-btn mf-btn--sm" id="question-btn">Send Question</button></div>
-          </form>
-          <div class="portal-msg" id="question-msg" role="status" hidden></div>
+              <button type="submit" class="pa-btn" id="question-btn">Send</button>
+            </form>
+            <div class="portal-msg" id="question-msg" role="status" hidden></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ===== Updates (the bell) ===== -->
+      <section class="pa-view pa-view--narrow" id="view-updates" hidden>
+        <h1 class="pa-title">Updates from SWFT</h1>
+        <div class="pa-card"><ul class="portal-notes" id="notes"><li class="portal-muted">Loading…</li></ul></div>
+        <section class="pa-card" id="notify-email" aria-label="Email" hidden>
+          <label class="pa-check" for="email-updates"><span><strong>Email me when there's an update</strong><small>One email per update. Turn it off any time.</small></span><input type="checkbox" class="portal-switch" id="email-updates" role="switch"></label>
+          <p class="pa-small"><a class="portal-link" id="prefs-link" href="#">All email preferences</a></p>
         </section>
-      </div>
-    </div>
-  </main>
-  <script src="/js/swft-nav.js?v=20261227-glass"></script>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="pa-sheet" id="sheet" aria-labelledby="sheet-title">
+    <header><h2 id="sheet-title" tabindex="-1"></h2><button type="button" class="pa-round" id="sheet-close" aria-label="Close"><svg class="pa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div id="sheet-body"></div>
+  </dialog>
+
   <script src="/js/swft-analytics.js?v=20261104-ga4"></script>
-  <script src="/js/portal.js?v=20261228-edit"></script>
+  <script src="/js/portal.js?v=20261228-app"></script>
   <script src="/js/portal-files.js?v=20261110-files"></script>
   <script src="/js/portal-calendar.js?v=20261110-cal2"></script>
-  <script>
-    (function () {
-      function statusBadge(status, billingKind) {
-        var el = SWFTPortal.qs("#status-badge");
-        var billing = SWFTPortal.qs("#billing-status");
-        var label = status || "none";
-        el.textContent = label;
-        el.className = "portal-badge";
-        if (label === "paid" || label === "active") {
-          el.classList.add("portal-badge");
-          // Only a real Stripe subscription is called a subscription; deposits and one-time payments are "Payment received".
-          billing.textContent = billingKind === "subscription" ? "Active subscription" : "Payment received";
-        } else if (label === "past_due") {
-          el.classList.add("portal-badge--warn");
-          billing.textContent = "Past due";
-        } else if (label === "canceled") {
-          el.classList.add("portal-badge--muted");
-          billing.textContent = "Canceled";
-        } else {
-          el.classList.add("portal-badge--muted");
-          billing.textContent = "No billing yet";
-        }
-      }
-
-      function renderMetrics(m) {
-        var body = SWFTPortal.qs("#metrics-body");
-        if (!m || !m.ok) {
-          var reason = (m && m.message) || "Analytics unavailable.";
-          body.innerHTML = '<p class="portal-msg portal-msg--info" style="margin:0.75rem 0 0;">' + reason + "</p>";
-          return;
-        }
-        if (m.empty) {
-          body.innerHTML =
-            '<p class="portal-msg portal-msg--info" style="margin:0.75rem 0 0;">' +
-            (m.message || "Not tracking yet.") +
-            "</p>" +
-            (m.host ? '<p class="portal-muted">Host: ' + m.host + "</p>" : "");
-          return;
-        }
-        var rows = (m.topPages || [])
-          .map(function (r) {
-            return "<tr><td>" + r.path + "</td><td>" + r.pageviews + "</td></tr>";
-          })
-          .join("");
-        body.innerHTML =
-          '<div class="portal-grid" style="margin-top:1rem;">' +
-          '<div><p class="portal-stat-label">Visitors</p><p class="portal-stat">' +
-          m.visitors +
-          "</p></div>" +
-          '<div><p class="portal-stat-label">Pageviews</p><p class="portal-stat">' +
-          m.pageviews +
-          "</p></div>" +
-          "</div>" +
-          (m.host ? '<p class="portal-muted">Host: ' + m.host + "</p>" : "") +
-          (rows
-            ? '<table class="portal-table"><thead><tr><th>Top pages</th><th>Views</th></tr></thead><tbody>' +
-              rows +
-              "</tbody></table>"
-            : "");
-      }
-
-      function h(tag, cls, text) {
-        var n = document.createElement(tag);
-        if (cls) n.className = cls;
-        if (text != null) n.textContent = text;
-        return n;
-      }
-      function day(s) {
-        if (!s) return "";
-        // A bare YYYY-MM-DD is a calendar day (target dates): build it in local time, because
-        // new Date("2026-12-01") means midnight UTC and shows as Nov 30 in the US.
-        var ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s));
-        var d = ymd ? new Date(+ymd[1], +ymd[2] - 1, +ymd[3]) : new Date(/T|Z/.test(s) ? s : String(s).replace(" ", "T") + (s.length > 10 ? "Z" : ""));
-        return isNaN(d) ? s : d.toLocaleDateString([], { month: "short", day: "numeric" });
-      }
-      var LABEL = { done: "Done", in_progress: "In progress", upcoming: "Up next" };
-
-      // ---------- Schedule calendar (js/portal-calendar.js) ----------
-      var cal = null, filesMounted = false;
-      function renderSchedule(milestones) {
-        var card = SWFTPortal.qs("#schedule-card");
-        if (!milestones.length) { card.hidden = true; return; }
-        card.hidden = false;
-        var s = SWFTCalendar.summary(milestones);
-        SWFTPortal.qs("#schedule-eta").textContent = s.eta;
-        SWFTPortal.qs("#schedule-sub").textContent = s.sub;
-        if (cal) cal.update(milestones);
-        else cal = SWFTCalendar.mount(SWFTPortal.qs("#schedule-cal"), { milestones: milestones });
-      }
-
-      // Milestones + updates (from /api/portal/project, or the owner's preview).
-      function renderProgress(view) {
-        if (!view || !view.milestones || !view.milestones.length) return;
-        SWFTPortal.qs("#tier-name").textContent = view.project.name;
-        SWFTPortal.qs("#progress-card").hidden = false;
-        renderSchedule(view.milestones);
-        var p = view.progress;
-        var bar = SWFTPortal.qs("#progress-bar");
-        var track = h("span", "portal-progress__track"); var fill = h("span"); fill.style.width = p.percent + "%"; track.appendChild(fill);
-        var row = h("div", "portal-progress__row");
-        row.append(h("p", "portal-progress__pct", p.percent + "%"), h("p", "portal-muted portal-progress__count", p.done + " of " + p.total + " steps done"));
-        bar.replaceChildren(row, track);
-        if (p.current) bar.append(h("p", "portal-progress__now", "Now: " + p.current));
-        bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuenow", String(p.percent)); bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100");
-        SWFTPortal.qs("#timeline").replaceChildren.apply(SWFTPortal.qs("#timeline"), view.milestones.map(function (m) {
-          var li = h("li", "portal-timeline__item is-" + m.status);
-          var top = h("div", "portal-timeline__top");
-          top.append(h("strong", null, m.title), h("span", "portal-timeline__status", LABEL[m.status] || m.status));
-          li.append(top);
-          if (m.detail) li.append(h("p", "portal-muted", m.detail));
-          var when = m.status === "done" && m.completedAt ? "Completed " + day(m.completedAt) : m.dueDate ? "Target " + day(m.dueDate) : "";
-          if (when) li.append(h("small", "portal-muted", when));
-          return li;
-        }));
-        SWFTPortal.qs("#files-card").hidden = false;
-        // Files mount once: a background refresh must not reset an upload in progress.
-        if (filesMounted) return;
-        filesMounted = true;
-        if (view.preview) SWFTFiles.mount(SWFTPortal.qs("#files-box"), { base: "/api/admin/files", project: view.project.id, admin: true, readOnly: true });
-        else SWFTFiles.mount(SWFTPortal.qs("#files-box"), { base: "/api/portal/files" });
-        if (view.preview) renderNotes((view.updates || []).map(function (u) { return { id: u.id, body: u.body, createdAt: u.createdAt, unread: false }; }), 0);
-      }
-
-      // ---------- Website editor (functions/_lib/site-editor.js) ----------
-      function loadEditor(projectId) {
-        var path = "/api/portal/site-editor", who = projectId ? "project=" + encodeURIComponent(projectId) : "";
-        function link(view) {
-          return SWFTPortal.api(path + "?" + who + (view ? "&view=1" : ""), { method: "POST", body: "{}" }).catch(function () { return { data: {} }; });
-        }
-        return SWFTPortal.api(path + "?" + who).then(function (r) {
-          if (!r.res.ok || !r.data.site) return;
-          SWFTPortal.qs("#editor-card").hidden = false;
-          SWFTPortal.qs("#editor-host").textContent = r.data.site.host;
-          var b = SWFTPortal.qs("#editor-btn"), msg = SWFTPortal.qs("#editor-msg"), view = SWFTPortal.qs("#site-view");
-          function open() {
-            b.disabled = true; b.textContent = "Opening\u2026"; msg.hidden = true;
-            link().then(function (x) {
-              if (x.data.url) { window.location.href = x.data.url; return; }
-              b.disabled = false; b.textContent = "Edit Website";
-              SWFTPortal.showMsg(msg, x.data.error || "Couldn't open the editor. Please try again.", "error");
-            });
-          }
-          b.onclick = open;
-
-          // The real site, drawn at desktop size and scaled to fit. Clicking it opens the editor.
-          function showSite() {
-            link(true).then(function (x) {
-              view.hidden = !x.data.url;
-              if (!x.data.url) return;
-              var f = h("iframe"), cover = h("button", "portal-site__cover");
-              f.title = "Your website"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
-              f.setAttribute("sandbox", "allow-scripts allow-same-origin");
-              f.onload = function () { f.classList.add("is-ready"); };
-              f.src = x.data.url;
-              // The Edit Website button above does the same, so keyboards and screen readers get only that one.
-              cover.type = "button"; cover.tabIndex = -1; cover.setAttribute("aria-hidden", "true"); cover.onclick = open;
-              view.replaceChildren(f, cover);
-            });
-          }
-          function fit() { view.style.setProperty("--fit", view.clientWidth / 1280); }
-          new ResizeObserver(fit).observe(view);
-          showSite();
-          loadPhotos(path + "?" + who + "&photos=1");
-          // Coming back with the browser's Back button restores the page as it was left.
-          window.addEventListener("pageshow", function (e) { b.disabled = false; b.textContent = "Edit Website"; if (e.persisted) showSite(); });
-        });
-      }
-
-      function loadPhotos(path) {
-        return SWFTPortal.api(path).then(function (r) {
-          var all = (r.res.ok && r.data.photos) || [], FEW = 8;
-          if (!all.length) return;
-          var more = SWFTPortal.qs("#photos-all"), open = false;
-          function grid(items) {
-            var ul = h("ul", "portal-photos");
-            items.forEach(function (p) {
-              var li = h("li"), a = h("a"), img = h("img");
-              a.href = p.src; a.target = "_blank"; a.rel = "noopener"; a.title = p.name;
-              img.src = p.src; img.alt = ""; img.loading = "lazy";
-              a.append(img, h("span", null, p.name)); li.append(a); ul.append(li);
-            });
-            return ul;
-          }
-          function draw() {
-            var box = SWFTPortal.qs("#photos-list");
-            if (!open) box.replaceChildren(grid(all.slice(0, FEW)));
-            else {
-              box.replaceChildren();
-              all.map(function (p) { return p.group; }).filter(function (g, i, a) { return a.indexOf(g) === i; }).forEach(function (g) {
-                box.append(h("h4", "portal-photos__group", g), grid(all.filter(function (p) { return p.group === g; })));
-              });
-            }
-            more.textContent = open ? "Show Fewer" : "Show All " + all.length;
-            more.setAttribute("aria-expanded", String(open));
-          }
-          more.hidden = all.length <= FEW;
-          more.onclick = function () { open = !open; draw(); };
-          SWFTPortal.qs("#site-photos").hidden = false;
-          draw();
-        }).catch(function () { /* the photos are extra: the rest of the page still works */ });
-      }
-
-      // ---------- Tabs + notifications ----------
-      var unread = 0, previewMode = false;
-      function stamp(s) {
-        var d = new Date(String(s).replace(" ", "T") + "Z");
-        return isNaN(d) ? "" : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) + " · " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-      }
-      function setUnread(n) {
-        unread = n;
-        var b = SWFTPortal.qs("#unread-badge");
-        b.hidden = !n; b.textContent = n > 9 ? "9+" : String(n);
-        b.setAttribute("aria-label", n + " unread");
-        var notice = SWFTPortal.qs("#new-updates");
-        notice.hidden = !n;
-        notice.textContent = n === 1 ? "1 new update from SWFT \u2192" : n + " new updates from SWFT \u2192";
-      }
-      function renderNotes(items, n) {
-        var list = SWFTPortal.qs("#notes");
-        if (!items.length) { list.replaceChildren(h("li", "portal-muted portal-notes__empty", "No updates yet. When we post one about your project it shows up here.")); }
-        else list.replaceChildren.apply(list, items.map(function (u) {
-          var li = h("li", "portal-note" + (u.unread ? " is-unread" : ""));
-          var top = h("div", "portal-note__top");
-          top.append(h("small", "portal-muted", stamp(u.createdAt)));
-          if (u.unread) top.append(h("span", "portal-note__new", "New"));
-          li.append(top, h("p", null, u.body));
-          return li;
-        }));
-        setUnread(n);
-      }
-      function loadNotes() {
-        return SWFTPortal.api("/api/portal/notifications").then(function (r) {
-          if (!r.res.ok || !r.data.ok) { SWFTPortal.qs("#notes").replaceChildren(h("li", "portal-muted", (r.data && r.data.error) || "Could not load updates.")); return; }
-          renderNotes(r.data.items, r.data.unread);
-          var e = r.data.email;
-          if (e) {
-            SWFTPortal.qs("#notify-email").hidden = false;
-            var sw = SWFTPortal.qs("#email-updates");
-            sw.checked = e.on;
-            SWFTPortal.qs("#prefs-link").href = e.prefsUrl;
-            sw.onchange = function () {
-              sw.disabled = true;
-              SWFTPortal.api("/api/portal/notifications", { method: "POST", body: JSON.stringify({ action: "email", on: sw.checked }) }).then(function (x) {
-                sw.disabled = false;
-                if (!x.res.ok || !x.data.ok) sw.checked = !sw.checked;
-              });
-            };
-          }
-        });
-      }
-      // ---------- Ask a Question (functions/api/portal/question.js) ----------
-      function showQuestions(email) {
-        SWFTPortal.qs("#tab-question").hidden = false;
-        SWFTPortal.qs("#question-email").textContent = email;
-        var form = SWFTPortal.qs("#question-form"), box = SWFTPortal.qs("#question-text"), b = SWFTPortal.qs("#question-btn"), msg = SWFTPortal.qs("#question-msg");
-        form.onsubmit = function (e) {
-          e.preventDefault();
-          if (previewMode) { SWFTPortal.showMsg(msg, "This is a preview, so nothing was sent.", "info"); return; }
-          if (!box.value.trim()) { SWFTPortal.showMsg(msg, "Write your question first.", "error"); box.focus(); return; }
-          b.disabled = true; b.textContent = "Sending\u2026"; msg.hidden = true;
-          SWFTPortal.api("/api/portal/question", { method: "POST", body: JSON.stringify({ question: box.value }) })
-            .catch(function () { return { res: {}, data: {} }; })
-            .then(function (r) {
-              b.disabled = false; b.textContent = "Send Question";
-              if (r.res.ok && r.data.ok) { box.value = ""; SWFTPortal.showMsg(msg, "Sent. We'll reply to " + email + ".", "ok"); }
-              else SWFTPortal.showMsg(msg, r.data.error || "That didn't send. Please try again, or email hello@swftstudios.com.", "error");
-            });
-        };
-      }
-
-      var TABS = ["overview", "notifications", "question"];
-      function selectTab(name, focus) {
-        TABS.forEach(function (t) {
-          var on = t === name;
-          var tab = SWFTPortal.qs("#tab-" + t);
-          tab.setAttribute("aria-selected", String(on)); tab.tabIndex = on ? 0 : -1;
-          SWFTPortal.qs("#panel-" + t).hidden = !on;
-          if (on && focus) tab.focus();
-        });
-        try { history.replaceState(null, "", name !== "overview" ? "#" + name : location.pathname + location.search); } catch (e) { /* ignore */ }
-        if (name === "notifications" && unread && !previewMode) {
-          SWFTPortal.api("/api/portal/notifications", { method: "POST", body: JSON.stringify({ action: "seen" }) }).then(function (r) { if (r.res.ok) setUnread(0); });
-        }
-      }
-      SWFTPortal.qs("#tab-overview").onclick = function () { selectTab("overview"); };
-      SWFTPortal.qs("#tab-notifications").onclick = function () { selectTab("notifications"); };
-      SWFTPortal.qs("#tab-question").onclick = function () { selectTab("question"); };
-      SWFTPortal.qs("#new-updates").onclick = function () { selectTab("notifications"); window.scrollTo(0, 0); };
-      SWFTPortal.qs(".portal-tabs").addEventListener("keydown", function (e) {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        var shown = TABS.filter(function (t) { return !SWFTPortal.qs("#tab-" + t).hidden; });
-        var at = shown.findIndex(function (t) { return SWFTPortal.qs("#tab-" + t).getAttribute("aria-selected") === "true"; });
-        selectTab(shown[(at + (e.key === "ArrowRight" ? 1 : shown.length - 1)) % shown.length], true);
-      });
-
-      // Owner preview: /portal/dashboard.html?preview=<projectId>
-      async function preview(id) {
-        var r = await SWFTPortal.api("/api/admin/project?id=" + encodeURIComponent(id) + "&metrics=1");
-        if (!r.res.ok || !r.data.ok) {
-          SWFTPortal.qs("#welcome").textContent = (r.data && r.data.error) || "Could not load that project.";
-          return;
-        }
-        var v = r.data.view; v.preview = true; previewMode = true;
-        var banner = SWFTPortal.qs("#preview-banner");
-        banner.hidden = false;
-        banner.replaceChildren(
-          document.createTextNode("Preview: this is what " + v.client.email + " sees. "),
-          Object.assign(h("a", null, "Back to Projects"), { href: "/admin/#clients" })
-        );
-        SWFTPortal.qs("#welcome").textContent = "Signed in as " + v.client.email;
-        showQuestions(v.client.email);
-        SWFTPortal.qs("#tier-name").textContent = v.project.name;
-        SWFTPortal.qs("#project-meta").textContent = v.project.tierName + (v.project.siteHost ? " · Tracking host assigned." : " · Analytics pending.");
-        statusBadge(v.project.status, v.project.billing);
-        renderProgress(v);
-        loadEditor(v.project.id);
-        renderMetrics(r.data.metrics || { ok: false, message: "Analytics unavailable." });
-      }
-
-      async function init() {
-        var data = await SWFTPortal.requireAuth();
-        if (!data) return;
-        var previewId = SWFTPortal.params().get("preview"), edit = SWFTPortal.params().get("edit");
-        if (edit) {
-          // From the client's own site, /edit: go straight on to the editor. replace() keeps this page out of the Back button's way.
-          SWFTPortal.qs("#welcome").textContent = "Opening your website\u2026";
-          var opened = await SWFTPortal.api("/api/portal/site-editor?host=" + encodeURIComponent(edit), { method: "POST", body: "{}" }).catch(function () { return { data: {} }; });
-          if (opened.data.url) { window.location.replace(opened.data.url); return; }
-        }
-        if (data.user.isAdmin) {
-          if (previewId) { preview(previewId); return; }
-          window.location.replace("/admin/");
-          return;
-        }
-        SWFTPortal.qs("#welcome").textContent = "Signed in as " + data.user.email;
-        SWFTPortal.api("/api/portal/requests").then(function (r) {
-          if (!r.data || !r.data.link) return;
-          SWFTPortal.qs("#request-link").href = r.data.link;
-          SWFTPortal.qs("#request-card").hidden = false;
-        });
-        if (!data.project) {
-          SWFTPortal.qs("#tier-name").textContent = "No project yet";
-          var meta = SWFTPortal.qs("#project-meta");
-          meta.textContent = "Your project shows up here as soon as you book. Not sure where to start? Book a free strategy call or browse what we do.";
-          var acts = document.createElement("p");
-          acts.className = "portal-actions-inline";
-          acts.innerHTML =
-            '<a class="mf-btn mf-btn--sm" href="https://cal.com/swftstudios/swft-meeting" target="_blank" rel="noopener">Book a free strategy call</a> ' +
-            '<a class="mf-btn mf-btn--sm mf-btn--ghost" href="/services.html">See services</a> ' +
-            '<a class="mf-btn mf-btn--sm mf-btn--ghost" href="/account.html#updates">Email preferences</a>';
-          meta.insertAdjacentElement("afterend", acts);
-          statusBadge("none");
-          renderNotes([], 0);
-          renderMetrics({
-            ok: false,
-            message: "Traffic, leads and bookings for your site appear here once your project is live.",
-          });
-          return;
-        }
-        SWFTPortal.qs("#tier-name").textContent = data.project.tierName;
-        SWFTPortal.qs("#project-meta").textContent = data.project.hasAnalyticsHost
-          ? "Tracking host assigned."
-          : "Analytics pending. We install tracking when your site is live.";
-        statusBadge(data.project.status);
-        showQuestions(data.user.email);
-        if (location.hash === "#question") selectTab("question");
-        loadNotes().then(function () { if (location.hash === "#notifications") selectTab("notifications"); });
-
-        function loadProject() {
-          return SWFTPortal.api("/api/portal/project").then(function (r) {
-            if (r.res.ok && r.data && r.data.view) {
-              renderProgress(r.data.view);
-              statusBadge(r.data.view.project.status, r.data.view.project.billing);
-            }
-          });
-        }
-        loadProject();
-        loadEditor();
-        // Pick up changes SWFT makes (dates, steps) when the client comes back to the tab, and every few minutes.
-        document.addEventListener("visibilitychange", function () { if (!document.hidden) loadProject(); });
-        setInterval(function () { if (!document.hidden) loadProject(); }, 180000);
-
-        var metrics = await SWFTPortal.api("/api/portal/metrics");
-        if (metrics.data && metrics.data.metrics) {
-          renderMetrics(metrics.data.metrics);
-        } else {
-          renderMetrics({ ok: false, message: "Could not load metrics." });
-        }
-      }
-
-      SWFTPortal.qs("#logout-btn").addEventListener("click", async function () {
-        await SWFTPortal.api("/api/portal/logout", { method: "POST", body: "{}" });
-        window.location.href = "/portal/login.html";
-      });
-
-      init();
-    })();
-  </script>
+  <script src="/js/portal-help.js?v=20261228-app"></script>
+  <script src="/js/portal-app.js?v=20261228-app"></script>
 </body>
 </html>

@@ -59,6 +59,9 @@ export async function getProjectView(db, projectId) {
     const rows = (await q("id, body, created_at, email_status").catch(() => q("id, body, created_at"))).results;
     updates = rows.map((u) => ({ id: u.id, body: u.body, createdAt: u.created_at, emailStatus: u.email_status || null }));
   }
+  // Added by hand with no payment on record: say nothing about billing rather than "Payment received".
+  const unpaid = p.status === "active" && !p.stripe_checkout_id && !p.stripe_subscription_id
+    && !(await db.prepare("SELECT 1 FROM project_payments WHERE project_id = ?").bind(p.id).first().catch(() => null));
   return {
     project: {
       id: p.id,
@@ -66,7 +69,7 @@ export async function getProjectView(db, projectId) {
       tierName: tierName(p.tier_id),
       status: p.status,
       // "subscription" only when Stripe gave us a subscription; everything else is a one-time payment.
-      billing: p.stripe_subscription_id ? "subscription" : "one_time",
+      billing: p.stripe_subscription_id ? "subscription" : unpaid ? "none" : "one_time",
       siteHost: p.site_host || null,
       createdAt: p.created_at,
       isDemo: !!p.is_demo,

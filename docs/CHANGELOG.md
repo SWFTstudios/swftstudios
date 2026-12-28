@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-28: The client portal becomes an app
+
+### Added
+- **One portal** (`/portal/dashboard.html`): Home, Website, Files and Help with one menu, made for phones first. Clients can save it to a phone or computer; the icon opens the portal.
+- **Bigger words**, and dark, light or match my device, under the account button.
+- **Help**: quick answers with search, **Show Me Where**, a first look around, and one place to write to SWFT.
+- **Admin > Projects > Add a Client** for clients who didn't pay through the site.
+
+### Changed
+- Questions from the portal also post to Slack. The email still goes out, and answering it still answers the client.
+- A project with no payment on record no longer says "Payment received".
+
 ## 2026-12-28: Client change requests
 
 ### Added

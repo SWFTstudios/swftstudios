@@ -260,3 +260,12 @@ a.admin-back { display: inline-block; text-decoration: none; }
 .admin-proof figure { margin: 0 0 0.75rem; display: grid; gap: 0.5rem; justify-items: start; }
 .admin-proof img { display: block; max-width: 100%; max-height: 24rem; border: 1px solid var(--swft-border); border-radius: 12px; }
 @media (max-width: 560px) { .admin-req { flex-direction: column; } }
+
+/* Projects: add a client by hand */
+.admin-addclient__box { margin: 0.75rem 0 1rem; }
+.admin-addclient__box > summary { display: inline-block; list-style: none; cursor: pointer; }
+.admin-addclient__box > summary::-webkit-details-marker { display: none; }
+.admin-addclient { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 1rem; margin-top: 0.5rem; padding: 0.5rem 1rem 1rem; border: 1px solid var(--swft-border); border-radius: 14px; }
+.admin-addclient > :nth-last-child(-n+3) { grid-column: 1 / -1; }
+.admin-addclient select { width: 100%; box-sizing: border-box; padding: 0.6rem 0.8rem; border: 1px solid var(--swft-border); border-radius: 12px; background: var(--swft-bg); color: inherit; font: inherit; }
+.admin-addclient__invite { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0 1rem; cursor: pointer; }

@@ -1,0 +1,21 @@
+{
+  "name": "SWFT Client Portal",
+  "short_name": "SWFT",
+  "description": "Your website, project, files and help from SWFT Studios.",
+  "id": "/portal/",
+  "start_url": "/portal/dashboard.html?source=app",
+  "scope": "/portal/",
+  "display": "standalone",
+  "background_color": "#010101",
+  "theme_color": "#010101",
+  "icons": [
+    { "src": "/images/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "My website", "url": "/portal/dashboard.html#website" },
+    { "name": "Files", "url": "/portal/dashboard.html#files" },
+    { "name": "Ask SWFT", "url": "/portal/dashboard.html#help" }
+  ]
+}
