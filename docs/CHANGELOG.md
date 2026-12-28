@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-28: Apps in the portfolio
+
+### Added
+- **Five web apps**, each with a case study: STEEZ! (3D ski and snowboard game), Parlons, Learn Lingala, Green Zone and SWFT Real Estate. Covers are screenshots of the running apps; Green Zone shows demo data.
+- **`npm run build:case-pages`**: add a project to `data/portfolio-projects.json` (and its lines to `data/case-cuts.json` and `data/case-studies-index.json`), then run this to create its page and refresh Previous / Next links, the work page, the apps page, site search and the site map.
+
+### Changed
+- The work page's "Apps" filter is now **Web apps** and **iOS apps** (Snooze Lane, Hamper).
+- The apps service page shows every app, grouped the same way. The apps campaign page shows four of them.
+
 ## 2026-12-27: Highlighter and notebook notes, site-wide
 
 ### Added

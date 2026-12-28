@@ -385,12 +385,52 @@
       "keywords": "Custom Website Build Custom Website Build ==Look credible right away== and turn website visitors into inquiries. website"
     },
     {
+      "id": "work-steez",
+      "kind": "Case study",
+      "title": "STEEZ!",
+      "url": "/case-study/steez.html",
+      "description": "3D ski and snowboard game that runs in the browser",
+      "keywords": "Web app (3D game) Web app Make a 3D game that someone can open from a link and be riding within a minute. app"
+    },
+    {
+      "id": "work-parlons",
+      "kind": "Case study",
+      "title": "Parlons",
+      "url": "/case-study/parlons.html",
+      "description": "French conversation app: one 7-minute Sprint a day",
+      "keywords": "Web app Web app Give learners one short daily session that gets them talking, not collecting vocabulary. app"
+    },
+    {
+      "id": "work-learn-lingala",
+      "kind": "Case study",
+      "title": "Learn Lingala",
+      "url": "/case-study/learn-lingala.html",
+      "description": "Lingala lessons, AI chat partners and offline practice",
+      "keywords": "Web app Web app Take someone from zero to a real conversation with family, friends or a taxi driver in Kinshasa. app"
+    },
+    {
+      "id": "work-green-zone",
+      "kind": "Case study",
+      "title": "Green Zone",
+      "url": "/case-study/green-zone.html",
+      "description": "Map app for scouting property from the car",
+      "keywords": "Web app Web app Turn a drive around town into a map and notes you can use later. app"
+    },
+    {
+      "id": "work-swft-real-estate",
+      "kind": "Case study",
+      "title": "SWFT Real Estate",
+      "url": "/case-study/swft-real-estate.html",
+      "description": "Property listing pages with an AI assistant built in",
+      "keywords": "Web app Web app Get a property online quickly, on its own page, without the owner answering the same questions all day. app"
+    },
+    {
       "id": "work-snooze-lane",
       "kind": "Case study",
       "title": "Snooze Lane",
       "url": "/case-study/snooze-lane.html",
       "description": "App landing page and brand for an iOS launch",
-      "keywords": "Website + iOS App App Get people to understand and trust a brand new app concept ==fast enough to download it==. website"
+      "keywords": "iOS app + website iOS app Get people to understand and trust a brand new app concept ==fast enough to download it==. website"
     },
     {
       "id": "work-hamper",
@@ -398,7 +438,7 @@
       "title": "Hamper",
       "url": "/case-study/hamper.html",
       "description": "App landing page focused on trust and easy signup",
-      "keywords": "Website + iOS App App Get more people to try the service for the first time, and make that first order feel easy. website"
+      "keywords": "iOS app + website iOS app Get more people to try the service for the first time, and make that first order feel easy. website"
     }
   ]
 }

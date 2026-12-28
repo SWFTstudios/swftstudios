@@ -44,10 +44,12 @@ const CONFIG={
       "app-care"
     ],
     "proof": [
-      "hamper",
+      "parlons",
+      "steez",
+      "green-zone",
       "snooze-lane"
     ],
-    "proofNote": "Related app-launch pages and product design work. Ask us about implementation scope."
+    "proofNote": "Apps we designed and built ourselves, plus an app launch site. Open one and try it."
   },
   "software": {
     "service": "software",
@@ -212,6 +214,24 @@ const PROOF={
     "summary": "App-launch website and signup-focused presentation",
     "image": "/images/hamper_app_website_thumbnail.webp",
     "href": "/case-study/hamper.html"
+  },
+  "steez": {
+    "name": "STEEZ!",
+    "summary": "3D ski and snowboard game that runs in the browser",
+    "image": "/images/steez-thumbnail.webp",
+    "href": "/case-study/steez.html"
+  },
+  "parlons": {
+    "name": "Parlons",
+    "summary": "French conversation app: one 7-minute Sprint a day",
+    "image": "/images/parlons-thumbnail.webp",
+    "href": "/case-study/parlons.html"
+  },
+  "green-zone": {
+    "name": "Green Zone",
+    "summary": "Map app for scouting property from the car",
+    "image": "/images/green-zone-thumbnail.webp",
+    "href": "/case-study/green-zone.html"
   },
   "snooze-lane": {
     "name": "Snooze Lane",

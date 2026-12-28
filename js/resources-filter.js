@@ -18,6 +18,11 @@
     'blurred-lines-entertainment',
     'alpha-ministries-international',
     'western-hp',
+    'steez',
+    'parlons',
+    'learn-lingala',
+    'green-zone',
+    'swft-real-estate',
   ]);
 
   function normalizeType(item) {

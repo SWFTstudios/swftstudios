@@ -692,12 +692,368 @@
   },
   {
     "order": 13,
+    "name": "STEEZ!",
+    "slug": "steez",
+    "category": "webapp",
+    "categoryLabel": "Web app (3D game)",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/steez-thumbnail.webp",
+    "liveUrl": "https://ski-din-calculator.elombe.workers.dev/",
+    "hubDetails": "How SWFT Studios built a 3D ski and snowboard simulator that opens in a browser, teaches you to ride and films your run.",
+    "challenge": [
+      "Most 3D games ask for a big download first. ((A link has to just work)).",
+      "Tricks use both hands on a phone, and different hands again on a keyboard or a controller.",
+      "First-time players don't know what a grab, a carve or a pop is.",
+      "The snow, the rider and the camera all have to feel right, or the whole thing feels like a toy."
+    ],
+    "built": [
+      "3D mountain with jumps, rails, a superpipe and changing snow.",
+      "STEEZ! Academy: twelve lessons from pushing off to flips and rails.",
+      "Trick library with tips for each body position.",
+      "Rider wardrobe and gear setup.",
+      "Camera and replay tools for filming a run."
+    ],
+    "whyMatters": "Interactive 3D isn't only for games. The same tools can show a product, a space or a process that photos can't explain.",
+    "outcomeType": "app",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "3D game"
+    ],
+    "services": "Product design, 3D, development",
+    "description": "How SWFT Studios built a 3D ski and snowboard simulator that opens in a browser, teaches you to ride and films your run.",
+    "highlight": "3D ski and snowboard game that runs in the browser",
+    "snapshot": "STEEZ! is our own ski and snowboard simulator. You ride a 3D mountain, learn real tricks and film the run, ==with nothing to download==. It plays on a phone, a laptop or with a game controller.",
+    "goal": "Make a 3D game that someone can open from a link and be riding within a minute.",
+    "approach": [
+      {
+        "title": "Open a link and ride",
+        "detail": "The game runs in the browser in 3D. ==No app store and no install.=="
+      },
+      {
+        "title": "Teach by riding",
+        "detail": "A short academy starts on a gentle slope. Each step shows the move, lights up the control and tells you what went well."
+      },
+      {
+        "title": "Controls that fit the player",
+        "detail": "Touch pads on a phone, five keyboard layouts including left and right hand only, and game controllers."
+      },
+      {
+        "title": "Make it worth sharing",
+        "detail": "Camera views from chase cam to fisheye turn a run into a clip."
+      }
+    ],
+    "measure": [
+      "How many visitors press Play",
+      "How many finish the first lesson",
+      "Clips saved and shared"
+    ],
+    "takeaways": [
+      "Remove the download and ==more people get to the good part==.",
+      "Teach inside the product. Nobody reads the manual.",
+      "__Test on the device in someone's hand__, not only on your desk."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "Let them play first"
+    }
+  },
+  {
+    "order": 14,
+    "name": "Parlons",
+    "slug": "parlons",
+    "category": "webapp",
+    "categoryLabel": "Web app",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/parlons-thumbnail.webp",
+    "liveUrl": "https://learn-french.elombe.workers.dev/",
+    "hubDetails": "How SWFT Studios built Parlons, a web app that teaches French conversation in one 7-minute session a day.",
+    "challenge": [
+      "Many learners know plenty of French words and ((still freeze when someone talks to them)).",
+      "Menus full of lessons leave people deciding instead of practicing.",
+      "Real texting French is full of slang that textbooks mark wrong.",
+      "It had to work on a plane or in the metro."
+    ],
+    "built": [
+      "Daily Sprint with 27 built-in scenes from beginner to advanced.",
+      "Chat with AI partners and with friends, with corrections in each message.",
+      "A level check that feels like a conversation.",
+      "Reviews, notebook and photo flashcards that work offline.",
+      "Accounts, a free trial and a paid plan."
+    ],
+    "whyMatters": "If you teach, coach or train, your method can be an app people use every day. We build the daily habit first, then everything around it.",
+    "outcomeType": "app",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "AI coach"
+    ],
+    "services": "Branding, product design, development",
+    "description": "How SWFT Studios built Parlons, a web app that teaches French conversation in one 7-minute session a day.",
+    "highlight": "French conversation app: one 7-minute Sprint a day",
+    "snapshot": "Parlons is our own app for getting better at French conversation. It teaches the patterns native speakers reuse, so you can ==say what you mean in a real conversation==.",
+    "goal": "Give learners one short daily session that gets them talking, not collecting vocabulary.",
+    "approach": [
+      {
+        "title": "One button a day",
+        "detail": "The home screen leads with a 7-minute Sprint: review, a real scene, listening, then a chat. ==No menus and no decisions.=="
+      },
+      {
+        "title": "Say it first",
+        "detail": "You try the sentence before you see it, then compare it with natural French."
+      },
+      {
+        "title": "A coach that explains",
+        "detail": "AI partners text back in French, and each correction comes with a reason. Slang counts as correct."
+      },
+      {
+        "title": "Lessons from your own mistakes",
+        "detail": "Corrections are grouped into short lesson plans, so practice goes where it's needed."
+      }
+    ],
+    "measure": [
+      "Visitors who try a Sprint, then start the trial",
+      "Sprints finished per learner each week",
+      "Trials that become paid plans"
+    ],
+    "takeaways": [
+      "Put ==one obvious next step== on the first screen.",
+      "Let people try it before they sign up.",
+      "__Explain the why behind a correction__ and people come back for the next one."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "One button, every day"
+    }
+  },
+  {
+    "order": 15,
+    "name": "Learn Lingala",
+    "slug": "learn-lingala",
+    "category": "webapp",
+    "categoryLabel": "Web app",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/learn-lingala-thumbnail.webp",
+    "liveUrl": "https://learn-lingala.elombe.workers.dev/",
+    "hubDetails": "How SWFT Studios built Learn Lingala, a free web app that takes you from your first Mbote to real conversations.",
+    "challenge": [
+      "Good Lingala lessons are hard to find, and ((family is often the reason people want to learn)).",
+      "Learners come from both English and French.",
+      "Textbook phrases don't sound like Kinshasa.",
+      "It has to keep working where the connection doesn't."
+    ],
+    "built": [
+      "Five levels, 18 units and 227 phrases, from first greetings to sounding local.",
+      "Live chat practice with AI conversation partners.",
+      "Translator and dictionary with word-by-word breakdowns.",
+      "Study cards that bring each phrase back before you forget it.",
+      "Installs on a phone from the browser."
+    ],
+    "whyMatters": "An audience the big apps overlook is an opening. We build for the people nobody else is building for.",
+    "outcomeType": "app",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "AI chat partners"
+    ],
+    "services": "Branding, product design, development",
+    "description": "How SWFT Studios built Learn Lingala, a free web app that takes you from your first Mbote to real conversations.",
+    "highlight": "Lingala lessons, AI chat partners and offline practice",
+    "snapshot": "Learn Lingala is our own app for a language ==the big language apps tend to skip==. Short lessons, real Kinshasa conversations and AI partners to practice with, in English or French.",
+    "goal": "Take someone from zero to a real conversation with family, friends or a taxi driver in Kinshasa.",
+    "approach": [
+      {
+        "title": "Start with whole phrases",
+        "detail": "Lessons teach what people really say, inside real dialogues, ==then break each phrase down word by word==."
+      },
+      {
+        "title": "Practice with someone",
+        "detail": "AI partners like a neighbor and a market seller reply in Lingala, correct you gently and give you a mission."
+      },
+      {
+        "title": "Two languages throughout",
+        "detail": "Menus, meanings, grammar notes and feedback all work in English or French."
+      },
+      {
+        "title": "Built for bad signal",
+        "detail": "Lessons, reviews and the course dictionary work offline and sync later."
+      }
+    ],
+    "measure": [
+      "Visitors who start the first lesson",
+      "Learners who come back the next day",
+      "Levels completed"
+    ],
+    "takeaways": [
+      "A smaller audience with ==a real reason to care== beats a big one that doesn't.",
+      "Say it the way your customers say it.",
+      "__Plan for no signal__ if people will use it on the move."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "Find the gap, own it"
+    }
+  },
+  {
+    "order": 16,
+    "name": "Green Zone",
+    "slug": "green-zone",
+    "category": "webapp",
+    "categoryLabel": "Web app",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/green-zone-thumbnail.webp",
+    "liveUrl": "https://green-zone.elombe.workers.dev/",
+    "hubDetails": "How SWFT Studios built Green Zone, a map app that lets real estate investors color streets as they drive and keep every note.",
+    "challenge": [
+      "Notes taken in the car ((end up lost or unreadable)).",
+      "The screen has to work at a glance, with big buttons.",
+      "GPS drifts and signal drops in the middle of a drive.",
+      "Nobody wants to create an account before they've seen it work."
+    ],
+    "built": [
+      "Live GPS street painting, plus a draw mode for planning at a desk.",
+      "Pinned notes, trip history and email summaries.",
+      "Explore map with investor presets and saved searches.",
+      "Sign-in by emailed code, with no passwords.",
+      "Installs on a phone from the browser."
+    ],
+    "whyMatters": "If your team works in the field, a simple tool on their phone can replace the notebook and the spreadsheet. We build around how the job is really done.",
+    "outcomeType": "app",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "Maps + GPS"
+    ],
+    "services": "Product design, development",
+    "description": "How SWFT Studios built Green Zone, a map app that lets real estate investors color streets as they drive and keep every note.",
+    "highlight": "Map app for scouting property from the car",
+    "snapshot": "Green Zone is our own app for real estate investors who scout by car. Tap a color and ==the street you're on gets painted on the map as you go==.",
+    "goal": "Turn a drive around town into a map and notes you can use later.",
+    "approach": [
+      {
+        "title": "Three big buttons",
+        "detail": "Green, yellow or red. You decide what each color means. ==One tap paints the street.=="
+      },
+      {
+        "title": "Never lose a drive",
+        "detail": "The trip is saved on the phone, so a refresh or lost signal doesn't erase it."
+      },
+      {
+        "title": "Start as a guest",
+        "detail": "It opens straight into the map. Add an email later to keep your work."
+      },
+      {
+        "title": "Numbers behind the drive",
+        "detail": "Explore scores areas by the criteria you choose, using Census, Zillow and OpenStreetMap data."
+      }
+    ],
+    "measure": [
+      "Guests who finish a first trip",
+      "Trips saved per user",
+      "Guests who add an email to keep their work"
+    ],
+    "takeaways": [
+      "Design for ==where people actually are==: here, a parked car with one free hand.",
+      "Let people use it before you ask who they are.",
+      "__Save constantly__. Losing someone's work once is enough to lose them."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "One tap, no typing"
+    }
+  },
+  {
+    "order": 17,
+    "name": "SWFT Real Estate",
+    "slug": "swft-real-estate",
+    "category": "webapp",
+    "categoryLabel": "Web app",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/swft-real-estate-thumbnail.webp",
+    "liveUrl": "https://swft-reva.elombe.workers.dev/",
+    "hubDetails": "How SWFT Studios built a web app that turns property photos and details into a listing page, with an assistant to answer questions.",
+    "challenge": [
+      "Every inquiry ((asks the same few questions)).",
+      "Photos, floor plans and details arrive in pieces.",
+      "A single listing rarely gets a website of its own.",
+      "Owners want to see the page before they pay for it."
+    ],
+    "built": [
+      "Guided listing form with bulk photo and file upload.",
+      "Property page with a live preview.",
+      "REVA, the assistant on each listing.",
+      "Dashboard for inquiries and showings.",
+      "Online checkout for listing plans."
+    ],
+    "whyMatters": "Any business that answers the same questions all day can hand off the first reply. We build the page and the assistant together.",
+    "outcomeType": "app",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "AI assistant"
+    ],
+    "services": "Branding, product design, development",
+    "description": "How SWFT Studios built a web app that turns property photos and details into a listing page, with an assistant to answer questions.",
+    "highlight": "Property listing pages with an AI assistant built in",
+    "snapshot": "SWFT Real Estate is our own listing tool for landlords and agents. Upload the photos and details, ==see your listing page before you publish==, and let the assistant, REVA, answer the first questions.",
+    "goal": "Get a property online quickly, on its own page, without the owner answering the same questions all day.",
+    "approach": [
+      {
+        "title": "One form in, one page out",
+        "detail": "Upload photos and files in bulk, add the details and ==preview the full page before you publish==."
+      },
+      {
+        "title": "An assistant on each listing",
+        "detail": "REVA answers from the listing's own details and hands off when it needs a person."
+      },
+      {
+        "title": "Everything in one dashboard",
+        "detail": "Listings, inquiries and showings sit together."
+      }
+    ],
+    "measure": [
+      "Listings started compared with published",
+      "Inquiries per listing",
+      "Questions answered without a person stepping in"
+    ],
+    "takeaways": [
+      "Show the result ==before you ask for payment==.",
+      "Write down the five questions you always get. That's your assistant's first script.",
+      "__Give each important thing its own page__ and its own link."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "Preview, then pay"
+    }
+  },
+  {
+    "order": 18,
     "name": "Snooze Lane",
     "slug": "snooze-lane",
-    "category": "app",
-    "categoryLabel": "Website + iOS App",
-    "breadcrumb": "App",
-    "tag": "App",
+    "category": "iosapp",
+    "categoryLabel": "iOS app + website",
+    "breadcrumb": "iOS app",
+    "tag": "iOS app",
     "image": "images/Snooze-Lane-Desktop-thumbnail.webp",
     "liveUrl": "https://snoozelane.webflow.io/",
     "hubDetails": "How SWFT Studios built a landing page that explains a new commuter app in seconds and sends visitors to the App Store.",
@@ -756,13 +1112,13 @@
     }
   },
   {
-    "order": 14,
+    "order": 19,
     "name": "Hamper",
     "slug": "hamper",
-    "category": "app",
-    "categoryLabel": "Website + iOS App",
-    "breadcrumb": "App",
-    "tag": "App",
+    "category": "iosapp",
+    "categoryLabel": "iOS app + website",
+    "breadcrumb": "iOS app",
+    "tag": "iOS app",
     "image": "images/hamper_app_website_thumbnail.webp",
     "liveUrl": "https://hamperapp.webflow.io/",
     "hubDetails": "How SWFT Studios simplified an on demand laundry app's story and signup path so it feels like a dependable everyday service.",

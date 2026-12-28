@@ -210,5 +210,65 @@
     "website": true,
     "film": false,
     "metric": "Service website built to turn visits into inquiries"
+  },
+  {
+    "type": "case-study",
+    "name": "STEEZ!",
+    "slug": "steez",
+    "href": "case-study/steez.html",
+    "image": "images/steez-thumbnail.webp",
+    "details": "How SWFT Studios built a 3D ski and snowboard simulator that opens in a browser, teaches you to ride and films your run.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "3D ski and snowboard game that runs in the browser"
+  },
+  {
+    "type": "case-study",
+    "name": "Parlons",
+    "slug": "parlons",
+    "href": "case-study/parlons.html",
+    "image": "images/parlons-thumbnail.webp",
+    "details": "How SWFT Studios built Parlons, a web app that teaches French conversation in one 7-minute session a day.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "French conversation app: one 7-minute Sprint a day"
+  },
+  {
+    "type": "case-study",
+    "name": "Learn Lingala",
+    "slug": "learn-lingala",
+    "href": "case-study/learn-lingala.html",
+    "image": "images/learn-lingala-thumbnail.webp",
+    "details": "How SWFT Studios built Learn Lingala, a free web app that takes you from your first Mbote to real conversations.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "Lingala lessons, AI chat partners and offline practice"
+  },
+  {
+    "type": "case-study",
+    "name": "Green Zone",
+    "slug": "green-zone",
+    "href": "case-study/green-zone.html",
+    "image": "images/green-zone-thumbnail.webp",
+    "details": "How SWFT Studios built Green Zone, a map app that lets real estate investors color streets as they drive and keep every note.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "Map app for scouting property from the car"
+  },
+  {
+    "type": "case-study",
+    "name": "SWFT Real Estate",
+    "slug": "swft-real-estate",
+    "href": "case-study/swft-real-estate.html",
+    "image": "images/swft-real-estate-thumbnail.webp",
+    "details": "How SWFT Studios built a web app that turns property photos and details into a listing page, with an assistant to answer questions.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "Property listing pages with an AI assistant built in"
   }
 ]

@@ -56,6 +56,41 @@
       "outcome": "It feels like ((a dependable service)) you can use this week.",
       "loose": ["Is this finished?", "How do I schedule?", "Who has my clothes?"],
       "outcomes": ["A simple story", "Easy first order", "Same message on web and app"]
+    },
+    "steez": {
+      "problem": "Most 3D games ask for ~~a big download~~ first.",
+      "cut": "==Open a link and ride==, with lessons built into the mountain.",
+      "outcome": "A first-time player can ((learn a trick)) without reading a manual.",
+      "loose": ["Download first", "Which button is a grab?", "Works on my phone?"],
+      "outcomes": ["Opens in the browser", "Lessons you ride", "Phone, keys or controller"]
+    },
+    "parlons": {
+      "problem": "Learners know the words and ~~still freeze~~ in a conversation.",
+      "cut": "==One 7-minute session a day== that ends with you talking.",
+      "outcome": "You practice ((saying what you mean)), and every correction comes with a reason.",
+      "loose": ["Too many menus", "Slang marked wrong", "Freeze when it counts"],
+      "outcomes": ["One daily Sprint", "Corrections with a reason", "Works offline"]
+    },
+    "learn-lingala": {
+      "problem": "Good Lingala lessons are ~~hard to find~~.",
+      "cut": "==Whole phrases from real Kinshasa conversations==, then someone to practice with.",
+      "outcome": "A path from the first Mbote to ((a real conversation)).",
+      "loose": ["Few places to learn", "Textbook phrases", "No one to practice with"],
+      "outcomes": ["Five clear levels", "AI chat partners", "English or French"]
+    },
+    "green-zone": {
+      "problem": "Notes from a scouting drive ~~get lost~~.",
+      "cut": "==Tap a color and the street paints itself.==",
+      "outcome": "Every drive becomes ((a map you can use)).",
+      "loose": ["Scribbled notes", "Which street was that?", "Lost signal, lost work"],
+      "outcomes": ["One-tap colors", "Every trip saved", "Area scores to compare"]
+    },
+    "swft-real-estate": {
+      "problem": "Owners answer ~~the same questions~~ for every listing.",
+      "cut": "==One form becomes a full listing page==, with an assistant on it.",
+      "outcome": "The listing has its own link, and ((the first questions answer themselves)).",
+      "loose": ["Photos in pieces", "No page to send", "Same questions daily"],
+      "outcomes": ["Preview before you publish", "Assistant on each page", "Inquiries in one place"]
     }
   }
 }

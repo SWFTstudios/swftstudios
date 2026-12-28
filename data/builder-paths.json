@@ -529,6 +529,36 @@
       "desc": "Creative portfolio and lead-focused website",
       "url": "/case-study/roller-reels.html",
       "image": "/images/Roller_Reels_thumbnail.webp"
+    },
+    "steez": {
+      "name": "STEEZ!",
+      "desc": "3D ski and snowboard game that runs in the browser",
+      "url": "/case-study/steez.html",
+      "image": "/images/steez-thumbnail.webp"
+    },
+    "parlons": {
+      "name": "Parlons",
+      "desc": "French conversation app: one 7-minute Sprint a day",
+      "url": "/case-study/parlons.html",
+      "image": "/images/parlons-thumbnail.webp"
+    },
+    "learn-lingala": {
+      "name": "Learn Lingala",
+      "desc": "Lingala lessons, AI chat partners and offline practice",
+      "url": "/case-study/learn-lingala.html",
+      "image": "/images/learn-lingala-thumbnail.webp"
+    },
+    "green-zone": {
+      "name": "Green Zone",
+      "desc": "Map app for scouting property from the car",
+      "url": "/case-study/green-zone.html",
+      "image": "/images/green-zone-thumbnail.webp"
+    },
+    "swft-real-estate": {
+      "name": "SWFT Real Estate",
+      "desc": "Property listing pages with an AI assistant built in",
+      "url": "/case-study/swft-real-estate.html",
+      "image": "/images/swft-real-estate-thumbnail.webp"
     }
   },
   "upsells": {

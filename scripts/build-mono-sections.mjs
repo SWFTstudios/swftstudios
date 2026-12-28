@@ -35,7 +35,8 @@ const esc = (s) =>
 export const CATEGORY_LABELS = {
   ecommerce: "E-commerce",
   service: "Websites",
-  app: "Apps",
+  webapp: "Web apps",
+  iosapp: "iOS apps",
   content: "Content & film",
 };
 
