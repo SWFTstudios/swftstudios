@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { withNotes } from "./lib/notes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
@@ -125,11 +126,13 @@ function alsoBlock() {
   </li>`).join("\n") + `\n</ul>`;
 }
 
+const pages = new Set();
 function replace(file, name, html) {
   const src = read(file);
   const re = new RegExp(`(<!-- offers:${name}:start -->)[\\s\\S]*?(<!-- offers:${name}:end -->)`);
   if (!re.test(src)) throw new Error(`${file}: missing <!-- offers:${name}:start/end --> markers`);
   const out = src.replace(re, (_, a, b) => `${a}\n${html}\n${b}`);
+  pages.add(file);
   if (out !== src) writeFileSync(join(ROOT, file), out);
   console.log(`${file}: offers:${name}`);
 }
@@ -140,3 +143,5 @@ replace("pricing.html", "plans", plansBlock());
 replace("pricing.html", "faq", faqBlock());
 replace("pricing.html", "faq-schema", faqSchema());
 replace("also-available.html", "also", alsoBlock());
+// The highlighter goes on last, once every block of a page is in place.
+for (const file of pages) { const src = read(file), out = withNotes(file, src); if (out !== src) writeFileSync(join(ROOT, file), out); }

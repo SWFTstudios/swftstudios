@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { withNotes, sheetSection } from "./lib/notes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.swftstudios.com";
@@ -202,7 +203,7 @@ function page(s, data, offers) {
   <meta property="og:image" content="${SITE}/images/swft-thumbnail.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
   <link rel="stylesheet" href="/css/services.css?v=20261105-r2">\n  <link rel="stylesheet" href="/css/builder.css?v=20261115">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -240,6 +241,8 @@ function page(s, data, offers) {
         </ol>
       </div>
     </section>
+
+    ${sheetSection(s.slug)}
 
 ${swbProof}    <section class="mf-section mf-section--tight" aria-labelledby="included-title">
       <div class="mf-wrap">
@@ -322,7 +325,7 @@ ${relatedCards}
   </main>
 
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20261105-r4" defer></script>
+  <script src="/js/swft-nav.js?v=20261227-glass" defer></script>
 </body>
 </html>
 `;
@@ -487,7 +490,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const offers = offerIndex(json("data/pricing.json"));
   validate(data, offers);
   for (const s of data.services) {
-    writeFileSync(join(ROOT, `${s.slug}.html`), page(s, data, offers));
+    writeFileSync(join(ROOT, `${s.slug}.html`), withNotes(`${s.slug}.html`, page(s, data, offers)));
     console.log("wrote", `${s.slug}.html`);
   }
   for (const [file, name, build] of [
@@ -499,7 +502,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const path = join(ROOT, file);
     if (!existsSync(path)) continue;
     const html = readFileSync(path, "utf8");
-    const next = splice(html, name, build());
+    const next = withNotes(file, splice(html, name, build()));
     if (next !== html) {
       writeFileSync(path, next);
       console.log("updated", file);

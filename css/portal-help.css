@@ -12,8 +12,7 @@ html.sa-has-tabs .help-open { bottom: calc(var(--sa-tabs, 0px) + env(safe-area-i
 .help-panel__close { position: absolute; top: 1rem; right: 1.25rem; z-index: 1; min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--swft-border); border-radius: 999px; background: var(--swft-bg); color: inherit; font: inherit; font-size: 0.9rem; cursor: pointer; }
 .help-title { margin: 3.5rem 0 1rem; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; outline: none; }
 .help-back { position: absolute; top: 1rem; left: 1.5rem; }
-.help-search, .help-box { width: 100%; box-sizing: border-box; padding: 0.8rem 1rem; border: 1px solid color-mix(in srgb, var(--swft-text) 45%, transparent); border-radius: 12px; background: transparent; color: var(--swft-text); font: inherit; font-size: 1rem; }
-.help-box { resize: vertical; line-height: 1.5; }
+.help-search { width: 100%; box-sizing: border-box; padding: 0.8rem 1rem; border: 1px solid color-mix(in srgb, var(--swft-text) 45%, transparent); border-radius: 12px; background: transparent; color: var(--swft-text); font: inherit; font-size: 1rem; }
 .help-list { list-style: none; margin: 0.75rem 0 0; padding: 0; }
 .help-list li { border-bottom: 1px solid var(--swft-border); }
 .help-q { display: block; width: 100%; padding: 0.95rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.05rem; line-height: 1.35; text-align: left; cursor: pointer; }
@@ -27,7 +26,6 @@ ol.help-steps { padding-left: 1.4rem; }
 .help-foot { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
 .help-foot[hidden] { display: none; }
 .help-gap { margin-top: 1.25rem; }
-.help-panel .portal-form .mf-btn { justify-self: start; }
 .help-plain { min-height: 2.5rem; padding: 0 0.35rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.92rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .help-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -41,5 +39,5 @@ ol.help-steps { padding-left: 1.4rem; }
 .help-note__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
 .help-welcome { right: 1.25rem; bottom: 5.25rem; z-index: 901; }
 html.sa-has-tabs .help-welcome { right: 12px; bottom: calc(var(--sa-tabs, 0px) + env(safe-area-inset-bottom) + 4.75rem); }
-.help-open:focus-visible, .help-panel button:focus-visible, .help-panel summary:focus-visible, .help-search:focus-visible, .help-box:focus-visible, .help-note button:focus-visible { outline: 2px solid var(--swft-signal, #ff5a36); outline-offset: 2px; }
+.help-open:focus-visible, .help-panel button:focus-visible, .help-panel summary:focus-visible, .help-search:focus-visible, .help-note button:focus-visible { outline: 2px solid var(--swft-signal, #ff5a36); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .help-panel[open] { animation: none; } }

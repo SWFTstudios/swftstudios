@@ -5,6 +5,8 @@ on:
       - "index.html"
       - "case-study/**"
       - "data/case-cuts.json"
+      - "data/notes.json"
+      - "scripts/lib/notes.mjs"
       - "scripts/build-case-cuts.mjs"
       - "campaigns/**"
       - "scripts/build-campaign-pages.mjs"
@@ -62,6 +64,10 @@ jobs:
         run: |
           npm run build:cuts
           git diff --exit-code -- case-study/
+      - name: Verify highlighter marks and notes sheets are up to date
+        run: |
+          npm run build:notes
+          git diff --exit-code -- "*.html"
       - name: Verify indexed service pages regenerate with builder links and proof
         run: |
           npm run build:services

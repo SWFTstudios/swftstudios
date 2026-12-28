@@ -1,0 +1,278 @@
+{
+  "_readme": "Notebook layer copy. sheets: the glass note boards (right now, what we do, what changes, try it yourself). pages: marks and margin notes per page. ==highlight== ((circle)) __underline__ ~~strike~~. Then run: npm run build:notes (and the page's own generator, if it has one).",
+  "sheets": {
+    "home": {
+      "title": "How we help, on one page",
+      "now": "You do great work, but ~~people can't see it online~~.",
+      "we": "We ==build the site, shoot the jobs and set up the follow-up== as one piece of work.",
+      "then": "People ((find you, trust you and book)).",
+      "diy": [
+        "Fill in every field on your ==Google Business Profile==. It's free.",
+        "Make the phone number on your site a ==tap-to-call link==.",
+        "Ask for the review ==the day the job is finished==."
+      ],
+      "href": "/contact.html"
+    },
+    "websites": {
+      "now": "Visitors look around, ~~can't find the price or the button~~, and leave.",
+      "we": "We put ==one clear offer and one button== on the first screen, then keep the site running for you.",
+      "then": "People know what you do in seconds and ((call, book or buy)).",
+      "diy": [
+        "Open your site on your phone and count to five. ==Can you tell what you do and how to call?==",
+        "Make the phone number a ==tap-to-call link==.",
+        "Cut the contact form to ==name, number and what they need==."
+      ],
+      "href": "/contact.html?service=websites"
+    },
+    "apps": {
+      "now": "Customers ~~call the office~~ to book, pay or check on a job.",
+      "we": "We find ==the one thing they ask for most==, test it as a prototype, then build it.",
+      "then": "They ((help themselves)), any hour of the day.",
+      "diy": [
+        "Write down ==the five things customers ask for most==.",
+        "Sketch the one screen that answers the first.",
+        "==Show it to three customers== before you spend on code."
+      ],
+      "href": "/contact.html?service=apps"
+    },
+    "software": {
+      "now": "Your team types the same job into ~~three different tools~~.",
+      "we": "We map how you work and build ==one place for customers, jobs and invoices==.",
+      "then": "Everyone sees ((the same numbers)), and nobody types them twice.",
+      "diy": [
+        "List every tool you pay for and ==who actually opens it==.",
+        "Follow one job from first call to paid and ==mark every re-type==.",
+        "Cancel the one nobody would miss."
+      ],
+      "href": "/contact.html?service=software"
+    },
+    "marketing": {
+      "now": "You pay for ads and ~~guess what worked~~.",
+      "we": "We track every call and form first, then ==run ads in the towns you serve==.",
+      "then": "You know ((what every lead cost)).",
+      "diy": [
+        "Fill in every field on your ==Google Business Profile==.",
+        "==Ask every new caller how they found you==, and write it down.",
+        "Send each ad to a page about ==that one service==, not your homepage."
+      ],
+      "href": "/contact.html?service=marketing"
+    },
+    "content": {
+      "now": "Your best jobs are ~~stuck in your camera roll~~.",
+      "we": "==One shoot on your job site==, edited for your website, Google profile and social.",
+      "then": "People see ((your real work)) before they call.",
+      "diy": [
+        "Take the before photo from ==a spot you can stand in again==.",
+        "Take the after from ==that same spot==.",
+        "Post the pair to your Google profile ==the same day==."
+      ],
+      "href": "/contact.html?service=content"
+    },
+    "automations": {
+      "now": "A lead comes in while you're on a job, and ~~nobody answers~~.",
+      "we": "We connect your forms, calendar and inbox so ==a reply goes out within a minute==.",
+      "then": "They hear back ((while they're still looking)).",
+      "diy": [
+        "Save ==one text you can send every new lead==.",
+        "Turn on a ==missed-call auto reply== if your phone system has one.",
+        "Ask for the review ==the day the job is finished==."
+      ],
+      "href": "/contact.html?service=automations"
+    },
+    "analytics": {
+      "now": "You can see visits, but ~~not which ones turned into calls~~.",
+      "we": "We tag ==every call, form and booking== with where it came from.",
+      "then": "You ((keep what works)) and stop paying for the rest.",
+      "diy": [
+        "Add ==Google Analytics 4==. It's free.",
+        "Mark form sends and phone taps as ==key events==.",
+        "Once a month, check ==which source brought the most== of them."
+      ],
+      "href": "/contact.html?service=analytics"
+    }
+  },
+  "pages": {
+    "index.html": {
+      "marks": [
+        "__training bookings__",
+        "==built around inquiries==",
+        "==turn visits into inquiries==",
+        "==Your website designed, hosted and kept current==",
+        "==shot on your job sites==",
+        "((credited toward any plan))",
+        "==Leads your call, your shoot and your design.==",
+        "==one-stop shop for video production and website building==",
+        "__practical starting point__",
+        "((No commitment))",
+        "==help you identify the best place to start==",
+        "__no setup fee__",
+        "==No long contracts.=="
+      ],
+      "margin": {
+        "services-title": "Pick one. Start small."
+      }
+    },
+    "about.html": {
+      "marks": [
+        "==planned by the same person==",
+        "==every project ships on time and on brand==",
+        "==fast, secure and easy to grow==",
+        "==built on evidence, not guesses==",
+        "==one job and one obvious next step==",
+        "==without adding headcount=="
+      ],
+      "margin": {
+        "beliefs-title": "We hold ourselves to these"
+      }
+    },
+    "pricing.html": {
+      "marks": [
+        "==Every deliverable listed before you pay==",
+        "==tells people what you do and how to reach you==",
+        "==turn visits into booked jobs and reviews==",
+        "==fresh photos and video from your job sites==",
+        "==photos and short videos you can use everywhere==",
+        "==edited and posted for you==",
+        "==a ranked list of what to fix first==",
+        "==launched in 2 weeks=="
+      ],
+      "margin": {
+        "site-plan-title": "Most people start here",
+        "quick-wins-title": "Not ready for monthly?"
+      }
+    },
+    "services.html": {
+      "marks": [
+        "==shot on your job sites=="
+      ],
+      "margin": {}
+    },
+    "work.html": {
+      "marks": [
+        "==shot by the same team that builds the website they play on=="
+      ],
+      "margin": {
+        "index-title": "What do you see yourself in?"
+      }
+    },
+    "contact.html": {
+      "marks": [
+        "==you get the scope in writing before anything starts==",
+        "((month-to-month))"
+      ],
+      "margin": {}
+    },
+    "also-available.html": {
+      "marks": [
+        "==a written quote after a short call==",
+        "==how your team works==",
+        "__already included__"
+      ],
+      "margin": {}
+    },
+    "growth-guide.html": {
+      "marks": [
+        "==choose your first priority==",
+        "==One practical action to take this week.==",
+        "==implement yourself or bring to SWFT==",
+        "==three priorities to consider=="
+      ],
+      "margin": {
+        "gg-get-title": "Yours to keep"
+      }
+    },
+    "growth-audit.html": {
+      "marks": [
+        "==the three fixes that will make the biggest difference==",
+        "((A real person))"
+      ],
+      "margin": {}
+    },
+    "websites.html": {
+      "marks": [
+        "==booking path on every page==",
+        "==let us handle it every month==",
+        "__calls and quote requests__",
+        "__Hosting, security updates and backups__",
+        "==the one action every visitor should take==",
+        "==test on real devices=="
+      ],
+      "margin": {
+        "outcomes-title": "Your phone, working nights"
+      }
+    },
+    "apps.html": {
+      "marks": [
+        "==one tap away==",
+        "==without calling your office==",
+        "__Clickable prototype__",
+        "==in front of customers==",
+        "==does the job well=="
+      ],
+      "margin": {
+        "outcomes-title": "Fewer calls to the office"
+      }
+    },
+    "software.html": {
+      "marks": [
+        "==one system built around your process==",
+        "==nobody re-types anything==",
+        "__Data import from spreadsheets__",
+        "==before a line of production code is written==",
+        "==no surprises at the end=="
+      ],
+      "margin": {
+        "outcomes-title": "One login, not five"
+      }
+    },
+    "marketing.html": {
+      "marks": [
+        "==when people nearby search for what you do==",
+        "==a source and a cost==",
+        "__the next three moves__",
+        "==before spending a dollar==",
+        "==cut what does not work, scale what does=="
+      ],
+      "margin": {
+        "outcomes-title": "No more guessing"
+      }
+    },
+    "content.html": {
+      "marks": [
+        "==edited for every platform==",
+        "==fill your site, profile, ads and feed==",
+        "==without you thinking about it==",
+        "__Delivered within 5 business days__",
+        "__Full commercial use__",
+        "==weeks of on-brand content=="
+      ],
+      "margin": {
+        "outcomes-title": "Your work sells itself"
+      }
+    },
+    "automations.html": {
+      "marks": [
+        "==within a minute==",
+        "==while the customer is still happy==",
+        "__Instant text and email follow-up__",
+        "==rank them by hours saved==",
+        "==before it is switched on=="
+      ],
+      "margin": {
+        "outcomes-title": "Runs while you're on site"
+      }
+    },
+    "analytics.html": {
+      "marks": [
+        "==tracked as conversions, not guesses==",
+        "==cut the ones that don't==",
+        "==what to do next==",
+        "__clear next steps__",
+        "==so the numbers are right=="
+      ],
+      "margin": {
+        "outcomes-title": "Know what to keep"
+      }
+    }
+  }
+}

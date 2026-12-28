@@ -64,7 +64,7 @@ body:has(.mf-hero--video) .sn-nav:not(.is-scrolled) { color: var(--mf-text); }
   --mf-invert: #fafaf8;
   --swft-ice: #4457c9;   /* the pale ice/sand accents vanish on white */
   --swft-sand: #8a5f12;
-  --an-hl: #c3cdfa;      /* highlighter stays pale: dark text reads on it */
+  --an-hl: #e6fb1e; --an-pink: #e0006c; --an-green: #008a4b; --an-cyan: #0077b8; --an-ink: var(--an-cyan); --an-write: #0b0b0b;
   --swft-bg: #f6f6f3; --swft-card: #ffffff; --swft-text: #1a1a18; --swft-text-strong: #0b0b0b;
   --swft-muted: #3d3d3a; --swft-lead: #2a2a27; --swft-accent-soft: #2a2a27; --swft-border: rgba(11, 11, 11, 0.12);
   --white: #0b0b0b; --black: #f6f6f3; --green: #0b0b0b; --charcoal: #ecebe6;
@@ -89,7 +89,7 @@ body:has(.mf-hero--video) .sn-nav:not(.is-scrolled) { color: var(--mf-text); }
     --mf-invert: #fafaf8;
     --swft-ice: #4457c9;
     --swft-sand: #8a5f12;
-    --an-hl: #c3cdfa;
+    --an-hl: #e6fb1e; --an-pink: #e0006c; --an-green: #008a4b; --an-cyan: #0077b8; --an-ink: var(--an-cyan); --an-write: #0b0b0b;
     --swft-bg: #f6f6f3; --swft-card: #ffffff; --swft-text: #1a1a18; --swft-text-strong: #0b0b0b;
     --swft-muted: #3d3d3a; --swft-lead: #2a2a27; --swft-accent-soft: #2a2a27; --swft-border: rgba(11, 11, 11, 0.12);
     --white: #0b0b0b; --black: #f6f6f3; --green: #0b0b0b; --charcoal: #ecebe6;

@@ -128,6 +128,7 @@
     { "target": "#files-card", "tab": "overview", "title": "Send us files", "tip": "Drop in logos, photos and copy. Files from us show up here too." },
     { "target": "#metrics-card", "tab": "overview", "title": "How your site is doing", "tip": "Visitors and your most viewed pages from the last 30 days." },
     { "target": "#tab-notifications", "title": "Updates from us", "tip": "Everything we post about your project. A number means something is new." },
+    { "target": "#tab-question", "title": "Ask us", "tip": "Want something changed, or still have a question? Send it here and we'll reply by email." },
     { "target": "#help-btn", "title": "Lost? Press this", "tip": "Find an answer, get shown where things are, or ask us." }
   ]
 }

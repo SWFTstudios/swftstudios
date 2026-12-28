@@ -564,7 +564,7 @@
     // Analytics on every page, including older templates that never linked it
     if (!document.querySelector('script[src*="swft-analytics.js"]')) loadOnce("/js/swft-analytics.js?v=20261104-ga4", "data-swft-analytics");
     if (document.querySelector('[data-barba="container"]')) loadOnce("/js/swft-motion.js?v=20261227-fast", "data-swft-motion");
-    loadOnce("/js/text-reveal.js?v=20261227-flow", "data-swft-text-reveal");
+    loadOnce("/js/text-reveal.js?v=20261227-glass", "data-swft-text-reveal");
     loadOnce("/js/mono.js?v=20261227", "data-swft-mono");
     loadOnce("/js/swft-app.js?v=20261116-search", "data-swft-app");
     // Cart, search, finder and the call prompt wait until the page itself is up,
@@ -576,7 +576,7 @@
       loadOnce("/js/strategy-call.js?v=20261227", "data-swft-strategy");
     });
     footerPhoto();
-    var annotate = function () { if (document.querySelector(".an-hl, .an-ul, .an-circle, .an-note")) loadOnce("/js/annotate.js?v=20261227", "data-swft-annotate"); };
+    var annotate = function () { if (document.querySelector(".an-hl, .an-ul, .an-circle, .an-strike, .an-note, .nb")) loadOnce("/js/annotate.js?v=20261227-glass", "data-swft-annotate"); };
     annotate();
     window.addEventListener("load", function () { setTimeout(annotate, 300); }); // marks rendered by scripts (pricing)
     var notify = function () { if (document.querySelector("[data-mf-notify]")) loadOnce("/js/notify-badge.js?v=20261227", "data-swft-notify"); };

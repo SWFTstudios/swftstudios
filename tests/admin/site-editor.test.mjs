@@ -71,6 +71,14 @@ test("the owner can open a client's editor from the preview", async () => {
   assert.equal((await s.call("POST", "admin", { query: "?project=constructor" })).status, 404);
 });
 
+test("coming from the site's own /edit address: the owner gets that site, a client still only gets their own", async () => {
+  const s = await setup();
+  assert.equal((await s.call("POST", "admin", { query: "?host=evolivepro.com" })).status, 200);
+  assert.equal((await s.call("POST", "admin", { query: "?host=example.com" })).status, 404);
+  assert.equal((await s.call("POST", "tim", { query: "?host=evolivepro.com" })).status, 200);
+  assert.equal((await s.call("POST", "b", { query: "?host=evolivepro.com" })).status, 404);
+});
+
 test("until the database is bound, the card just stays hidden", async () => {
   const s = await setup();
   delete s.env.EVO_EDITOR;

@@ -5,6 +5,7 @@
  * Generated files are checked in for static Cloudflare Pages hosting.
  * Campaign pages intentionally use noindex; canonical service pages stay indexable.
  */
+import { sheetSection } from "./lib/notes.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -270,7 +271,7 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
   <meta property="og:description" content="${escapeHTML(desc)}">
   <meta property="og:image" content="https://www.swftstudios.com/images/swft-thumbnail.webp">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
   <link rel="stylesheet" href="/css/conversion-funnel.css?v=20261115">
   <link rel="icon" href="/images/favicon.webp" type="image/webp">
 </head>
@@ -300,6 +301,7 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
         <div class="fnl-benefits">${benefits.map((item,i)=>`<article class="fnl-benefit"><p class="mf-label">(${String(i+1).padStart(2,"0")})</p><strong>${escapeHTML(item.title)}</strong><p>${escapeHTML(item.text)}</p></article>`).join("\n")}</div>
       </div>
     </section>
+    ${sheetSection(cfg.service)}
     <section class="mf-section fnl-campaign-section" id="packages" aria-labelledby="campaign-packages">
       <div class="mf-wrap">
         ${sectionIntro("02 / Transparent starting points",`<span id="campaign-packages">Choose a starting <span class="mf-script">scope.</span></span>`,"The details below come from our published packages. We confirm deliverables and timing before anything starts.")}
@@ -332,7 +334,7 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
     </div></section>
   </main>
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20261105-r4" defer></script>
+  <script src="/js/swft-nav.js?v=20261227-glass" defer></script>
   <script src="/js/funnel-attribution.js?v=20261115" defer></script>
 </body>
 </html>`;

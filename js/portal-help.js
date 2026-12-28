@@ -75,7 +75,7 @@
         row.append(btn("mf-btn mf-btn--sm", last ? "Done" : "Next", function () { if (last) closeTip(true); else step.go(step.i + 1); }));
         if (!last) row.append(btn("help-plain", "Skip", function () { closeTip(true); }));
       } else {
-        row.append(btn("mf-btn mf-btn--sm", "Got It", function () { closeTip(true); }), btn("help-plain", "Still Stuck?", function () { closeTip(); show(); ask(x); }));
+        row.append(btn("mf-btn mf-btn--sm", "Got It", function () { closeTip(true); }), btn("help-plain", "Still Stuck?", function () { closeTip(); ask(); }));
       }
       note.append(row);
       document.body.append(ring, note);
@@ -142,7 +142,7 @@
 
     function home(text) {
       load().then(function (ok) {
-        if (!ok) { ask(null, "", "The answers didn't load, but you can still ask us."); return; }
+        if (!ok) { ask(text); return; }
         var input = h("input", "help-search"), results = h("div"), foot = h("div", "help-foot");
         input.type = "search"; input.placeholder = "Try: change a photo"; input.value = text || "";
         input.setAttribute("aria-label", "What do you need help with?"); input.enterKeyHint = "search";
@@ -162,7 +162,7 @@
           var hits = find(data.topics, q);
           count.textContent = hits.length === 1 ? "1 answer" : hits.length + " answers";
           results.replaceChildren(hits.length ? list(hits) : h("p", "portal-muted", "We don't have an answer for that here yet. Send it to us and we'll help."));
-          results.append(btn("mf-btn mf-btn--sm help-gap" + (hits.length ? " mf-btn--ghost" : ""), hits.length ? "None of these? Ask Us" : "Ask Us This", function () { ask(null, q); }));
+          results.append(btn("mf-btn mf-btn--sm help-gap" + (hits.length ? " mf-btn--ghost" : ""), hits.length ? "None of these? Ask Us" : "Ask Us This", function () { ask(q); }));
         }
         input.oninput = draw;
         input.onkeydown = function (e) { if (e.key === "Enter") { var first = results.querySelector("button"); if (first) first.click(); } };
@@ -181,38 +181,26 @@
       lines.forEach(function (x) { out.append(h(out.tagName === "OL" ? "li" : "p", null, x)); });
       var row = h("div", "help-foot");
       if (here) row.append(btn("mf-btn mf-btn--sm", "Show Me Where", function () { panel.close(); point(t); }));
-      row.append(btn("mf-btn mf-btn--sm" + (here || !(t.ask || lines === t.without) ? " mf-btn--ghost" : ""), here ? "Still Stuck? Ask Us" : "Ask Us", function () { ask(t); }));
+      row.append(btn("mf-btn mf-btn--sm" + (here || !(t.ask || lines === t.without) ? " mf-btn--ghost" : ""), here ? "Still Stuck? Ask Us" : "Ask Us", function () { ask(); }));
       view(t.q, [out, row], true);
     }
 
-    function ask(t, text, lead) {
-      var form = h("form", "portal-form"), label = h("label", null, "Your question"), box = h("textarea", "help-box"), msg = h("p", "portal-msg"), send = h("button", "mf-btn mf-btn--sm", "Send");
-      box.rows = 5; box.required = true; box.maxLength = 3000; box.value = text || "";
-      msg.hidden = true; msg.setAttribute("role", "alert");
-      send.type = "submit"; send.disabled = !!opts.preview;
-      label.append(box);
-      form.append(label, send, msg);
-      if (opts.preview) SWFTPortal.showMsg(msg, "This is a preview. Your client's question would be emailed to hello@swftstudios.com.", "info");
-      form.onsubmit = function (e) {
-        e.preventDefault();
-        if (box.value.trim().length < 3) { SWFTPortal.showMsg(msg, "Type your question first.", "error"); box.focus(); return; }
-        send.disabled = true; send.textContent = "Sending\u2026"; msg.hidden = true;
-        SWFTPortal.api("/api/portal/help", { method: "POST", body: JSON.stringify({ question: box.value, topic: t ? t.q : "" }) })
-          .catch(function () { return { res: {}, data: {} }; })
-          .then(function (r) {
-            if (r.res.ok && r.data.ok) {
-              view("Sent. We've got it.", [h("p", "portal-muted", "We'll reply to your account email within one business day."), btn("mf-btn mf-btn--sm help-gap", "Back to My Dashboard", function () { panel.close(); })]);
-              return;
-            }
-            send.disabled = false; send.textContent = "Send";
-            SWFTPortal.showMsg(msg, r.data.error || "That didn't send. Please try again, or email hello@swftstudios.com.", "error");
-          });
-      };
-      var call = h("p", "portal-muted help-gap", "Rather talk it through? "), a = h("a", "portal-link", "Book a call");
+    /** Hand over to the Ask a Question tab, with what they typed. Without a project there is no such tab. */
+    function ask(text) {
+      if (spot("#tab-question")) {
+        panel.close();
+        opts.tab("question");
+        var box = document.querySelector("#question-text");
+        if (text && !box.value.trim()) box.value = text;
+        box.scrollIntoView({ block: "center", behavior: "instant" });
+        box.focus({ preventScroll: true });
+        return;
+      }
+      if (!panel.open) show();
+      var p = h("p", "portal-muted", "Email us at hello@swftstudios.com and we'll help. You can also "), a = h("a", "portal-link", "book a call");
       a.href = "https://cal.com/swftstudios/swft-meeting"; a.target = "_blank"; a.rel = "noopener";
-      call.append(a);
-      view("Ask us anything", [h("p", "portal-muted", lead || "Tell us what you're trying to do. We'll reply to your account email within one business day."), form, call], !!data);
-      if (!opts.preview) box.focus();
+      p.append(a, ".");
+      view("Ask us", [p], !!data);
     }
 
     // ---------- First visit ----------
