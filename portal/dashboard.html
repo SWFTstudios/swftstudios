@@ -48,6 +48,13 @@
         <button type="button" class="portal-overview__notice" id="new-updates" hidden></button>
       </section>
 
+      <section class="portal-card" id="editor-card" style="margin-top:1.25rem;" hidden aria-labelledby="editor-title">
+        <p class="portal-stat-label" id="editor-title">Your website</p>
+        <p class="portal-muted" id="editor-text"></p>
+        <p style="margin:1rem 0 0;"><button type="button" class="mf-btn mf-btn--sm" id="editor-btn">Edit Website</button></p>
+        <p class="portal-msg portal-msg--error" id="editor-msg" role="alert" hidden></p>
+      </section>
+
       <section class="portal-card portal-cal" id="schedule-card" style="margin-top:1.25rem;" hidden aria-labelledby="schedule-title">
         <div class="portal-cal__head">
           <div>
@@ -230,6 +237,27 @@
         if (view.preview) renderNotes((view.updates || []).map(function (u) { return { id: u.id, body: u.body, createdAt: u.createdAt, unread: false }; }), 0);
       }
 
+      // ---------- Website editor (functions/_lib/site-editor.js) ----------
+      function loadEditor(projectId) {
+        var path = "/api/portal/site-editor" + (projectId ? "?project=" + encodeURIComponent(projectId) : "");
+        return SWFTPortal.api(path).then(function (r) {
+          if (!r.res.ok || !r.data.site) return;
+          SWFTPortal.qs("#editor-card").hidden = false;
+          SWFTPortal.qs("#editor-text").textContent = "Change the words and photos on " + r.data.site.host + ". Click anything on the page to edit it. Nothing goes live until you publish.";
+          var b = SWFTPortal.qs("#editor-btn"), msg = SWFTPortal.qs("#editor-msg");
+          b.onclick = function () {
+            b.disabled = true; b.textContent = "Opening\u2026"; msg.hidden = true;
+            SWFTPortal.api(path, { method: "POST", body: "{}" }).catch(function () { return { data: {} }; }).then(function (x) {
+              if (x.data.url) { window.location.href = x.data.url; return; }
+              b.disabled = false; b.textContent = "Edit Website";
+              SWFTPortal.showMsg(msg, x.data.error || "Couldn't open the editor. Please try again.", "error");
+            });
+          };
+          // Coming back with the browser's Back button restores the page as it was left.
+          window.addEventListener("pageshow", function () { b.disabled = false; b.textContent = "Edit Website"; });
+        });
+      }
+
       // ---------- Tabs + notifications ----------
       var unread = 0, previewMode = false;
       function stamp(s) {
@@ -318,6 +346,7 @@
         SWFTPortal.qs("#project-meta").textContent = v.project.tierName + (v.project.siteHost ? " · Tracking host assigned." : " · Analytics pending.");
         statusBadge(v.project.status, v.project.billing);
         renderProgress(v);
+        loadEditor(v.project.id);
         renderMetrics(r.data.metrics || { ok: false, message: "Analytics unavailable." });
       }
 
@@ -366,6 +395,7 @@
           });
         }
         loadProject();
+        loadEditor();
         // Pick up changes SWFT makes (dates, steps) when the client comes back to the tab, and every few minutes.
         document.addEventListener("visibilitychange", function () { if (!document.hidden) loadProject(); });
         setInterval(function () { if (!document.hidden) loadProject(); }, 180000);

@@ -17,6 +17,12 @@
       "database_id": "dfd16777-238c-4679-a8e2-68a5bf9b707b",
       "migrations_dir": "migrations",
       "preview_database_id": "DB"
+    },
+    // Evo Live Pro's website editor (functions/_lib/site-editor.js)
+    {
+      "binding": "EVO_EDITOR",
+      "database_name": "evo-site-editor",
+      "database_id": "6f6b76e0-5cd8-4788-9b9a-0ac28b544de1"
     }
   ],
   "r2_buckets": [
