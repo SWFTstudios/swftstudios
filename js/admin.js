@@ -990,7 +990,204 @@
     box.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  var RENDER = { overview: renderOverview, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
+  /* ---------- Websites: every SWFT site, each with an editor view ----------
+     #websites = all sites, #websites/<id> = one site: live preview, its photos and the way to edit it. */
+  var PLATFORM = { cloudflare: "Cloudflare", webflow: "Webflow", shopify: "Shopify", other: "Other" };
+  var siteId = null, sites = null, sitesRoot = null, sitesFilter = "all", siteView = 0;
+
+  function hostOf(url) { return url.replace(/^https?:\/\//, "").replace(/^www\./, ""); }
+
+  function saveSite(body) {
+    return P.api("/api/admin/websites", { method: "POST", body: JSON.stringify(body) }).then(function (x) {
+      if (!x.res.ok || !x.data.ok) { alert((x.data && x.data.error) || "Could not save."); return false; }
+      return loadWebsites();
+    });
+  }
+  function loadWebsites() {
+    return P.api("/api/admin/websites").then(function (r) {
+      if (!r.res.ok || !r.data.ok) { sitesRoot.replaceChildren(card("Websites", [notice((r.data && r.data.error) || "Could not load websites.")])); return false; }
+      sites = r.data.sites;
+      drawWebsites();
+      return true;
+    });
+  }
+
+  function siteThumb(s) {
+    var box = el("span", { class: "admin-site__thumb", "aria-hidden": "true" }, [el("span", { text: s.name })]);
+    if (s.thumb) {
+      var img = el("img", { src: s.thumb, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: function () { img.remove(); } });
+      box.appendChild(img);
+    }
+    return box;
+  }
+
+  function siteCard(s) {
+    var open = el("a", { class: "admin-site__open", href: "#websites/" + encodeURIComponent(s.id) }, [
+      siteThumb(s),
+      el("span", { class: "admin-site__name" }, [el("strong", { text: s.name }), el("small", { class: "admin-muted", text: hostOf(s.url) })]),
+    ]);
+    var foot = [el("span", { class: "admin-pcard__status", text: PLATFORM[s.platform] })];
+    if (s.editable) foot.push(el("span", { class: "admin-tag", text: "Click to edit" }));
+    var set = function (text, status) { return el("button", { class: "admin-row-btn", type: "button", text: text, "aria-label": text + " " + s.name, onclick: function () { saveSite({ action: "status", id: s.id, status: status }); } }); };
+    if (s.status === "review") foot.push(set("Keep", "shown"), set("Hide", "hidden"));
+    if (s.status === "hidden") foot.push(set("Show again", "shown"));
+    return el("li", { class: "admin-site" }, [open, el("div", { class: "admin-site__foot" }, foot)]);
+  }
+
+  function siteGrid(list) { return el("ul", { class: "admin-sites" }, list.map(siteCard)); }
+  function byStatus(st) { return sites.filter(function (s) { return s.status === st; }); }
+
+  function addSiteForm() {
+    var name = el("input", { type: "text", placeholder: "Name", "aria-label": "Website name", maxlength: "120", required: "required" });
+    var url = el("input", { type: "text", placeholder: "example.com", "aria-label": "Website address", maxlength: "300", required: "required", inputmode: "url", autocapitalize: "off" });
+    var platform = el("select", { class: "admin-plist__sort", "aria-label": "Where the site runs" }, Object.keys(PLATFORM).map(function (k) { return el("option", { value: k, text: PLATFORM[k] }); }));
+    return el("form", { class: "admin-inline-form", onsubmit: function (e) {
+      e.preventDefault();
+      saveSite({ action: "add", name: name.value, url: url.value, platform: platform.value });
+    } }, [name, url, platform, el("button", { class: "admin-row-btn", type: "submit", text: "Add website" })]);
+  }
+
+  function drawSiteList() {
+    var shown = byStatus("shown"), review = byStatus("review"), hidden = byStatus("hidden");
+    var kinds = ["all"].concat(Object.keys(PLATFORM).filter(function (k) { return shown.some(function (s) { return s.platform === k; }); }));
+    if (kinds.indexOf(sitesFilter) === -1) sitesFilter = "all";
+    var pick = shown.filter(function (s) { return sitesFilter === "all" || s.platform === sitesFilter; });
+    var chips = el("div", { class: "admin-plist__chips", role: "group", "aria-label": "Filter websites" }, kinds.map(function (k) {
+      var n = k === "all" ? shown.length : shown.filter(function (s) { return s.platform === k; }).length;
+      return el("button", { type: "button", class: "admin-chip", "aria-pressed": String(k === sitesFilter), onclick: function () { sitesFilter = k; drawSiteList(); } }, [el("span", { text: k === "all" ? "All" : PLATFORM[k] }), el("span", { class: "admin-chip__n", text: String(n) })]);
+    }));
+    var fold = function (title, list, open) {
+      var d = el("details", { class: "portal-card admin-sites-fold" }, [el("summary", { text: title + " (" + list.length + ")" }), siteGrid(list)]);
+      if (open) d.open = true;
+      return d;
+    };
+    var was = sitesRoot.querySelector("[data-review]");
+    var reviewBox = review.length ? fold("Do these belong here?", review, was ? was.open : false) : null;
+    if (reviewBox) reviewBox.setAttribute("data-review", "");
+    sitesRoot.replaceChildren.apply(sitesRoot, [
+      card("Websites", [chips, pick.length ? siteGrid(pick) : el("p", { class: "admin-muted", text: "No websites yet. Add one below." })]),
+      reviewBox,
+      card("Add a website", [addSiteForm()]),
+      hidden.length ? fold("Hidden", hidden, false) : null,
+    ].filter(Boolean));
+  }
+
+  // The live site in a frame, drawn at a real desktop or phone width and scaled to fit.
+  function sitePreview(s) {
+    var stage = el("div", { class: "admin-preview__stage" }), width = 1440, frame = null;
+    var fit = function () {
+      if (!frame || !stage.clientWidth) return;
+      var k = Math.min(1, stage.clientWidth / width);
+      frame.style.width = width + "px";
+      frame.style.height = Math.round(stage.clientHeight / k) + "px";
+      frame.style.transform = "translateX(" + Math.max(0, (stage.clientWidth - width * k) / 2) + "px) scale(" + k + ")";
+    };
+    var size = function (label, w) {
+      return el("button", { class: "admin-chip", type: "button", "aria-pressed": String(w === width), text: label, onclick: function (e) {
+        width = w;
+        [].forEach.call(e.currentTarget.parentNode.children, function (b) { b.setAttribute("aria-pressed", String(b === e.currentTarget)); });
+        fit();
+      } });
+    };
+    var message = function (text) { frame = null; stage.replaceChildren(siteThumb(s), el("p", { class: "admin-preview__msg", text: text })); };
+    var show = function (src) {
+      frame = el("iframe", { src: src, title: s.name + " website", sandbox: "allow-scripts allow-same-origin allow-forms allow-popups", referrerpolicy: "strict-origin-when-cross-origin" });
+      stage.replaceChildren(frame);
+      fit();
+    };
+    message("Loading the website…");
+    var mine = siteView;
+    var plain = function () {
+      P.api("/api/admin/websites?check=" + encodeURIComponent(s.id)).then(function (r) {
+        if (mine !== siteView) return;
+        if (r.data && r.data.frameable === false) message("This website doesn't allow previews inside another page. Use View Website to open it.");
+        else show(s.url);
+      });
+    };
+    if (s.editable) {
+      // A one-time link, so the owner sees the real site even while its Coming Soon page is up.
+      P.api("/api/portal/site-editor?project=" + encodeURIComponent(s.projectId) + "&view=1", { method: "POST", body: "{}" }).then(function (r) {
+        if (mine !== siteView) return;
+        if (r.res.ok && r.data.ok) show(r.data.url); else plain();
+      });
+    } else plain();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+    return el("div", { class: "admin-preview" }, [el("div", { class: "admin-plist__chips", role: "group", "aria-label": "Preview size" }, [size("Desktop", 1440), size("Phone", 390)]), stage]);
+  }
+
+  function sitePhotos(s) {
+    var box = el("div");
+    var mine = siteView;
+    P.api("/api/portal/site-editor?project=" + encodeURIComponent(s.projectId) + "&photos=1").then(function (r) {
+      var photos = r.data && r.data.photos;
+      if (mine !== siteView || !photos || !photos.length) return;
+      var groups = [];
+      photos.forEach(function (p) { if (groups.indexOf(p.group) === -1) groups.push(p.group); });
+      box.replaceChildren(card("Photos on this website (" + photos.length + ")", groups.map(function (g) {
+        return el("div", {}, [el("h3", { class: "admin-photos__title", text: g }), el("ul", { class: "admin-photos" }, photos.filter(function (p) { return p.group === g; }).map(function (p) {
+          return el("li", {}, [el("a", { href: p.src, target: "_blank", rel: "noopener", title: p.name }, [el("img", { src: p.src, alt: p.name, loading: "lazy" })])]);
+        }))]);
+      })));
+    });
+    return box;
+  }
+
+  function openEditor(s, btn) {
+    // Opened before the request, because browsers block tabs opened after one.
+    var tab = window.open("", "_blank");
+    btn.disabled = true;
+    P.api("/api/portal/site-editor?project=" + encodeURIComponent(s.projectId), { method: "POST", body: "{}" }).then(function (r) {
+      btn.disabled = false;
+      if (!r.res.ok || !r.data.ok) { if (tab) tab.close(); alert((r.data && r.data.error) || "Couldn't open the editor. Please try again."); return; }
+      if (tab) { tab.opener = null; tab.location.href = r.data.url; } else location.href = r.data.url;
+    });
+  }
+
+  function drawSite(s) {
+    var link = function (text, href, main) { return el("a", { class: main ? "mf-btn mf-btn--sm" : "admin-row-btn", href: href, target: "_blank", rel: "noopener", text: text }); };
+    var actions = [], how;
+    if (s.editable) {
+      actions.push(el("button", { class: "mf-btn mf-btn--sm", type: "button", text: "Edit Website", onclick: function (e) { openEditor(s, e.currentTarget); } }));
+      how = "Edit Website opens the live page. Click any words or photo to change them. Nothing goes live until you publish.";
+    } else if (s.webflow) {
+      actions.push(link("Edit in Webflow", "https://webflow.com/design/" + encodeURIComponent(s.webflow), true));
+      how = "This website is edited in Webflow for now.";
+    } else if (s.platform === "shopify") {
+      actions.push(link("Edit in Shopify", "https://admin.shopify.com/", true));
+      how = "This store is edited in Shopify. Pick the store after you sign in.";
+    } else how = "Click-to-edit isn't set up on this website yet. You can see the live site here.";
+    actions.push(link("View Website", s.url));
+    if (s.repo) actions.push(link("Code on GitHub", "https://github.com/" + s.repo));
+    if (s.projectId) actions.push(el("a", { class: "admin-row-btn", href: "#clients/" + encodeURIComponent(s.projectId), text: "Client Project" }));
+    if (s.status === "shown") actions.push(el("button", { class: "admin-row-btn", type: "button", text: "Hide", onclick: function () {
+      if (confirm("Hide " + s.name + " from this list? The website itself isn't touched.")) saveSite({ action: "status", id: s.id, status: "hidden" }).then(function (ok) { if (ok) location.hash = "websites"; });
+    } }));
+    sitesRoot.replaceChildren(el("div", { class: "portal-card admin-project" }, [
+      el("div", {}, [el("a", { class: "admin-back", href: "#websites", text: "\u2190 All websites" })]),
+      el("div", { class: "admin-project-head" }, [
+        el("div", {}, [el("h2", { class: "admin-project-title", text: s.name }), el("p", { class: "admin-muted", text: hostOf(s.url) + " · " + PLATFORM[s.platform] })]),
+        el("div", { class: "admin-project-actions" }, actions),
+      ]),
+      el("p", { class: "admin-muted admin-site__how", text: how }),
+      sitePreview(s),
+    ]));
+    if (s.editable) sitesRoot.appendChild(sitePhotos(s));
+    window.scrollTo(0, 0);
+  }
+
+  function drawWebsites() {
+    if (!sites) return;
+    siteView++;
+    var s = siteId && sites.find(function (x) { return x.id === siteId; });
+    if (s) drawSite(s); else { siteId = null; drawSiteList(); }
+  }
+  function renderWebsites(root) {
+    sitesRoot = root;
+    root.replaceChildren(card("Websites", [el("p", { class: "admin-muted", text: "Loading…" })]));
+    loadWebsites();
+  }
+
+  var RENDER = { overview: renderOverview, websites: renderWebsites, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
   var drawn = {};
 
   function show(tab) {
@@ -998,14 +1195,15 @@
     document.querySelectorAll(".admin-panel").forEach(function (p) { p.hidden = p.id !== "tab-" + tab; });
     var root = document.getElementById("tab-" + tab);
     if (!drawn[tab] || tab === "overview") { RENDER[tab](root); drawn[tab] = true; }
-    var h = "#" + tab + (tab === "clients" && route.id ? "/" + encodeURIComponent(route.id) : "");
+    var h = "#" + tab + (tab === "clients" && route.id ? "/" + encodeURIComponent(route.id) : tab === "websites" && siteId ? "/" + encodeURIComponent(siteId) : "");
     try { history.replaceState(null, "", h); } catch (e) { /* ignore */ }
   }
 
-  // #clients = project list, #clients/<id> = one project's details
+  // #clients = project list, #clients/<id> = one project's details; #websites works the same way
   function parseHash() {
     var parts = (location.hash || "").slice(1).split("/");
     route.id = parts[0] === "clients" && parts[1] ? decodeURIComponent(parts[1]) : null;
+    siteId = parts[0] === "websites" && parts[1] ? decodeURIComponent(parts[1]) : null;
     return parts[0];
   }
 
@@ -1029,6 +1227,7 @@
       var t = parseHash();
       if (!RENDER[t]) return;
       if (t === "clients" && drawn.clients) { if (document.getElementById("tab-clients").hidden) show(t); applyRoute(); }
+      else if (t === "websites" && drawn.websites) { if (document.getElementById("tab-websites").hidden) show(t); drawWebsites(); }
       else show(t);
     });
   }
