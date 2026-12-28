@@ -87,7 +87,7 @@ function pageShell({ title, description, canonical, bodyClass, body }) {
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
   <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
   <link rel="stylesheet" href="/css/contact-page.css?v=20261105-r2">
   <link rel="stylesheet" href="/css/growth-audit.css?v=20261105-r2">
@@ -102,7 +102,7 @@ ${body}
     </div>
   </main>
   <script src="/js/swft-analytics.js?v=20261104-ga4"></script>
-  <script src="/js/swft-nav.js?v=20261105-r4"></script>
+  <script src="/js/swft-nav.js?v=20261227-glass"></script>
 </body>
 </html>
 `;
@@ -120,7 +120,7 @@ function renderTierPage(tier) {
       <header class="ps-hero ps-hero--left book-page">
         <p class="ps-eyebrow">${escapeHtml(modeLabel)}</p>
         <h1 class="ps-title">Make <span class="ps-accent">${escapeHtml(tier.name)}</span> yours.</h1>
-        <p class="ps-lead">Build a request that feels like your business. Choose the features, content and details you want, one step at a time.</p>
+        <p class="ps-lead">Build a request that feels like your business. Choose the features, content and details you want, <mark class="an an-hl">one step at a time</mark>.</p>
         <div class="book-price-chip" aria-label="Checkout amount">
           <strong>${escapeHtml(tier.priceLabel)}</strong>
           <span>${stripe.mode === "subscription" ? "Base monthly plan" : "Base project"} · Extra requests quoted separately</span>
@@ -246,8 +246,8 @@ function renderTierPage(tier) {
     bodyClass: "ps-page book-page",
     body,
   }).replace(
-    '<script src="/js/swft-nav.js?v=20261105-r4"></script>\n</body>',
-    '<script src="/js/swft-nav.js?v=20261105-r4"></script>\n  <script src="/js/book-tier-form.js?v=20261104-pay"></script>\n</body>'
+    '<script src="/js/swft-nav.js?v=20261227-glass"></script>\n</body>',
+    '<script src="/js/swft-nav.js?v=20261227-glass"></script>\n  <script src="/js/book-tier-form.js?v=20261104-pay"></script>\n</body>'
   );
 }
 

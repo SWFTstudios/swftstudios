@@ -18,6 +18,8 @@
  * Only add numbers that come from the client's own analytics (GA4, Search Console, Shopify, GBP).
  */
 
+import { tickList } from './notes.mjs';
+
 export function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -42,6 +44,9 @@ export function annotate(s) {
 export function plain(s) {
   return String(s).replace(/==(.+?)==/g, '$1').replace(/\(\((.+?)\)\)/g, '$1').replace(/__(.+?)__/g, '$1');
 }
+
+// Which service the "Get a project like this" button asks about
+const QUOTE = { content: 'content', app: 'apps', apps: 'apps' };
 
 const note = (p, key) =>
   p.notes && p.notes[key] ? `<p class="an-note" role="note">${escapeHtml(p.notes[key])}</p>\n` : '';
@@ -80,15 +85,18 @@ ${note(p, 'built')}${list(p.built)}
 ${resultsBlock(p.results)}<h2>How we measure success</h2>
 <p>A launch is the starting line. These are the numbers we watch in Google Analytics 4${p.category === 'ecommerce' ? ' and Shopify' : ''} for a project like this, and the ones worth tracking on your own site:</p>
 ${list(p.measure)}
+<section class="nb nb--steal">
+<p class="nb__title" role="note">${escapeHtml((p.notes && p.notes.takeaways) || 'Steal this')}</p>
 <h2>Lessons you can use</h2>
-${note(p, 'takeaways')}${list(p.takeaways)}
+${tickList(p.takeaways)}
+</section>
 <p>${annotate(p.whyMatters)}</p>
 <div class="cs-cta-block">
-  <h3>Want to see what we would improve for your business?</h3>
-  <p>Get the Free SWFT Growth Guide: a short fill-in-the-blank check of your website, content and follow-up. Do it yourself, or send us a few details and we'll do it for you.</p>
+  <h3>Do it yourself with these notes. Or we'll do it for you.</h3>
+  <p>The free SWFT Growth Guide walks you through your own website, content and follow-up. Rather hand it over? Tell us about your business and we'll send a scope.</p>
   <div class="cs-cta-actions">
-    <a href="${p.liveUrl}" target="_blank" rel="noopener" class="swft-btn is-primary">View Website</a>
-    <a href="/growth-guide.html" class="swft-btn is-outline">Get the Free SWFT Growth Guide</a>
+    <a href="/contact.html?service=${QUOTE[p.category] || 'websites'}&amp;source=${p.slug}-case-study" class="swft-btn is-primary">Get a project like this</a>
+    <a href="/growth-guide.html" class="swft-btn is-outline">Free Growth Guide</a>
   </div>
 </div>`;
 }

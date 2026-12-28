@@ -26,6 +26,7 @@
     "test:workflows": "node --test tests/workflows/*.test.mjs",
     "build:site-search": "node scripts/build-site-search.mjs",
     "test:commerce": "node --test tests/commerce/*.test.mjs",
+    "build:notes": "node scripts/build-notes.mjs",
     "build:offers": "node scripts/build-offers.mjs",
     "build:cuts": "node scripts/build-case-cuts.mjs",
     "build:css": "node scripts/build-css.mjs",
