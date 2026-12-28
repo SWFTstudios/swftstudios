@@ -8,6 +8,7 @@ Client-facing account area for SWFT Studios customers: email + password sign-in,
 | --- | --- |
 | [`/portal/onboard.html`](../portal/onboard.html) | Create password (after Stripe or with invite token) |
 | [`/portal/login.html`](../portal/login.html) | Sign in |
+| [`/portal/forgot.html`](../portal/forgot.html) | Forgot password: emails a one-time link (1 hour) to set a new or first password |
 | [`/portal/dashboard.html`](../portal/dashboard.html) | Project status + last-30-day traffic metrics |
 
 Passwords are never stored in plaintext. Cloudflare D1 stores a per-user salt + PBKDF2-SHA-256 hash. Sessions use an httpOnly `Secure` cookie (`swft_portal_session`).
@@ -49,7 +50,7 @@ Database id: `dfd16777-238c-4679-a8e2-68a5bf9b707b` (binding name **`DB`**).
 
 1. Client pays via `/book/` Checkout (reusable Price IDs) or a [Payment Link](../data/stripe-catalog.json).
 2. Stripe sends `checkout.session.completed` to `POST /api/stripe-webhook`.
-3. Webhook upserts user + project, copies in the default project steps ([`default-steps.js`](../functions/_lib/default-steps.js)), and emails a set-password link (Resend) when the user has no password yet. A payment with no tier metadata (custom Payment Link) becomes a "Custom project".
+3. Webhook upserts user + project, copies in the default project steps ([`default-steps.js`](../functions/_lib/default-steps.js)), and emails a set-password link (Resend) when the user has no password yet. A payment with no tier metadata (custom Payment Link) becomes a "Custom project". A later payment, such as the final 50%, goes on the existing project instead ([PAYMENTS.md](PAYMENTS.md#final-payments-on-an-existing-project)).
 4. Client completes [`/portal/onboard.html`](../portal/onboard.html) and lands on the dashboard.
 
 Catalog (Products, Prices, Payment Links): [`data/stripe-catalog.json`](../data/stripe-catalog.json).

@@ -29,6 +29,10 @@ STRIPE_SECRET_KEY=sk_live_... npm run stripe:sync      # create, save, rebuild p
 
 The sync is safe to re-run. Changing an amount creates a new price and link and **deactivates the old link**. Links carry `metadata.tierId` (the webhook uses it), collect phone and an optional business name, email a receipt or invoice for one-time payments, and redirect to `/book/thank-you.html`, where the customer books the kickoff call.
 
+## Final payments on an existing project
+
+When you make a one-off link for the final 50%, add metadata `projectId` = the project's id (in the admin address when you preview that client's dashboard). The payment then lands on that project, whatever email the client pays with: its "Final payment" step is ticked, no second project is made and no invite goes out. Without `projectId`, a one-time payment with no `tierId` still lands on the client's latest project if that project's "Final payment" step is open and they pay with their portal email. Payments are recorded in `project_payments` (migration `0014`).
+
 ## Stripe dashboard settings (one time)
 
 - **Payment methods:** turn on Apple Pay, Google Pay, Link and **ACH Direct Debit**. ACH is about 0.8%, capped at $5, which matters on deposits.

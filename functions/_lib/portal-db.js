@@ -92,10 +92,55 @@ export async function upsertPaidUser(db, { email, stripeCustomerId, tierId, chec
   return { user, project };
 }
 
-export async function createInviteToken(db, userId) {
+/**
+ * If this checkout is a later payment on a project that already exists, record it there and return the
+ * project. Returns null when it's a first payment, so the caller sets up a new project.
+ *
+ * It belongs to an existing project when the payment link's metadata has that `projectId` (whatever email
+ * the client pays with), or when it's a one-time payment for no particular package, from a client whose
+ * latest project is still waiting on its "Final payment" step.
+ */
+export async function recordProjectPayment(db, { checkoutId, projectId, email, untiered, amount, currency, paid }) {
+  // Stripe can send the same event twice: the second time, use the project chosen the first time.
+  let project = await db
+    .prepare("SELECT p.* FROM project_payments pp JOIN projects p ON p.id = pp.project_id WHERE pp.checkout_id = ?")
+    .bind(checkoutId)
+    .first();
+  if (!project) {
+    if (await db.prepare("SELECT 1 FROM projects WHERE stripe_checkout_id = ?").bind(checkoutId).first()) return null;
+    if (projectId) {
+      project = await db.prepare("SELECT * FROM projects WHERE id = ?").bind(projectId).first();
+      if (!project) console.error("payment names a project that doesn't exist", checkoutId);
+    }
+    if (!project && untiered) {
+      const user = await findUserByEmail(db, email);
+      const latest = user && (await getLatestProjectForUser(db, user.id));
+      const due = latest && latest.status !== "canceled" && (await db
+        .prepare("SELECT 1 FROM project_milestones WHERE project_id = ? AND title = 'Final payment' COLLATE NOCASE AND status <> 'done'")
+        .bind(latest.id)
+        .first());
+      if (due) project = latest;
+    }
+    if (!project) return null;
+    await db
+      .prepare("INSERT INTO project_payments (checkout_id, project_id, amount, currency) VALUES (?, ?, ?, ?) ON CONFLICT(checkout_id) DO NOTHING")
+      .bind(checkoutId, project.id, amount ?? null, currency || null)
+      .run();
+  }
+  // A bank transfer completes checkout days before the money arrives, so only tick the step once it's paid.
+  if (paid) {
+    await db
+      .prepare("UPDATE project_milestones SET status = 'done', completed_at = datetime('now') WHERE project_id = ? AND title = 'Final payment' COLLATE NOCASE AND status <> 'done'")
+      .bind(project.id)
+      .run();
+  }
+  return project;
+}
+
+export async function createInviteToken(db, userId, hours = 7 * 24) {
   const raw = randomId(24);
   const tokenHash = await sha256Hex(raw);
-  const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  const expires = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();
   await db
     .prepare("INSERT INTO invite_tokens (token_hash, user_id, expires_at) VALUES (?, ?, ?)")
     .bind(tokenHash, userId, expires)
@@ -202,6 +247,9 @@ export async function onboardUser(db, { email, password, inviteToken }) {
     const invited = await findUserById(db, invitedUserId);
     if (invited) {
       await setUserPassword(db, invited.id, password);
+      // A new password signs out every other device and cancels any other link still in an inbox.
+      await db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(invited.id).run();
+      await db.prepare("DELETE FROM invite_tokens WHERE user_id = ?").bind(invited.id).run();
       return { user: await findUserById(db, invited.id), created: !invited.password_hash };
     }
   }
