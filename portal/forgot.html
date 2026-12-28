@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script id="swft-mode">(function(){var m;try{m=localStorage.getItem("swft-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m==="light"||m==="system"?m:"dark")})();</script>
+  <meta charset="utf-8">
+  <title>Reset Your Password | SWFT Studios</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Get a link to set a new SWFT client portal password.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://www.swftstudios.com/portal/forgot.html">
+  <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
+  <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
+  <link rel="stylesheet" href="/css/portal.css?v=20261105-r2">
+  <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
+</head>
+<body class="ps-page portal-page">
+  <div id="swft-nav" data-active=""></div>
+  <main>
+    <div class="portal-shell">
+      <header class="ps-hero ps-hero--left">
+        <p class="ps-eyebrow">Client portal</p>
+        <h1 class="ps-title">Set a new password</h1>
+        <p class="ps-lead">Enter your email and we'll send you a link. It works if you've never set a password, too.</p>
+      </header>
+
+      <div class="portal-card">
+        <form id="forgot-form" class="portal-form" novalidate>
+          <label>
+            Email
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <div class="portal-actions">
+            <button type="submit" class="button is-course w-inline-block" id="forgot-btn">
+              <div class="button_bg"></div>
+              <div class="button_text">Email me a link</div>
+            </button>
+            <a class="portal-link" href="/portal/login.html">Back to sign in</a>
+          </div>
+        </form>
+        <div id="form-msg" class="portal-msg" role="status" hidden></div>
+      </div>
+    </div>
+  </main>
+  <script src="/js/swft-nav.js?v=20261227-glass"></script>
+  <script src="/js/swft-analytics.js?v=20261104-ga4"></script>
+  <script src="/js/portal.js?v=20261228-edit"></script>
+  <script>
+    (function () {
+      SWFTPortal.qs("#forgot-form").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var msg = SWFTPortal.qs("#form-msg"), btn = SWFTPortal.qs("#forgot-btn"), email = SWFTPortal.qs("#email").value.trim();
+        btn.disabled = true;
+        var r = await SWFTPortal.api("/api/portal/forgot", { method: "POST", body: JSON.stringify({ email: email }) })
+          .catch(function () { return { res: {}, data: {} }; });
+        btn.disabled = false;
+        if (r.res.ok && r.data.ok) {
+          SWFTPortal.showMsg(msg, "Check your email. If " + email + " has an account, a link is on its way. It works once and lasts 1 hour. Nothing after a few minutes? Look in spam, or email hello@swftstudios.com.", "ok");
+        } else SWFTPortal.showMsg(msg, r.data.error || "That didn't work. Please try again.", "error");
+      });
+    })();
+  </script>
+</body>
+</html>

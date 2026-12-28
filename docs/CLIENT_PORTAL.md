@@ -8,6 +8,7 @@ Client-facing account area for SWFT Studios customers: email + password sign-in,
 | --- | --- |
 | [`/portal/onboard.html`](../portal/onboard.html) | Create password (after Stripe or with invite token) |
 | [`/portal/login.html`](../portal/login.html) | Sign in |
+| [`/portal/forgot.html`](../portal/forgot.html) | Forgot password: emails a one-time link (1 hour) to set a new or first password |
 | [`/portal/dashboard.html`](../portal/dashboard.html) | Project status + last-30-day traffic metrics |
 
 Passwords are never stored in plaintext. Cloudflare D1 stores a per-user salt + PBKDF2-SHA-256 hash. Sessions use an httpOnly `Secure` cookie (`swft_portal_session`).

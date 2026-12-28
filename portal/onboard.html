@@ -20,8 +20,8 @@
     <div class="portal-shell">
       <header class="ps-hero ps-hero--left">
         <p class="ps-eyebrow">Client portal</p>
-        <h1 class="ps-title">Create your account</h1>
-        <p class="ps-lead">Use the email from your booking. Choose a password (at least 10 characters). We store a secure hash only, never your password in plain text.</p>
+        <h1 class="ps-title" id="onboard-title">Create your account</h1>
+        <p class="ps-lead" id="onboard-lead">Use the email from your booking. Choose a password (at least 10 characters). We store a secure hash only, never your password in plain text.</p>
       </header>
 
       <div class="portal-card">
@@ -43,9 +43,9 @@
           <div class="portal-actions">
             <button type="submit" class="button is-course w-inline-block">
               <div class="button_bg"></div>
-              <div class="button_text">Create account</div>
+              <div class="button_text" id="onboard-btn">Create account</div>
             </button>
-            <a class="portal-link" href="/portal/login.html">Already have an account? Sign in</a>
+            <a class="portal-link" id="onboard-signin" href="/portal/login.html">Already have an account? Sign in</a>
           </div>
         </form>
         <div id="form-msg" class="portal-msg" hidden></div>
@@ -62,7 +62,17 @@
       var tokenEl = SWFTPortal.qs("#invite-token");
       var paidNote = SWFTPortal.qs("#paid-note");
       if (p.get("email")) emailEl.value = p.get("email");
-      if (p.get("token")) tokenEl.value = p.get("token");
+      var fromLink = !!p.get("token");
+      if (fromLink) {
+        // Opened from an emailed link: the account exists, so this only sets its password.
+        tokenEl.value = p.get("token");
+        document.title = "Choose Your Password | SWFT Studios";
+        SWFTPortal.qs("#onboard-title").textContent = "Choose your password";
+        SWFTPortal.qs("#onboard-lead").textContent = "At least 10 characters. You'll be signed in right after.";
+        SWFTPortal.qs("#onboard-btn").textContent = "Save password";
+        SWFTPortal.qs("#onboard-signin").hidden = true;
+        if (emailEl.value) emailEl.readOnly = true;
+      }
       if (p.get("paid") === "1") paidNote.hidden = false;
 
       SWFTPortal.qs("#onboard-form").addEventListener("submit", async function (e) {
@@ -78,7 +88,7 @@
           SWFTPortal.showMsg(msg, "Password must be at least 10 characters.", "error");
           return;
         }
-        SWFTPortal.showMsg(msg, "Creating account…", "info");
+        SWFTPortal.showMsg(msg, fromLink ? "Saving…" : "Creating account…", "info");
         var result = await SWFTPortal.api("/api/portal/onboard", {
           method: "POST",
           body: JSON.stringify({
@@ -88,6 +98,11 @@
           }),
         });
         if (!result.res.ok || !result.data.ok) {
+          if (fromLink && result.data && result.data.code === "exists") {
+            SWFTPortal.showMsg(msg, "This link has expired or was already used. ", "error");
+            msg.append(Object.assign(document.createElement("a"), { href: "/portal/forgot.html", className: "portal-link", textContent: "Get a new link" }));
+            return;
+          }
           var linkSent = result.data && result.data.code === "needs_link";
           SWFTPortal.showMsg(msg, (result.data && result.data.error) || "Could not create account.", linkSent ? "info" : "error");
           return;

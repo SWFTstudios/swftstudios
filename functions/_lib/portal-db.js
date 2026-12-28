@@ -92,10 +92,10 @@ export async function upsertPaidUser(db, { email, stripeCustomerId, tierId, chec
   return { user, project };
 }
 
-export async function createInviteToken(db, userId) {
+export async function createInviteToken(db, userId, hours = 7 * 24) {
   const raw = randomId(24);
   const tokenHash = await sha256Hex(raw);
-  const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  const expires = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();
   await db
     .prepare("INSERT INTO invite_tokens (token_hash, user_id, expires_at) VALUES (?, ?, ?)")
     .bind(tokenHash, userId, expires)
@@ -202,6 +202,9 @@ export async function onboardUser(db, { email, password, inviteToken }) {
     const invited = await findUserById(db, invitedUserId);
     if (invited) {
       await setUserPassword(db, invited.id, password);
+      // A new password signs out every other device and cancels any other link still in an inbox.
+      await db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(invited.id).run();
+      await db.prepare("DELETE FROM invite_tokens WHERE user_id = ?").bind(invited.id).run();
       return { user: await findUserById(db, invited.id), created: !invited.password_hash };
     }
   }
