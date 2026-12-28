@@ -21,6 +21,7 @@ import { onRequestGet as handleAvailability } from "../functions/api/availabilit
 // @ts-expect-error JS module without types
 import * as fnPortalMe from "../functions/api/portal/me.js";
 // @ts-expect-error JS module without types
+import * as fnStripeWebhook from "../functions/api/stripe-webhook.js";
 import * as fnPortalForgot from "../functions/api/portal/forgot.js";
 import * as fnPortalLogin from "../functions/api/portal/login.js";
 // @ts-expect-error JS module without types
@@ -484,6 +485,7 @@ export default {
     const SHARED_FNS: Record<string, Record<string, unknown>> = {
       "/api/portal/me": fnPortalMe,
       "/api/portal/login": fnPortalLogin,
+      "/api/stripe-webhook": fnStripeWebhook,
       "/api/portal/forgot": fnPortalForgot,
       "/api/portal/onboard": fnPortalOnboard,
       "/api/admin/overview": fnAdminOverview,
