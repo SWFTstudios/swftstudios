@@ -75,6 +75,17 @@ Every new project (created when a client pays) starts with the default steps in 
 
 Storage: migration `0004_project_progress.sql` (`project_milestones`, `project_updates`, `projects.name`, `projects.is_demo`). Before it is applied, the dashboard still loads; progress shows as unavailable.
 
+## Websites tab
+
+Every website SWFT Studios looks after (table `websites`, migration `0012_websites.sql`). Open one for a live preview at desktop or phone width and the way to edit it:
+
+- **Click to edit** sites (listed in `EDITOR_SITES`, [`functions/_lib/site-editor.js`](../functions/_lib/site-editor.js)) get **Edit Website** and their photo library. The site's `project_id` must be the client's project id.
+- Webflow sites open in the Webflow Designer (`webflow` = the site's short name). Shopify sites open Shopify.
+- Everything else shows the live site only, until the editor is added to that site's own code.
+
+The list is data in D1, not in this public repository. Add or hide sites in the tab. `review` sites wait under **Do these belong here?** with Keep and Hide. Hiding never touches the website itself.
+Sites that refuse to be framed (`X-Frame-Options`, `frame-ancestors`) show a message instead of the preview.
+
 ## Updates and client notifications
 
 Open a project (tap its card), write in **Post an update**, keep **Email the client** on, and post. The client sees it in their dashboard's Notifications tab (with an unread count) and gets an email unless they turned update emails off. Under each update you'll see `emailed`, `not emailed (opted out)`, `email failed` or `email not set up` (no `RESEND_API_KEY`).
