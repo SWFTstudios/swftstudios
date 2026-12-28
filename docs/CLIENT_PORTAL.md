@@ -22,7 +22,7 @@ The dashboard has a **Project files** card: clients upload logos, photos and cop
 
 ## Edit Website
 
-Clients whose site has the click-to-edit editor get an **Edit Website** card. Pressing it opens their live site in edit mode through a one-time link that lasts two minutes. Owners can open it from the dashboard preview. Setup and how to add a client: [`site-editor.js`](../functions/_lib/site-editor.js). Evo Live Pro needs the D1 binding `EVO_EDITOR` (`evo-site-editor`) on the Pages project; without it the card stays hidden.
+Clients whose site has the click-to-edit editor get a **Your website** card first on their dashboard: the live site, an **Edit Website** button, and every photo on the site. Pressing it opens their live site in edit mode through a one-time link that lasts two minutes. Owners can open it from the dashboard preview. Setup and how to add a client: [`site-editor.js`](../functions/_lib/site-editor.js). Evo Live Pro needs the D1 binding `EVO_EDITOR` (`evo-site-editor`) on the Pages project; without it the card stays hidden.
 
 ## What SWFT stores (D1 `swft-portal`)
 
