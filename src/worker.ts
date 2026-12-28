@@ -33,9 +33,12 @@ import * as fnAdminProject from "../functions/api/admin/project.js";
 // @ts-expect-error JS module without types
 import * as fnAdminAnalytics from "../functions/api/admin/analytics.js";
 import * as fnAdminNewsletter from "../functions/api/admin/newsletter.js";
+// @ts-ignore JS module without types
+import * as fnAdminWebsites from "../functions/api/admin/websites.js";
 import * as fnPortalOnboard from "../functions/api/portal/onboard.js";
 // @ts-expect-error JS module without types
 import * as fnPortalProject from "../functions/api/portal/project.js";
+import * as fnPortalSiteEditor from "../functions/api/portal/site-editor.js";
 // @ts-expect-error JS module without types
 import { onRequestPost as handleSubscribe } from "../functions/api/subscribe/index.js";
 // @ts-expect-error JS module without types
@@ -486,7 +489,9 @@ export default {
       "/api/admin/project": fnAdminProject,
       "/api/admin/analytics": fnAdminAnalytics,
       "/api/admin/newsletter": fnAdminNewsletter,
+      "/api/admin/websites": fnAdminWebsites,
       "/api/portal/project": fnPortalProject,
+      "/api/portal/site-editor": fnPortalSiteEditor,
     };
     const shared = SHARED_FNS[url.pathname];
     if (shared) {
