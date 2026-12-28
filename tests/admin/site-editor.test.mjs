@@ -30,6 +30,7 @@ async function setup() {
   sql.prepare("INSERT INTO projects(id,user_id,tier_id,status) VALUES ('p-b','u-b','custom','paid')").run();
   const ed = new DatabaseSync(":memory:");
   ed.exec("CREATE TABLE tickets (hash TEXT PRIMARY KEY, email TEXT NOT NULL, expires_at INTEGER NOT NULL)");
+  ed.exec("CREATE TABLE uploads (src TEXT PRIMARY KEY, name TEXT NOT NULL, at TEXT NOT NULL, by TEXT NOT NULL)");
   const env = { DB: db, EVO_EDITOR: wrap(ed) };
   const sid = {};
   for (const u of ["admin", "tim", "b"]) sid[u] = await createSession(db, "u-" + u);
@@ -74,4 +75,17 @@ test("until the database is bound, the card just stays hidden", async () => {
   const s = await setup();
   delete s.env.EVO_EDITOR;
   assert.equal((await s.call("GET", "tim")).data.site, null);
+});
+
+test("the dashboard gets a view link and every photo, with full addresses", async (t) => {
+  const s = await setup();
+  assert.match((await s.call("POST", "tim", { query: "?view=1" })).data.url, /^https:\/\/evolivepro\.com\/__edit\/view\?ticket=[a-f0-9]{64}$/);
+  s.ed.exec("INSERT INTO uploads VALUES ('/media/a.webp','Prom','2026-12-28','tim@example.com')");
+  t.mock.method(globalThis, "fetch", async () => new Response(JSON.stringify([{ src: "/assets/img/b.webp", name: "Dom", group: "Website Photos" }])));
+  const want = [{ src: "https://evolivepro.com/media/a.webp", name: "Prom", group: "Your Uploads", at: "2026-12-28" }, { src: "https://evolivepro.com/assets/img/b.webp", name: "Dom", group: "Website Photos", at: null }];
+  assert.deepEqual((await s.call("GET", "tim", { query: "?photos=1" })).data.photos, want);
+  assert.equal((await s.call("GET", "b", { query: "?photos=1&project=" + EVO })).data.photos, undefined);
+  t.mock.method(globalThis, "fetch", async () => new Response("", { status: 503 }));
+  t.mock.method(console, "error", () => {});
+  assert.deepEqual((await s.call("GET", "tim", { query: "?photos=1" })).data.photos, want.slice(0, 1));
 });

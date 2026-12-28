@@ -11,7 +11,7 @@
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
   <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
-  <link rel="stylesheet" href="/css/portal.css?v=20261110-cal2">
+  <link rel="stylesheet" href="/css/portal.css?v=20261228-site">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
 </head>
 <body class="ps-page portal-page">
@@ -36,6 +36,26 @@
 
       <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
 
+      <section class="portal-card portal-site" id="editor-card" hidden aria-labelledby="editor-title">
+        <div class="portal-site__top">
+          <div>
+            <p class="portal-stat-label" id="editor-title">Your website</p>
+            <h2 class="portal-site__host" id="editor-host"></h2>
+          </div>
+          <button type="button" class="mf-btn mf-btn--sm" id="editor-btn">Edit Website</button>
+        </div>
+        <p class="portal-msg portal-msg--error" id="editor-msg" role="alert" hidden></p>
+        <div class="portal-site__view" id="site-view"></div>
+        <p class="portal-muted portal-site__hint">Click anything on the page to change it. Nothing goes live until you publish.</p>
+        <div id="site-photos" hidden>
+          <div class="portal-site__top">
+            <h3 class="portal-site__photos-title" id="photos-title">Photos</h3>
+            <button type="button" class="portal-btn-ghost" id="photos-all" aria-controls="photos-list" aria-expanded="false" hidden></button>
+          </div>
+          <div id="photos-list"></div>
+        </div>
+      </section>
+
       <section class="portal-card portal-overview" id="project-card" aria-label="Project overview">
         <div class="portal-overview__top">
           <p class="portal-stat-label">Project</p>
@@ -46,13 +66,6 @@
         <p class="portal-muted portal-overview__meta" id="project-meta"></p>
         <p class="portal-overview__bill"><span class="portal-stat-label">Billing</span><strong id="billing-status">Loading…</strong></p>
         <button type="button" class="portal-overview__notice" id="new-updates" hidden></button>
-      </section>
-
-      <section class="portal-card" id="editor-card" style="margin-top:1.25rem;" hidden aria-labelledby="editor-title">
-        <p class="portal-stat-label" id="editor-title">Your website</p>
-        <p class="portal-muted" id="editor-text"></p>
-        <p style="margin:1rem 0 0;"><button type="button" class="mf-btn mf-btn--sm" id="editor-btn">Edit Website</button></p>
-        <p class="portal-msg portal-msg--error" id="editor-msg" role="alert" hidden></p>
       </section>
 
       <section class="portal-card portal-cal" id="schedule-card" style="margin-top:1.25rem;" hidden aria-labelledby="schedule-title">
@@ -239,23 +252,81 @@
 
       // ---------- Website editor (functions/_lib/site-editor.js) ----------
       function loadEditor(projectId) {
-        var path = "/api/portal/site-editor" + (projectId ? "?project=" + encodeURIComponent(projectId) : "");
-        return SWFTPortal.api(path).then(function (r) {
+        var path = "/api/portal/site-editor", who = projectId ? "project=" + encodeURIComponent(projectId) : "";
+        function link(view) {
+          return SWFTPortal.api(path + "?" + who + (view ? "&view=1" : ""), { method: "POST", body: "{}" }).catch(function () { return { data: {} }; });
+        }
+        return SWFTPortal.api(path + "?" + who).then(function (r) {
           if (!r.res.ok || !r.data.site) return;
           SWFTPortal.qs("#editor-card").hidden = false;
-          SWFTPortal.qs("#editor-text").textContent = "Change the words and photos on " + r.data.site.host + ". Click anything on the page to edit it. Nothing goes live until you publish.";
-          var b = SWFTPortal.qs("#editor-btn"), msg = SWFTPortal.qs("#editor-msg");
-          b.onclick = function () {
+          SWFTPortal.qs("#editor-host").textContent = r.data.site.host;
+          var b = SWFTPortal.qs("#editor-btn"), msg = SWFTPortal.qs("#editor-msg"), view = SWFTPortal.qs("#site-view");
+          function open() {
             b.disabled = true; b.textContent = "Opening\u2026"; msg.hidden = true;
-            SWFTPortal.api(path, { method: "POST", body: "{}" }).catch(function () { return { data: {} }; }).then(function (x) {
+            link().then(function (x) {
               if (x.data.url) { window.location.href = x.data.url; return; }
               b.disabled = false; b.textContent = "Edit Website";
               SWFTPortal.showMsg(msg, x.data.error || "Couldn't open the editor. Please try again.", "error");
             });
-          };
+          }
+          b.onclick = open;
+
+          // The real site, drawn at desktop size and scaled to fit. Clicking it opens the editor.
+          function showSite() {
+            link(true).then(function (x) {
+              view.hidden = !x.data.url;
+              if (!x.data.url) return;
+              var f = h("iframe"), cover = h("button", "portal-site__cover");
+              f.title = "Your website"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
+              f.setAttribute("sandbox", "allow-scripts allow-same-origin");
+              f.onload = function () { f.classList.add("is-ready"); };
+              f.src = x.data.url;
+              // The Edit Website button above does the same, so keyboards and screen readers get only that one.
+              cover.type = "button"; cover.tabIndex = -1; cover.setAttribute("aria-hidden", "true"); cover.onclick = open;
+              view.replaceChildren(f, cover);
+            });
+          }
+          function fit() { view.style.setProperty("--fit", view.clientWidth / 1280); }
+          new ResizeObserver(fit).observe(view);
+          showSite();
+          loadPhotos(path + "?" + who + "&photos=1");
           // Coming back with the browser's Back button restores the page as it was left.
-          window.addEventListener("pageshow", function () { b.disabled = false; b.textContent = "Edit Website"; });
+          window.addEventListener("pageshow", function (e) { b.disabled = false; b.textContent = "Edit Website"; if (e.persisted) showSite(); });
         });
+      }
+
+      function loadPhotos(path) {
+        return SWFTPortal.api(path).then(function (r) {
+          var all = (r.res.ok && r.data.photos) || [], FEW = 8;
+          if (!all.length) return;
+          var more = SWFTPortal.qs("#photos-all"), open = false;
+          function grid(items) {
+            var ul = h("ul", "portal-photos");
+            items.forEach(function (p) {
+              var li = h("li"), a = h("a"), img = h("img");
+              a.href = p.src; a.target = "_blank"; a.rel = "noopener"; a.title = p.name;
+              img.src = p.src; img.alt = ""; img.loading = "lazy";
+              a.append(img, h("span", null, p.name)); li.append(a); ul.append(li);
+            });
+            return ul;
+          }
+          function draw() {
+            var box = SWFTPortal.qs("#photos-list");
+            if (!open) box.replaceChildren(grid(all.slice(0, FEW)));
+            else {
+              box.replaceChildren();
+              all.map(function (p) { return p.group; }).filter(function (g, i, a) { return a.indexOf(g) === i; }).forEach(function (g) {
+                box.append(h("h4", "portal-photos__group", g), grid(all.filter(function (p) { return p.group === g; })));
+              });
+            }
+            more.textContent = open ? "Show Fewer" : "Show All " + all.length;
+            more.setAttribute("aria-expanded", String(open));
+          }
+          more.hidden = all.length <= FEW;
+          more.onclick = function () { open = !open; draw(); };
+          SWFTPortal.qs("#site-photos").hidden = false;
+          draw();
+        }).catch(function () { /* the photos are extra: the rest of the page still works */ });
       }
 
       // ---------- Tabs + notifications ----------
