@@ -23,6 +23,7 @@ the page itself only renders what the API returns.
 | Overview | Client counts and outreach numbers |
 | Clients & notes | `projects` + `users` in D1 `swft-portal`; private notes in `admin_notes` (per project, plus general notes) |
 | Requests | Changes clients asked for, their links, and Slack. See [CHANGE_REQUESTS.md](CHANGE_REQUESTS.md) |
+| Reviews | Google review requests for SWFT and clients' businesses. See [REVIEWS.md](REVIEWS.md) |
 | Outreach | D1 `swft-outreach` via the `OUTREACH_DB` binding: leads by status, drafts awaiting approval, recent sends, replies, job runs |
 | Emails | Resend "list emails" API using `RESEND_API_KEY` |
 | Blog | `data/blog-posts.json` (generated from `blog/*.html`) |

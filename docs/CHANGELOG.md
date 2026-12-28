@@ -12,6 +12,14 @@
 - Questions from the portal also post to Slack. The email still goes out, and answering it still answers the client.
 - A project with no payment on record no longer says "Payment received".
 
+## 2026-12-28: Google review requests
+
+### Added
+- **Paid in full** on a project (Admin > Projects): emails the client a thank-you, then the Google review ask minutes later, and one follow-up a week later. A final payment in Stripe does the same by itself.
+- **Admin > Reviews**: the same thing for clients' businesses, each with its own Google link, name, wording and timing.
+- **Ask for a review** (`/portal/reviews.html`): the private page where a client adds a customer after a job.
+- How it works and how to set up a client: `docs/REVIEWS.md`. Needs migration `0015_reviews.sql` and the timer in `workers/reviews`.
+
 ## 2026-12-28: Client change requests
 
 ### Added

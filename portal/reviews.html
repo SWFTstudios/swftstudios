@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script id="swft-mode">(function(){var m;try{m=localStorage.getItem("swft-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m==="light"||m==="system"?m:"dark")})();</script>
+  <meta charset="utf-8">
+  <title>Ask for a Review | SWFT Studios</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- No manifest, menu or analytics here on purpose, same as request.html: the address holds a private link. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ask for a review">
+  <meta name="theme-color" content="#010101">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/app/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
+  <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
+  <link rel="stylesheet" href="/css/portal.css?v=20261228-site">
+  <link rel="stylesheet" href="/css/portal-request.css?v=20261228-orange">
+  <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
+</head>
+<body class="ps-page portal-page rq-page">
+  <main>
+    <div class="portal-shell">
+      <p class="rq-brand sn-brand" role="img" aria-label="SWFT Studios">SWFT<span class="sn-brand__script">studios</span></p>
+      <h1 class="rq-title">Ask for a review</h1>
+      <p class="ps-lead" id="lead">Loading…</p>
+      <div id="gate" class="portal-msg" role="alert" hidden></div>
+
+      <form class="portal-card rq-form" id="form" novalidate hidden>
+        <div class="rq-two">
+          <label>Customer's name <input id="name" autocomplete="off" maxlength="80" required></label>
+          <label>Customer's email <input id="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" maxlength="200" required></label>
+        </div>
+        <button type="submit" class="mf-btn" id="send">Job done, ask for a review</button>
+        <div id="msg" class="portal-msg" role="status" hidden></div>
+        <p class="rq-opt" style="margin:0">Ask every customer, not just the happy ones, and never offer anything for a review. Google can remove reviews that break those rules.</p>
+      </form>
+
+      <section class="portal-card" id="past" hidden>
+        <h2 class="rq-h2">Your customers</h2>
+        <p class="rq-opt" id="counts"></p>
+        <ul class="rq-list" id="list"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="/js/portal.js?v=20260930b"></script>
+  <script src="/js/portal-reviews.js?v=20261228"></script>
+</body>
+</html>
