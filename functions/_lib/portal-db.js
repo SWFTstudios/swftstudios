@@ -129,10 +129,12 @@ export async function recordProjectPayment(db, { checkoutId, projectId, email, u
   }
   // A bank transfer completes checkout days before the money arrives, so only tick the step once it's paid.
   if (paid) {
-    await db
+    const ticked = await db
       .prepare("UPDATE project_milestones SET status = 'done', completed_at = datetime('now') WHERE project_id = ? AND title = 'Final payment' COLLATE NOCASE AND status <> 'done'")
       .bind(project.id)
       .run();
+    // True only the first time, so what follows a final payment happens once.
+    project.justPaid = (ticked?.meta?.changes || 0) > 0;
   }
   return project;
 }
