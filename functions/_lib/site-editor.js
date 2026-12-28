@@ -32,11 +32,27 @@ export async function editorSiteFor(env, db, user, { admin = false, projectId = 
   return id ? EDITOR_SITES[id] : null;
 }
 
-export async function createEditorLink(env, site, email) {
+/**
+ * A one-time link to the client's site. page "enter" opens the editor. page "view" is the site as visitors
+ * will see it, for a frame inside swftstudios.com only: it works while a Coming Soon page is up and signs nobody in.
+ */
+export async function createEditorLink(env, site, email, page = "enter") {
   const ticket = randomId(32);
   await env[site.binding]
     .prepare("INSERT INTO tickets (hash, email, expires_at) VALUES (?, ?, ?)")
     .bind(await sha256Hex(ticket), email, Date.now() + TICKET_MS)
     .run();
-  return `https://${site.host}/__edit/enter?ticket=${ticket}`;
+  return `https://${site.host}/__edit/${page === "view" ? "view" : "enter"}?ticket=${ticket}`;
+}
+
+/** Every photo on the site: the client's uploads, newest first, then the ones the site was built with. */
+export async function sitePhotos(env, site) {
+  const origin = `https://${site.host}`;
+  const [uploads, built] = await Promise.all([
+    env[site.binding].prepare("SELECT src, name, at FROM uploads ORDER BY at DESC LIMIT 500").all()
+      .then((r) => r.results.map((p) => ({ ...p, group: "Your Uploads" }))),
+    fetch(`${origin}/assets/photos.json`, { signal: AbortSignal.timeout(5000) })
+      .then((r) => { if (!r.ok) throw new Error(`photos.json ${r.status}`); return r.json(); }),
+  ].map((p) => p.catch((err) => { console.error("site photos", err); return []; })));
+  return [...uploads, ...built].map((p) => ({ src: origin + p.src, name: p.name, group: p.group, at: p.at || null }));
 }
