@@ -81,7 +81,7 @@ ${page ? `<p>Page: ${escapeHtml(page)}</p>` : ""}${files.length ? `<p>${files.le
 <p>We got your request for ${escapeHtml(site.name)}:</p>
 <p style="white-space:pre-wrap;border-left:3px solid #ddd;padding-left:12px;">${escapeHtml(body)}</p>
 <p>We'll email you when it's live, with a picture of the change.</p>
-<p>SWFT Studios</p>`,
+${BRAND}`,
     }),
   ]).catch((err) => console.error("change request alerts failed", err));
   if (typeof context.waitUntil === "function") context.waitUntil(tell);
@@ -117,6 +117,9 @@ export async function adminList(db) {
 }
 function https(u) { return /^https:\/\//.test(String(u || "")) ? u : null; }
 
+/** The logo in emails: fonts can't load there, so "studios" is italic, in the brand orange. */
+const BRAND = `<p style="margin:0 0 20px;font-family:Arial,sans-serif;font-size:22px;font-weight:bold;letter-spacing:-0.5px;color:#111">SWFT <span style="color:#ff5a36;font-style:italic">studios</span></p>`;
+
 /** The "your change is live" email: what they asked, what changed, before and after. */
 export function updateEmail(env, r, files) {
   const pic = (kind, label) => files.filter((f) => f.kind === kind && isPicture(f.mime)).map((f) =>
@@ -125,6 +128,7 @@ export function updateEmail(env, r, files) {
   return {
     subject: `Your change is live on ${r.site}`.replace(/\s+/g, " ").slice(0, 150),
     html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#111;max-width:560px">
+${BRAND}
 <p>Hi ${escapeHtml(r.name)},</p>
 <p style="white-space:pre-wrap">${escapeHtml(r.summary)}</p>
 ${pic("before", "Before")}${pic("after", "After")}

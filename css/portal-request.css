@@ -1,6 +1,6 @@
 /* /portal/request.html: the private "Request a change" page clients open from their link */
 .portal-page.rq-page main { padding-top: max(1.5rem, env(safe-area-inset-top)); }
-.rq-brand { margin: 0 0 1.5rem; font-weight: 600; color: var(--swft-text-strong); }
+.rq-brand.sn-brand { margin: 0 0 1.75rem; }
 .rq-title { margin: 0 0 0.5rem; font-size: var(--swft-h3); line-height: 1.05; letter-spacing: -0.02em; color: var(--swft-text-strong); }
 .rq-h2 { margin: 0 0 0.5rem; font-size: var(--swft-h6); line-height: 1.2; color: var(--swft-text-strong); }
 .rq-form { display: grid; gap: 1.25rem; }

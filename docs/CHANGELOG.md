@@ -6,6 +6,7 @@
 - **Request a change** (`/portal/request.html`): each website has a private link a client can open, say what to change and add photos. No password. Signed-in clients get a button on their dashboard.
 - **Admin > Requests**: every request, its preview, before and after pictures, and the update email that goes to the client when Elombe presses send.
 - New requests post to a Slack channel. How it works: `docs/CHANGE_REQUESTS.md`. Needs migration `0013_change_requests.sql`.
+- "studios" in the logo is the brand orange (`#ff5a36`) everywhere: the client request page, client emails, the home-screen app icons (were pink) and the browser-tab icon (was the old blue one). Rebuild icons with `npm run build:icons`.
 
 ## 2026-12-27: Highlighter and notebook notes, site-wide
 
