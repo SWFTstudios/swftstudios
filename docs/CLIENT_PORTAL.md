@@ -24,6 +24,12 @@ The dashboard has a **Project files** card: clients upload logos, photos and cop
 
 Clients whose site has the click-to-edit editor get a **Your website** card first on their dashboard: the live site, an **Edit Website** button, and every photo on the site. Pressing it opens their live site in edit mode through a one-time link that lasts two minutes. Owners can open it from the dashboard preview. Setup and how to add a client: [`site-editor.js`](../functions/_lib/site-editor.js). Evo Live Pro needs the D1 binding `EVO_EDITOR` (`evo-site-editor`) on the Pages project; without it the card stays hidden.
 
+## Need help?
+
+A **Need help?** button stays on the client's dashboard. It lists the questions clients ask most, searches the rest, and **Show Me Where** dims the page and points at the right spot. New clients are offered a look around once per browser. If they're still stuck, **Ask Us** emails hello@swftstudios.com with reply-to set to the client (`POST /api/portal/help`; nothing is stored).
+
+Questions, answers and tooltips are in [`data/portal-help.json`](../data/portal-help.json). Edit the text there; there is no build step. Answers change by themselves when a client doesn't have something, such as the website editor. When you rename or move a card in `portal/dashboard.html`, `npm run test:admin` fails if help still points at the old one. Owners can try it from **View as client**; sending is off there.
+
 ## What SWFT stores (D1 `swft-portal`)
 
 - **users** — email, password hash/salt, optional `stripe_customer_id`

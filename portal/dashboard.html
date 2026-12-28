@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/css/swft-site.css?v=20261227-fast">
   <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
   <link rel="stylesheet" href="/css/portal.css?v=20261228-site">
+  <link rel="stylesheet" href="/css/portal-help.css?v=20261228">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
 </head>
 <body class="ps-page portal-page">
@@ -127,6 +128,7 @@
   <script src="/js/portal.js?v=20260930b"></script>
   <script src="/js/portal-files.js?v=20261110-files"></script>
   <script src="/js/portal-calendar.js?v=20261110-cal2"></script>
+  <script src="/js/portal-help.js?v=20261228"></script>
   <script>
     (function () {
       function statusBadge(status, billingKind) {
@@ -406,6 +408,7 @@
           return;
         }
         var v = r.data.view; v.preview = true; previewMode = true;
+        SWFTHelp.mount({ tab: selectTab, preview: true });
         var banner = SWFTPortal.qs("#preview-banner");
         banner.hidden = false;
         banner.replaceChildren(
@@ -431,6 +434,7 @@
           return;
         }
         SWFTPortal.qs("#welcome").textContent = "Signed in as " + data.user.email;
+        var help = SWFTHelp.mount({ tab: selectTab });
         if (!data.project) {
           SWFTPortal.qs("#tier-name").textContent = "No project yet";
           var meta = SWFTPortal.qs("#project-meta");
@@ -465,8 +469,8 @@
             }
           });
         }
-        loadProject();
-        loadEditor();
+        // Offer the look around once the cards it points at are in place.
+        Promise.allSettled([loadProject(), loadEditor()]).then(help.welcome);
         // Pick up changes SWFT makes (dates, steps) when the client comes back to the tab, and every few minutes.
         document.addEventListener("visibilitychange", function () { if (!document.hidden) loadProject(); });
         setInterval(function () { if (!document.hidden) loadProject(); }, 180000);

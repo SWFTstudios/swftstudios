@@ -1,0 +1,45 @@
+/* "Need help?" on the client dashboard (js/portal-help.js) */
+.help-open { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: 1.25rem; z-index: 900; min-height: 3rem; padding: 0.6rem 1.25rem 0.6rem 0.7rem; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4); }
+html.sa-has-tabs .help-open { bottom: calc(var(--sa-tabs, 0px) + env(safe-area-inset-bottom) + 0.75rem); }
+.help-open__mark { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--swft-signal, #ff5a36); color: #0b0b0b; font-weight: 700; }
+.portal-page main { padding-bottom: 6rem; }
+
+.help-panel { position: fixed; inset: 0 0 0 auto; width: min(28rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--swft-border); background: var(--swft-bg); color: var(--swft-text); font-family: var(--swft-font); }
+.help-panel[open] { animation: help-in 0.28s cubic-bezier(.2, .7, .2, 1); }
+.help-panel::backdrop { background: rgba(0, 0, 0, 0.6); }
+@keyframes help-in { from { transform: translateX(2rem); opacity: 0; } }
+.help-panel__body { height: 100%; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.5rem calc(2rem + env(safe-area-inset-bottom)); }
+.help-panel__close { position: absolute; top: 1rem; right: 1.25rem; z-index: 1; min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--swft-border); border-radius: 999px; background: var(--swft-bg); color: inherit; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.help-title { margin: 3.5rem 0 1rem; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; outline: none; }
+.help-back { position: absolute; top: 1rem; left: 1.5rem; }
+.help-search, .help-box { width: 100%; box-sizing: border-box; padding: 0.8rem 1rem; border: 1px solid color-mix(in srgb, var(--swft-text) 45%, transparent); border-radius: 12px; background: transparent; color: var(--swft-text); font: inherit; font-size: 1rem; }
+.help-box { resize: vertical; line-height: 1.5; }
+.help-list { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.help-list li { border-bottom: 1px solid var(--swft-border); }
+.help-q { display: block; width: 100%; padding: 0.95rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.05rem; line-height: 1.35; text-align: left; cursor: pointer; }
+.help-q:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.help-more { margin-top: 1rem; }
+.help-more summary { padding: 0.6rem 0; font-weight: 600; cursor: pointer; }
+.help-more h3 { margin: 1.25rem 0 0; font-weight: 500; }
+.help-steps { margin: 0; padding: 0; display: grid; gap: 0.85rem; font-size: 1.05rem; line-height: 1.5; }
+ol.help-steps { padding-left: 1.4rem; }
+.help-steps p { margin: 0; }
+.help-foot { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+.help-foot[hidden] { display: none; }
+.help-gap { margin-top: 1.25rem; }
+.help-panel .portal-form .mf-btn { justify-self: start; }
+.help-plain { min-height: 2.5rem; padding: 0 0.35rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.92rem; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.help-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The pointer: the page dims except the spot, which stays clickable */
+.help-ring { position: fixed; z-index: 2147482000; box-sizing: border-box; border: 2px solid var(--swft-signal, #ff5a36); border-radius: 18px; box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.68); pointer-events: none; }
+.help-note { position: fixed; z-index: 2147482001; box-sizing: border-box; width: min(21rem, calc(100vw - 24px)); padding: 1.1rem 1.2rem; border: 1px solid var(--swft-border); border-radius: 16px; background: var(--swft-card); color: var(--swft-text); font-family: var(--swft-font); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); outline: none; }
+.help-note p { margin: 0; }
+.help-note__count { font-size: 0.85rem; color: var(--swft-muted); }
+.help-note__title { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+.help-note .help-note__text { margin-top: 0.35rem; line-height: 1.5; }
+.help-note__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+.help-welcome { right: 1.25rem; bottom: 5.25rem; z-index: 901; }
+html.sa-has-tabs .help-welcome { right: 12px; bottom: calc(var(--sa-tabs, 0px) + env(safe-area-inset-bottom) + 4.75rem); }
+.help-open:focus-visible, .help-panel button:focus-visible, .help-panel summary:focus-visible, .help-search:focus-visible, .help-box:focus-visible, .help-note button:focus-visible { outline: 2px solid var(--swft-signal, #ff5a36); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .help-panel[open] { animation: none; } }
