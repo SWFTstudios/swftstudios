@@ -1,5 +1,5 @@
 {
-  "about": "Words for the Need help? button on the client dashboard (js/portal-help.js). Edit the text here; no build step. topics: q = the question, words = other ways a client might say it (search only), a = the answer, one paragraph per line, tip = the note shown beside the spot on the page, target = what Show Me points at, tab = the dashboard tab it is on, without = the answer when that spot isn't on this client's dashboard, top = shown before they search. tour = the first look around, in order; steps whose target isn't on the page are skipped.",
+  "about": "Words for the Need help? button on the client dashboard (js/portal-help.js). Edit the text here; no build step. topics: q = the question, words = other ways a client might say it (search only), a = the answer, one paragraph per line, tip = the note shown beside the spot on the page, target = what Show Me points at, tab = the dashboard tab it is on, without = the answer when that spot isn't on this client's dashboard, instead = the question whose spot to show in that case, top = shown before they search. tour = the first look around, in order; steps whose target isn't on the page are skipped.",
   "topics": [
     {
       "id": "edit", "group": "Your website", "top": true,
@@ -7,6 +7,7 @@
       "words": "edit text copy update content wording typo price prices phone number hours fix rewrite headline website site",
       "a": ["Press Edit Website. Your real site opens, ready to edit.", "Click any words, type the new version and press Done.", "When it all looks right, press Publish. Visitors don't see anything until you do."],
       "target": "#editor-btn", "tab": "overview", "tip": "Press this to open your site and start changing it.",
+      "instead": "request",
       "without": ["Your site doesn't have click-to-edit yet, so we make changes for you.", "Tell us which page, what it says now and what it should say."]
     },
     {
@@ -15,14 +16,16 @@
       "words": "picture pictures image images swap replace upload gallery pics logo headshot",
       "a": ["Press Edit Website, then click the photo you want to replace.", "Pick one from your photo library or upload a new one, then press Done.", "Press Publish when you're ready for visitors to see it."],
       "target": "#editor-btn", "tab": "overview", "tip": "Press this, then click the photo you want to change.",
-      "without": ["Your site doesn't have click-to-edit yet. Upload the new photo under Project files and tell us where it goes."]
+      "instead": "request",
+      "without": ["Your site doesn't have click-to-edit yet, so we make changes for you.", "Send us the new photo and tell us where it goes."]
     },
     {
       "id": "undo", "group": "Your website",
-      "q": "I changed something by mistake. Can I undo it?",
-      "words": "undo revert restore mistake broke broken messed up wrong previous old version history go back",
+      "q": "I made a mistake. Can I undo it?",
+      "words": "undo changed revert restore mistake broke broken messed up wrong previous old version history go back",
       "a": ["Yes. Press Edit Website, then open History in the bar at the bottom.", "Find the change and press Put the Old Version Back, then publish.", "If you haven't published yet, visitors never saw it."],
       "target": "#editor-btn", "tab": "overview", "tip": "Open the editor here, then press History.",
+      "instead": "request",
       "without": ["Tell us what changed and what it should go back to, and we'll fix it."]
     },
     {
@@ -34,11 +37,12 @@
       "without": ["Refresh the page first. If you still see the old version, tell us which page and what you expected to see."]
     },
     {
-      "id": "cant-click", "group": "Your website",
-      "q": "Something on my website won't let me edit it",
-      "words": "can't cannot click locked not editable button link menu video page add new section feature",
-      "a": ["Some parts aren't open for editing yet, such as videos, link addresses and some pages.", "Tell us which page and what you'd like changed. New pages and new features go through us too."],
-      "ask": true
+      "id": "request", "group": "Your website", "top": true,
+      "q": "Can you change something for me?",
+      "words": "request ask do it can't cannot click locked won't let not editable button link menu video page pages add new section feature",
+      "a": ["Yes. Press Request a change, tell us what to update and add any photos or files.", "We'll email you when it's live.", "Use this for anything you can't click in the editor, such as videos, links and new pages."],
+      "target": "#request-link", "tab": "overview", "tip": "Tell us what to change here. We'll email you when it's live.",
+      "without": ["Yes. Tell us which page and what you'd like changed. New pages and new features go through us too."]
     },
     {
       "id": "see-site", "group": "Your website",
@@ -123,6 +127,7 @@
   ],
   "tour": [
     { "target": "#editor-btn", "tab": "overview", "title": "Change your website", "tip": "Press this, click any words or photo, and change it. Nothing goes live until you publish." },
+    { "target": "#request-link", "tab": "overview", "title": "Have us change it", "tip": "Tell us what to update and we'll email you when it's live." },
     { "target": "#project-card", "tab": "overview", "title": "Where your project is", "tip": "How much is done, what we're working on now, and your billing status." },
     { "target": "#schedule-card .portal-cal__head", "tab": "overview", "title": "When it will be ready", "tip": "Your estimated completion date, with every step on the calendar below." },
     { "target": "#files-card", "tab": "overview", "title": "Send us files", "tip": "Drop in logos, photos and copy. Files from us show up here too." },

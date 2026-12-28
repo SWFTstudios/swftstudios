@@ -17,6 +17,7 @@ test("everything help points at is really on the dashboard", () => {
     }
     assert.ok(s.tip, `${s.target} has no tip`);
   }
+  for (const t of help.topics) if (t.instead) assert.ok(help.topics.some((x) => x.id === t.instead), t.instead);
   assert.equal(new Set(help.topics.map((t) => t.id)).size, help.topics.length);
 });
 
@@ -29,7 +30,7 @@ test("questions in a client's own words find the right answer first", () => {
     ["swap a picture", "photos"], ["upload a new photo to my website", "photos"], ["undo a mistake", "undo"],
     ["my change isn't live", "not-showing"], ["when does my site launch", "when"], ["what step are we on", "progress"],
     ["send you my logo", "files"], ["how much traffic am I getting", "visitors"], ["where's my invoice", "billing"],
-    ["forgot my password", "password"], ["stop the emails", "emails"], ["how do i log in again", "get-back"], ["add a new page", "cant-click"],
+    ["forgot my password", "password"], ["stop the emails", "emails"], ["how do i log in again", "get-back"], ["add a new page", "request"], ["can you change something for me", "request"], ["it won't let me click", "request"],
   ]) assert.equal(first(q), id, q);
   assert.equal(first("zebra"), undefined);
   assert.equal(first("how do I"), undefined);

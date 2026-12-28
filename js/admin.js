@@ -1187,7 +1187,174 @@
     loadWebsites();
   }
 
-  var RENDER = { overview: renderOverview, websites: renderWebsites, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
+  /* ---------- Requests: what clients asked for, from message to proof ----------
+     #requests = all, #requests/<id> = one. The steps are in docs/CHANGE_REQUESTS.md. */
+  var REQ_STATUS = { new: "New", working: "Claude is on it", ready: "Ready for you to check", published: "Live, tell the client", sent: "Client told", closed: "Closed" };
+  // Opens Slack's "create app" page with everything filled in; only the webhook is left to switch on.
+  var SLACK_APP = "https://api.slack.com/apps?new_app=1&manifest_json=" + encodeURIComponent(JSON.stringify({
+    display_information: { name: "SWFT client requests", description: "Posts when a client asks for a change" },
+    features: { bot_user: { display_name: "SWFT client requests", always_online: true } },
+    oauth_config: { scopes: { bot: ["incoming-webhook"] } },
+  }));
+  var requestId = null, reqs = null, reqRoot = null;
+
+  function reqPost(body) {
+    return P.api("/api/admin/requests", { method: "POST", body: JSON.stringify(body) }).then(function (x) {
+      if (x.res.ok && x.data.ok) return x.data;
+      alert((x.data && x.data.error) || "Could not save.");
+      return null;
+    });
+  }
+  function loadRequests() {
+    return P.api("/api/admin/requests").then(function (r) {
+      if (!r.res.ok || !r.data.ok) { reqRoot.replaceChildren(card("Requests", [notice((r.data && r.data.error) || "Could not load requests.")])); return; }
+      reqs = r.data;
+      drawRequests();
+    });
+  }
+  function button(text, fn, main) {
+    return el("button", { class: main ? "mf-btn mf-btn--sm" : "admin-row-btn", type: "button", text: text, onclick: function (e) {
+      var b = e.currentTarget; b.disabled = true;
+      Promise.resolve(fn(b)).then(function () { b.disabled = false; }, function () { b.disabled = false; });
+    } });
+  }
+
+  function requestRows(list) {
+    return el("ul", { class: "admin-reqs" }, list.map(function (r) {
+      return el("li", {}, [el("a", { class: "admin-req", href: "#requests/" + r.id }, [
+        el("span", { class: "admin-req__what" }, [el("strong", { text: r.site }), el("span", { text: r.body.length > 140 ? r.body.slice(0, 140) + "…" : r.body }), el("small", { class: "admin-muted", text: r.name + " · " + date(r.createdAt) })]),
+        el("span", { class: "admin-pcard__status" + (r.status === "ready" || r.status === "published" ? " admin-pcard__why" : ""), text: REQ_STATUS[r.status] }),
+      ])]);
+    }));
+  }
+
+  function linkMaker() {
+    var pick = el("select", { class: "admin-plist__sort", "aria-label": "Website" }, reqs.sites.map(function (s) { return el("option", { value: s.id, text: s.name }); }));
+    var out = el("div", { class: "admin-login-link", hidden: "hidden" });
+    var make = function (fresh) {
+      return reqPost({ action: "link", websiteId: pick.value, fresh: !!fresh }).then(function (d) {
+        if (!d) return;
+        var input = el("input", { type: "text", readonly: "readonly", "aria-label": "Client link", value: d.link, onfocus: function (e) { e.target.select(); } });
+        out.replaceChildren(el("div", { class: "admin-inline-form" }, [input, button("Copy", function (b) {
+          return navigator.clipboard.writeText(d.link).then(function () { b.textContent = "Copied"; }, function () { input.select(); });
+        }), button("Replace link", function () {
+          if (confirm("Make a new link for this website? The old one stops working.")) return make(true);
+        })]));
+        out.hidden = false;
+      });
+    };
+    pick.onchange = function () { out.hidden = true; };
+    return card("Send a client their link", [
+      el("p", { class: "admin-muted", text: "Each website has its own private link. The client opens it, says what to change and adds photos. No password. Anyone with the link can send requests and see that website's list." }),
+      el("div", { class: "admin-inline-form" }, [pick, button("Get link", function () { return make(false); }, true)]),
+      out,
+    ]);
+  }
+
+  function slackCard() {
+    if (reqs.slack) {
+      return card("Slack", [
+        el("p", { class: "admin-muted", text: "Connected. New requests post to your Slack channel." }),
+        button("Disconnect", function () { if (confirm("Stop posting requests to Slack?")) return reqPost({ action: "slack", webhook: "" }).then(function (d) { if (d) return loadRequests(); }); }),
+      ]);
+    }
+    var input = el("input", { type: "password", autocomplete: "off", placeholder: "https://hooks.slack.com/services/…", "aria-label": "Slack webhook link", required: "required" });
+    return card("Slack", [
+      notice("Slack isn't connected yet, so new requests only reach your email."),
+      el("ol", { class: "admin-steps" }, [
+        el("li", {}, [el("a", { href: SLACK_APP, target: "_blank", rel: "noopener", text: "Create the Slack app" }), ". It's already filled in. Pick your workspace and press Create."]),
+        el("li", { text: "Open Incoming Webhooks, press Add New Webhook, and pick the channel." }),
+        el("li", { text: "Copy the Webhook URL and paste it here." }),
+      ]),
+      el("form", { class: "admin-inline-form", onsubmit: function (e) {
+        e.preventDefault();
+        reqPost({ action: "slack", webhook: input.value }).then(function (d) { if (d) loadRequests(); });
+      } }, [input, el("button", { class: "mf-btn mf-btn--sm", type: "submit", text: "Connect Slack" })]),
+    ]);
+  }
+
+  function drawRequestList() {
+    var open = reqs.requests.filter(function (r) { return r.status !== "sent" && r.status !== "closed"; });
+    var done = reqs.requests.filter(function (r) { return open.indexOf(r) === -1; });
+    reqRoot.replaceChildren.apply(reqRoot, [
+      card("Requests", [open.length ? requestRows(open) : el("p", { class: "admin-muted", text: "Nothing waiting." })]),
+      linkMaker(),
+      slackCard(),
+      done.length ? el("details", { class: "portal-card admin-sites-fold" }, [el("summary", { text: "Finished (" + done.length + ")" }), requestRows(done)]) : null,
+    ].filter(Boolean));
+  }
+
+  function fileUrl(f) { return "/api/admin/requests?file=" + encodeURIComponent(f.id); }
+
+  function proofPics(r, kind, label) {
+    var pics = r.files.filter(function (f) { return f.kind === kind && f.picture; });
+    var input = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp,image/gif", hidden: "hidden", onchange: function () {
+      if (!input.files[0]) return;
+      var fd = new FormData();
+      fd.append("id", r.id); fd.append("kind", kind); fd.append("file", input.files[0]);
+      fetch("/api/admin/requests", { method: "POST", body: fd, credentials: "same-origin" }).then(function (res) { return res.json(); })
+        .then(function (d) { if (!d.ok) alert(d.error || "Upload failed."); return loadRequests(); }, function () { alert("Upload failed. Check your connection."); });
+    } });
+    return el("div", { class: "admin-proof" }, [el("h3", { class: "admin-photos__title", text: label })].concat(pics.map(function (f) {
+      return el("figure", {}, [el("a", { href: fileUrl(f), target: "_blank", rel: "noopener" }, [el("img", { src: fileUrl(f), alt: label + " picture" })]),
+        r.status === "sent" ? null : button("Remove", function () { return reqPost({ action: "remove_file", id: f.id }).then(function (d) { if (d) return loadRequests(); }); })]);
+    }), r.status === "sent" ? (pics.length ? [] : [el("p", { class: "admin-muted", text: "None." })]) : [input, button("Add picture", function () { input.click(); })]));
+  }
+
+  function drawRequest(r) {
+    var sent = r.status === "sent";
+    var link = function (text, href, main) { return el("a", { class: main ? "mf-btn mf-btn--sm" : "admin-row-btn", href: href, target: "_blank", rel: "noopener", text: text }); };
+    var setStatus = function (s) { return reqPost({ action: "status", id: r.id, status: s }).then(function (d) { if (d) return loadRequests(); }); };
+    var actions = [];
+    if (r.previewUrl) actions.push(link("Open preview", r.previewUrl, r.status === "ready"));
+    if (r.siteUrl) actions.push(link("Live website", r.siteUrl));
+    if (r.threadUrl) actions.push(link("Open in Claude", r.threadUrl));
+    var next = { new: "Claude picks this up and makes the change on a preview.", working: "Claude is making the change on a preview.", ready: "Check the preview. If it's good, tell Claude to publish.", published: "It's live. Read the message below, then send it.", sent: "Sent " + date(r.sentAt) + ".", closed: "Nothing more to do." }[r.status];
+    var given = r.files.filter(function (f) { return f.kind === "client"; });
+    var words = el("textarea", { "aria-label": "Message to the client", maxlength: "4000", placeholder: "What changed, in plain words" });
+    words.value = r.summary;
+    if (sent) words.readOnly = true;
+    var choose = el("select", { class: "admin-plist__sort", "aria-label": "Status" }, Object.keys(REQ_STATUS).filter(function (k) { return k !== "sent"; }).map(function (k) { return el("option", { value: k, text: REQ_STATUS[k] }); }));
+    if (!sent) choose.value = r.status;
+    choose.onchange = function () { setStatus(choose.value); };
+
+    reqRoot.replaceChildren(el("div", { class: "portal-card admin-project" }, [
+      el("div", {}, [el("a", { class: "admin-back", href: "#requests", text: "\u2190 All requests" })]),
+      el("div", { class: "admin-project-head" }, [
+        el("div", {}, [el("h2", { class: "admin-project-title", text: r.site }), el("p", { class: "admin-muted", text: r.name + " · " + r.email + " · " + date(r.createdAt) })]),
+        el("div", { class: "admin-project-actions" }, actions),
+      ]),
+      el("p", { class: "admin-req__next" }, [el("strong", { text: REQ_STATUS[r.status] + ". " }), next]),
+      el("h3", { class: "admin-photos__title", text: "They asked for" }),
+      el("p", { class: "admin-req__body", text: r.body }),
+      r.page ? el("p", { class: "admin-muted", text: "Page: " + r.page }) : null,
+      given.length ? el("ul", { class: "admin-req__files" }, given.map(function (f) { return el("li", {}, [el("a", { href: fileUrl(f), target: "_blank", rel: "noopener", text: f.name })]); })) : null,
+      el("div", { class: "admin-proofs" }, [proofPics(r, "before", "Before"), proofPics(r, "after", "After")]),
+      el("label", { class: "admin-field" }, [el("span", { text: "Message to the client" }), words]),
+      sent ? null : el("div", { class: "admin-row-actions" }, [
+        r.status === "published" ? button("Send update to " + r.name, function () {
+          if (!confirm("Email this update to " + r.email + "?")) return;
+          return reqPost({ action: "send", id: r.id, summary: words.value }).then(function (d) { if (d) return loadRequests(); });
+        }, true) : null,
+        button("Save message", function (b) { return reqPost({ action: "save", id: r.id, summary: words.value }).then(function (d) { if (d) { r.summary = words.value; b.textContent = "Saved"; } }); }),
+        choose,
+      ]),
+    ]));
+    window.scrollTo(0, 0);
+  }
+
+  function drawRequests() {
+    if (!reqs) return;
+    var r = requestId && reqs.requests.find(function (x) { return x.id === requestId; });
+    if (r) drawRequest(r); else { requestId = null; drawRequestList(); }
+  }
+  function renderRequests(root) {
+    reqRoot = root;
+    root.replaceChildren(card("Requests", [el("p", { class: "admin-muted", text: "Loading…" })]));
+    loadRequests();
+  }
+
+  var RENDER = { overview: renderOverview, requests: renderRequests, websites: renderWebsites, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
   var drawn = {};
 
   function show(tab) {
@@ -1195,7 +1362,7 @@
     document.querySelectorAll(".admin-panel").forEach(function (p) { p.hidden = p.id !== "tab-" + tab; });
     var root = document.getElementById("tab-" + tab);
     if (!drawn[tab] || tab === "overview") { RENDER[tab](root); drawn[tab] = true; }
-    var h = "#" + tab + (tab === "clients" && route.id ? "/" + encodeURIComponent(route.id) : tab === "websites" && siteId ? "/" + encodeURIComponent(siteId) : "");
+    var h = "#" + tab + (tab === "clients" && route.id ? "/" + encodeURIComponent(route.id) : tab === "websites" && siteId ? "/" + encodeURIComponent(siteId) : tab === "requests" && requestId ? "/" + encodeURIComponent(requestId) : "");
     try { history.replaceState(null, "", h); } catch (e) { /* ignore */ }
   }
 
@@ -1204,6 +1371,7 @@
     var parts = (location.hash || "").slice(1).split("/");
     route.id = parts[0] === "clients" && parts[1] ? decodeURIComponent(parts[1]) : null;
     siteId = parts[0] === "websites" && parts[1] ? decodeURIComponent(parts[1]) : null;
+    requestId = parts[0] === "requests" && parts[1] ? decodeURIComponent(parts[1]) : null;
     return parts[0];
   }
 
@@ -1228,6 +1396,7 @@
       if (!RENDER[t]) return;
       if (t === "clients" && drawn.clients) { if (document.getElementById("tab-clients").hidden) show(t); applyRoute(); }
       else if (t === "websites" && drawn.websites) { if (document.getElementById("tab-websites").hidden) show(t); drawWebsites(); }
+      else if (t === "requests" && drawn.requests) { if (document.getElementById("tab-requests").hidden) show(t); loadRequests(); }
       else show(t);
     });
   }

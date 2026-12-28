@@ -242,3 +242,21 @@ a.admin-back { display: inline-block; text-decoration: none; }
 .admin-photos a { display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: rgba(127, 127, 127, 0.12); }
 .admin-photos a:focus-visible { outline: 2px solid var(--swft-signal, #ff5a36); outline-offset: 2px; }
 .admin-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Requests tab */
+.admin-reqs { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.admin-reqs li + li { border-top: 1px solid var(--swft-border); }
+.admin-req { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem 1.25rem; padding: 0.9rem 0; color: inherit; text-decoration: none; }
+.admin-req:hover strong { text-decoration: underline; }
+.admin-req:focus-visible { outline: 2px solid var(--swft-signal, #ff5a36); outline-offset: 2px; border-radius: 8px; }
+.admin-req__what { display: grid; gap: 0.2rem; min-width: 0; overflow-wrap: anywhere; }
+.admin-req > .admin-pcard__status { flex: none; }
+.admin-req__next { margin: 1rem 0 0; }
+.admin-req__body { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.admin-req__files { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.admin-inline-form input[type="password"] { flex: 1 1 14rem; min-width: 0; }
+.admin-steps { margin: 0.75rem 0 1rem; padding-left: 1.3rem; }
+.admin-proofs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 1.25rem; }
+.admin-proof figure { margin: 0 0 0.75rem; display: grid; gap: 0.5rem; justify-items: start; }
+.admin-proof img { display: block; max-width: 100%; max-height: 24rem; border: 1px solid var(--swft-border); border-radius: 12px; }
+@media (max-width: 560px) { .admin-req { flex-direction: column; } }

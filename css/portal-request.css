@@ -1,0 +1,23 @@
+/* /portal/request.html: the private "Request a change" page clients open from their link */
+.portal-page.rq-page main { padding-top: max(1.5rem, env(safe-area-inset-top)); }
+.rq-brand.sn-brand { margin: 0 0 1.75rem; }
+.rq-title { margin: 0 0 0.5rem; font-size: var(--swft-h3); line-height: 1.05; letter-spacing: -0.02em; color: var(--swft-text-strong); }
+.rq-h2 { margin: 0 0 0.5rem; font-size: var(--swft-h6); line-height: 1.2; color: var(--swft-text-strong); }
+.rq-form { display: grid; gap: 1.25rem; }
+.rq-form[hidden] { display: none; }
+.rq-form label { display: block; color: var(--swft-text-strong); font-size: 1rem; }
+.rq-opt { color: var(--swft-muted); font-size: 0.875rem; }
+.rq-form textarea, .rq-form input:not([type="file"]) { display: block; width: 100%; box-sizing: border-box; margin-top: 0.4rem; padding: 0.8rem 0.9rem; border: 1px solid var(--mf-line-strong, var(--swft-border)); border-radius: 12px; background: transparent; color: var(--swft-text-strong); font: inherit; font-size: 1rem; }
+.rq-form textarea { resize: vertical; line-height: 1.5; }
+.rq-form ::placeholder { color: var(--swft-muted); opacity: 1; }
+.rq-form :is(textarea, input):focus-visible { outline: 2px solid var(--swft-text-strong); outline-offset: 1px; }
+.rq-form [aria-invalid="true"] { border-color: var(--swft-error); }
+.rq-form .portal-msg { margin-top: 0; }
+.rq-two { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.rq-files, .rq-list { list-style: none; margin: 0; padding: 0; }
+.rq-files li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+.rq-files button { flex: none; min-height: 2.75rem; padding: 0 0.5rem; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.rq-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--swft-border); font-size: 1rem; }
+.rq-list li:first-child { border-top: 0; }
+.rq-list span { min-width: 0; overflow-wrap: anywhere; }
+.rq-list strong { flex: none; font-size: 0.9rem; font-weight: 600; color: var(--swft-text-strong); }

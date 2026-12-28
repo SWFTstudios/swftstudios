@@ -176,12 +176,13 @@
     }
 
     function answer(t) {
-      var here = available(t), lines = !t.target || here ? t.a : t.without || t.a;
+      var here = available(t), lines = !t.target || here ? t.a : t.without || t.a, other = data.topics.filter(function (x) { return x.id === t.instead; })[0];
+      var to = here ? t : other && available(other) ? other : null; // what Show Me Where points at
       var out = lines.length > 1 && lines === t.a && here ? h("ol", "help-steps") : h("div", "help-steps");
       lines.forEach(function (x) { out.append(h(out.tagName === "OL" ? "li" : "p", null, x)); });
       var row = h("div", "help-foot");
-      if (here) row.append(btn("mf-btn mf-btn--sm", "Show Me Where", function () { panel.close(); point(t); }));
-      row.append(btn("mf-btn mf-btn--sm" + (here || !(t.ask || lines === t.without) ? " mf-btn--ghost" : ""), here ? "Still Stuck? Ask Us" : "Ask Us", function () { ask(); }));
+      if (to) row.append(btn("mf-btn mf-btn--sm", "Show Me Where", function () { panel.close(); point(to); }));
+      row.append(btn("mf-btn mf-btn--sm" + (to || !(t.ask || lines === t.without) ? " mf-btn--ghost" : ""), to ? "Still Stuck? Ask Us" : "Ask Us", function () { ask(); }));
       view(t.q, [out, row], true);
     }
 

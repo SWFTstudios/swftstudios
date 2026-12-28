@@ -58,6 +58,14 @@
         </div>
       </section>
 
+      <section class="portal-card portal-site__top" id="request-card" style="flex-wrap:wrap;" hidden aria-labelledby="request-title">
+        <div style="flex:1 1 14rem;">
+          <p class="portal-stat-label" id="request-title">Need something changed?</p>
+          <p class="portal-muted" style="margin:0.35rem 0 0;">Tell us what to update. We'll email you when it's live.</p>
+        </div>
+        <a class="mf-btn mf-btn--sm" id="request-link" href="/portal/request.html">Request a change</a>
+      </section>
+
       <section class="portal-card portal-overview" id="project-card" aria-label="Project overview">
         <div class="portal-overview__top">
           <p class="portal-stat-label">Project</p>
@@ -482,6 +490,11 @@
         }
         SWFTPortal.qs("#welcome").textContent = "Signed in as " + data.user.email;
         var help = SWFTHelp.mount({ tab: selectTab });
+        var requests = SWFTPortal.api("/api/portal/requests").then(function (r) {
+          if (!r.data || !r.data.link) return;
+          SWFTPortal.qs("#request-link").href = r.data.link;
+          SWFTPortal.qs("#request-card").hidden = false;
+        });
         if (!data.project) {
           SWFTPortal.qs("#tier-name").textContent = "No project yet";
           var meta = SWFTPortal.qs("#project-meta");
@@ -519,7 +532,7 @@
           });
         }
         // Offer the look around once the cards it points at are in place.
-        Promise.allSettled([loadProject(), loadEditor()]).then(help.welcome);
+        Promise.allSettled([loadProject(), loadEditor(), requests]).then(help.welcome);
         // Pick up changes SWFT makes (dates, steps) when the client comes back to the tab, and every few minutes.
         document.addEventListener("visibilitychange", function () { if (!document.hidden) loadProject(); });
         setInterval(function () { if (!document.hidden) loadProject(); }, 180000);
