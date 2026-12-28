@@ -40,7 +40,9 @@
     async requireAuth() {
       const { res, data } = await api("/api/portal/me");
       if (!res.ok || !data.ok) {
-        window.location.href = "/portal/login.html";
+        // Keep ?edit=<site> (from the client's own site, /edit) so signing in still ends in the editor.
+        const edit = params().get("edit");
+        window.location.replace("/portal/login.html" + (edit ? "?edit=" + encodeURIComponent(edit) : ""));
         return null;
       }
       return data;

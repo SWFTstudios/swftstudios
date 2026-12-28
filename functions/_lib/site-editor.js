@@ -17,10 +17,10 @@ export const EDITOR_SITES = {
   "39dc3177d0fff8102f39831c182d91c9": { host: "evolivepro.com", binding: "EVO_EDITOR" },
 };
 
-/** The site this user may edit, or null. Admins name a project; clients only ever get their own. */
-export async function editorSiteFor(env, db, user, { admin = false, projectId = "" } = {}) {
+/** The site this user may edit, or null. Admins name a project or a site; clients only ever get their own. */
+export async function editorSiteFor(env, db, user, { admin = false, projectId = "", host = "" } = {}) {
   let ids = [];
-  if (admin) ids = projectId ? [projectId] : [];
+  if (admin) ids = projectId ? [projectId] : Object.keys(EDITOR_SITES).filter((x) => EDITOR_SITES[x].host === host);
   else {
     const { results } = await db
       .prepare("SELECT id FROM projects WHERE user_id = ? ORDER BY datetime(created_at) DESC")
