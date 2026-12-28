@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { hashPassword } from "../../functions/_lib/portal-auth.js";
 import { createSession, upsertPaidUser } from "../../functions/_lib/portal-db.js";
 import * as onboard from "../../functions/api/portal/onboard.js";
+import * as forgot from "../../functions/api/portal/forgot.js";
 import * as adminProject from "../../functions/api/admin/project.js";
 
 const ORIGIN = "https://www.swftstudios.com";
@@ -142,4 +143,55 @@ test("admin Send login link emails a one-time link, replaces older ones, and dou
   assert.equal((await send({ sid: other })).status, 403);
   assert.equal((await send({ origin: "https://evil.example" })).status, 403);
   assert.equal((await adminProject.onRequestPost(req(db, "/api/admin/project", { action: "send_login_link", projectId: "nope" }, { sid: admin }))).status, 404);
+});
+
+const ask = (db, email, opts) => forgot.onRequestPost(req(db, "/api/portal/forgot", { email }, opts));
+const minutesAgo = (db, n) => db.raw.prepare("UPDATE invite_tokens SET created_at = datetime('now', ?)").run(`-${n} minutes`);
+
+test("Forgot password: a link lasting an hour sets a new password and signs out everywhere else", async () => {
+  const db = makeDb();
+  await signUp(db, { email: "tim@example.com", password: "forgotten-password" });
+  assert.equal(db.raw.prepare("SELECT COUNT(*) n FROM sessions").get().n, 1);
+  assert.deepEqual(await (await ask(db, " TIM@example.com ")).json(), { ok: true });
+  assert.deepEqual(mails[0].to, ["tim@example.com"]);
+  assert.equal(mails[0].subject, "Reset your SWFT password");
+  assert.match(mails[0].text, /expires in 1 hour/);
+  const left = Date.parse(db.raw.prepare("SELECT expires_at e FROM invite_tokens").get().e) - Date.now();
+  assert.ok(left > 59 * 60000 && left <= 60 * 60000);
+
+  const old = db.raw.prepare("SELECT id FROM sessions").get().id;
+  const r = await signUp(db, { email: "tim@example.com", password: "brand-new-password", inviteToken: tokenFrom(mails[0]) });
+  assert.equal(r.status, 200);
+  assert.equal(db.raw.prepare("SELECT COUNT(*) n FROM sessions WHERE id = ?").get(old).n, 0);
+  assert.equal(db.raw.prepare("SELECT COUNT(*) n FROM sessions").get().n, 1, "only the new sign-in");
+  assert.equal((await (await signUp(db, { email: "tim@example.com", password: "forgotten-password" })).json()).code, "exists");
+});
+
+test("Forgot password works for an account that never had one", async () => {
+  const db = makeDb();
+  await paidClient(db);
+  await ask(db, "tim@example.com");
+  assert.equal(mails[0].subject, "Set up your SWFT client portal");
+  assert.equal((await signUp(db, { email: "tim@example.com", password: "tims-own-password", inviteToken: tokenFrom(mails[0]) })).status, 200);
+});
+
+test("Forgot password doesn't reveal accounts, flood an inbox, or cancel a link SWFT sent", async () => {
+  const db = makeDb();
+  await paidClient(db);
+  const known = await ask(db, "tim@example.com"), unknown = await ask(db, "nobody@example.com");
+  assert.equal(known.status, unknown.status);
+  assert.equal(await known.text(), await unknown.text());
+  assert.equal(mails.length, 1);
+  await ask(db, "tim@example.com");
+  assert.equal(mails.length, 1, "one per five minutes");
+
+  minutesAgo(db, 10);
+  await ask(db, "tim@example.com");
+  assert.equal(mails.length, 2);
+  assert.equal((await signUp(db, { email: "tim@example.com", password: "tims-own-password", inviteToken: tokenFrom(mails[0]) })).status, 200, "the first link still works");
+  assert.equal(db.raw.prepare("SELECT COUNT(*) n FROM invite_tokens").get().n, 0, "using one cancels the rest");
+
+  assert.equal((await ask(db, "nope")).status, 400);
+  assert.equal((await ask(db, "tim@example.com", { origin: "https://evil.example" })).status, 403);
+  assert.equal(mails.length, 2);
 });
