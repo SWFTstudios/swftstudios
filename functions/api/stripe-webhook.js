@@ -8,6 +8,7 @@ import { escapeHtml } from "../_lib/resend.js";
 import { sendPersonEmail } from "../_lib/email-prefs.js";
 import {
   createInviteToken,
+  recordProjectPayment,
   requireDb,
   updateSubscriptionStatus,
   upsertPaidUser,
@@ -66,6 +67,7 @@ export async function onRequestPost(context) {
   try {
     await handleStripeEvent(env, event, {
       upsertPaidUser,
+      recordProjectPayment,
       createInviteToken,
       updateSubscriptionStatus,
       getStripeTier: getStripeTier,

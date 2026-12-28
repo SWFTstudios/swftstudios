@@ -13,7 +13,7 @@ import * as portalProject from "../../functions/api/portal/project.js";
 const ORIGIN = "https://www.swftstudios.com";
 const read = (f) => readFileSync(new URL(f, import.meta.url), "utf8");
 
-function makeDb(migrations = ["0001_portal.sql", "0002_admin_notes.sql", "0003_subscribers.sql", "0004_project_progress.sql"]) {
+function makeDb(migrations = ["0001_portal.sql", "0002_admin_notes.sql", "0003_subscribers.sql", "0004_project_progress.sql", "0014_project_payments.sql"]) {
   const sql = new DatabaseSync(":memory:");
   sql.exec("PRAGMA foreign_keys = ON");
   for (const f of migrations) sql.exec(read(`../../migrations/${f}`));
@@ -146,7 +146,7 @@ test("analytics endpoint is admin-only and degrades per source", async () => {
 });
 
 /* ---------- default steps, editing, billing label ---------- */
-import { upsertPaidUser } from "../../functions/_lib/portal-db.js";
+import { recordProjectPayment, upsertPaidUser } from "../../functions/_lib/portal-db.js";
 import { DEFAULT_STEPS } from "../../functions/_lib/default-steps.js";
 import { handleStripeEvent } from "../../functions/_lib/stripe-webhook.js";
 import { getProjectView, seedDefaultSteps } from "../../functions/_lib/projects.js";
@@ -184,6 +184,7 @@ test("a checkout with no tier metadata is a custom project, not 'unknown'", asyn
     data: { object: { id: "cs_3", mode: "payment", customer: "cus_3", customer_details: { email: "tim@example.com", name: "Tim" }, metadata: {} } },
   }, {
     upsertPaidUser,
+    recordProjectPayment,
     createInviteToken: async () => "tok",
     updateSubscriptionStatus: async () => {},
     getStripeTier: () => null,
@@ -197,6 +198,43 @@ test("a checkout with no tier metadata is a custom project, not 'unknown'", asyn
   assert.equal(view.project.tierName, "Custom project");
   assert.equal(view.project.billing, "one_time");
   assert.equal(view.milestones.length, DEFAULT_STEPS.length);
+});
+
+test("the final 50% lands on the client's existing project, once, with no second project or invite", async () => {
+  const db = makeDb();
+  const sent = [];
+  const pay = (o) => handleStripeEvent({ DB: db }, { type: "checkout.session.completed", data: { object: { mode: "payment", payment_status: "paid", amount_total: 40000, currency: "usd", metadata: {}, ...o, customer_details: { email: o.email } } } }, {
+    upsertPaidUser, recordProjectPayment, createInviteToken: async () => "tok", updateSubscriptionStatus: async () => {}, getStripeTier: () => null, tierIdFromPriceId: () => null, sendInviteEmail: async (_e, m) => { sent.push(m); },
+  });
+  const count = (t) => db.raw.prepare(`SELECT COUNT(*) n FROM ${t}`).get().n;
+  const step = (id) => stepsOf(db, id).find((s) => s.title === "Final payment").status;
+
+  await pay({ id: "cs_deposit", email: "tim@example.com" });
+  const { id } = db.raw.prepare("SELECT id FROM projects").get();
+  assert.deepEqual([count("projects"), sent.length, step(id)], [1, 1, "upcoming"]);
+  await pay({ id: "cs_deposit", email: "tim@example.com" });
+  assert.equal(step(id), "upcoming", "a repeat of the deposit isn't the final payment");
+
+  // A bank transfer that hasn't cleared doesn't tick the step.
+  assert.equal((await pay({ id: "cs_final", email: "TIM@example.com", payment_status: "unpaid" })).projectId, id);
+  assert.equal(step(id), "upcoming");
+  // Paid, and the same event again after the step is done.
+  for (let i = 0; i < 2; i++) assert.equal((await pay({ id: "cs_final", email: "tim@example.com" })).projectId, id);
+  assert.equal(step(id), "done");
+  assert.deepEqual({ ...db.raw.prepare("SELECT project_id, amount FROM project_payments").get() }, { project_id: id, amount: 40000 });
+  assert.deepEqual([count("projects"), count("project_payments"), count("users"), sent.length], [1, 1, 1, 2]); // both invites are from the deposit and its repeat
+
+  // Named project: any email works, and no account is made for it.
+  await pay({ id: "cs_other", email: "books@example.com", metadata: { projectId: id } });
+  assert.deepEqual([count("projects"), count("users"), sent.length], [1, 1, 2]);
+
+  // With nothing owed, or for a package, it is new work and gets its own project.
+  await pay({ id: "cs_new", email: "tim@example.com" });
+  assert.equal(count("projects"), 2);
+  await pay({ id: "cs_tier", email: "tim@example.com", metadata: { tierId: "website-only" } });
+  assert.equal(count("projects"), 3);
+  await pay({ id: "cs_bad", email: "someone@example.com", metadata: { projectId: "nope" } });
+  assert.equal(count("projects"), 4);
 });
 
 test("billing is 'subscription' only when Stripe gave a subscription id", async () => {
