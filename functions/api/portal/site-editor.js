@@ -5,7 +5,8 @@
  * POST /api/portal/site-editor    { url } a one-time link that opens the editor
  *   ?photos=1 adds photos: [{ src, name, group, at }]
  *   ?view=1 on POST returns a link that shows the site in a frame here instead of opening the editor
- * Admins add ?project=<id> to open a client's editor from the dashboard preview.
+ * Admins add ?project=<id> to open a client's editor from the dashboard preview,
+ * or ?host=<site> when they come from that site's /edit address.
  */
 import { isAdminEmail, sameOrigin } from "../../_lib/admin-auth.js";
 import { json, str } from "../../_lib/portal-auth.js";
@@ -24,6 +25,7 @@ async function handle(context, write) {
     const site = await editorSiteFor(env, db, user, {
       admin: isAdminEmail(env, user.email),
       projectId: str(query.get("project"), 64),
+      host: str(query.get("host"), 253).toLowerCase(),
     });
     const headers = { "Cache-Control": "no-store" };
     if (!write) {

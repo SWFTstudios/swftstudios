@@ -11,7 +11,7 @@
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
   <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
-  <link rel="stylesheet" href="/css/portal.css?v=20261228-site">
+  <link rel="stylesheet" href="/css/portal.css?v=20261228-ask">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
 </head>
 <body class="ps-page portal-page">
@@ -32,6 +32,7 @@
       <div class="portal-tabs" role="tablist" aria-label="Dashboard sections">
         <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
         <button type="button" role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false" tabindex="-1">Notifications <span class="portal-tabs__badge" id="unread-badge" hidden></span></button>
+        <button type="button" role="tab" id="tab-question" aria-controls="panel-question" aria-selected="false" tabindex="-1" hidden>Ask a Question</button>
       </div>
 
       <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
@@ -54,6 +55,14 @@
           </div>
           <div id="photos-list"></div>
         </div>
+      </section>
+
+      <section class="portal-card portal-site__top" id="request-card" style="flex-wrap:wrap;" hidden aria-labelledby="request-title">
+        <div style="flex:1 1 14rem;">
+          <p class="portal-stat-label" id="request-title">Need something changed?</p>
+          <p class="portal-muted" style="margin:0.35rem 0 0;">Tell us what to update. We'll email you when it's live.</p>
+        </div>
+        <a class="mf-btn mf-btn--sm" id="request-link" href="/portal/request.html">Request a change</a>
       </section>
 
       <section class="portal-card portal-overview" id="project-card" aria-label="Project overview">
@@ -120,11 +129,26 @@
           <p style="margin:0.75rem 0 0;"><a class="portal-link" id="prefs-link" href="#">All email preferences</a></p>
         </section>
       </div>
+
+      <div id="panel-question" role="tabpanel" aria-labelledby="tab-question" hidden>
+        <section class="portal-card" aria-labelledby="question-title">
+          <h2 class="portal-overview__name" id="question-title">Ask us anything</h2>
+          <p class="portal-muted">Stuck on something, or want a change made for you? Send it here and we'll reply to <strong id="question-email"></strong>.</p>
+          <form class="portal-form" id="question-form" novalidate>
+            <label>
+              Your question
+              <textarea id="question-text" rows="5" maxlength="4000" required></textarea>
+            </label>
+            <div class="portal-actions"><button type="submit" class="mf-btn mf-btn--sm" id="question-btn">Send Question</button></div>
+          </form>
+          <div class="portal-msg" id="question-msg" role="status" hidden></div>
+        </section>
+      </div>
     </div>
   </main>
   <script src="/js/swft-nav.js?v=20261227-glass"></script>
   <script src="/js/swft-analytics.js?v=20261104-ga4"></script>
-  <script src="/js/portal.js?v=20260930b"></script>
+  <script src="/js/portal.js?v=20261228-edit"></script>
   <script src="/js/portal-files.js?v=20261110-files"></script>
   <script src="/js/portal-calendar.js?v=20261110-cal2"></script>
   <script>
@@ -377,25 +401,49 @@
           }
         });
       }
+      // ---------- Ask a Question (functions/api/portal/question.js) ----------
+      function showQuestions(email) {
+        SWFTPortal.qs("#tab-question").hidden = false;
+        SWFTPortal.qs("#question-email").textContent = email;
+        var form = SWFTPortal.qs("#question-form"), box = SWFTPortal.qs("#question-text"), b = SWFTPortal.qs("#question-btn"), msg = SWFTPortal.qs("#question-msg");
+        form.onsubmit = function (e) {
+          e.preventDefault();
+          if (previewMode) { SWFTPortal.showMsg(msg, "This is a preview, so nothing was sent.", "info"); return; }
+          if (!box.value.trim()) { SWFTPortal.showMsg(msg, "Write your question first.", "error"); box.focus(); return; }
+          b.disabled = true; b.textContent = "Sending\u2026"; msg.hidden = true;
+          SWFTPortal.api("/api/portal/question", { method: "POST", body: JSON.stringify({ question: box.value }) })
+            .catch(function () { return { res: {}, data: {} }; })
+            .then(function (r) {
+              b.disabled = false; b.textContent = "Send Question";
+              if (r.res.ok && r.data.ok) { box.value = ""; SWFTPortal.showMsg(msg, "Sent. We'll reply to " + email + ".", "ok"); }
+              else SWFTPortal.showMsg(msg, r.data.error || "That didn't send. Please try again, or email hello@swftstudios.com.", "error");
+            });
+        };
+      }
+
+      var TABS = ["overview", "notifications", "question"];
       function selectTab(name, focus) {
-        ["overview", "notifications"].forEach(function (t) {
+        TABS.forEach(function (t) {
           var on = t === name;
           var tab = SWFTPortal.qs("#tab-" + t);
           tab.setAttribute("aria-selected", String(on)); tab.tabIndex = on ? 0 : -1;
           SWFTPortal.qs("#panel-" + t).hidden = !on;
           if (on && focus) tab.focus();
         });
-        try { history.replaceState(null, "", name === "notifications" ? "#notifications" : location.pathname + location.search); } catch (e) { /* ignore */ }
+        try { history.replaceState(null, "", name !== "overview" ? "#" + name : location.pathname + location.search); } catch (e) { /* ignore */ }
         if (name === "notifications" && unread && !previewMode) {
           SWFTPortal.api("/api/portal/notifications", { method: "POST", body: JSON.stringify({ action: "seen" }) }).then(function (r) { if (r.res.ok) setUnread(0); });
         }
       }
       SWFTPortal.qs("#tab-overview").onclick = function () { selectTab("overview"); };
       SWFTPortal.qs("#tab-notifications").onclick = function () { selectTab("notifications"); };
+      SWFTPortal.qs("#tab-question").onclick = function () { selectTab("question"); };
       SWFTPortal.qs("#new-updates").onclick = function () { selectTab("notifications"); window.scrollTo(0, 0); };
       SWFTPortal.qs(".portal-tabs").addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        selectTab(SWFTPortal.qs("#tab-overview").getAttribute("aria-selected") === "true" ? "notifications" : "overview", true);
+        var shown = TABS.filter(function (t) { return !SWFTPortal.qs("#tab-" + t).hidden; });
+        var at = shown.findIndex(function (t) { return SWFTPortal.qs("#tab-" + t).getAttribute("aria-selected") === "true"; });
+        selectTab(shown[(at + (e.key === "ArrowRight" ? 1 : shown.length - 1)) % shown.length], true);
       });
 
       // Owner preview: /portal/dashboard.html?preview=<projectId>
@@ -413,6 +461,7 @@
           Object.assign(h("a", null, "Back to Projects"), { href: "/admin/#clients" })
         );
         SWFTPortal.qs("#welcome").textContent = "Signed in as " + v.client.email;
+        showQuestions(v.client.email);
         SWFTPortal.qs("#tier-name").textContent = v.project.name;
         SWFTPortal.qs("#project-meta").textContent = v.project.tierName + (v.project.siteHost ? " · Tracking host assigned." : " · Analytics pending.");
         statusBadge(v.project.status, v.project.billing);
@@ -424,13 +473,24 @@
       async function init() {
         var data = await SWFTPortal.requireAuth();
         if (!data) return;
-        var previewId = SWFTPortal.params().get("preview");
+        var previewId = SWFTPortal.params().get("preview"), edit = SWFTPortal.params().get("edit");
+        if (edit) {
+          // From the client's own site, /edit: go straight on to the editor. replace() keeps this page out of the Back button's way.
+          SWFTPortal.qs("#welcome").textContent = "Opening your website\u2026";
+          var opened = await SWFTPortal.api("/api/portal/site-editor?host=" + encodeURIComponent(edit), { method: "POST", body: "{}" }).catch(function () { return { data: {} }; });
+          if (opened.data.url) { window.location.replace(opened.data.url); return; }
+        }
         if (data.user.isAdmin) {
           if (previewId) { preview(previewId); return; }
           window.location.replace("/admin/");
           return;
         }
         SWFTPortal.qs("#welcome").textContent = "Signed in as " + data.user.email;
+        SWFTPortal.api("/api/portal/requests").then(function (r) {
+          if (!r.data || !r.data.link) return;
+          SWFTPortal.qs("#request-link").href = r.data.link;
+          SWFTPortal.qs("#request-card").hidden = false;
+        });
         if (!data.project) {
           SWFTPortal.qs("#tier-name").textContent = "No project yet";
           var meta = SWFTPortal.qs("#project-meta");
@@ -455,6 +515,8 @@
           ? "Tracking host assigned."
           : "Analytics pending. We install tracking when your site is live.";
         statusBadge(data.project.status);
+        showQuestions(data.user.email);
+        if (location.hash === "#question") selectTab("question");
         loadNotes().then(function () { if (location.hash === "#notifications") selectTab("notifications"); });
 
         function loadProject() {

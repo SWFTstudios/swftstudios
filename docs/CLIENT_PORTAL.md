@@ -24,6 +24,12 @@ The dashboard has a **Project files** card: clients upload logos, photos and cop
 
 Clients whose site has the click-to-edit editor get a **Your website** card first on their dashboard: the live site, an **Edit Website** button, and every photo on the site. Pressing it opens their live site in edit mode through a one-time link that lasts two minutes. Owners can open it from the dashboard preview. Setup and how to add a client: [`site-editor.js`](../functions/_lib/site-editor.js). Evo Live Pro needs the D1 binding `EVO_EDITOR` (`evo-site-editor`) on the Pages project; without it the card stays hidden.
 
+A site can offer its own way in: `<site>/edit` redirects to `/portal/dashboard.html?edit=<site>`, which signs the client in if needed and opens the editor. Evo Live Pro has it at `evolivepro.com/edit`.
+
+## Ask a Question
+
+The dashboard's **Ask a Question** tab emails the SWFT inbox (plus `NOTIFY_EMAIL`) with the client as reply-to, so answering is replying to that email. It isn't stored. Only clients with a project see it. API: [`question.js`](../functions/api/portal/question.js).
+
 ## What SWFT stores (D1 `swft-portal`)
 
 - **users** — email, password hash/salt, optional `stripe_customer_id`
