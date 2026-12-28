@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script id="swft-mode">(function(){var m;try{m=localStorage.getItem("swft-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m==="light"||m==="system"?m:"dark")})();</script>
+  <meta charset="utf-8">
+  <title>Request a Change | SWFT Studios</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- No manifest, menu or analytics here on purpose: added to a home screen, this page must reopen
+       with its private link, and that link must not be sent anywhere. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Request a change">
+  <meta name="theme-color" content="#010101">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/app/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
+  <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
+  <link rel="stylesheet" href="/css/portal.css?v=20261228-site">
+  <link rel="stylesheet" href="/css/portal-request.css?v=20261228">
+  <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
+</head>
+<body class="ps-page portal-page rq-page">
+  <main>
+    <div class="portal-shell">
+      <p class="rq-brand">SWFT Studios</p>
+      <h1 class="rq-title">Request a change</h1>
+      <p class="ps-lead" id="lead">Loading…</p>
+      <div id="gate" class="portal-msg" role="alert" hidden></div>
+
+      <form class="portal-card rq-form" id="form" novalidate hidden>
+        <label>What should we change?
+          <textarea id="body" name="body" rows="5" maxlength="4000" required placeholder="Example: change the Friday hours to 9 to 5"></textarea>
+        </label>
+        <label>Which page? <span class="rq-opt">Optional</span>
+          <input id="page" name="page" maxlength="300" placeholder="Home, Contact, or paste the link">
+        </label>
+        <div>
+          <button type="button" class="mf-btn mf-btn--ghost mf-btn--sm" id="pick">Add photos or files</button>
+          <input type="file" id="files" multiple hidden>
+          <ul class="rq-files" id="file-list"></ul>
+        </div>
+        <div class="rq-two">
+          <label>Your name <input id="name" name="name" autocomplete="name" maxlength="120" required></label>
+          <label>Your email <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        </div>
+        <button type="submit" class="mf-btn" id="send">Send request</button>
+        <div id="msg" class="portal-msg" role="alert" hidden></div>
+      </form>
+
+      <section class="portal-card" id="done" tabindex="-1" hidden>
+        <h2 class="rq-h2">We got it</h2>
+        <p>We'll email you when it's live, with a picture of the change.</p>
+        <button type="button" class="mf-btn mf-btn--ghost mf-btn--sm" id="again">Request another change</button>
+      </section>
+
+      <section class="portal-card" id="past" hidden>
+        <h2 class="rq-h2">Your requests</h2>
+        <ul class="rq-list" id="list"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="/js/portal.js?v=20260930b"></script>
+  <script src="/js/portal-request.js?v=20261228"></script>
+</body>
+</html>

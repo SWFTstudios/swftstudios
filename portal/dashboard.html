@@ -56,6 +56,14 @@
         </div>
       </section>
 
+      <section class="portal-card portal-site__top" id="request-card" style="flex-wrap:wrap;" hidden aria-labelledby="request-title">
+        <div style="flex:1 1 14rem;">
+          <p class="portal-stat-label" id="request-title">Need something changed?</p>
+          <p class="portal-muted" style="margin:0.35rem 0 0;">Tell us what to update. We'll email you when it's live.</p>
+        </div>
+        <a class="mf-btn mf-btn--sm" id="request-link" href="/portal/request.html">Request a change</a>
+      </section>
+
       <section class="portal-card portal-overview" id="project-card" aria-label="Project overview">
         <div class="portal-overview__top">
           <p class="portal-stat-label">Project</p>
@@ -431,6 +439,11 @@
           return;
         }
         SWFTPortal.qs("#welcome").textContent = "Signed in as " + data.user.email;
+        SWFTPortal.api("/api/portal/requests").then(function (r) {
+          if (!r.data || !r.data.link) return;
+          SWFTPortal.qs("#request-link").href = r.data.link;
+          SWFTPortal.qs("#request-card").hidden = false;
+        });
         if (!data.project) {
           SWFTPortal.qs("#tier-name").textContent = "No project yet";
           var meta = SWFTPortal.qs("#project-meta");

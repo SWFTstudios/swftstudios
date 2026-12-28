@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28: Client change requests
+
+### Added
+- **Request a change** (`/portal/request.html`): each website has a private link a client can open, say what to change and add photos. No password. Signed-in clients get a button on their dashboard.
+- **Admin > Requests**: every request, its preview, before and after pictures, and the update email that goes to the client when Elombe presses send.
+- New requests post to a Slack channel. How it works: `docs/CHANGE_REQUESTS.md`. Needs migration `0013_change_requests.sql`.
+
 ## 2026-12-27: Highlighter and notebook notes, site-wide
 
 ### Added
