@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-28: Google review requests
+
+### Added
+- **Paid in full** on a project (Admin > Projects): emails the client a thank-you, then the Google review ask minutes later, and one follow-up a week later. A final payment in Stripe does the same by itself.
+- **Admin > Reviews**: the same thing for clients' businesses, each with its own Google link, name, wording and timing.
+- **Ask for a review** (`/portal/reviews.html`): the private page where a client adds a customer after a job.
+- How it works and how to set up a client: `docs/REVIEWS.md`. Needs migration `0015_reviews.sql` and the timer in `workers/reviews`.
+
+## 2026-12-28: Client change requests
+
+### Added
+- **Request a change** (`/portal/request.html`): each website has a private link a client can open, say what to change and add photos. No password. Signed-in clients get a button on their dashboard.
+- **Admin > Requests**: every request, its preview, before and after pictures, and the update email that goes to the client when Elombe presses send.
+- New requests post to a Slack channel. How it works: `docs/CHANGE_REQUESTS.md`. Needs migration `0013_change_requests.sql`.
+- "studios" in the logo is the brand orange (`#ff5a36`) everywhere: the client request page, client emails, the home-screen app icons (were pink) and the browser-tab icon (was the old blue one). Rebuild icons with `npm run build:icons`.
+
 ## 2026-12-28: Apps in the portfolio
 
 ### Added
@@ -9,14 +25,6 @@
 ### Changed
 - The work page's "Apps" filter is now **Web apps** and **iOS apps** (Snooze Lane, Hamper).
 - The apps service page shows every app, grouped the same way. The apps campaign page shows four of them.
-
-## 2026-12-28: Client change requests
-
-### Added
-- **Request a change** (`/portal/request.html`): each website has a private link a client can open, say what to change and add photos. No password. Signed-in clients get a button on their dashboard.
-- **Admin > Requests**: every request, its preview, before and after pictures, and the update email that goes to the client when Elombe presses send.
-- New requests post to a Slack channel. How it works: `docs/CHANGE_REQUESTS.md`. Needs migration `0013_change_requests.sql`.
-- "studios" in the logo is the brand orange (`#ff5a36`) everywhere: the client request page, client emails, the home-screen app icons (were pink) and the browser-tab icon (was the old blue one). Rebuild icons with `npm run build:icons`.
 
 ## 2026-12-27: Highlighter and notebook notes, site-wide
 

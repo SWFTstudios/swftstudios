@@ -79,6 +79,22 @@ export async function handleStripeEvent(env, event, deps) {
       tierId = String(obj.client_reference_id).split(":")[0] || null;
     }
 
+    // The final 50% and other later payments go on the client's existing project: no new project, no invite.
+    const project = await deps.recordProjectPayment(env.DB, {
+      checkoutId: obj.id,
+      projectId: obj.metadata?.projectId || null,
+      email,
+      untiered: !tierId && obj.mode === "payment",
+      amount: obj.amount_total,
+      currency: obj.currency,
+      paid: obj.payment_status === "paid",
+    });
+    if (project?.justPaid && deps.onFinalPayment) {
+      // Best effort: a thank-you email must never make Stripe retry a payment that was recorded.
+      try { await deps.onFinalPayment(env, project, obj.customer_details?.name || ""); } catch (err) { console.error("final payment follow-up failed", err); }
+    }
+    if (project) return { handled: true, email, projectId: project.id };
+
     // Payment Links may only have metadata on the link; try line items via price map later if needed
     if (!tierId) {
       // Custom payment links (e.g. a proposal deposit) carry no tier metadata.

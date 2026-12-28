@@ -443,6 +443,7 @@
           head,
           linkBox,
           el("div", { class: "admin-project-progress" }, [progressBar(v.progress)]),
+          SWFTReviews.paidCard(v, { el: el, date: date }, reload),
           el("p", { class: "portal-stat-label", text: "Post an update (shows in the client's Notifications)" }), v.progressReady ? addUp : null,
           el("div", { class: "admin-updates" }, ups.length ? ups : [el("p", { class: "admin-muted", text: "No updates yet." })]),
           el("p", { class: "portal-stat-label", text: "Milestones (client sees these)" }),
@@ -1354,15 +1355,19 @@
     loadRequests();
   }
 
-  var RENDER = { overview: renderOverview, requests: renderRequests, websites: renderWebsites, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
+  /* ---------- Reviews: js/admin-reviews.js. #reviews = all businesses, #reviews/<id> = one ---------- */
+  var reviewId = null;
+  function renderReviews(root) { return SWFTReviews.mount(root, reviewId, { el: el, card: card, notice: notice, button: button, date: date }); }
+
+  var RENDER = { reviews: renderReviews, overview: renderOverview, requests: renderRequests, websites: renderWebsites, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
   var drawn = {};
 
   function show(tab) {
     document.querySelectorAll(".admin-tabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === tab)); });
     document.querySelectorAll(".admin-panel").forEach(function (p) { p.hidden = p.id !== "tab-" + tab; });
     var root = document.getElementById("tab-" + tab);
-    if (!drawn[tab] || tab === "overview") { RENDER[tab](root); drawn[tab] = true; }
-    var h = "#" + tab + (tab === "clients" && route.id ? "/" + encodeURIComponent(route.id) : tab === "websites" && siteId ? "/" + encodeURIComponent(siteId) : tab === "requests" && requestId ? "/" + encodeURIComponent(requestId) : "");
+    if (!drawn[tab] || tab === "overview" || tab === "reviews") { RENDER[tab](root); drawn[tab] = true; }
+    var h = "#" + tab + (tab === "clients" && route.id ? "/" + encodeURIComponent(route.id) : tab === "websites" && siteId ? "/" + encodeURIComponent(siteId) : tab === "requests" && requestId ? "/" + encodeURIComponent(requestId) : tab === "reviews" && reviewId ? "/" + encodeURIComponent(reviewId) : "");
     try { history.replaceState(null, "", h); } catch (e) { /* ignore */ }
   }
 
@@ -1372,6 +1377,7 @@
     route.id = parts[0] === "clients" && parts[1] ? decodeURIComponent(parts[1]) : null;
     siteId = parts[0] === "websites" && parts[1] ? decodeURIComponent(parts[1]) : null;
     requestId = parts[0] === "requests" && parts[1] ? decodeURIComponent(parts[1]) : null;
+    reviewId = parts[0] === "reviews" && parts[1] ? decodeURIComponent(parts[1]) : null;
     return parts[0];
   }
 
@@ -1397,6 +1403,7 @@
       if (t === "clients" && drawn.clients) { if (document.getElementById("tab-clients").hidden) show(t); applyRoute(); }
       else if (t === "websites" && drawn.websites) { if (document.getElementById("tab-websites").hidden) show(t); drawWebsites(); }
       else if (t === "requests" && drawn.requests) { if (document.getElementById("tab-requests").hidden) show(t); loadRequests(); }
+      else if (t === "reviews" && drawn.reviews) { show(t); window.scrollTo(0, 0); }
       else show(t);
     });
   }

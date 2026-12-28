@@ -8,10 +8,12 @@ import { escapeHtml } from "../_lib/resend.js";
 import { sendPersonEmail } from "../_lib/email-prefs.js";
 import {
   createInviteToken,
+  recordProjectPayment,
   requireDb,
   updateSubscriptionStatus,
   upsertPaidUser,
 } from "../_lib/portal-db.js";
+import { projectPaid } from "../_lib/reviews.js";
 import { getStripeTier, tierIdFromPriceId } from "../_lib/stripe-tiers.js";
 import { handleStripeEvent, verifyStripeWebhook } from "../_lib/stripe-webhook.js";
 
@@ -66,11 +68,16 @@ export async function onRequestPost(context) {
   try {
     await handleStripeEvent(env, event, {
       upsertPaidUser,
+      recordProjectPayment,
       createInviteToken,
       updateSubscriptionStatus,
       getStripeTier: getStripeTier,
       tierIdFromPriceId: (priceId) => tierIdFromPriceId(env, priceId),
       sendInviteEmail,
+      onFinalPayment: async (e, project, name) => {
+        const r = await projectPaid(e, db, project.id, { name, source: "stripe" });
+        if (r.error) console.warn("review request not started", project.id, r.error);
+      },
     });
   } catch (err) {
     console.error("Stripe webhook handler error", err);
