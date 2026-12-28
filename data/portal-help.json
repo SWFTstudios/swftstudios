@@ -108,8 +108,7 @@
       "id": "password", "group": "Billing and account",
       "q": "How do I change my password or email?",
       "words": "login log in sign in reset forgot forgotten account address access locked",
-      "a": ["Ask us and we'll email you a private link to choose a new password.", "To use a different email address, tell us the new one."],
-      "ask": true
+      "a": ["Sign out, then press Forgot password? on the sign-in page. We'll email you a link to choose a new one.", "The link works once and lasts 1 hour. If it doesn't arrive, look in spam.", "To use a different email address, tell us the new one."]
     },
     {
       "id": "get-back", "group": "Finding your way",

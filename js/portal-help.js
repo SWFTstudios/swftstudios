@@ -182,7 +182,7 @@
       lines.forEach(function (x) { out.append(h(out.tagName === "OL" ? "li" : "p", null, x)); });
       var row = h("div", "help-foot");
       if (to) row.append(btn("mf-btn mf-btn--sm", "Show Me Where", function () { panel.close(); point(to); }));
-      row.append(btn("mf-btn mf-btn--sm" + (to || !(t.ask || lines === t.without) ? " mf-btn--ghost" : ""), to ? "Still Stuck? Ask Us" : "Ask Us", function () { ask(); }));
+      row.append(btn("mf-btn mf-btn--sm" + (to || lines !== t.without ? " mf-btn--ghost" : ""), to ? "Still Stuck? Ask Us" : "Ask Us", function () { ask(); }));
       view(t.q, [out, row], true);
     }
 
