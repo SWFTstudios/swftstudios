@@ -708,11 +708,11 @@
       "The snow, the rider and the camera all have to feel right, or the whole thing feels like a toy."
     ],
     "built": [
-      "3D mountain with jumps, rails, a superpipe and changing snow.",
+      "Real mountains built from measured ground, with jumps, rails and a superpipe.",
       "STEEZ! Academy: twelve lessons from pushing off to flips and rails.",
-      "Trick library with tips for each body position.",
+      "Trick library with 307 tricks and tips for each body position.",
       "Rider wardrobe and gear setup.",
-      "Camera and replay tools for filming a run."
+      "Every run records itself, with a replay editor that saves a video."
     ],
     "whyMatters": "Interactive 3D isn't only for games. The same tools can show a product, a space or a process that photos can't explain.",
     "outcomeType": "app",
@@ -727,7 +727,7 @@
     "services": "Product design, 3D, development",
     "description": "How SWFT Studios built a 3D ski and snowboard simulator that opens in a browser, teaches you to ride and films your run.",
     "highlight": "3D ski and snowboard game that runs in the browser",
-    "snapshot": "STEEZ! is our own ski and snowboard simulator. You ride a 3D mountain, learn real tricks and film the run, ==with nothing to download==. It plays on a phone, a laptop or with a game controller.",
+    "snapshot": "STEEZ! is our own ski and snowboard simulator. You ride real mountains in 3D, learn real tricks and film the run, ==with nothing to download==. It plays on a phone, a laptop or with a game controller.",
     "goal": "Make a 3D game that someone can open from a link and be riding within a minute.",
     "approach": [
       {
@@ -740,7 +740,7 @@
       },
       {
         "title": "Controls that fit the player",
-        "detail": "Touch pads on a phone, five keyboard layouts including left and right hand only, and game controllers."
+        "detail": "Touch pads on a phone, five keyboard layouts including left and right hand only, and game controllers. A phone can be the controller too."
       },
       {
         "title": "Make it worth sharing",
