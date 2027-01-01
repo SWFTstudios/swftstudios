@@ -1000,7 +1000,7 @@
     if (ours) return Promise.resolve();
     return fetch("/data/portfolio-projects.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (list) {
       ours = {};
-      list.forEach(function (p) { if (p.liveUrl && (p.ownBusiness || p.ownProduct)) ours[hostOf(p.liveUrl)] = p.ownBusiness ? "SWFT business" : "SWFT product"; });
+      list.forEach(function (p) { if (p.ownBusiness || p.ownProduct) ours[p.name] = ours[hostOf(p.liveUrl)] = p.ownBusiness ? "SWFT business" : "SWFT product"; });
     });
   }
   var siteId = null, sites = null, sitesRoot = null, sitesFilter = "all", siteView = 0;
@@ -1038,7 +1038,7 @@
       el("span", { class: "admin-site__name" }, [el("strong", { text: s.name }), el("small", { class: "admin-muted", text: hostOf(s.url) })]),
     ]);
     var foot = [el("span", { class: "admin-pcard__status", text: PLATFORM[s.platform] })];
-    var own = ours && ours[hostOf(s.url)];
+    var own = ours && (ours[hostOf(s.url)] || ours[s.name]);
     if (own) foot.push(el("span", { class: "admin-tag", text: own }));
     if (s.editable) foot.push(el("span", { class: "admin-tag", text: "Click to edit" }));
     var set = function (text, status) { return el("button", { class: "admin-row-btn", type: "button", text: text, "aria-label": text + " " + s.name, onclick: function () { saveSite({ action: "status", id: s.id, status: status }); } }); };
