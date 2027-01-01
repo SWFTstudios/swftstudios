@@ -5,11 +5,11 @@
     "slug": "snooze-lane",
     "href": "case-study/snooze-lane.html",
     "image": "images/Snooze-Lane-Desktop-thumbnail.webp",
-    "details": "How SWFT Studios built a landing page that explains a new commuter app in seconds and sends visitors to the App Store.",
+    "details": "How SWFT Studios designed and built Snooze Lane, an iOS app that wakes commuters up before their stop.",
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "App landing page and brand for an iOS launch"
+    "metric": "iOS app that wakes commuters up before their stop"
   },
   {
     "type": "case-study",
@@ -17,11 +17,11 @@
     "slug": "roller-reels",
     "href": "case-study/roller-reels.html",
     "image": "images/Roller_Reels_thumbnail.webp",
-    "details": "How SWFT Studios rebuilt a production company's portfolio site so prospects can judge the work fast and send a project brief with less back and forth.",
+    "details": "How SWFT Studios built the website for Roller Reels, our own video production business, so people can judge the work fast and book a shoot.",
     "branding": true,
     "website": false,
     "film": true,
-    "metric": "Portfolio site rebuilt to turn viewers into project inquiries"
+    "metric": "Our own video production business, with a portfolio built to win inquiries"
   },
   {
     "type": "case-study",
@@ -41,11 +41,11 @@
     "slug": "hamper",
     "href": "case-study/hamper.html",
     "image": "images/hamper_app_website_thumbnail.webp",
-    "details": "How SWFT Studios simplified an on demand laundry app's story and signup path so it feels like a dependable everyday service.",
+    "details": "How SWFT Studios designed and built Hamper, an iOS app that turns your closet into something you can search.",
     "branding": false,
     "website": true,
     "film": false,
-    "metric": "App landing page focused on trust and easy signup"
+    "metric": "iOS app that puts your closet in your pocket"
   },
   {
     "type": "case-study",
@@ -270,5 +270,17 @@
     "website": true,
     "film": false,
     "metric": "Property listing pages with an AI assistant built in"
+  },
+  {
+    "type": "case-study",
+    "name": "KIOSK",
+    "slug": "kiosk",
+    "href": "case-study/kiosk.html",
+    "image": "images/kiosk-thumbnail.webp",
+    "details": "How SWFT Studios created KIOSK, our own lifestyle club for action sports and motorsports, with films, radio, a shop and membership in one place.",
+    "branding": true,
+    "website": true,
+    "film": true,
+    "metric": "Our own lifestyle club for action sports, motorsports, film and sound"
   }
 ]

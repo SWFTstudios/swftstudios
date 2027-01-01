@@ -368,7 +368,7 @@
     "tag": "Content & Production",
     "image": "images/Roller_Reels_thumbnail.webp",
     "liveUrl": "https://rollerreels.com/",
-    "hubDetails": "How SWFT Studios rebuilt a production company's portfolio site so prospects can judge the work fast and send a project brief with less back and forth.",
+    "hubDetails": "How SWFT Studios built the website for Roller Reels, our own video production business, so people can judge the work fast and book a shoot.",
     "challenge": [
       "((Great work was presented poorly)), which cost inquiries.",
       "Projects were hard to browse and find.",
@@ -381,15 +381,15 @@
       "Media-first UX balancing visual impact with usability and mobile performance.",
       "Lead support with calls to action treated as business tools, not afterthoughts."
     ],
-    "whyMatters": "Creative studios grow faster when the presentation matches the work. We build portfolio sites that attract better clients and shorten the path from wow to inquiry.",
+    "whyMatters": "We run a production business ourselves, so we know a site has to match the work. We build portfolio sites that attract better clients and shorten the path from wow to inquiry.",
     "outcomeType": "website",
     "branding": true,
     "website": true,
     "film": true,
     "public": true,
-    "description": "How SWFT Studios rebuilt a production company's portfolio site so prospects can judge the work fast and send a project brief with less back and forth.",
-    "highlight": "Portfolio site rebuilt to turn viewers into project inquiries",
-    "snapshot": "Roller Reels is a video production company in the New Jersey and New York City area. Their work was strong, but the old site made it hard to see. We rebuilt it ==so the work sells itself== and prospects know how to start a project.",
+    "description": "How SWFT Studios built the website for Roller Reels, our own video production business, so people can judge the work fast and book a shoot.",
+    "highlight": "Our own video production business, with a portfolio built to win inquiries",
+    "snapshot": "Roller Reels is our own video production business in the New Jersey and New York City area. The work was strong, but our old site made it hard to see. We rebuilt it ==so the work sells itself== and people know how to start a project.",
     "goal": "Get more and better fitting project inquiries from people who are already impressed by the work.",
     "approach": [
       {
@@ -406,7 +406,7 @@
       },
       {
         "title": "Calls to action that do a job",
-        "detail": "Every page leads to an inquiry, ==written to bring in the kind of projects Roller Reels wants==."
+        "detail": "Every page leads to an inquiry, ==written to bring in the kind of projects we want==."
       }
     ],
     "measure": [
@@ -422,7 +422,15 @@
     "results": [],
     "notes": {
       "takeaways": "Best work first"
-    }
+    },
+    "ownBusiness": true,
+    "cta": "Visit Roller Reels",
+    "tags": [
+      "SWFT business",
+      "Content & Production",
+      "Film"
+    ],
+    "services": "Branding, website, video production"
   },
   {
     "order": 9,
@@ -760,7 +768,9 @@
     "results": [],
     "notes": {
       "takeaways": "Let them play first"
-    }
+    },
+    "stage": "Live now",
+    "cta": "Play free"
   },
   {
     "order": 14,
@@ -832,7 +842,9 @@
     "results": [],
     "notes": {
       "takeaways": "One button, every day"
-    }
+    },
+    "stage": "Live now",
+    "cta": "Open Parlons"
   },
   {
     "order": 15,
@@ -904,7 +916,9 @@
     "results": [],
     "notes": {
       "takeaways": "Find the gap, own it"
-    }
+    },
+    "stage": "Live now",
+    "cta": "Start learning"
   },
   {
     "order": 16,
@@ -976,7 +990,9 @@
     "results": [],
     "notes": {
       "takeaways": "One tap, no typing"
-    }
+    },
+    "stage": "Live now",
+    "cta": "Open the map"
   },
   {
     "order": 17,
@@ -1044,7 +1060,9 @@
     "results": [],
     "notes": {
       "takeaways": "Preview, then pay"
-    }
+    },
+    "stage": "Live now",
+    "cta": "Open the app"
   },
   {
     "order": 18,
@@ -1056,60 +1074,68 @@
     "tag": "iOS app",
     "image": "images/Snooze-Lane-Desktop-thumbnail.webp",
     "liveUrl": "https://snoozelane.webflow.io/",
-    "hubDetails": "How SWFT Studios built a landing page that explains a new commuter app in seconds and sends visitors to the App Store.",
+    "hubDetails": "How SWFT Studios designed and built Snooze Lane, an iOS app that wakes commuters up before their stop.",
     "challenge": [
-      "((A new kind of app)) needs explaining before anyone will download it.",
-      "People had never heard of the product, so trust had to be built quickly.",
-      "App Store downloads depended on a clear and convincing story.",
-      "The page had to market the app and teach people how it works."
+      "A normal alarm goes by the clock. ((Trains and buses don't)).",
+      "GPS comes and goes, and the phone is locked in a pocket.",
+      "New York and New Jersey riders use several transit agencies, each with its own data.",
+      "A new kind of app needs explaining before anyone signs up for it."
     ],
     "built": [
-      "Product landing page with clear value proposition and use-case storytelling.",
-      "iOS app integration with App Store download pathways.",
-      "Trust-building design with social proof and feature explanations.",
-      "Mobile-first responsive build optimized for social and search traffic."
+      "iOS app with wake-up alarms based on where you are.",
+      "Live departures for New York and New Jersey riders in the Pro plan.",
+      "Rest time estimates, alarm sounds and adjustable wake-up distance.",
+      "Brand and website with a waitlist."
     ],
-    "whyMatters": "App launches fail when people can't see the value in a few seconds. We build landing pages that explain, convince and convert.",
-    "outcomeType": "website",
+    "whyMatters": "If your idea depends on where someone is, the hard part is making it work when the signal doesn't. We build the app, the brand and the page that explains it.",
+    "outcomeType": "app",
     "branding": true,
     "website": true,
     "film": false,
-    "description": "How SWFT Studios built a landing page that explains a new commuter app in seconds and sends visitors to the App Store.",
-    "highlight": "App landing page and brand for an iOS launch",
-    "snapshot": "Snooze Lane is an iOS app that helps commuters plan their sleep around their transit schedule. We created the brand and the landing page that explains the idea and sends people to the App Store.",
-    "goal": "Get people to understand and trust a brand new app concept ==fast enough to download it==.",
+    "description": "How SWFT Studios designed and built Snooze Lane, an iOS app that wakes commuters up before their stop.",
+    "highlight": "iOS app that wakes commuters up before their stop",
+    "snapshot": "Snooze Lane is our own iOS app for commuters who want to sleep on the train or bus. Pick your stop, close your eyes, and ==the alarm goes off as you get close==. It's in testing now, with a waitlist open.",
+    "goal": "Let tired commuters rest without worrying about missing their stop.",
     "approach": [
       {
+        "title": "An alarm for a place, not a time",
+        "detail": "Pick where you get off and how far ahead to wake up. ==The app watches the distance so you don't have to.=="
+      },
+      {
+        "title": "One view of local transit",
+        "detail": "Nearby stops and departures from the subway, NJ Transit and PATH sit in one list."
+      },
+      {
+        "title": "Show the nap, not the map",
+        "detail": "The app estimates how long you can rest before your stop."
+      },
+      {
         "title": "Explain it in one line",
-        "detail": "A clear headline and use case story show ==the problem and the solution in seconds==."
-      },
-      {
-        "title": "Straight to the App Store",
-        "detail": "Download buttons sit where people are ready to act."
-      },
-      {
-        "title": "Build trust early",
-        "detail": "Feature explanations and social proof answer the questions a first time user has."
-      },
-      {
-        "title": "Built for phones",
-        "detail": "A mobile first page, since people download apps on their phones and often arrive from social posts."
+        "detail": "The website says what it does in a sentence, then asks for an email to join the waitlist."
       }
     ],
     "measure": [
-      "Clicks on the App Store button, tracked as an event",
-      "App Store page views compared with installs",
-      "Traffic from social posts and how much of it clicks through"
+      "Visitors who join the waitlist",
+      "Testers who set a second trip",
+      "Alarms that go off before the stop"
     ],
     "takeaways": [
-      "If people can't explain your product to a friend ==in one sentence, they won't download it==. Write that sentence first.",
-      "Put the download button where the reader is convinced, and again at the end.",
-      "__Track App Store clicks as a conversion__ so you can see which channels bring real installs."
+      "If people can't explain your product to a friend ==in one sentence==, rewrite the headline.",
+      "Build for the worst moment, here a locked phone with weak signal, not the demo.",
+      "__Open a waitlist before launch__ so you have people to launch to."
     ],
     "results": [],
     "notes": {
-      "takeaways": "Write the one-liner first"
-    }
+      "takeaways": "Say it in one line"
+    },
+    "ownProduct": true,
+    "stage": "Waitlist open",
+    "cta": "Join the waitlist",
+    "tags": [
+      "iOS app",
+      "Location + maps"
+    ],
+    "services": "Branding, product design, iOS development, website"
   },
   {
     "order": 19,
@@ -1121,59 +1147,143 @@
     "tag": "iOS app",
     "image": "images/hamper_app_website_thumbnail.webp",
     "liveUrl": "https://hamperapp.webflow.io/",
-    "hubDetails": "How SWFT Studios simplified an on demand laundry app's story and signup path so it feels like a dependable everyday service.",
+    "hubDetails": "How SWFT Studios designed and built Hamper, an iOS app that turns your closet into something you can search.",
     "challenge": [
-      "If the landing page felt confusing or unfinished, ((people left before trying the service)).",
-      "The brand had to feel like a reliable everyday solution, not an experiment.",
-      "Scheduling and signup had to feel simple.",
-      "The website and the app had to tell the same story."
+      "Most people ((can't remember everything in their closet)).",
+      "Adding a whole wardrobe one photo at a time feels like a chore.",
+      "Everyone sorts clothes differently.",
+      "It has to be quick enough to use on a rushed morning."
     ],
     "built": [
-      "Simplified product story framing Hamper as a practical everyday service.",
-      "User flow focused on ease, scheduling, onboarding, and action paths with low mental effort.",
-      "Brand presentation tuned for trust and reliability over hype.",
-      "iOS app landing page integration with clear download and signup pathways."
+      "iOS app with photo capture, batch adding and editing.",
+      "Closet, piles and outfits, with search and filters.",
+      "Accounts, cloud storage and offline access.",
+      "Light and dark modes.",
+      "Website for the beta."
     ],
-    "whyMatters": "On demand apps live or die on first use clarity. We build product experiences that remove friction from the first visit.",
-    "outcomeType": "website",
+    "whyMatters": "A catalog of anything, from clothes to tools to stock, only works if adding to it is easy. We design that part first.",
+    "outcomeType": "app",
     "branding": false,
     "website": true,
     "film": false,
-    "description": "How SWFT Studios simplified an on demand laundry app's story and signup path so it feels like a dependable everyday service.",
-    "highlight": "App landing page focused on trust and easy signup",
-    "snapshot": "Hamper is an on demand laundry pickup and delivery app. We simplified how it explains itself and how people sign up, so it feels like ==a dependable service you can use this week==.",
-    "goal": "Get more people to try the service for the first time, and make that first order feel easy.",
+    "description": "How SWFT Studios designed and built Hamper, an iOS app that turns your closet into something you can search.",
+    "highlight": "iOS app that puts your closet in your pocket",
+    "snapshot": "Hamper is our own iOS app for keeping track of your clothes. Snap each piece once, tag it, and ==find anything you own in seconds==.",
+    "goal": "Help people know what they own, so they get dressed faster and stop buying doubles.",
     "approach": [
       {
-        "title": "A simple story",
-        "detail": "We framed Hamper around one everyday problem (laundry takes time) and one clear solution."
+        "title": "Add clothes in batches",
+        "detail": "Take a set of photos, group them into items, then review and save. ==One sitting, many pieces.=="
       },
       {
-        "title": "An easy first order",
-        "detail": "The page walks through scheduling and signup in a few clear steps, so trying it feels low effort."
+        "title": "Tags that match real life",
+        "detail": "Color, pattern, style, season and occasion, plus tags of your own."
       },
       {
-        "title": "Calm, trustworthy design",
-        "detail": "Design tuned for reliability over hype, ==because people are handing over their clothes==."
+        "title": "Piles, like at home",
+        "detail": "Put pieces together in piles and outfits, however you think about them."
       },
       {
-        "title": "One story across web and app",
-        "detail": "Download and signup buttons connect the website to the iOS app with the same message."
+        "title": "Browse or search",
+        "detail": "Flip through the closet like a rack, or search and filter to one piece."
       }
     ],
     "measure": [
-      "App downloads and signups from the landing page",
-      "How many new users place a first order",
-      "Drop off at each step of signup"
+      "Beta signups from the website",
+      "Pieces added in the first session",
+      "People who come back to look something up"
     ],
     "takeaways": [
-      "Describe your service through the customer's problem, not your features.",
-      "Show how easy the first step is. ==Most people quit at the first moment of confusion==.",
-      "When people trust you with their stuff, __calm and clear beats loud and clever__."
+      "Find the chore that stops people from starting and ==make it a batch==.",
+      "Use the words people already use. Everyone knows what a pile is.",
+      "__Show the real screen__ on your website, not a promise of it."
     ],
     "results": [],
     "notes": {
-      "takeaways": "Kill the confusion"
+      "takeaways": "Make the chore a batch"
+    },
+    "ownProduct": true,
+    "stage": "iOS beta",
+    "cta": "See the beta",
+    "tags": [
+      "iOS app",
+      "Wardrobe"
+    ],
+    "services": "Product design, iOS development, website"
+  },
+  {
+    "order": 20,
+    "name": "KIOSK",
+    "slug": "kiosk",
+    "category": "business",
+    "categoryLabel": "SWFT business",
+    "breadcrumb": "SWFT business",
+    "tag": "SWFT business",
+    "image": "images/kiosk-thumbnail.webp",
+    "liveUrl": "https://onlyatthekiosk.com/",
+    "ownBusiness": true,
+    "cta": "Visit KIOSK",
+    "tags": [
+      "SWFT business",
+      "Action sports",
+      "Lifestyle club"
+    ],
+    "services": "Branding, website, film, online shop",
+    "outcomeType": "website",
+    "branding": true,
+    "website": true,
+    "film": true,
+    "public": true,
+    "description": "How SWFT Studios created KIOSK, our own lifestyle club for action sports and motorsports, with films, radio, a shop and membership in one place.",
+    "hubDetails": "How SWFT Studios created KIOSK, our own lifestyle club for action sports and motorsports, with films, radio, a shop and membership in one place.",
+    "highlight": "Our own lifestyle club for action sports, motorsports, film and sound",
+    "snapshot": "KIOSK is our own lifestyle club for action sports, motorsports, street culture, film and sound. It's part magazine, part radio, part shop and part membership, and ==it all lives on one site==.",
+    "goal": "Give people who ride, race, skate and create one place to watch, listen, shop and belong.",
+    "challenge": [
+      "Films, music, products and membership usually live ((in four different places)).",
+      "A drop only works if people know about it before it lands.",
+      "Some pieces are sold online and others only in person.",
+      "The site has to feel like the culture it covers, not like a template."
+    ],
+    "approach": [
+      {
+        "title": "One club, clear rooms",
+        "detail": "The Scene holds the stories, the Counter is the shop and KIOSK Radio plays the music. ==You always know where you are.=="
+      },
+      {
+        "title": "Stories on a globe",
+        "detail": "Films, interviews and photo stories are pinned where they happened, so browsing feels like traveling."
+      },
+      {
+        "title": "The shop sits next to the films",
+        "detail": "A story can lead to the pieces in it, and to the color packs from the shoot."
+      },
+      {
+        "title": "A free reason to join",
+        "detail": "Voyager membership gives early drops, alerts and members-only pieces."
+      }
+    ],
+    "built": [
+      "Brand, name and design system.",
+      "Website with films, photo stories and interviews on a globe.",
+      "A radio player that stays with you across the site.",
+      "Shop for apparel, accessories, films and color packs.",
+      "Free membership and an email list for new drops."
+    ],
+    "measure": [
+      "People who become Voyagers",
+      "Signups for the drop email",
+      "Visitors who go from a story to the shop"
+    ],
+    "takeaways": [
+      "Give each part of your business ==its own clear place== on the site.",
+      "Put what you sell next to the story behind it.",
+      "__Collect emails before a drop__, not after it."
+    ],
+    "results": [],
+    "whyMatters": "We run our own brand, so we deal with the same things you do: content, stock, drops and keeping people around. What works for KIOSK goes into the sites we build for clients.",
+    "notes": {
+      "takeaways": "One place for everything"
     }
   }
 ]

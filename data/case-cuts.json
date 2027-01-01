@@ -44,18 +44,25 @@
       "outcomes": ["Looks established", "Each service explained", "Short forms on every page"]
     },
     "snooze-lane": {
-      "problem": "A brand new kind of app that ~~nobody had heard of~~.",
-      "cut": "==Explain it in one line==, then go straight to the App Store.",
-      "outcome": "Commuters ((get the idea in seconds)) and know where to download it.",
-      "loose": ["What does it do?", "Can I trust it?", "Where do I get it?"],
-      "outcomes": ["One clear headline", "Features explained", "App Store button in reach"]
+      "problem": "A clock alarm ~~doesn't know~~ when the train is late.",
+      "cut": "==Set the alarm for a place==, and wake up as you get close.",
+      "outcome": "Commuters can ((actually sleep)) on the way home.",
+      "loose": ["Did I miss my stop?", "Is the train late?", "Can I sleep yet?"],
+      "outcomes": ["Wakes you near your stop", "NY and NJ departures", "Nap time at a glance"]
     },
     "hamper": {
-      "problem": "~~A confusing first page~~ meant people left before trying the service.",
-      "cut": "==One everyday problem, one clear solution==, a few easy steps.",
-      "outcome": "It feels like ((a dependable service)) you can use this week.",
-      "loose": ["Is this finished?", "How do I schedule?", "Who has my clothes?"],
-      "outcomes": ["A simple story", "Easy first order", "Same message on web and app"]
+      "problem": "People ~~forget what's in their closet~~ and buy it twice.",
+      "cut": "==Snap each piece once==, tag it, then search it.",
+      "outcome": "Your whole closet is ((in your pocket)).",
+      "loose": ["Do I own this already?", "Where is that shirt?", "Nothing to wear"],
+      "outcomes": ["Every piece in one place", "Piles and outfits", "Search and filters"]
+    },
+    "kiosk": {
+      "problem": "Films, music, drops and membership ~~live in different places~~.",
+      "cut": "==One club, one site==, with a clear room for each.",
+      "outcome": "People can ((watch, listen, shop and join)) without leaving.",
+      "loose": ["Where are the films?", "When is the next drop?", "Is it online or in person?"],
+      "outcomes": ["Stories on a globe", "Radio that follows you", "Free membership"]
     },
     "swft-snow": {
       "problem": "Most simulators ask for ~~a big download~~ first.",

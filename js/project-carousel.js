@@ -51,7 +51,7 @@
 
     var filter = "all";
     function visibleProjects() {
-      return projects.filter(function (p) { return filter === "all" || p.category === filter; });
+      return projects.filter(function (p) { return filter === "all" || p.category.split(" ").indexOf(filter) !== -1; });
     }
 
     function applyGridFilter() {

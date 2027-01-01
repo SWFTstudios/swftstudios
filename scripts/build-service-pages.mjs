@@ -180,7 +180,7 @@ function page(s, data, offers) {
   return `    <section class="mf-section mf-section--tight" aria-labelledby="swb-proof-title"><div class="mf-wrap">
       <div class="mf-head"><p class="mf-label">(Apps we’ve built)</p><h2 class="mf-h2" id="swb-proof-title">Take a look <span class="mf-script">inside.</span></h2></div>
       ${groups.map(([cat,label])=>`<h3 class="mf-label">(${label})</h3>\n      <div class="swb-service-proof">${cards(cat)}</div>`).join("\n      ")}
-      <div class="mf-actions"><a class="mf-btn mf-btn--sm" href="/pricing.html">See plans and pricing ↗</a><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/work.html">See all work</a></div>
+      <div class="mf-actions"><a class="mf-btn mf-btn--sm" href="/pricing.html">See plans and pricing ↗</a><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/products.html">All our products</a></div>
     </div></section>\n\n`;
  }
  const proofIds=[...new Set(service.scenarios.flatMap(x=>x.proof))].slice(0,3);

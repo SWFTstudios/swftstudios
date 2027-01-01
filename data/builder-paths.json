@@ -514,19 +514,19 @@
     },
     "hamper": {
       "name": "Hamper",
-      "desc": "App-launch website and visual identity",
+      "desc": "iOS app that puts your closet in your pocket",
       "url": "/case-study/hamper.html",
       "image": "/images/hamper_app_website_thumbnail.webp"
     },
     "snooze-lane": {
       "name": "Snooze Lane",
-      "desc": "iOS app launch site and branding",
+      "desc": "iOS app that wakes commuters up before their stop",
       "url": "/case-study/snooze-lane.html",
       "image": "/images/Snooze-Lane-Desktop-thumbnail.webp"
     },
     "roller-reels": {
       "name": "Roller Reels",
-      "desc": "Creative portfolio and lead-focused website",
+      "desc": "Our own video production business",
       "url": "/case-study/roller-reels.html",
       "image": "/images/Roller_Reels_thumbnail.webp"
     },

@@ -49,7 +49,7 @@ const CONFIG={
       "green-zone",
       "snooze-lane"
     ],
-    "proofNote": "Apps we designed and built ourselves, plus an app launch site. Open one and try it."
+    "proofNote": "Apps we designed and built ourselves. Open one and try it."
   },
   "software": {
     "service": "software",
@@ -211,7 +211,7 @@ const PROOF={
   },
   "hamper": {
     "name": "Hamper",
-    "summary": "App-launch website and signup-focused presentation",
+    "summary": "iOS app that puts your closet in your pocket",
     "image": "/images/hamper_app_website_thumbnail.webp",
     "href": "/case-study/hamper.html"
   },
@@ -235,7 +235,7 @@ const PROOF={
   },
   "snooze-lane": {
     "name": "Snooze Lane",
-    "summary": "App branding and launch website",
+    "summary": "iOS app that wakes commuters up before their stop",
     "image": "/images/Snooze-Lane-Desktop-thumbnail.webp",
     "href": "/case-study/snooze-lane.html"
   },
@@ -253,7 +253,7 @@ const PROOF={
   },
   "roller-reels": {
     "name": "Roller Reels",
-    "summary": "Visual portfolio designed for inquiries",
+    "summary": "Our own video production business",
     "image": "/images/Roller_Reels_thumbnail.webp",
     "href": "/case-study/roller-reels.html"
   }

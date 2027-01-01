@@ -33,6 +33,14 @@
       "keywords": "examples clients projects proof"
     },
     {
+      "id": "page-products",
+      "kind": "Page",
+      "title": "Our products",
+      "url": "/products.html",
+      "description": "Apps and businesses SWFT Studios built and runs",
+      "keywords": "own apps products ios web app businesses kiosk roller reels"
+    },
+    {
       "id": "page-call",
       "kind": "Call",
       "title": "Book a free discovery call",
@@ -357,7 +365,7 @@
       "kind": "Case study",
       "title": "Roller Reels",
       "url": "/case-study/roller-reels.html",
-      "description": "Portfolio site rebuilt to turn viewers into project inquiries",
+      "description": "Our own video production business, with a portfolio built to win inquiries",
       "keywords": "Content & Production Content & Production Get more and better fitting project inquiries from people who are already impressed by the work. website"
     },
     {
@@ -429,16 +437,24 @@
       "kind": "Case study",
       "title": "Snooze Lane",
       "url": "/case-study/snooze-lane.html",
-      "description": "App landing page and brand for an iOS launch",
-      "keywords": "iOS app + website iOS app Get people to understand and trust a brand new app concept ==fast enough to download it==. website"
+      "description": "iOS app that wakes commuters up before their stop",
+      "keywords": "iOS app + website iOS app Let tired commuters rest without worrying about missing their stop. app"
     },
     {
       "id": "work-hamper",
       "kind": "Case study",
       "title": "Hamper",
       "url": "/case-study/hamper.html",
-      "description": "App landing page focused on trust and easy signup",
-      "keywords": "iOS app + website iOS app Get more people to try the service for the first time, and make that first order feel easy. website"
+      "description": "iOS app that puts your closet in your pocket",
+      "keywords": "iOS app + website iOS app Help people know what they own, so they get dressed faster and stop buying doubles. app"
+    },
+    {
+      "id": "work-kiosk",
+      "kind": "Case study",
+      "title": "KIOSK",
+      "url": "/case-study/kiosk.html",
+      "description": "Our own lifestyle club for action sports, motorsports, film and sound",
+      "keywords": "SWFT business SWFT business Give people who ride, race, skate and create one place to watch, listen, shop and belong. website"
     }
   ]
 }

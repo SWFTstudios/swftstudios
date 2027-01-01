@@ -20,10 +20,14 @@
 
 ### Added
 - **Five web apps**, each with a case study: SWFT Snow (ski and snowboard simulator), Parlons, Learn Lingala, Green Zone and SWFT Real Estate. Covers are screenshots of the running apps; Green Zone shows demo data.
+- **Our products** (`products.html`, `npm run build:products`): SWFT's seven apps and two businesses, each with its case study and a button to open it. Linked from the work page, apps page, footer, site map and search.
+- **KIOSK case study**, and a **SWFT businesses** filter on the work page with KIOSK and Roller Reels. `ownBusiness: true` or `ownProduct: true` in `data/portfolio-projects.json` sets the label, and the admin Websites tab reads the same list.
+- Case studies of SWFT's own apps and businesses link to each other.
 - **`npm run build:case-pages`**: add a project to `data/portfolio-projects.json` (and its lines to `data/case-cuts.json` and `data/case-studies-index.json`), then run this to create its page and refresh Previous / Next links, the work page, the apps page, site search and the site map.
 
 ### Changed
 - The work page's "Apps" filter is now **Web apps** and **iOS apps** (Snooze Lane, Hamper).
+- Snooze Lane and Hamper case studies now describe the real apps (they said App Store and laundry pickup). Roller Reels is described as SWFT's own business, not a client.
 - The apps service page shows every app, grouped the same way. The apps campaign page shows four of them.
 
 ## 2026-12-27: Highlighter and notebook notes, site-wide
