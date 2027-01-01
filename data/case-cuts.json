@@ -57,12 +57,12 @@
       "loose": ["Is this finished?", "How do I schedule?", "Who has my clothes?"],
       "outcomes": ["A simple story", "Easy first order", "Same message on web and app"]
     },
-    "steez": {
-      "problem": "Most 3D games ask for ~~a big download~~ first.",
-      "cut": "==Open a link and ride==, with lessons built into the mountain.",
-      "outcome": "A first-time player can ((learn a trick)) without reading a manual.",
+    "swft-snow": {
+      "problem": "Most simulators ask for ~~a big download~~ first.",
+      "cut": "==Open a link and ride==, then stop any moment and study it.",
+      "outcome": "Riders can ((rehearse a trick)) before they try it on real snow.",
       "loose": ["Download first", "Which button is a grab?", "Works on my phone?"],
-      "outcomes": ["Opens in the browser", "Lessons you ride", "Phone, keys or controller"]
+      "outcomes": ["Opens in the browser", "Stop and study any trick", "Phone, keys or controller"]
     },
     "parlons": {
       "problem": "Learners know the words and ~~still freeze~~ in a conversation.",

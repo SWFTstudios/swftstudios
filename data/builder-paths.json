@@ -530,11 +530,11 @@
       "url": "/case-study/roller-reels.html",
       "image": "/images/Roller_Reels_thumbnail.webp"
     },
-    "steez": {
-      "name": "STEEZ!",
-      "desc": "3D ski and snowboard game that runs in the browser",
-      "url": "/case-study/steez.html",
-      "image": "/images/steez-thumbnail.webp"
+    "swft-snow": {
+      "name": "SWFT Snow",
+      "desc": "Professional ski and snowboard simulator in your browser",
+      "url": "/case-study/swft-snow.html",
+      "image": "/images/swft-snow-thumbnail.webp"
     },
     "parlons": {
       "name": "Parlons",

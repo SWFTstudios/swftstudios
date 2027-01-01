@@ -692,27 +692,27 @@
   },
   {
     "order": 13,
-    "name": "STEEZ!",
-    "slug": "steez",
+    "name": "SWFT Snow",
+    "slug": "swft-snow",
     "category": "webapp",
-    "categoryLabel": "Web app (3D game)",
+    "categoryLabel": "Web app (3D simulator)",
     "breadcrumb": "Web app",
     "tag": "Web app",
-    "image": "images/steez-thumbnail.webp",
-    "liveUrl": "https://ski-din-calculator.elombe.workers.dev/",
-    "hubDetails": "How SWFT Studios built a 3D ski and snowboard simulator that opens in a browser, teaches you to ride and films your run.",
+    "image": "images/swft-snow-thumbnail.webp",
+    "liveUrl": "https://snow.swftstudios.com/",
+    "hubDetails": "How SWFT Studios built a professional ski and snowboard simulator that opens in a browser, where riders throw down tricks and study them like a coach.",
     "challenge": [
-      "Most 3D games ask for a big download first. ((A link has to just work)).",
-      "Tricks use both hands on a phone, and different hands again on a keyboard or a controller.",
-      "First-time players don't know what a grab, a carve or a pop is.",
-      "The snow, the rider and the camera all have to feel right, or the whole thing feels like a toy."
+      "Most simulators ask for a big download first. ((A link has to just work)).",
+      "A trick is over in a second or two, so it's hard to see what went wrong.",
+      "Some people come to play. Athletes and coaches come to study. Both need the same physics.",
+      "Tricks use both hands on a phone, and different hands again on a keyboard or a controller."
     ],
     "built": [
-      "Real mountains built from measured ground, with jumps, rails and a superpipe.",
-      "STEEZ! Academy: twelve lessons from pushing off to flips and rails.",
-      "Trick library with 307 tricks and tips for each body position.",
-      "Rider wardrobe and gear setup.",
-      "Every run records itself, with a replay editor that saves a video."
+      "Real mountains built from measured ground, with our own jumps and rails.",
+      "SWFT Snow Academy: twelve lessons from pushing off to flips and rails.",
+      "Trick library with 307 tricks and a 3D rider you can stop and turn.",
+      "A replay coach that goes through a run moment by moment.",
+      "Every run records itself, with an editor that saves a video."
     ],
     "whyMatters": "Interactive 3D isn't only for games. The same tools can show a product, a space or a process that photos can't explain.",
     "outcomeType": "app",
@@ -722,39 +722,39 @@
     "ownProduct": true,
     "tags": [
       "Web app",
-      "3D game"
+      "3D simulator"
     ],
-    "services": "Product design, 3D, development",
-    "description": "How SWFT Studios built a 3D ski and snowboard simulator that opens in a browser, teaches you to ride and films your run.",
-    "highlight": "3D ski and snowboard game that runs in the browser",
-    "snapshot": "STEEZ! is our own ski and snowboard simulator. You ride real mountains in 3D, learn real tricks and film the run, ==with nothing to download==. It plays on a phone, a laptop or with a game controller.",
-    "goal": "Make a 3D game that someone can open from a link and be riding within a minute.",
+    "services": "Branding, product design, 3D, development",
+    "description": "How SWFT Studios built a professional ski and snowboard simulator that opens in a browser, where riders throw down tricks and study them like a coach.",
+    "highlight": "Professional ski and snowboard simulator in your browser",
+    "snapshot": "SWFT Snow is our own snow sports simulator for skiers and snowboarders. Ride real mountains in 3D and throw down tricks, then ==stop any moment and see what to fix==. It opens in a browser on a phone, tablet or computer.",
+    "goal": "Give every rider a simulator good enough to study, that opens from a link.",
     "approach": [
       {
         "title": "Open a link and ride",
-        "detail": "The game runs in the browser in 3D. ==No app store and no install.=="
+        "detail": "It runs in the browser in 3D. ==No app store and no install.=="
       },
       {
-        "title": "Teach by riding",
-        "detail": "A short academy starts on a gentle slope. Each step shows the move, lights up the control and tells you what went well."
+        "title": "Play it like a game",
+        "detail": "307 tricks, rails, a superpipe, contests, and up to eight friends on the same mountain."
       },
       {
-        "title": "Controls that fit the player",
+        "title": "Study it like a coach",
+        "detail": "Stop a run at any moment to check the pop, the spin and the landing. Each tip says where it comes from."
+      },
+      {
+        "title": "Controls that fit the rider",
         "detail": "Touch pads on a phone, five keyboard layouts including left and right hand only, and game controllers. A phone can be the controller too."
-      },
-      {
-        "title": "Make it worth sharing",
-        "detail": "Camera views from chase cam to fisheye turn a run into a clip."
       }
     ],
     "measure": [
       "How many visitors press Play",
       "How many finish the first lesson",
-      "Clips saved and shared"
+      "How many open the coach after a run"
     ],
     "takeaways": [
       "Remove the download and ==more people get to the good part==.",
-      "Teach inside the product. Nobody reads the manual.",
+      "Let one product serve both the fan and the professional, with the same engine underneath.",
       "__Test on the device in someone's hand__, not only on your desk."
     ],
     "results": [],

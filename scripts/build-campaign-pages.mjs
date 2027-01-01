@@ -45,7 +45,7 @@ const CONFIG={
     ],
     "proof": [
       "parlons",
-      "steez",
+      "swft-snow",
       "green-zone",
       "snooze-lane"
     ],
@@ -215,11 +215,11 @@ const PROOF={
     "image": "/images/hamper_app_website_thumbnail.webp",
     "href": "/case-study/hamper.html"
   },
-  "steez": {
-    "name": "STEEZ!",
-    "summary": "3D ski and snowboard game that runs in the browser",
-    "image": "/images/steez-thumbnail.webp",
-    "href": "/case-study/steez.html"
+  "swft-snow": {
+    "name": "SWFT Snow",
+    "summary": "Professional ski and snowboard simulator in your browser",
+    "image": "/images/swft-snow-thumbnail.webp",
+    "href": "/case-study/swft-snow.html"
   },
   "parlons": {
     "name": "Parlons",

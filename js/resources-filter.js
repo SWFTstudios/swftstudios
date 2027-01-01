@@ -18,7 +18,7 @@
     'blurred-lines-entertainment',
     'alpha-ministries-international',
     'western-hp',
-    'steez',
+    'swft-snow',
     'parlons',
     'learn-lingala',
     'green-zone',

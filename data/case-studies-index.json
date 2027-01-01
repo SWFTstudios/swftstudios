@@ -213,15 +213,15 @@
   },
   {
     "type": "case-study",
-    "name": "STEEZ!",
-    "slug": "steez",
-    "href": "case-study/steez.html",
-    "image": "images/steez-thumbnail.webp",
-    "details": "How SWFT Studios built a 3D ski and snowboard simulator that opens in a browser, teaches you to ride and films your run.",
+    "name": "SWFT Snow",
+    "slug": "swft-snow",
+    "href": "case-study/swft-snow.html",
+    "image": "images/swft-snow-thumbnail.webp",
+    "details": "How SWFT Studios built a professional ski and snowboard simulator that opens in a browser, where riders throw down tricks and study them like a coach.",
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "3D ski and snowboard game that runs in the browser"
+    "metric": "Professional ski and snowboard simulator in your browser"
   },
   {
     "type": "case-study",

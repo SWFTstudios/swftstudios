@@ -385,12 +385,12 @@
       "keywords": "Custom Website Build Custom Website Build ==Look credible right away== and turn website visitors into inquiries. website"
     },
     {
-      "id": "work-steez",
+      "id": "work-swft-snow",
       "kind": "Case study",
-      "title": "STEEZ!",
-      "url": "/case-study/steez.html",
-      "description": "3D ski and snowboard game that runs in the browser",
-      "keywords": "Web app (3D game) Web app Make a 3D game that someone can open from a link and be riding within a minute. app"
+      "title": "SWFT Snow",
+      "url": "/case-study/swft-snow.html",
+      "description": "Professional ski and snowboard simulator in your browser",
+      "keywords": "Web app (3D simulator) Web app Give every rider a simulator good enough to study, that opens from a link. app"
     },
     {
       "id": "work-parlons",

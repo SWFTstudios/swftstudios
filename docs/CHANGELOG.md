@@ -19,7 +19,7 @@
 ## 2026-12-28: Apps in the portfolio
 
 ### Added
-- **Five web apps**, each with a case study: STEEZ! (3D ski and snowboard game), Parlons, Learn Lingala, Green Zone and SWFT Real Estate. Covers are screenshots of the running apps; Green Zone shows demo data.
+- **Five web apps**, each with a case study: SWFT Snow (ski and snowboard simulator), Parlons, Learn Lingala, Green Zone and SWFT Real Estate. Covers are screenshots of the running apps; Green Zone shows demo data.
 - **`npm run build:case-pages`**: add a project to `data/portfolio-projects.json` (and its lines to `data/case-cuts.json` and `data/case-studies-index.json`), then run this to create its page and refresh Previous / Next links, the work page, the apps page, site search and the site map.
 
 ### Changed
