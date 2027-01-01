@@ -1209,7 +1209,8 @@
       "iOS app",
       "Wardrobe"
     ],
-    "services": "Product design, iOS development, website"
+    "services": "Product design, iOS development, website",
+    "public": false
   },
   {
     "order": 20,

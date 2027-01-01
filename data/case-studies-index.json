@@ -37,18 +37,6 @@
   },
   {
     "type": "case-study",
-    "name": "Hamper",
-    "slug": "hamper",
-    "href": "case-study/hamper.html",
-    "image": "images/hamper_app_website_thumbnail.webp",
-    "details": "How SWFT Studios designed and built Hamper, an iOS app that turns your closet into something you can search.",
-    "branding": false,
-    "website": true,
-    "film": false,
-    "metric": "iOS app that puts your closet in your pocket"
-  },
-  {
-    "type": "case-study",
     "name": "Hawthorne Global Ministries",
     "slug": "hawthorne-global-ministries",
     "href": "case-study/hawthorne-global-ministries.html",

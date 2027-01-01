@@ -209,12 +209,6 @@ const PROOF={
     "image": "/images/built_by_me_ez_thumbnail.webp",
     "href": "/case-study/built-by-me-ez.html"
   },
-  "hamper": {
-    "name": "Hamper",
-    "summary": "iOS app that puts your closet in your pocket",
-    "image": "/images/hamper_app_website_thumbnail.webp",
-    "href": "/case-study/hamper.html"
-  },
   "swft-snow": {
     "name": "SWFT Snow",
     "summary": "Professional ski and snowboard simulator in your browser",

@@ -90,7 +90,7 @@
             "app-design-sprint"
           ],
           "proof": [
-            "hamper",
+            "parlons",
             "snooze-lane"
           ]
         },
@@ -100,7 +100,7 @@
           "description": "Production features, accounts and integrations require a scoped estimate.",
           "tierIds": [],
           "proof": [
-            "hamper",
+            "parlons",
             "snooze-lane"
           ]
         },
@@ -110,7 +110,7 @@
           "description": "Self-service accounts or dashboards; scope first.",
           "tierIds": [],
           "proof": [
-            "hamper"
+            "parlons"
           ]
         }
       ]
@@ -511,12 +511,6 @@
       "desc": "Film, Instagram ads and site",
       "url": "/case-study/blurred-lines-entertainment.html",
       "image": "/images/BLE_SWFT_thumbnail.webp"
-    },
-    "hamper": {
-      "name": "Hamper",
-      "desc": "iOS app that puts your closet in your pocket",
-      "url": "/case-study/hamper.html",
-      "image": "/images/hamper_app_website_thumbnail.webp"
     },
     "snooze-lane": {
       "name": "Snooze Lane",
