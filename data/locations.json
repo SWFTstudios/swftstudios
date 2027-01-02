@@ -1,9 +1,9 @@
 {
   "hub": {
     "title": "Areas We Serve | Jersey City, North Jersey & NYC | SWFT Studios",
-    "description": "SWFT Studios helps local businesses across Jersey City, North Jersey and New York City get seen, capture attention, convert it into customers and keep them coming back.",
-    "h1": "Local websites and content for Jersey City, North Jersey, and NYC",
-    "lead": "We work on site with service businesses and growing brands across Hudson County, North Jersey and the five boroughs. Pick your area to see how we take nearby customers from first search to repeat visit."
+    "description": "SWFT Studios is based in Jersey City. We meet owners in person across Hudson County, North Jersey and New York City, and build websites and systems remotely anywhere.",
+    "h1": "Jersey City first. In person here, remote anywhere.",
+    "lead": "We build websites and shoot content for owners people ask for by name, across Hudson County, North Jersey and the five boroughs. Pick your area to see how we help new customers find the person everyone recommends."
   },
   "regions": [
     {
@@ -17,7 +17,7 @@
           "state": "NJ",
           "region": "Hudson County",
           "headline": "Website design and content for Jersey City businesses",
-          "lead": "From Journal Square to the waterfront, Jersey City businesses compete on trust and speed. We build sites and capture on-site photo and video so your online presence matches how good you are in person.",
+          "lead": "This is home. From Journal Square to the waterfront, people here find their trainer, their baker and their contractor by asking someone they trust. We build the site and shoot the photo and video so that when they look you up, you look as good as you are in person.",
           "localAngle": "Jersey City searchers often compare Google results and Maps photos before they call. We tighten your website offer, refresh your Google Business Profile, and wire clear inquiry paths so ==nearby customers can book without friction==.",
           "neighborhoods": ["Downtown", "Journal Square", "The Heights", "Newport", "Bergen-Lafayette", "Greenville", "West Side"]
         },

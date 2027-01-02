@@ -15,12 +15,12 @@
     { "id": "reviews", "label": "More Google reviews", "words": "review reviews stars star rating ratings reputation testimonials feedback", "offers": [
       { "id": "site-plan-booked", "weight": 3, "why": "Asks every customer for a Google review automatically after each job." }] },
     { "id": "found", "label": "I don't show up on Google", "words": "google seo found find search rank ranking show maps map near local nobody invisible visible profile", "offers": [
-      { "id": "site-plan-starter", "weight": 2, "why": "Basic local SEO, so you show up for your trade and towns." },
+      { "id": "site-plan-starter", "weight": 2, "why": "Basic local SEO, so you show up for what you do and where you work." },
       { "id": "teardown", "weight": 2, "why": "We look at your site and Google profile and rank what to fix first." }] },
     { "id": "booking", "label": "Customers can book and pay a deposit online", "words": "book booking bookings schedule scheduling appointment appointments calendar deposit deposits online pay payment payments quote quotes form forms portal invoice", "offers": [
       { "id": "site-plan-booked", "weight": 3, "why": "A quote or booking form that can take deposits, plus a portal for your customers." }] },
     { "id": "photos", "label": "Photos and videos of my work", "words": "photo photos picture pictures pics video videos reel reels film filming shoot shooting camera gallery portfolio content footage photographer photography videographer show", "offers": [
-      { "id": "content-day", "weight": 3, "why": "Half a day on your job site: 20 edited photos and 4 vertical videos within 5 business days." }] },
+      { "id": "content-day", "weight": 3, "why": "Half a day where you work: 20 edited photos and 4 vertical videos within 5 business days." }] },
     { "id": "social", "label": "I never have time to post", "words": "post posts posting instagram tiktok facebook social media shorts youtube consistent followers time never every month monthly", "offers": [
       { "id": "content-plan", "weight": 3, "why": "A shoot every month, 6 videos and 20 photos, posted for you on two platforms." }] },
     { "id": "promo", "label": "A page for one promo or season", "words": "landing page promo promotion promotions season seasonal sale special offer campaign event launch spring summer fall winter flyer", "offers": [

@@ -102,7 +102,7 @@ ${body}
     </div>
   </main>
   <script src="/js/swft-analytics.js?v=20261104-ga4"></script>
-  <script src="/js/swft-nav.js?v=20270102-read"></script>
+  <script src="/js/swft-nav.js?v=20270102-name"></script>
 </body>
 </html>
 `;
@@ -246,8 +246,8 @@ function renderTierPage(tier) {
     bodyClass: "ps-page book-page",
     body,
   }).replace(
-    '<script src="/js/swft-nav.js?v=20270102-read"></script>\n</body>',
-    '<script src="/js/swft-nav.js?v=20270102-read"></script>\n  <script src="/js/book-tier-form.js?v=20261104-pay"></script>\n</body>'
+    '<script src="/js/swft-nav.js?v=20270102-name"></script>\n</body>',
+    '<script src="/js/swft-nav.js?v=20270102-name"></script>\n  <script src="/js/book-tier-form.js?v=20261104-pay"></script>\n</body>'
   );
 }
 

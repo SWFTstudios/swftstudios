@@ -69,8 +69,8 @@
       "kind": "Service",
       "title": "Websites",
       "url": "/websites.html",
-      "description": "Phone-first websites for NJ and NYC contractors, designed, hosted and kept current on a monthly Site Plan from $249/mo, or a one-time 5-page Launch Site for $1,500. SWFT Studios.",
-      "keywords": "Site Plans from $249/mo build A website that books the job."
+      "description": "Phone-first websites for Jersey City, North Jersey and NYC owners, designed, hosted and kept current on a monthly Site Plan from $249/mo, or a one-time 5-page Launch Site for $1,500. SWFT Studios.",
+      "keywords": "Site Plans from $249/mo build A website as good as you are in person."
     },
     {
       "id": "service-apps",
@@ -101,8 +101,8 @@
       "kind": "Service",
       "title": "Content & Creative",
       "url": "/content.html",
-      "description": "On-location photo and short vertical video for NJ and NYC contractors: a half-day Content Day for $995 or a monthly Content Plan for $1,500/mo. SWFT Studios.",
-      "keywords": "Job-site photo and video grow Content that stops the scroll."
+      "description": "On-location photo and short vertical video for Jersey City, North Jersey and NYC owners: a half-day Content Day for $995 or a monthly Content Plan for $1,500/mo. SWFT Studios.",
+      "keywords": "Photo and video of you at work grow Content that stops the scroll."
     },
     {
       "id": "service-automations",
@@ -301,7 +301,7 @@
       "kind": "Package",
       "title": "Pro",
       "url": "/pricing.html#site-plan-pro",
-      "description": "Everything in Booked, plus fresh photos and video from your job sites every quarter and a new landing page to match. $649/mo",
+      "description": "Everything in Booked, plus fresh photos and video of you at work every quarter and a new landing page to match. $649/mo",
       "keywords": "Site Plan Monthly Everything in Booked A half-day shoot every quarter: 15 edited photos and 2 videos for your site One new landing page every quarter for a season, promo or service"
     },
     {
@@ -309,7 +309,7 @@
       "kind": "Package",
       "title": "Content Day",
       "url": "/pricing.html#content-day",
-      "description": "A half day on your job site or shop, turned into photos and short videos you can use everywhere. $995",
+      "description": "A half day at your shop, studio, event or job site, turned into photos and short videos you can use everywhere. $995",
       "keywords": "Content One-time A half day of shooting on location in NJ or NYC 20 edited photos 4 vertical videos for Reels, TikTok and Shorts"
     },
     {

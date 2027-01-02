@@ -3,8 +3,8 @@
   "sheets": {
     "home": {
       "title": "How we help, on one page",
-      "now": "You do great work, but ~~people can't see it online~~.",
-      "we": "We ==build the site, shoot the jobs and set up the follow-up== as one piece of work.",
+      "now": "People love you in person, but ~~they can't see it online~~.",
+      "we": "We ==build the site, film you at work and set up the follow-up== as one piece of work.",
       "then": "People ((find you, trust you and book)).",
       "diy": [
         "Fill in every field on your ==Google Business Profile==. It's free.",
@@ -58,8 +58,8 @@
       "href": "/contact.html?service=marketing"
     },
     "content": {
-      "now": "Your best jobs are ~~stuck in your camera roll~~.",
-      "we": "==One shoot on your job site==, edited for your website, Google profile and social.",
+      "now": "Your best work is ~~stuck in your camera roll~~.",
+      "we": "==One shoot where you work==, edited for your website, Google profile and social.",
       "then": "People see ((your real work)) before they call.",
       "diy": [
         "Take the before photo from ==a spot you can stand in again==.",
@@ -98,7 +98,7 @@
         "==built around inquiries==",
         "==turn visits into inquiries==",
         "==Your website designed, hosted and kept current==",
-        "==shot on your job sites==",
+        "==shot where you work==",
         "((credited toward any plan))",
         "==Leads your call, your shoot and your design.==",
         "==one-stop shop for video production and website building==",
@@ -130,7 +130,7 @@
         "==Every deliverable listed before you pay==",
         "==tells people what you do and how to reach you==",
         "==turn visits into booked jobs and reviews==",
-        "==fresh photos and video from your job sites==",
+        "==fresh photos and video of you at work==",
         "==photos and short videos you can use everywhere==",
         "==edited and posted for you==",
         "==a ranked list of what to fix first==",
@@ -143,7 +143,7 @@
     },
     "services.html": {
       "marks": [
-        "==shot on your job sites=="
+        "==shot where you work=="
       ],
       "margin": {}
     },

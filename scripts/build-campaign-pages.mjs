@@ -348,7 +348,7 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
     </div></section>
   </main>
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20270102-read" defer></script>
+  <script src="/js/swft-nav.js?v=20270102-name" defer></script>
   <script src="/js/funnel-attribution.js?v=20261115" defer></script>
 </body>
 </html>`;

@@ -43,7 +43,7 @@ function fromLabel(c) {
 const tail = (o) => o.priceNote.replace(/^one-time · /, "");
 const HOME_COPY = {
   "site-plan": { num: "01 / Core", bullets: (os) => ["Your website designed, hosted and kept current", "Booking forms, review requests and lead follow-up on Booked"], cta: "Book a call", href: CAL },
-  content: { num: "02 / Content", bullets: (os) => ["Photo and vertical video shot on your job sites", ...os.map((o) => `${o.name} ${o.priceLabel}: ${o.includes.slice(1, 3).map((x) => x.replace(/^./, (c) => c.toLowerCase())).join(", ")}`)], cta: "Book a Content Day", href: "/contact.html?service=content-day" },
+  content: { num: "02 / Content", bullets: (os) => ["Photo and vertical video shot where you work", ...os.map((o) => `${o.name} ${o.priceLabel}: ${o.includes.slice(1, 3).map((x) => x.replace(/^./, (c) => c.toLowerCase())).join(", ")}`)], cta: "Book a Content Day", href: "/contact.html?service=content-day" },
   "quick-wins": { num: "03 / Fixed price", bullets: (os) => os.map((o) => `${o.name} ${o.priceLabel}, ${tail(o)}`), cta: "Get a teardown", href: "/contact.html?service=teardown" },
 };
 

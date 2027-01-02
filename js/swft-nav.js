@@ -13,14 +13,14 @@
 (function () {
   var BOOK_URL = "https://cal.com/swftstudios/swft-meeting";
 
-  // Services mega-menu. Three offers for NJ/NYC contractors (data/pricing.json),
+  // Services mega-menu. Three offers for owners people ask for by name (data/pricing.json),
   // then the services we still quote on request (/also-available.html).
   // Keep in sync with data/services.json (name, slug, icon) for the service
   // pages. Menus show no prices; /pricing.html does.
   var SERVICES = [
-    { group: "Offers", motto: "Websites and content for contractors.", items: [
+    { group: "Offers", motto: "Made for owners.", items: [
       { label: "Site Plan",              line: "Your website, handled monthly",  href: "/websites.html",    icon: "browser" },
-      { label: "Content",                line: "Photo and video on your job sites", href: "/content.html",  icon: "video" },
+      { label: "Content",                line: "Photo and video of you at work", href: "/content.html",  icon: "video" },
       { label: "Quick Wins",             line: "Teardown, landing page, launch", href: "/pricing.html#quick-wins", icon: "bolt" }
     ] },
     { group: "Also available", motto: "Quoted on request.", items: [

@@ -3,8 +3,8 @@
   "hero": {
     "headline": "Three offers. Prices in the open.",
     "circle": "in the open",
-    "sub": "Websites and content for NJ and NYC contractors: a monthly Site Plan, Content shot on your job sites, and fixed-price Quick Wins.",
-    "trustLine": "Talk to the founders, not an account manager · Itemized deliverables · Prices listed before you pay"
+    "sub": "Websites and content for owners people ask for by name: a monthly Site Plan, Content shot where you work, and fixed-price Quick Wins.",
+    "trustLine": "Talk to the person doing the work · Itemized deliverables · Prices listed before you pay"
   },
   "calUrl": "/growth-guide.html",
   "quoteUrl": "/contact.html",
@@ -49,7 +49,7 @@
                 "Up to 5 pages, designed phone-first",
                 "Hosting, security updates and backups",
                 "One contact form that reaches your inbox",
-                "Basic local SEO so you show up for your trade and towns",
+                "Basic local SEO so you show up for what you do and where you work",
                 "Up to 2 small edits a month (text, photos, prices)"
               ],
               "delivers": "Elombe designs it; Stephen hosts it and keeps it fast",
@@ -102,7 +102,7 @@
               "priceLabel": "$649/mo",
               "priceNote": "per month",
               "featured": false,
-              "description": "Everything in Booked, plus fresh photos and video from your job sites every quarter and a new landing page to match.",
+              "description": "Everything in Booked, plus fresh photos and video of you at work every quarter and a new landing page to match.",
               "specs": [
                 {
                   "value": "Every quarter",
@@ -135,13 +135,13 @@
     {
       "id": "content",
       "label": "Content",
-      "tagline": "Real photos and video from your job sites.",
+      "tagline": "Real photos and video of you at work.",
       "intro": "On-location photo and short vertical video across NJ and NYC, for your site, Google profile and social.",
       "services": [
         {
           "id": "content",
           "name": "Content",
-          "summary": "Photo and video shot on your job sites, as one day or every month.",
+          "summary": "Photo and video shot where you work, as one day or every month.",
           "offers": [
             {
               "id": "content-day",
@@ -150,7 +150,7 @@
               "priceLabel": "$995",
               "priceNote": "one-time · half day on site",
               "featured": false,
-              "description": "A half day on your job site or shop, turned into photos and short videos you can use everywhere.",
+              "description": "A half day at your shop, studio, event or job site, turned into photos and short videos you can use everywhere.",
               "specs": [
                 {
                   "value": "Half day",
@@ -2410,13 +2410,13 @@
   "bookCta": {
     "headline": "Not sure where to start?",
     "quote": "Get a $350 Teardown: a 2-minute video on your site and Google profile, plus a ranked fix list. The full $350 is credited toward any plan.",
-    "sub": "Or book a free 30-minute call with the founders.",
+    "sub": "Or book a free 30-minute call with Elombe.",
     "button": "Get a teardown"
   },
   "faq": [
     {
       "q": "Who is this for?",
-      "a": "Home-service contractors in New Jersey and New York City: roofers, deck and fence builders, remodelers, landscapers, HVAC and similar trades. Other local businesses are welcome to ask."
+      "a": "Owners people ask for by name. You are the business, or close to it: a trainer, DJ, food maker, contractor, stylist, studio or local shop. Customers love you in person, but your website and photos have not caught up. We start with Jersey City, North Jersey and New York City, where we can meet you. Sites and systems can be done remotely from anywhere."
     },
     {
       "q": "Which offer should I start with?",
@@ -2424,7 +2424,7 @@
     },
     {
       "q": "Why a monthly plan instead of a one-time site?",
-      "a": "A site that nobody updates stops bringing calls. A Site Plan keeps it hosted, fast and current, and on Booked and Pro it also sends review requests, follows up on leads and reports what is working. For most trades, one extra job a year covers the plan."
+      "a": "A site that nobody updates stops bringing customers. A Site Plan keeps it hosted, fast and current, and on Booked and Pro it also sends review requests, follows up on leads and reports what is working. To see if it pays for itself, compare the yearly price with what one new customer is worth to you."
     },
     {
       "q": "Can I just buy a website once?",
@@ -2432,7 +2432,7 @@
     },
     {
       "q": "Who will I work with?",
-      "a": "The two founders. Elombe Kisala leads the call, the shoot and the design. Stephen Iezzi handles hosting, integrations and automations. No account managers or handoffs."
+      "a": "Elombe Kisala, the founder, leads your call, your shoot and your design. Co-founder Stephen Iezzi handles hosting, integrations and automations. No account managers or handoffs."
     },
     {
       "q": "Do you travel for shoots?",
