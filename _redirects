@@ -1,3 +1,26 @@
+# Working files that live beside the site but are not part of it. Pages publishes
+# the whole folder (.assetsignore only applies to Workers), so keep them private here.
+/docs/* / 302
+/tests/* / 302
+/scripts/* / 302
+/migrations/* / 302
+/workers/* / 302
+/src/* / 302
+/stitch/* / 302
+/package.json / 302
+/package-lock.json / 302
+/tsconfig.json / 302
+/wrangler.jsonc / 302
+/wrangler.pages.jsonc / 302
+/instructions.md / 302
+/.github/* / 302
+/.cursor/* / 302
+/.cursorrules / 302
+/.dev.vars.example / 302
+/.gitignore / 302
+/.assetsignore / 302
+/.deploy-trigger / 302
+
 /book/gbp-refresh.html /book/gbp-content-refresh.html 301!
 /book/gbp-refresh /book/gbp-content-refresh.html 301!
 /book/gbp-refresh/ /book/gbp-content-refresh.html 301!
