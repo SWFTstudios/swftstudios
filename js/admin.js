@@ -443,6 +443,7 @@
           head,
           linkBox,
           el("div", { class: "admin-project-progress" }, [progressBar(v.progress)]),
+          SWFTReviews.paidCard(v, { el: el, date: date }, reload),
           el("p", { class: "portal-stat-label", text: "Post an update (shows in the client's Notifications)" }), v.progressReady ? addUp : null,
           el("div", { class: "admin-updates" }, ups.length ? ups : [el("p", { class: "admin-muted", text: "No updates yet." })]),
           el("p", { class: "portal-stat-label", text: "Milestones (client sees these)" }),
@@ -993,9 +994,18 @@
   /* ---------- Websites: every SWFT site, each with an editor view ----------
      #websites = all sites, #websites/<id> = one site: live preview, its photos and the way to edit it. */
   var PLATFORM = { cloudflare: "Cloudflare", webflow: "Webflow", shopify: "Shopify", other: "Other" };
+  // What SWFT owns, read from the work page's own list, so the label lives in one place
+  var ours = null;
+  function loadOurs() {
+    if (ours) return Promise.resolve();
+    return fetch("/data/portfolio-projects.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (list) {
+      ours = {};
+      list.forEach(function (p) { if (p.ownBusiness || p.ownProduct) ours[p.name] = ours[hostOf(p.liveUrl)] = p.ownBusiness ? "SWFT business" : "SWFT product"; });
+    });
+  }
   var siteId = null, sites = null, sitesRoot = null, sitesFilter = "all", siteView = 0;
 
-  function hostOf(url) { return url.replace(/^https?:\/\//, "").replace(/^www\./, ""); }
+  function hostOf(url) { return url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, ""); }
 
   function saveSite(body) {
     return P.api("/api/admin/websites", { method: "POST", body: JSON.stringify(body) }).then(function (x) {
@@ -1004,7 +1014,8 @@
     });
   }
   function loadWebsites() {
-    return P.api("/api/admin/websites").then(function (r) {
+    return Promise.all([P.api("/api/admin/websites"), loadOurs()]).then(function (x) {
+      var r = x[0];
       if (!r.res.ok || !r.data.ok) { sitesRoot.replaceChildren(card("Websites", [notice((r.data && r.data.error) || "Could not load websites.")])); return false; }
       sites = r.data.sites;
       drawWebsites();
@@ -1027,6 +1038,8 @@
       el("span", { class: "admin-site__name" }, [el("strong", { text: s.name }), el("small", { class: "admin-muted", text: hostOf(s.url) })]),
     ]);
     var foot = [el("span", { class: "admin-pcard__status", text: PLATFORM[s.platform] })];
+    var own = ours && (ours[hostOf(s.url)] || ours[s.name]);
+    if (own) foot.push(el("span", { class: "admin-tag", text: own }));
     if (s.editable) foot.push(el("span", { class: "admin-tag", text: "Click to edit" }));
     var set = function (text, status) { return el("button", { class: "admin-row-btn", type: "button", text: text, "aria-label": text + " " + s.name, onclick: function () { saveSite({ action: "status", id: s.id, status: status }); } }); };
     if (s.status === "review") foot.push(set("Keep", "shown"), set("Hide", "hidden"));
@@ -1354,15 +1367,19 @@
     loadRequests();
   }
 
-  var RENDER = { overview: renderOverview, requests: renderRequests, websites: renderWebsites, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
+  /* ---------- Reviews: js/admin-reviews.js. #reviews = all businesses, #reviews/<id> = one ---------- */
+  var reviewId = null;
+  function renderReviews(root) { return SWFTReviews.mount(root, reviewId, { el: el, card: card, notice: notice, button: button, date: date }); }
+
+  var RENDER = { reviews: renderReviews, overview: renderOverview, requests: renderRequests, websites: renderWebsites, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
   var drawn = {};
 
   function show(tab) {
     document.querySelectorAll(".admin-tabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === tab)); });
     document.querySelectorAll(".admin-panel").forEach(function (p) { p.hidden = p.id !== "tab-" + tab; });
     var root = document.getElementById("tab-" + tab);
-    if (!drawn[tab] || tab === "overview") { RENDER[tab](root); drawn[tab] = true; }
-    var h = "#" + tab + (tab === "clients" && route.id ? "/" + encodeURIComponent(route.id) : tab === "websites" && siteId ? "/" + encodeURIComponent(siteId) : tab === "requests" && requestId ? "/" + encodeURIComponent(requestId) : "");
+    if (!drawn[tab] || tab === "overview" || tab === "reviews") { RENDER[tab](root); drawn[tab] = true; }
+    var h = "#" + tab + (tab === "clients" && route.id ? "/" + encodeURIComponent(route.id) : tab === "websites" && siteId ? "/" + encodeURIComponent(siteId) : tab === "requests" && requestId ? "/" + encodeURIComponent(requestId) : tab === "reviews" && reviewId ? "/" + encodeURIComponent(reviewId) : "");
     try { history.replaceState(null, "", h); } catch (e) { /* ignore */ }
   }
 
@@ -1372,6 +1389,7 @@
     route.id = parts[0] === "clients" && parts[1] ? decodeURIComponent(parts[1]) : null;
     siteId = parts[0] === "websites" && parts[1] ? decodeURIComponent(parts[1]) : null;
     requestId = parts[0] === "requests" && parts[1] ? decodeURIComponent(parts[1]) : null;
+    reviewId = parts[0] === "reviews" && parts[1] ? decodeURIComponent(parts[1]) : null;
     return parts[0];
   }
 
@@ -1397,6 +1415,7 @@
       if (t === "clients" && drawn.clients) { if (document.getElementById("tab-clients").hidden) show(t); applyRoute(); }
       else if (t === "websites" && drawn.websites) { if (document.getElementById("tab-websites").hidden) show(t); drawWebsites(); }
       else if (t === "requests" && drawn.requests) { if (document.getElementById("tab-requests").hidden) show(t); loadRequests(); }
+      else if (t === "reviews" && drawn.reviews) { show(t); window.scrollTo(0, 0); }
       else show(t);
     });
   }

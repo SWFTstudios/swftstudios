@@ -40,7 +40,7 @@
 }
 
 .contact-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ps-accent, #ffffff);
@@ -212,7 +212,7 @@
 }
 
 .contact-step-num {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--ps-accent, #ffffff);
   font-weight: 700;

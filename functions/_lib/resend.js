@@ -27,14 +27,14 @@ export function escapeHtml(value) {
  * Send one email via Resend HTTP API.
  * Returns true on success. Never throws.
  */
-export async function sendResendEmail(env, { to, subject, html, text, replyTo, idempotencyKey, headers: mailHeaders }) {
+export async function sendResendEmail(env, { to, subject, html, text, replyTo, idempotencyKey, headers: mailHeaders, from: sender }) {
   const apiKey = env.RESEND_API_KEY;
   if (!apiKey || !to) {
     console.error(apiKey ? "Resend skipped: no recipient" : "Resend skipped: RESEND_API_KEY is not set for this environment");
     return false;
   }
 
-  const from = env.RESEND_FROM || DEFAULT_FROM;
+  const from = sender || env.RESEND_FROM || DEFAULT_FROM;
   const payload = {
     from,
     to: Array.isArray(to) ? to : [to],

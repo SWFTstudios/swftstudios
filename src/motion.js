@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 window.gsap = window.gsap || gsap; window.ScrollTrigger = window.ScrollTrigger || ScrollTrigger;
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-const SCENE = "/js/swft-scene.js?v=20261227-real";
+const SCENE = "/js/swft-scene.js?v=20270102-read";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clean = (p) => p.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/(.)\/$/, "$1") || "/";
 // Pages built as Barba containers (scripts/build-motion.mjs keeps this list and the HTML in step)

@@ -1,5 +1,23 @@
 # Changelog
 
+## 2027-01-02: Easier to read, WCAG 2.2 AA
+
+### Changed
+- **The marker**: the glass boards, margin notes and workflow drawings are written in a rounder, heavier marker (`fonts/ShantellSans-SemiBold.woff2`, OFL), larger, with no ghost copy behind it. `~~problem~~` is a wavy pink line under the words, never through them.
+- **Contrast**: small orange text uses `--swft-signal-text` (darker in light mode), text on orange is black, grey text is stronger, and the ocean scene has a shade behind its words.
+- No text under 12px, one blue focus ring everywhere, and pages reflow at 320px and with wider text spacing.
+
+### Added
+- **Pause motion**: a button on the homepage video, on case study banners and in the footer. It stops the video, 3D water, carousel and loops, and is remembered (`html[data-still]`, `js/swft-nav.js`). New looping motion must check it.
+
+## 2026-12-28: Google review requests
+
+### Added
+- **Paid in full** on a project (Admin > Projects): emails the client a thank-you, then the Google review ask minutes later, and one follow-up a week later. A final payment in Stripe does the same by itself.
+- **Admin > Reviews**: the same thing for clients' businesses, each with its own Google link, name, wording and timing.
+- **Ask for a review** (`/portal/reviews.html`): the private page where a client adds a customer after a job.
+- How it works and how to set up a client: `docs/REVIEWS.md`. Needs migration `0015_reviews.sql` and the timer in `workers/reviews`.
+
 ## 2026-12-28: Client change requests
 
 ### Added
@@ -7,6 +25,21 @@
 - **Admin > Requests**: every request, its preview, before and after pictures, and the update email that goes to the client when Elombe presses send.
 - New requests post to a Slack channel. How it works: `docs/CHANGE_REQUESTS.md`. Needs migration `0013_change_requests.sql`.
 - "studios" in the logo is the brand orange (`#ff5a36`) everywhere: the client request page, client emails, the home-screen app icons (were pink) and the browser-tab icon (was the old blue one). Rebuild icons with `npm run build:icons`.
+
+## 2026-12-28: Apps in the portfolio
+
+### Added
+- **Five web apps**, each with a case study: SWFT Snow (ski and snowboard simulator), Parlons, Learn Lingala, Green Zone and SWFT Real Estate. Covers are screenshots of the running apps; Green Zone shows demo data.
+- **Our products** (`products.html`, `npm run build:products`): SWFT's six apps and two businesses, each with its case study and a button to open it. Linked from the work page, apps page, footer, site map and search.
+- **KIOSK case study**, and a **SWFT businesses** filter on the work page with KIOSK and Roller Reels. `ownBusiness: true` or `ownProduct: true` in `data/portfolio-projects.json` sets the label, and the admin Websites tab reads the same list.
+- Case studies of SWFT's own apps and businesses link to each other.
+- **`npm run build:case-pages`**: add a project to `data/portfolio-projects.json` (and its lines to `data/case-cuts.json` and `data/case-studies-index.json`), then run this to create its page and refresh Previous / Next links, the work page, the apps page, site search and the site map.
+
+### Changed
+- The work page's "Apps" filter is now **Web apps** and **iOS apps** (Snooze Lane).
+- Snooze Lane's case study now describes the real app (it said App Store). Roller Reels is described as SWFT's own business, not a client.
+- Hamper is off the site (`public: false`). Its old case study address goes to Our products.
+- The apps service page shows every app, grouped the same way. The apps campaign page shows four of them.
 
 ## 2026-12-27: Highlighter and notebook notes, site-wide
 
@@ -18,7 +51,7 @@
 - Case studies end with "Do it yourself with these notes. Or we'll do it for you." and a "Get a project like this" button.
 
 ### Changed
-- **Glass and neon**: the notes sheet is dark glass on steel mounts, handwritten in white marker (`fonts/CoveredByYourGrace-Regular.woff2`, OFL), and stays dark in light mode. Each neon colour has one meaning on every page: pink strike = the problem, yellow highlighter = what we do, green circle = the result, blue underline = worth remembering.
+- **Glass and neon**: the notes sheet is dark glass on steel mounts, handwritten in white marker (font replaced 2027-01-02), and stays dark in light mode. Each neon colour has one meaning on every page: pink strike = the problem, yellow highlighter = what we do, green circle = the result, blue underline = worth remembering.
 
 ### Fixed
 - `js/case-study-scroll.js` rebuilt each paragraph as plain words, which erased every highlight, pen mark and link in the case study text. Marked-up text now fades in whole.

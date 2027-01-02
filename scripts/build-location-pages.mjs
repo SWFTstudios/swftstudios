@@ -52,7 +52,7 @@ function pageShell({ title, description, canonical, active, jsonLd, body, cssExt
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-read">
   <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
   <link rel="stylesheet" href="/css/locations-page.css?v=20261105-r2">
   ${cssExtra}
@@ -67,7 +67,7 @@ ${body}
     </div>
   </main>
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20261227-glass" defer></script>
+  <script src="/js/swft-nav.js?v=20270102-read" defer></script>
 </body>
 </html>
 `;
@@ -304,6 +304,7 @@ function renderHtmlSitemap(data, locations) {
     { href: "/also-available.html", label: "Also available", note: "Apps, CRMs, paid ads, tracking, live streaming and social, quoted on request" },
     { href: "/workflows.html", label: "Workflows", note: "Every workflow we use, step by step and free to copy" },
     { href: "/work.html", label: "Work", note: "Every project in a 3D carousel, plus the full index" },
+    { href: "/products.html", label: "Our products", note: "Apps and businesses we built and run ourselves" },
     { href: "/visuals.html", label: "Films", note: "Brand films, reels and live work" },
     { href: "/blog.html", label: "Blog", note: "Marketing guides for local businesses" },
     { href: "/about.html", label: "About", note: "The founders and how we work" },

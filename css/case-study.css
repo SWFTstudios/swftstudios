@@ -1,5 +1,5 @@
 /* SWFT Case Study — Case Study Match layout, floating CTA */
-@import url("swft-fonts.css?v=20261001-type");
+@import url("swft-fonts.css?v=20270102-read");
 
 /* Hero marquee */
 @keyframes cs-marquee-scroll {
@@ -31,7 +31,7 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
-  opacity: 0.15;
+  opacity: 0.5;
 }
 
 /* Cover image */
@@ -56,7 +56,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 2rem 0;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   opacity: 0.75;
@@ -130,7 +130,7 @@
 
 .cs-tag-pill {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -242,7 +242,7 @@
 }
 
 .cs-sidebar dt {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   opacity: 0.75;
@@ -269,6 +269,20 @@
 .cs-word {
   display: inline-block;
 }
+
+/* SWFT's own products: links between their case studies */
+.cs-own { padding: 3rem 0; border-top: 1px solid rgba(var(--mf-ink-rgb), 0.1); }
+.cs-own__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1.25rem; }
+.cs-own__head h2 { margin: 0; font-size: 1.25rem; font-weight: 500; color: var(--mf-text); }
+.cs-own__head a { color: var(--mf-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.cs-own ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 1.25rem 1rem; margin: 0; padding: 0; list-style: none; }
+.cs-own li { margin: 0; }
+.cs-own li a { display: block; color: var(--mf-text); text-decoration: none; }
+.cs-own img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; margin-bottom: 0.6rem; border: 1px solid rgba(var(--mf-ink-rgb), 0.14); border-radius: 8px; }
+.cs-own .cs-nav-title { display: block; font-size: 0.9375rem; font-weight: 500; }
+.cs-own li a:hover .cs-nav-title { text-decoration: underline; }
+.cs-own__line { display: block; margin-top: 0.2rem; font-size: 0.8125rem; line-height: 1.4; color: var(--mf-muted); }
+@media (max-width: 600px) { .cs-own ul { grid-template-columns: 1fr 1fr; } }
 
 /* Prev / Next nav */
 .cs-prev-next {
@@ -297,7 +311,7 @@
 }
 
 .cs-prev-next .cs-nav-label {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.75;

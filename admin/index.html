@@ -7,10 +7,10 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-read">
   <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
-  <link rel="stylesheet" href="/css/portal.css?v=20261110-cal2">
-  <link rel="stylesheet" href="/css/admin.css?v=20261228-requests">
+  <link rel="stylesheet" href="/css/portal.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/admin.css?v=20270102-read">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
 </head>
 <body class="ps-page portal-page admin-page">
@@ -32,6 +32,7 @@
         <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
           <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
           <button role="tab" data-tab="requests" aria-selected="false">Requests</button>
+          <button role="tab" data-tab="reviews" aria-selected="false">Reviews</button>
           <button role="tab" data-tab="analytics" aria-selected="false">Analytics</button>
           <button role="tab" data-tab="clients" aria-selected="false">Projects</button>
           <button role="tab" data-tab="websites" aria-selected="false">Websites</button>
@@ -44,6 +45,7 @@
         </nav>
         <section id="tab-overview" class="admin-panel"></section>
         <section id="tab-requests" class="admin-panel" hidden></section>
+        <section id="tab-reviews" class="admin-panel" hidden></section>
         <section id="tab-analytics" class="admin-panel" hidden></section>
         <section id="tab-clients" class="admin-panel" hidden></section>
         <section id="tab-websites" class="admin-panel" hidden></section>
@@ -56,10 +58,11 @@
       </div>
     </div>
   </main>
-  <script src="/js/swft-nav.js?v=20261227-glass"></script>
+  <script src="/js/swft-nav.js?v=20270102-read"></script>
   <script src="/js/portal.js?v=20260930b"></script>
   <script src="/js/portal-files.js?v=20261110-files"></script>
   <script src="/js/portal-calendar.js?v=20261110-cal2"></script>
-  <script src="/js/admin.js?v=20261228-requests"></script>
+  <script src="/js/admin-reviews.js?v=20261228"></script>
+  <script src="/js/admin.js?v=20270101-ours"></script>
 </body>
 </html>

@@ -13,11 +13,16 @@
     'snooze-lane',
     'roller-reels',
     'built-by-me-ez',
-    'hamper',
     'hawthorne-global-ministries',
     'blurred-lines-entertainment',
     'alpha-ministries-international',
     'western-hp',
+    'swft-snow',
+    'kiosk',
+    'parlons',
+    'learn-lingala',
+    'green-zone',
+    'swft-real-estate',
   ]);
 
   function normalizeType(item) {

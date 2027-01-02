@@ -35,7 +35,7 @@
 .admin-progress__bar { display: block; height: 6px; border-radius: 6px; background: var(--swft-border); overflow: hidden; }
 .admin-progress__bar span { display: block; height: 100%; background: var(--swft-signal, #ff5a36); border-radius: 6px; }
 .admin-progress small { opacity: 0.75; }
-.admin-tag { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.72rem; background: var(--swft-ice, #c3cdfa); color: #0b0b0b; vertical-align: middle; }
+.admin-tag { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.75rem; background: var(--swft-ice, #c3cdfa); color: #0b0b0b; vertical-align: middle; }
 .admin-project { margin-top: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
 .admin-project-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: flex-start; }
 .admin-project-title { margin: 0; font-size: 1.5rem; letter-spacing: -0.03em; }
@@ -104,10 +104,10 @@
 /* Status pill (same wording and colours the client sees). */
 .admin-pill {
   flex: 0 0 auto; padding: 0.18rem 0.6rem; border-radius: 999px; border: 1px solid var(--glass-edge);
-  font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; opacity: 0.85;
+  font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; opacity: 0.85;
 }
 .admin-milestone.is-done .admin-pill { border-color: color-mix(in srgb, var(--swft-ice, #c3cdfa) 55%, transparent); color: var(--swft-ice, #c3cdfa); }
-.admin-milestone.is-in_progress .admin-pill { border-color: color-mix(in srgb, var(--swft-signal, #ff5a36) 60%, transparent); color: var(--swft-signal, #ff5a36); opacity: 1; }
+.admin-milestone.is-in_progress .admin-pill { border-color: color-mix(in srgb, var(--swft-signal, #ff5a36) 60%, transparent); color: var(--swft-signal-text, #ff5a36); opacity: 1; }
 
 /* Details: animated dropdown. Closed content is hidden from sight and from keyboard focus. */
 .admin-milestone__panel { display: grid; grid-template-rows: 0fr; }
@@ -166,7 +166,7 @@
 .admin-pcard__bar span { display: block; height: 100%; background: var(--swft-signal, #ff5a36); border-radius: 5px; }
 .admin-pcard__now { opacity: 0.75; }
 .admin-pcard__side { flex: none; display: flex; align-items: center; gap: 0.5rem; }
-.admin-pcard__status { padding: 0.15rem 0.55rem; border: 1px solid var(--swft-border); border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.admin-pcard__status { padding: 0.15rem 0.55rem; border: 1px solid var(--swft-border); border-radius: 999px; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
 .admin-pcard__chev { font-size: 1.6rem; line-height: 1; opacity: 0.55; }
 
 /* Project detail */
@@ -198,7 +198,7 @@
 .admin-plist__count { margin: 0; font-size: 0.85rem; }
 .admin-plist__empty { display: grid; gap: 0.5rem; justify-items: start; padding: 0.5rem 0; }
 .admin-pcard.needs-attention { border-color: color-mix(in srgb, var(--swft-signal, #ff5a36) 55%, var(--swft-border)); }
-.admin-pcard__why { color: var(--swft-signal, #ff5a36); font-weight: 600; }
+.admin-pcard__why { color: var(--swft-signal-text, #ff5a36); font-weight: 600; }
 .admin-schedule { align-items: center; margin-bottom: 1.25rem; }
 .admin-schedule .admin-milestone__date { flex: 1 1 12rem; }
 .admin-cal { margin: 0.25rem 0 1rem; }

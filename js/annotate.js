@@ -3,7 +3,7 @@
      .an-hl      highlighter swipes across the phrase
      .an-ul      pen underline is drawn left to right, then a quick second pass
      .an-circle  pen loop is drawn around the word, then a looser second loop
-     .an-strike  the problem is crossed out
+     .an-strike  a wavy line goes under the problem
      .an-note    handwritten margin note drops in
      .nb         glass note board: title, then arrows and ticks, in reading order
    Long articles with several marks also get a "Just the highlights" button.

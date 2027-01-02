@@ -44,10 +44,12 @@ const CONFIG={
       "app-care"
     ],
     "proof": [
-      "hamper",
+      "parlons",
+      "swft-snow",
+      "green-zone",
       "snooze-lane"
     ],
-    "proofNote": "Related app-launch pages and product design work. Ask us about implementation scope."
+    "proofNote": "Apps we designed and built ourselves. Open one and try it."
   },
   "software": {
     "service": "software",
@@ -207,15 +209,27 @@ const PROOF={
     "image": "/images/built_by_me_ez_thumbnail.webp",
     "href": "/case-study/built-by-me-ez.html"
   },
-  "hamper": {
-    "name": "Hamper",
-    "summary": "App-launch website and signup-focused presentation",
-    "image": "/images/hamper_app_website_thumbnail.webp",
-    "href": "/case-study/hamper.html"
+  "swft-snow": {
+    "name": "SWFT Snow",
+    "summary": "Professional ski and snowboard simulator in your browser",
+    "image": "/images/swft-snow-thumbnail.webp",
+    "href": "/case-study/swft-snow.html"
+  },
+  "parlons": {
+    "name": "Parlons",
+    "summary": "French conversation app: one 7-minute Sprint a day",
+    "image": "/images/parlons-thumbnail.webp",
+    "href": "/case-study/parlons.html"
+  },
+  "green-zone": {
+    "name": "Green Zone",
+    "summary": "Map app for scouting property from the car",
+    "image": "/images/green-zone-thumbnail.webp",
+    "href": "/case-study/green-zone.html"
   },
   "snooze-lane": {
     "name": "Snooze Lane",
-    "summary": "App branding and launch website",
+    "summary": "iOS app that wakes commuters up before their stop",
     "image": "/images/Snooze-Lane-Desktop-thumbnail.webp",
     "href": "/case-study/snooze-lane.html"
   },
@@ -233,7 +247,7 @@ const PROOF={
   },
   "roller-reels": {
     "name": "Roller Reels",
-    "summary": "Visual portfolio designed for inquiries",
+    "summary": "Our own video production business",
     "image": "/images/Roller_Reels_thumbnail.webp",
     "href": "/case-study/roller-reels.html"
   }
@@ -271,8 +285,8 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
   <meta property="og:description" content="${escapeHTML(desc)}">
   <meta property="og:image" content="https://www.swftstudios.com/images/swft-thumbnail.webp">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
-  <link rel="stylesheet" href="/css/conversion-funnel.css?v=20261115">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/conversion-funnel.css?v=20270102-read">
   <link rel="icon" href="/images/favicon.webp" type="image/webp">
 </head>
 <body class="mf-page fnl-campaign" data-funnel-service="${escapeHTML(slug)}">
@@ -334,7 +348,7 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
     </div></section>
   </main>
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20261227-glass" defer></script>
+  <script src="/js/swft-nav.js?v=20270102-read" defer></script>
   <script src="/js/funnel-attribution.js?v=20261115" defer></script>
 </body>
 </html>`;

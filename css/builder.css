@@ -6,7 +6,7 @@
 .swb-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:clamp(1rem,4vw,4rem);align-items:start}
 .swb-main{min-width:0}
 .swb-progress{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.3rem}
-.swb-progress span{font:400 .69rem/1.4 var(--mf-mono,monospace);text-transform:uppercase;letter-spacing:.03em;padding:.55rem .7rem;border:1px solid var(--mf-line);border-radius:999px;color:var(--mf-muted)}
+.swb-progress span{font:400 0.75rem/1.4 var(--mf-mono,monospace);text-transform:uppercase;letter-spacing:.03em;padding:.55rem .7rem;border:1px solid var(--mf-line);border-radius:999px;color:var(--mf-muted)}
 .swb-progress span[aria-current="step"]{border-color:var(--mf-ink);background:var(--mf-ink);color:var(--mf-on-ink)}
 .swb-panel{border:1px solid var(--mf-line);background:var(--mf-surface);border-radius:20px;padding:clamp(1.15rem,3vw,2.3rem)}
 .swb-panel h2{font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.08;margin:.55rem 0 1rem}
@@ -33,7 +33,7 @@
 .swb-receipt dt,.swb-receipt dd{margin:0;font-size:.87rem}
 .swb-receipt dd{font-weight:600;text-align:right}
 .swb-receipt dt small{display:block;color:var(--mf-muted);font-size:.76rem;margin-top:.15rem}
-.swb-receipt .swb-sum__group{margin:1rem 0 -.6rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.swb-receipt .swb-sum__group{margin:1rem 0 -.6rem;font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase}
 .swb-receipt .swb-sum__group+dl{margin-top:.6rem}
 .swb-receipt .swb-due>span+span{font-size:.87rem;text-align:right;color:var(--mf-muted)}
 .swb-receipt .swb-due{padding-top:.9rem;border-top:1px solid var(--mf-line-strong);display:flex;justify-content:space-between;gap:1rem;font-size:1.05rem}
@@ -56,7 +56,7 @@
 .swb-checkbox{border:1px solid var(--mf-line);background:transparent;cursor:pointer;color:var(--mf-text);border-radius:12px;padding:.95rem;width:100%;display:flex;gap:.8rem;align-items:start;text-align:left;font:inherit}
 .swb-checkbox:hover,.swb-checkbox:focus-visible{border-color:var(--mf-ink);outline:none}
 .swb-checkbox[aria-pressed="true"]{background:rgba(var(--mf-ink-rgb),.08);border-color:var(--mf-ink)}
-.swb-checkbox__mark{border:1px solid var(--mf-line-strong);border-radius:4px;flex:none;width:1.15rem;height:1.15rem;display:grid;place-items:center;font-size:.72rem}
+.swb-checkbox__mark{border:1px solid var(--mf-line-strong);border-radius:4px;flex:none;width:1.15rem;height:1.15rem;display:grid;place-items:center;font-size:0.75rem}
 .swb-checkbox[aria-pressed="true"] .swb-checkbox__mark{background:var(--mf-ink);color:var(--mf-on-ink)}
 .swb-checkbox strong{display:block;font-weight:600;font-size:.94rem}
 .swb-checkbox small{display:block;color:var(--mf-muted);font-size:.8rem;line-height:1.4;margin:.2rem 0}
@@ -65,7 +65,7 @@
 .swb-addons{display:grid;gap:.55rem}
 .swb-buy-button{width:100%;justify-content:center}
 @media(max-width:900px){.swb-layout{grid-template-columns:1fr}.swb-aside{position:static;grid-row:2}.swb-receipt{padding:1.1rem}}
-@media(max-width:580px){.swb-options{grid-template-columns:1fr}.swb-option--wide{grid-column:auto}.swb-panel{padding:1.1rem}.swb-progress span{font-size:.61rem;padding:.42rem .5rem}.swb-controls .mf-btn{font-size:.85rem;padding:.7rem 1rem}.swb-review-actions .mf-btn{width:100%;justify-content:center}}
+@media(max-width:580px){.swb-options{grid-template-columns:1fr}.swb-option--wide{grid-column:auto}.swb-panel{padding:1.1rem}.swb-progress span{font-size:0.75rem;padding:.42rem .5rem}.swb-controls .mf-btn{font-size:.85rem;padding:.7rem 1rem}.swb-review-actions .mf-btn{width:100%;justify-content:center}}
 
 /* Matching real projects on the main, indexable service pages */
 .swb-service-proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin:1.5rem 0}

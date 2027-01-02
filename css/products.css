@@ -1,0 +1,11 @@
+/* products.html: SWFT's own digital products */
+.pr-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 2.5rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.pr-card { display: flex; flex-direction: column; min-width: 0; max-width: 620px; }
+.pr-card__media { display: block; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--mf-line); border-radius: 14px; }
+.pr-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.8s var(--mf-ease); }
+.pr-card:hover .pr-card__media img { transform: scale(1.03); }
+.pr-card__row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1rem 0 0.35rem; }
+.pr-card h3 { margin: 0; font-size: 1.35rem; font-weight: 500; }
+.pr-card > p { margin: 0 0 1.1rem; color: var(--mf-muted); }
+.pr-card .mf-actions { margin-top: auto; }
+@media (prefers-reduced-motion: reduce) { .pr-card__media img { transition: none; } }

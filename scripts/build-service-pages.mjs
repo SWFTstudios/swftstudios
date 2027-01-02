@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { publicProjects } from "./build-mono-sections.mjs";
 import { withNotes, sheetSection } from "./lib/notes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -172,6 +173,16 @@ function page(s, data, offers) {
   const swbProof = (function section(slug){
  const service=builder.services.find(s=>s.id===slug);
  if(!service)return "";
+ if(slug==="apps"){
+  const groups=[["webapp","Web apps"],["iosapp","iOS apps"]];
+  const work=publicProjects(json("data/portfolio-projects.json"));
+  const cards=(cat)=>work.filter(p=>p.category===cat).map(p=>`<a class="swb-service-proof__card" href="/case-study/${esc(p.slug)}.html"><img loading="lazy" src="/${esc(p.image)}" alt="${esc(p.name)} project preview"><strong>${esc(p.name)} ↗</strong><p>${esc(p.highlight)}</p></a>`).join("\n");
+  return `    <section class="mf-section mf-section--tight" aria-labelledby="swb-proof-title"><div class="mf-wrap">
+      <div class="mf-head"><p class="mf-label">(Apps we’ve built)</p><h2 class="mf-h2" id="swb-proof-title">Take a look <span class="mf-script">inside.</span></h2></div>
+      ${groups.map(([cat,label])=>`<h3 class="mf-label">(${label})</h3>\n      <div class="swb-service-proof">${cards(cat)}</div>`).join("\n      ")}
+      <div class="mf-actions"><a class="mf-btn mf-btn--sm" href="/pricing.html">See plans and pricing ↗</a><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/products.html">All our products</a></div>
+    </div></section>\n\n`;
+ }
  const proofIds=[...new Set(service.scenarios.flatMap(x=>x.proof))].slice(0,3);
  if(!proofIds.length)return "";
  const cards=proofIds.map(id=>{const p=builder.proof[id];if(!p)return "";
@@ -203,8 +214,8 @@ function page(s, data, offers) {
   <meta property="og:image" content="${SITE}/images/swft-thumbnail.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
-  <link rel="stylesheet" href="/css/services.css?v=20261105-r2">\n  <link rel="stylesheet" href="/css/builder.css?v=20261115">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/services.css?v=20261105-r2">\n  <link rel="stylesheet" href="/css/builder.css?v=20270102-read">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -325,7 +336,7 @@ ${relatedCards}
   </main>
 
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20261227-glass" defer></script>
+  <script src="/js/swft-nav.js?v=20270102-read" defer></script>
 </body>
 </html>
 `;
