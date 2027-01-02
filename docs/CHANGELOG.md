@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-02: Easier to read, WCAG 2.2 AA
+
+### Changed
+- **The marker**: the glass boards, margin notes and workflow drawings are written in a rounder, heavier marker (`fonts/ShantellSans-SemiBold.woff2`, OFL), larger, with no ghost copy behind it. `~~problem~~` is a wavy pink line under the words, never through them.
+- **Contrast**: small orange text uses `--swft-signal-text` (darker in light mode), text on orange is black, grey text is stronger, and the ocean scene has a shade behind its words.
+- No text under 12px, one blue focus ring everywhere, and pages reflow at 320px and with wider text spacing.
+
+### Added
+- **Pause motion**: a button on the homepage video, on case study banners and in the footer. It stops the video, 3D water, carousel and loops, and is remembered (`html[data-still]`, `js/swft-nav.js`). New looping motion must check it.
+
 ## 2026-12-28: The client portal becomes an app
 
 ### Added
@@ -53,7 +63,7 @@
 - Case studies end with "Do it yourself with these notes. Or we'll do it for you." and a "Get a project like this" button.
 
 ### Changed
-- **Glass and neon**: the notes sheet is dark glass on steel mounts, handwritten in white marker (`fonts/CoveredByYourGrace-Regular.woff2`, OFL), and stays dark in light mode. Each neon colour has one meaning on every page: pink strike = the problem, yellow highlighter = what we do, green circle = the result, blue underline = worth remembering.
+- **Glass and neon**: the notes sheet is dark glass on steel mounts, handwritten in white marker (font replaced 2027-01-02), and stays dark in light mode. Each neon colour has one meaning on every page: pink strike = the problem, yellow highlighter = what we do, green circle = the result, blue underline = worth remembering.
 
 ### Fixed
 - `js/case-study-scroll.js` rebuilt each paragraph as plain words, which erased every highlight, pen mark and link in the case study text. Marked-up text now fades in whole.

@@ -45,6 +45,45 @@
     { id: "light",  label: "Light",  icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>' },
     { id: "dark",   label: "Dark",   icon: '<path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/>' }
   ];
+  /* ---------- Pause motion (WCAG 2.2.2) ----------
+     One switch for everything that moves by itself: the hero video, the 3D scene's
+     water, the project carousel, marquees and pulsing dots. html[data-still] is what
+     they all check. The choice is kept in the browser. Buttons: on the hero video,
+     on case study banners and in every footer. */
+  var STILL_KEY = "swft-still";
+  function isStill() { return document.documentElement.hasAttribute("data-still"); }
+  try { if (localStorage.getItem(STILL_KEY) === "1") document.documentElement.setAttribute("data-still", ""); } catch (e) { /* private mode */ }
+  function stillHTML() {
+    return '<button type="button" class="sw-still" data-still-toggle><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg><span></span></button>';
+  }
+  function syncStill() {
+    var on = isStill();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-still-toggle]"), function (b) {
+      b.querySelector("path").setAttribute("d", on ? "M4 2.5v11l9-5.5z" : "M4 2.5h3v11H4zM9 2.5h3v11H9z");
+      b.querySelector("span").textContent = on ? "Play motion" : "Pause motion";
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("video[data-mf-hero-video]"), function (v) {
+      if (on) v.pause();
+      else if (v.paused && v.dataset.stilled) { v.muted = true; v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (on) v.dataset.stilled = "1"; else delete v.dataset.stilled;
+    });
+  }
+  function addStill() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // nothing moves already
+    var hero = document.querySelector(".mf-hero--video"), strip = document.querySelector(".cs-hero-marquee");
+    if (hero && !hero.querySelector(".sw-still")) hero.insertAdjacentHTML("beforeend", stillHTML());
+    if (strip && !document.querySelector(".cs-hero-marquee-still")) strip.insertAdjacentHTML("afterend", '<div class="cs-hero-marquee-still">' + stillHTML() + "</div>");
+    syncStill();
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-still-toggle]")) return;
+    var on = !isStill();
+    document.documentElement.toggleAttribute("data-still", on);
+    try { if (on) localStorage.setItem(STILL_KEY, "1"); else localStorage.removeItem(STILL_KEY); } catch (err) { /* this page only */ }
+    syncStill();
+  });
+  document.addEventListener("swft:page", addStill);
+
   function modeOk(m) { return m === "system" || m === "light" || m === "dark"; }
   function getMode() { var m = document.documentElement.getAttribute("data-mode"); return modeOk(m) ? m : "dark"; }
   function isLight() {
@@ -269,7 +308,7 @@
     return (
       '<a class="sn-skip" href="#main">Skip to content</a>' +
       '<nav class="sn-nav" aria-label="Main">' +
-        '<a href="/" class="sn-brand" aria-label="SWFT Studios home">' + BRAND + "</a>" +
+        '<a href="/" class="sn-brand" aria-label="SWFTstudios home">' + BRAND + "</a>" +
         '<div class="sn-links">' +
           '<button type="button" class="sn-menu-btn' + (svcActive ? " is-active" : "") + '" id="sn-menu-btn" aria-expanded="false" aria-controls="sn-mega">Services<span class="sn-caret" aria-hidden="true"></span></button>' +
           top +
@@ -286,7 +325,7 @@
       '<div class="sn-scrim" id="sn-scrim"></div>' +
       '<aside class="sn-panel" id="sn-panel" aria-hidden="true" aria-label="Site menu">' +
         '<div class="sn-panel-top">' +
-          '<a href="/" class="sn-brand sn-panel-brand" aria-label="SWFT Studios home">' + BRAND + "</a>" +
+          '<a href="/" class="sn-brand sn-panel-brand" aria-label="SWFTstudios home">' + BRAND + "</a>" +
           '<a href="' + CTA.href + '" class="sn-panel-book" target="_blank" rel="noopener">' + CTA.label + "</a>" +
           '<button class="sn-close" id="sn-close" aria-label="Close menu">×</button>' +
         "</div>" +
@@ -392,6 +431,7 @@
         '<div class="sf-bottom">' +
           '<span>&copy; ' + year + " SWFT Studios</span>" +
           '<span>Jersey City &middot; New York City &middot; North Jersey</span>' +
+          stillHTML() +
           '<a href="#main" class="sf-top-link">Back to top ↑</a>' +
         "</div>" +
       "</footer>"
@@ -566,17 +606,18 @@
     if (document.querySelector('[data-barba="container"]')) loadOnce("/js/swft-motion.js?v=20261227-fast", "data-swft-motion");
     loadOnce("/js/text-reveal.js?v=20261227-glass", "data-swft-text-reveal");
     loadOnce("/js/mono.js?v=20261227", "data-swft-mono");
-    loadOnce("/js/swft-app.js?v=20261228-portal", "data-swft-app");
+    loadOnce("/js/swft-app.js?v=20270102-portal", "data-swft-app");
     // Cart, search, finder and the call prompt wait until the page itself is up,
     // or until someone reaches for the page. A tap that comes too early is kept.
     afterPage(function () {
-      loadOnce("/js/cart.js?v=20261227-fast", "data-swft-cart");
+      loadOnce("/js/cart.js?v=20270102-read", "data-swft-cart");
       loadOnce("/js/site-search.js?v=20261227-flow", "data-swft-search");
-      loadOnce("/js/swft-finder.js?v=20261227-flow", "data-swft-finder");
+      loadOnce("/js/swft-finder.js?v=20270102-read", "data-swft-finder");
       loadOnce("/js/strategy-call.js?v=20261227", "data-swft-strategy");
     });
     footerPhoto();
-    var annotate = function () { if (document.querySelector(".an-hl, .an-ul, .an-circle, .an-strike, .an-note, .nb")) loadOnce("/js/annotate.js?v=20261227-glass", "data-swft-annotate"); };
+    addStill();
+    var annotate = function () { if (document.querySelector(".an-hl, .an-ul, .an-circle, .an-strike, .an-note, .nb")) loadOnce("/js/annotate.js?v=20270102-read", "data-swft-annotate"); };
     annotate();
     window.addEventListener("load", function () { setTimeout(annotate, 300); }); // marks rendered by scripts (pricing)
     var notify = function () { if (document.querySelector("[data-mf-notify]")) loadOnce("/js/notify-badge.js?v=20261227", "data-swft-notify"); };

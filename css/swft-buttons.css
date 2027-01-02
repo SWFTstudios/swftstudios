@@ -37,14 +37,14 @@
 /* Primary fill */
 .swft-btn.is-primary {
   background: var(--green, #ffffff);
-  color: #000;
+  color: var(--mf-on-ink, #000);
   border-color: var(--green, #ffffff);
 }
 
 .swft-btn.is-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 32px rgba(var(--mf-ink-rgb), 0.35);
-  color: #000;
+  color: var(--mf-on-ink, #000);
 }
 
 .swft-btn.is-primary .button_bg {

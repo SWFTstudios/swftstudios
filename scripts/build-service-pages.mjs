@@ -214,8 +214,8 @@ function page(s, data, offers) {
   <meta property="og:image" content="${SITE}/images/swft-thumbnail.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20261227-glass">
-  <link rel="stylesheet" href="/css/services.css?v=20261105-r2">\n  <link rel="stylesheet" href="/css/builder.css?v=20261115">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/services.css?v=20261105-r2">\n  <link rel="stylesheet" href="/css/builder.css?v=20270102-read">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -336,7 +336,7 @@ ${relatedCards}
   </main>
 
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20261227-glass" defer></script>
+  <script src="/js/swft-nav.js?v=20270102-read" defer></script>
 </body>
 </html>
 `;

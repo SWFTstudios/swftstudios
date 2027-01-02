@@ -173,7 +173,7 @@
   background: var(--mf-surface); scroll-margin-top: 7rem;
 }
 .book-flow-progress > span {
-  color: #818a88; letter-spacing: .08em; font-size: .7rem;
+  color: var(--mf-muted); letter-spacing: .08em; font-size: 0.75rem;
   display: flex; gap: .5rem; align-items: center;
   text-transform: uppercase; white-space: nowrap;
 }
@@ -181,7 +181,7 @@
 .book-flow-progress b { font-size: .78rem; font-weight: 560; letter-spacing: .015em; text-transform: none; }
 .book-flow-progress > .is-current { color: var(--mf-ink); }
 .book-flow-progress > .is-complete { color: var(--mf-text); }
-.book-step-kicker { color: var(--mf-ink); font-weight: 650; font-size: .73rem; letter-spacing: .14em; margin: 0 0 .65rem; }
+.book-step-kicker { color: var(--mf-ink); font-weight: 650; font-size: 0.75rem; letter-spacing: .14em; margin: 0 0 .65rem; }
 .book-step h2 { color: var(--mf-ink); font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.035em; line-height: 1.15; margin: 0 0 .85rem; }
 .book-step h2:focus { outline: none; }
 .book-step-lead { font-size: .95rem; line-height: 1.55; color: #bdc6c3; margin: 0 0 1.65rem; }
@@ -202,9 +202,9 @@
 .book-choice-body { display: flex; flex-direction: column; gap: .4rem; flex: 1; min-width: 0; }
 .book-choice-body strong { color: #f5f5f5; font-size: .91rem; font-weight: 610; line-height: 1.38; }
 .book-choice-body small { color: #b3bdb9; font-size: .77rem; line-height: 1.45; }
-.book-choice-body em { color: #e9e9e9; font-size: .68rem; font-style: normal; font-weight: 600; letter-spacing: .02em; margin-top: .2rem; }
+.book-choice-body em { color: #e9e9e9; font-size: 0.75rem; font-style: normal; font-weight: 600; letter-spacing: .02em; margin-top: .2rem; }
 .book-choice-check {
-  flex: none; display: grid; place-items: center; font-size: .7rem; color: transparent;
+  flex: none; display: grid; place-items: center; font-size: 0.75rem; color: transparent;
   width: 1.15rem; height: 1.15rem; border: 1px solid #67716d; border-radius: 50%; margin-top: .05rem;
 }
 .book-choice:has(input:checked) .book-choice-check { color: var(--mf-on-ink); background: var(--mf-ink); border-color: var(--mf-ink); }
@@ -262,8 +262,8 @@
 }
 @media (max-width: 600px) {
   .book-flow-progress { gap: .25rem; justify-content: space-between; padding: .85rem .75rem; }
-  .book-flow-progress > span { flex-direction: column; gap: .15rem; align-items: flex-start; font-size: .66rem; }
-  .book-flow-progress > span b { font-size: .72rem; }
+  .book-flow-progress > span { flex-direction: column; gap: .15rem; align-items: flex-start; font-size: 0.75rem; }
+  .book-flow-progress > span b { font-size: 0.75rem; }
   .book-flow-progress > span:not(:last-child)::after { display: none; }
   .book-choice-grid { grid-template-columns: 1fr; gap: .6rem; }
   .book-choice { min-height: 68px; }
@@ -347,12 +347,12 @@
 .book-base-header { padding: 0 0 1.05rem; border-bottom: 1px solid rgba(var(--mf-ink-rgb), .18); margin-bottom: 1.1rem; }
 .book-base-eyebrow {
   display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
-  color: #eaeaea; font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  color: #eaeaea; font-size: 0.75rem; font-weight: 700; letter-spacing: .12em;
   margin: 0 0 .7rem;
 }
 .book-base-badge {
   border: 1px solid rgba(var(--mf-ink-rgb), .55); border-radius: 30px; padding: .32rem .6rem;
-  background: rgba(var(--mf-ink-rgb), .11); letter-spacing: .035em; font-size: .66rem;
+  background: rgba(var(--mf-ink-rgb), .11); letter-spacing: .035em; font-size: 0.75rem;
   text-transform: uppercase; color: var(--mf-soft);
 }
 .book-base-included h3 { color: var(--mf-ink); font-size: clamp(1.15rem,2.4vw,1.5rem); font-weight: 650; line-height: 1.3; margin: 0 0 .3rem; }
@@ -379,7 +379,7 @@
 }
 .book-base-review h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem;
   font-size: .98rem; color: var(--mf-ink); font-weight: 650; line-height: 1.4; margin: 0 0 .85rem; }
-.book-base-review h3 span { font-size: .7rem; color: var(--mf-soft); letter-spacing: .015em; }
+.book-base-review h3 span { font-size: 0.75rem; color: var(--mf-soft); letter-spacing: .015em; }
 .book-base-review .book-includes { gap: .5rem; margin: 0; }
 .book-base-review .book-includes li { font-size: .83rem; color: var(--mf-text); }
 @media (max-width: 600px) {
@@ -412,13 +412,13 @@
 .book-base-metric span {
   display: block;
   color: #d0ddd7;
-  font-size: .69rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   margin-top: .35rem;
 }
 .book-base-includes-label {
   color: #ededed;
-  font-size: .68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .12em;
   margin: .5rem 0 .8rem;
@@ -430,7 +430,7 @@
   color: #dadada;
   border-left: 2px solid rgba(var(--mf-ink-rgb), .5);
   padding-left: .55rem;
-  font-size: .72rem;
+  font-size: 0.75rem;
 }
 .book-live-deliverables,
 .book-summary-deliverables {

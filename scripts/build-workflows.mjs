@@ -55,8 +55,8 @@ writeFileSync(join(ROOT, "workflows.html"), `<!DOCTYPE html>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
   ${ver(/<link rel="stylesheet" href="\/css\/swft-site\.css[^>]*>/)}
-  <link rel="stylesheet" href="/css/offers.css?v=20261215">
-  <link rel="stylesheet" href="/css/swft-workflow.css?v=20261227">
+  <link rel="stylesheet" href="/css/offers.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/swft-workflow.css?v=20270102-read">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
   <link href="/images/webclip.webp" rel="apple-touch-icon">
 </head>

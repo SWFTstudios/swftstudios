@@ -5,7 +5,7 @@
      <mark class="an an-hl">key phrase</mark>          neon yellow highlighter
      <span class="an an-circle">word</span>            neon green circle
      <span class="an an-ul">phrase</span>              neon blue underline
-     <span class="an an-strike">phrase</span>          struck out: the problem that goes away
+     <span class="an an-strike">phrase</span>          wavy underline: the problem that goes away
      <p class="an-note" role="note">Short note</p>     handwritten aside
      <article class="nb">…</article>                   dark glass note board (scripts/lib/notes.mjs)
 
@@ -21,12 +21,12 @@
   /* Neon markers. Each colour always means the same thing, so a scanner can read the page by colour.
      Light mode sets its own values in css/mono.css. */
   --an-hl: #e9ff26;        /* yellow highlighter: what we do for you. Dark words under it, in both modes */
-  --an-pink: #ff3f9e;      /* struck out: the problem that goes away */
+  --an-pink: #ff3f9e;      /* wavy underline: the problem that goes away */
   --an-green: #35ff8a;     /* circled: the result */
   --an-cyan: #3fe0ff;      /* underlined: worth remembering; arrows and ticks */
   --an-ink: var(--an-cyan);
   --an-write: #fff;        /* white marker: margin notes */
-  --an-marker: "SWFT Marker", "Segoe Print", "Bradley Hand", cursive;
+  --an-marker: "SWFT Marker", "Chalkboard SE", "Comic Sans MS", sans-serif;
   --an-hand: var(--swft-font-listomania-one-all-caps, "Listomania One All Caps", "Segoe Print", cursive);
 }
 
@@ -66,11 +66,12 @@ mark.an-hl, .an-hl {
 
 .an-ul.an-was-circle { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 40 4, 78 12, 118 7 S 176 4, 197 8' fill='none' stroke='%2335ff8a' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
 /* ---------- Pen circle: an overshooting loop around a word ---------- */
-.an-circle { display: inline-block; z-index: 0; }
+.an-circle { display: inline-block; z-index: 0; margin: 0 0.45em; }
+.an-ul.an-was-circle { margin: 0; }
 .an-circle::before {
   content: "";
   position: absolute;
-  inset: -0.32em -0.42em -0.28em -0.38em;
+  inset: -0.3em -0.78em -0.26em -0.78em;
   z-index: -1;
   pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 64' preserveAspectRatio='none'%3E%3Cpath d='M34 9 C 86 -1, 172 3, 193 23 C 207 41, 160 59, 100 59 C 38 59, 4 49, 6 32 C 8 16, 46 6, 78 5' fill='none' stroke='%2335ff8a' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
@@ -82,8 +83,8 @@ mark.an-hl, .an-hl {
 /* ---------- Handwritten margin note ----------
    Tripled class so it outranks rich-text rules like `.cs-body .uui-text-rich-text p`. */
 .an-note.an-note.an-note {
-  font-family: var(--an-hand);
-  font-weight: 400;
+  font-family: var(--an-marker);
+  font-weight: 600;
   color: var(--an-write);
   font-size: 1.35rem;
   line-height: 1.15;
@@ -132,7 +133,7 @@ mark.an-hl, .an-hl {
 .an-svg.an-circle::before { content: none; }
 .an-ink { position: absolute; pointer-events: none; overflow: visible; z-index: -1; }
 .an-ul > .an-ink { left: -0.1em; right: -0.1em; bottom: -0.2em; width: calc(100% + 0.2em); height: 0.55em; }
-.an-circle > .an-ink { inset: -0.32em -0.42em -0.28em -0.38em; width: calc(100% + 0.8em); height: calc(100% + 0.6em); transform: rotate(-2deg); }
+.an-circle > .an-ink { inset: -0.3em -0.78em -0.26em -0.78em; width: calc(100% + 1.56em); height: calc(100% + 0.56em); transform: rotate(-1deg); }
 .an-stroke {
   fill: none; stroke: var(--an-ink); stroke-width: 2.8px; stroke-linecap: round; stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -155,14 +156,14 @@ html.an-js .is-inked .an-stroke { stroke-dasharray: none; }
   .an-stroke { transition: none !important; stroke-dashoffset: 0 !important; }
 }
 
-/* ---------- Struck out: the problem that goes away ---------- */
+/* ---------- The problem that goes away ---------- */
+/* A wavy line under the words, like a correction. Never through them: they have to stay readable. */
 .an-strike {
-  background-image: linear-gradient(var(--an-ink), var(--an-ink));
-  background-repeat: no-repeat; background-position: 0 56%; background-size: 100% 0.13em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='7' viewBox='0 0 16 7'%3E%3Cpath d='M0 5 Q4 -1 8 3.5 T16 5' fill='none' stroke='%23ff3f9e' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 100% / 1rem 0.44rem; padding-bottom: 0.3em;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  transition: background-size 0.5s cubic-bezier(0.65, 0, 0.35, 1);
 }
-html.an-js .an-strike:not(.is-drawn) { background-size: 0% 0.13em; }
+html.an-js .an-strike:not(.is-drawn) { background-size: 1rem 0; }
+:root[data-mode="light"] .an-strike:not(.nb *, .mf-force-dark *) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='7' viewBox='0 0 16 7'%3E%3Cpath d='M0 5 Q4 -1 8 3.5 T16 5' fill='none' stroke='%23d1005f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
 
 /* Margin notes added to a section heading (data/notes.json): under it, never over it */
 .an-note.an-note.an-note[data-n] { margin: 0.7rem 0 0; width: fit-content; max-width: 100%; text-align: left; transform: rotate(-2deg); transform-origin: left center; }
@@ -170,14 +171,14 @@ html.an-js .an-strike:not(.is-drawn) { background-size: 0% 0.13em; }
 .an-note.an-note.an-note[data-n]::after { content: "\00a0\2199"; }
 .mf-head > .an-note.an-note.an-note[data-n] { grid-column: 2; margin: -0.6rem 0 0; }
 .uui-text-rich-text :is(ul, ol) { overflow: visible; } /* Webflow clips lists, which cuts pen circles off */
-.an-note.an-note.an-note { font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.9rem); }
+.an-note.an-note.an-note { font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem); line-height: 1.3; letter-spacing: 0; }
 @media (max-width: 860px) { .mf-head > .an-note.an-note.an-note[data-n] { grid-column: 1; } }
 
 /* ---------- The note board: dark glass on steel mounts, white marker, neon on top.
    Stays dark in light mode too, like the real thing on a white wall. ---------- */
 .nb {
   --an-hl: #e9ff26; --an-pink: #ff3f9e; --an-green: #35ff8a; --an-cyan: #3fe0ff; --an-ink: var(--an-cyan); --an-write: #fff;
-  --nb-ink: #fff; --nb-soft: #a9b0b8; --nb-in: clamp(1.5rem, 4.4vw, 4.2rem);
+  --nb-ink: #fff; --nb-soft: #cbd1d8; --nb-in: clamp(1.5rem, 4.4vw, 4.2rem);
   position: relative; isolation: isolate; box-sizing: border-box; color: var(--nb-ink);
   padding: clamp(3rem, 4.6vw, 4.4rem) var(--nb-in) clamp(3rem, 4.4vw, 4.2rem);
   background:
@@ -194,7 +195,7 @@ html.an-js .an-strike:not(.is-drawn) { background-size: 0% 0.13em; }
 }
 .nb::before { /* window light sliding over the glass as the page moves */
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(112deg, transparent 37%, rgba(255, 255, 255, 0.075) 37.3% 44%, transparent 44.4% 46%, rgba(255, 255, 255, 0.05) 46.3% 48.5%, transparent 48.8%) 62% 0 / 260% 100% no-repeat;
+  background: linear-gradient(112deg, transparent 37%, rgba(255, 255, 255, 0.045) 37.3% 44%, transparent 44.4% 46%, rgba(255, 255, 255, 0.03) 46.3% 48.5%, transparent 48.8%) 62% 0 / 260% 100% no-repeat;
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -209,29 +210,26 @@ html.an-js .an-strike:not(.is-drawn) { background-size: 0% 0.13em; }
 }
 .nb.nb :is(h2, h3, h4, p, li, a, strong) { color: var(--nb-ink); }
 .nb.nb .nb__title {
-  font-family: var(--an-hand); font-weight: 400; font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.05; letter-spacing: 0.01em;
+  font-family: var(--an-marker); font-weight: 600; font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.005em;
   margin: 0 0 clamp(1.2rem, 2.4vw, 2rem); max-width: none; color: #fff; transform: rotate(-1deg); transform-origin: left center;
 }
 .nb__flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) 3.4rem minmax(0, 1fr) 3.4rem minmax(0, 1fr); gap: clamp(0.6rem, 1.4vw, 1.3rem); align-items: start; }
 .nb__step, .nb__gap { margin: 0; padding: 0; }
 .nb__step::before, .nb__gap::before { content: none; }
-.nb.nb .nb__tag { font: 400 0.78rem/1.3 var(--mf-mono, monospace); text-transform: uppercase; letter-spacing: 0.03em; color: var(--nb-soft); margin: 0 0 0.55rem; }
-.nb.nb :is(.nb__line, .nb__sub, .nb__ticks li, .nb__or) { font-family: var(--an-marker); font-weight: 400; letter-spacing: 0.012em; }
-/* writing sits on the front of the glass, so the back throws a faint second copy */
-.nb.nb :is(h2, .nb__title, .nb__line, .nb__sub, .nb__ticks li, .nb__or) { text-shadow: 0.16em 0.2em 0.04em rgba(255, 255, 255, 0.085); }
-.nb .an-hl { text-shadow: none; }
-.nb.nb .nb__line { font-size: clamp(1.7rem, 1.35rem + 1vw, 2.2rem); line-height: 1.2; margin: 0; text-wrap: pretty; }
+.nb.nb .nb__tag { font: 400 0.9rem/1.3 var(--mf-mono, monospace); text-transform: uppercase; letter-spacing: 0.03em; color: var(--nb-soft); margin: 0 0 0.55rem; }
+.nb.nb :is(.nb__line, .nb__sub, .nb__ticks li, .nb__or) { font-family: var(--an-marker); font-weight: 600; letter-spacing: 0.005em; }
+.nb.nb .nb__line { font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.7rem); line-height: 1.5; margin: 0; text-wrap: pretty; }
 .nb__gap { padding-top: 2.1rem; }
 .nb__arrow { width: 100%; max-width: 3.6rem; display: block; overflow: visible; }
 .nb :is(.nb__arrow, .nb__tick) path { fill: none; stroke: var(--an-cyan); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .nb__diy { margin-top: clamp(1.6rem, 3vw, 2.6rem); padding-top: clamp(1.2rem, 2.4vw, 1.8rem); border-top: 2px dashed rgba(255, 255, 255, 0.24); }
-.nb.nb .nb__sub { font-size: clamp(1.55rem, 1.35rem + 0.6vw, 1.85rem); line-height: 1.2; margin: 0 0 0.9rem; }
+.nb.nb .nb__sub { font-size: clamp(1.35rem, 1.25rem + 0.4vw, 1.6rem); line-height: 1.3; margin: 0 0 0.9rem; }
 .nb.nb .nb__ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem clamp(1.4rem, 3vw, 2.6rem); }
 .nb__diy .nb__ticks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.nb.nb .nb__ticks li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.6rem; margin: 0; padding: 0; font-size: clamp(1.4rem, 1.28rem + 0.35vw, 1.58rem); line-height: 1.25; }
+.nb.nb .nb__ticks li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.6rem; margin: 0; padding: 0; font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem); line-height: 1.55; }
 .nb__ticks li::before, .nb__ticks li::marker { content: none; }
 .nb__tick { width: 1.4rem; height: 1.2rem; margin-top: 0.15rem; overflow: visible; }
-.nb.nb .nb__or { margin: 1.7rem 0 0; font-size: clamp(1.45rem, 1.3rem + 0.4vw, 1.65rem); line-height: 1.3; }
+.nb.nb .nb__or { margin: 1.7rem 0 0; font-size: clamp(1.15rem, 1.08rem + 0.3vw, 1.3rem); line-height: 1.5; }
 .nb.nb .nb__or a { color: var(--nb-ink); text-decoration: underline; text-decoration-color: var(--an-hl); text-decoration-thickness: 3px; text-underline-offset: 0.25em; display: inline-block; padding: 0.4rem 0; }
 .nb.nb .nb__or a:hover { color: var(--an-hl); }
 .nb-section .mf-wrap { padding-top: 0.8rem; }
@@ -244,7 +242,7 @@ html.an-js .an-strike:not(.is-drawn) { background-size: 0% 0.13em; }
 /* Case studies: "Lessons you can use" as a page to tear out */
 .cs-body .nb--steal { margin: 3rem 0 2.4rem; }
 .cs-body .nb--steal.nb .nb__title { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); margin: 0 0 0.3rem; }
-.cs-body .nb--steal.nb h2 { margin: 0 0 1.1rem; font-family: var(--an-marker); font-weight: 400; font-size: clamp(1.7rem, 1.4rem + 0.9vw, 2.1rem); letter-spacing: 0.012em; }
+.cs-body .nb--steal.nb h2 { margin: 0 0 1.1rem; font-family: var(--an-marker); font-weight: 600; font-size: clamp(1.7rem, 1.4rem + 0.9vw, 2.1rem); letter-spacing:  0.005em; }
 
 html.an-js .nb:not(.is-drawn) .nb__title { opacity: 0; transform: rotate(-3deg) translateY(-0.3em); }
 .nb .nb__title { transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -262,7 +260,7 @@ html.an-js .nb .is-drawn :is(.nb__arrow, .nb__tick) path { stroke-dashoffset: 0;
 .an-skim:hover i, .an-skim[aria-pressed="true"] i { width: 2.3rem; }
 .an-skim:focus-visible { outline: 2px solid var(--an-hl); outline-offset: 3px; }
 .an-only :is(p, li, strong, em, a, td):not(.an-note, .nb *) { transition: color 0.4s ease; }
-.an-only.an-only.an-only :is(p, li, strong, em, td, a:not(.swft-btn)):not(.an-note, .nb *, .cs-cta-block *) { color: rgba(var(--mf-ink-rgb), 0.36); }
+.an-only.an-only.an-only :is(p, li, strong, em, td, a:not(.swft-btn)):not(.an-note, .nb *, .cs-cta-block *) { color: var(--mf-dim); }
 @media print { .nb { background: #0b0d10; } }
 .an-only.an-only.an-only :is(.an-ul, .an-circle, .an-strike) { color: var(--mf-ink); }
 @media (prefers-reduced-motion: reduce) {

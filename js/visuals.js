@@ -107,7 +107,7 @@
       t.el.querySelector(".vz-tile__title").textContent = shownTitle(item);
       t.el.querySelector(".vz-tile__type").textContent = fmtDuration(item.duration) || "Film";
       if (t.el.getAttribute("aria-hidden") !== "true") {
-        t.el.setAttribute("aria-label", shownTitle(item) + ", video. Open");
+        t.el.setAttribute("aria-label", shownTitle(item) + " " + (fmtDuration(item.duration) || "Film") + ", video. Open");
       }
     });
     if (current === item) {
@@ -170,7 +170,7 @@
     el.className = "vz-tile";
     el.setAttribute("data-slug", item.slug);
     if (primary) {
-      el.setAttribute("aria-label", shownTitle(item) + ", video. Open");
+      el.setAttribute("aria-label", shownTitle(item) + " " + (fmtDuration(item.duration) || "Film") + ", video. Open");
     } else {
       // Repeats of a video in the endless grid stay out of the tab order and screen readers
       el.tabIndex = -1;
@@ -182,7 +182,7 @@
         '<span class="vz-tile__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' +
       "</span>" +
       '<span class="vz-tile__caption" aria-hidden="true">' +
-        '<span class="vz-tile__title"></span>' +
+        '<span class="vz-tile__title"></span> ' +
         '<span class="vz-tile__type"></span>' +
       "</span>";
     var img = el.querySelector("img");

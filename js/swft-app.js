@@ -363,7 +363,7 @@
       ? '<span class="sa-avatar sd-avatar" aria-hidden="true">' + icon("user", 16) + '</span><span class="sd-txt sd-who"><b>Log in</b><span>or sign up</span></span>'
       : '<span class="sa-avatar sd-avatar" aria-hidden="true">' + esc((state.email || "?").charAt(0).toUpperCase()) + '</span><span class="sd-txt sd-who"><b>' + esc(state.email) + "</b><span>" + ROLE_LABEL[r] + (state.project ? " · " + esc(state.project.name) : "") + "</span></span>";
     return '<div class="sd-top">' +
-        '<a href="/" class="sn-brand sd-brand" aria-label="SWFT Studios home">SWFT<span class="sn-brand__script">studios</span></a>' +
+        '<a href="/" class="sn-brand sd-brand" aria-label="SWFTstudios home">SWFT<span class="sn-brand__script">studios</span></a>' +
         '<button type="button" class="sd-collapse" aria-label="Collapse sidebar" aria-pressed="' + sideCollapsed() + '" title="Collapse sidebar">' + icon("side", 18) + "</button>" +
       "</div>" +
       '<nav class="sd-nav" aria-label="Main">' +

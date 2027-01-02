@@ -220,12 +220,12 @@ html :is(
 }
 
 
-/* White-marker handwriting on the glass note board (.nb). Covered By Your Grace,
-   OFL, latin subset, self-hosted from @fontsource/covered-by-your-grace. */
+/* White-marker handwriting on the glass note board (.nb) and margin notes. Shantell Sans
+   SemiBold, OFL, a marker hand drawn to be read, subset from @fontsource/shantell-sans. */
 @font-face {
   font-family: "SWFT Marker";
-  src: url("../fonts/CoveredByYourGrace-Regular.woff2") format("woff2");
-  font-weight: 400;
+  src: url("../fonts/ShantellSans-SemiBold.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
