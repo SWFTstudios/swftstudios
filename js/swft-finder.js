@@ -1,5 +1,5 @@
 /* ============================================================
-   "Tell us what you need" ([data-finder]) and the same answers inside the
+   "Tell me what you need" ([data-finder]) and the same answers inside the
    site search. People describe the problem in their own words; the offers
    that fix it surface with the reason and an Add button, under the workflow
    that solves it (js/swft-workflow.js draws it, words in data/workflows.json).
@@ -64,7 +64,7 @@
   function flows() {
     if (!flowP) flowP = new Promise(function (go, no) {
       if (window.SWFTWorkflow) return go();
-      var s = document.createElement("script"); s.src = "/js/swft-workflow.js?v=20270102-read"; s.onload = go; s.onerror = no; document.head.appendChild(s);
+      var s = document.createElement("script"); s.src = "/js/swft-workflow.js?v=20270102-solo"; s.onload = go; s.onerror = no; document.head.appendChild(s);
     }).then(function () { return window.SWFTWorkflow.load(); }).catch(function (e) { flowP = null; throw e; });
     return flowP;
   }
@@ -138,7 +138,7 @@
           var g = W.guess(input.value, f); if (g && !whoSet) who = g;
           var me = W.person(f, who);
           heard.hidden = all.length < 2;
-          heard.innerHTML = all.length < 2 ? "" : "<span>We heard " + all.length + " things:</span>" + all.map(function (x) { return '<button type="button" data-flow="' + esc(x.id) + '" aria-pressed="' + (x === w) + '">' + esc(W.fill(x.title, me)) + "</button>"; }).join("");
+          heard.innerHTML = all.length < 2 ? "" : "<span>I heard " + all.length + " things:</span>" + all.map(function (x) { return '<button type="button" data-flow="' + esc(x.id) + '" aria-pressed="' + (x === w) + '">' + esc(W.fill(x.title, me)) + "</button>"; }).join("");
           if (flow && flowId === w.id) { flow.setPerson(me.id); return; }
           if (flow) flow.destroy();
           flowId = w.id; both.hidden = false;
@@ -163,11 +163,11 @@
         clearTimeout(flowT); flowT = setTimeout(function () { drawFlow(order); }, now === true ? 0 : 420);
         var res = answer(needs, d.cat), key = JSON.stringify(res) + lost;
         if (key === shown) return; shown = key;
-        offers.innerHTML = needs.length ? '<h4 class="wk-h">Or have us do it</h4>' + html(res, d.cat)
-          : lost ? '<h4 class="wk-h">Or just ask us</h4><p class="fd-none">We haven’t drawn that one yet, so this is how we’d start. <a class="mf-link" href="/contact.html">Tell us about it</a> or <a class="mf-link" href="' + CAL + '" target="_blank" rel="noopener">book a free call</a>.</p>' : "";
+        offers.innerHTML = needs.length ? '<h4 class="wk-h">Or have me do it</h4>' + html(res, d.cat)
+          : lost ? '<h4 class="wk-h">Or just ask me</h4><p class="fd-none">I haven’t drawn that one yet, so this is how I’d start. <a class="mf-link" href="/contact.html">Tell me about it</a> or <a class="mf-link" href="' + CAL + '" target="_blank" rel="noopener">book a free call</a>.</p>' : "";
         both.hidden = !offers.innerHTML;
         root.classList.toggle("has-answer", !!needs.length);
-        say.textContent = res.offers.length ? "This is what we’d bring: " + res.offers.map(function (e) { return d.cat[e.id].name; }).join(", ") + "." : "";
+        say.textContent = res.offers.length ? "This is what I’d bring: " + res.offers.map(function (e) { return d.cat[e.id].name; }).join(", ") + "." : "";
         clearTimeout(sent);
         if (needs.length) sent = setTimeout(function () { try { window.SWFTAnalytics.track("finder_answer", { needs: needs.map(function (n) { return n.id; }).join(","), offers: res.offers.map(function (e) { return e.id; }).join(",") }); } catch (e) { /* optional */ } }, 1200);
       }

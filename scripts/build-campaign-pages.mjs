@@ -29,7 +29,7 @@ const CONFIG={
       "built-by-me-ez",
       "western-hp"
     ],
-    "proofNote": "Websites, shops and booking-oriented experiences we've built."
+    "proofNote": "Websites, shops and booking-oriented experiences I've built."
   },
   "apps": {
     "service": "apps",
@@ -49,7 +49,7 @@ const CONFIG={
       "green-zone",
       "snooze-lane"
     ],
-    "proofNote": "Apps we designed and built ourselves. Open one and try it."
+    "proofNote": "Apps I designed and built myself. Open one and try it."
   },
   "software": {
     "service": "software",
@@ -199,7 +199,7 @@ const CONFIG={
       "livestream-recurring"
     ],
     "proof": [],
-    "proofNote": "We scope crew, cameras, audio, venue connectivity and stream destinations before confirming coverage."
+    "proofNote": "I scope crew, cameras, audio, venue connectivity and stream destinations before confirming coverage."
   }
 };
 const PROOF={
@@ -269,9 +269,9 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
    <ul>${(o.includes||[]).slice(0,4).map(s=>`<li>${escapeHTML(s)}</li>`).join("")}</ul>
    <a class="mf-btn mf-btn--sm" data-funnel-cta="${o.bookUrl?"package":"inquiry"}" href="${escapeHTML(o.bookUrl||contact)}">${o.bookUrl?"See package details":"Request a scope"} <span aria-hidden="true">↗</span></a>
  </article>`).join("\n");
- const softwareOffer=`<article class="fnl-price-card"><p class="mf-label mf-label--muted">(Discovery first)</p><h3>Custom software &amp; CRM planning</h3><p class="fnl-price-card__amount">Design sprints from $1,500</p><p>A full CRM build is quoted separately after we understand your process.</p><ul><li>Map the workflows and bottlenecks</li><li>Agree on users, screens and integrations</li><li>Define the right first version</li><li>Get a project-specific scope before committing</li></ul><a class="mf-btn mf-btn--sm" data-funnel-cta="inquiry" href="${escapeHTML(contact)}">Discuss your workflow <span aria-hidden="true">↗</span></a></article>`;
+ const softwareOffer=`<article class="fnl-price-card"><p class="mf-label mf-label--muted">(Discovery first)</p><h3>Custom software &amp; CRM planning</h3><p class="fnl-price-card__amount">Design sprints from $1,500</p><p>A full CRM build is quoted separately after I understand your process.</p><ul><li>Map the workflows and bottlenecks</li><li>Agree on users, screens and integrations</li><li>Define the right first version</li><li>Get a project-specific scope before committing</li></ul><a class="mf-btn mf-btn--sm" data-funnel-cta="inquiry" href="${escapeHTML(contact)}">Discuss your workflow <span aria-hidden="true">↗</span></a></article>`;
  const proofHTML=(cfg.proof||[]).map(id=>{const p=PROOF[id];if(!p)throw Error("Missing proof "+id);return `<a class="fnl-proof-link" href="${escapeHTML(p.href)}"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)} project preview" loading="lazy" width="100" height="88"><div><strong>${escapeHTML(p.name)} ↗</strong><span>${escapeHTML(p.summary)}</span></div></a>`;}).join("\n");
- const process=["Tell us what you're trying to accomplish","Review scope, fit and a realistic starting point","Get a recommended next step—without an obligation"];
+ const process=["Tell me what you're trying to accomplish","Review scope, fit and a realistic starting point","Get a recommended next step—without an obligation"];
  const sectionIntro=(label,title,sub)=>`<div class="fnl-campaign-intro"><div><p class="mf-label">(${label})</p><h2 class="mf-h2">${title}</h2></div><p>${escapeHTML(sub)}</p></div>`;
  return `<!DOCTYPE html>
 <html lang="en">
@@ -285,7 +285,7 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
   <meta property="og:description" content="${escapeHTML(desc)}">
   <meta property="og:image" content="https://www.swftstudios.com/images/swft-thumbnail.webp">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-solo">
   <link rel="stylesheet" href="/css/conversion-funnel.css?v=20270102-read">
   <link rel="icon" href="/images/favicon.webp" type="image/webp">
 </head>
@@ -311,14 +311,14 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
     </section>
     <section class="mf-section fnl-campaign-section" aria-labelledby="campaign-outcomes">
       <div class="mf-wrap">
-        ${sectionIntro("01 / Why it matters",`<span id="campaign-outcomes">${escapeHTML(cfg.painTitle)}</span>`,"Let's focus on the business outcome first, then choose the work that gets us there.")}
+        ${sectionIntro("01 / Why it matters",`<span id="campaign-outcomes">${escapeHTML(cfg.painTitle)}</span>`,"Let's focus on the business outcome first, then choose the work that gets you there.")}
         <div class="fnl-benefits">${benefits.map((item,i)=>`<article class="fnl-benefit"><p class="mf-label">(${String(i+1).padStart(2,"0")})</p><strong>${escapeHTML(item.title)}</strong><p>${escapeHTML(item.text)}</p></article>`).join("\n")}</div>
       </div>
     </section>
     ${sheetSection(cfg.service)}
     <section class="mf-section fnl-campaign-section" id="packages" aria-labelledby="campaign-packages">
       <div class="mf-wrap">
-        ${sectionIntro("02 / Transparent starting points",`<span id="campaign-packages">Choose a starting <span class="mf-script">scope.</span></span>`,"The details below come from our published packages. We confirm deliverables and timing before anything starts.")}
+        ${sectionIntro("02 / Transparent starting points",`<span id="campaign-packages">Choose a starting <span class="mf-script">scope.</span></span>`,"The details below come from my published packages. I confirm deliverables and timing before anything starts.")}
         <div class="fnl-offer-grid">${offersHTML||softwareOffer}</div>
         <p class="fnl-price-note">Starting prices apply to the listed scope; additional deliverables, platform fees, ad spend and travel are quoted separately where relevant. <a href="/pricing.html">See the full pricing page ↗</a></p>
       </div>
@@ -329,13 +329,13 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
         <p class="fnl-price-note"><a href="/work.html">Explore more SWFT projects ↗</a></p>
       </div></section>`:""}
     <section class="mf-section fnl-campaign-section" id="process" aria-labelledby="campaign-process"><div class="mf-wrap">
-      <p class="mf-label">(0${proofHTML?4:3} / Easy next steps)</p><h2 class="mf-h2" id="campaign-process">Here's how we <span class="mf-script">start.</span></h2>
+      <p class="mf-label">(0${proofHTML?4:3} / Easy next steps)</p><h2 class="mf-h2" id="campaign-process">Here's how I <span class="mf-script">start.</span></h2>
       <ol class="fnl-steps">${process.map((p,i)=>`<li><span class="mf-label">(${String(i+1).padStart(2,"0")})</span><strong>${escapeHTML(p)}</strong></li>`).join("")}</ol>
     </div></section>
     <section class="mf-section fnl-campaign-section" id="book" aria-labelledby="campaign-book"><div class="mf-wrap"><div class="mf-band fnl-booking">
       <p class="mf-label">(Let's talk about your business)</p>
       <h2 class="mf-h2" id="campaign-book">Let's make your next move <span class="mf-script">count.</span></h2>
-      <p class="mf-body">Pick a free 30-minute call. We'll hear where you are, recommend a practical starting point, and explain the next step. Prefer email? A short inquiry works too.</p>
+      <p class="mf-body">Pick a free 30-minute call. I'll hear where you are, recommend a practical starting point, and explain the next step. Prefer email? A short inquiry works too.</p>
       <div class="mf-actions"><a class="mf-btn" href="${BOOK_URL}" target="_blank" rel="noopener" data-funnel-cta="calendar">Book your free call <span class="mf-arrow" aria-hidden="true">↗</span></a><a class="mf-btn mf-btn--ghost" href="${escapeHTML(contact)}" data-funnel-cta="inquiry">Send a quick inquiry</a></div>
       <p class="fnl-fine">SWFT Studios &middot; Jersey City / NYC / North Jersey &middot; Remote work available</p>
     </div></div></section>
@@ -348,7 +348,7 @@ function renderCampaign(slug,cfg,serviceSource,pricingSource){
     </div></section>
   </main>
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20270102-name" defer></script>
+  <script src="/js/swft-nav.js?v=20270102-solo" defer></script>
   <script src="/js/funnel-attribution.js?v=20261115" defer></script>
 </body>
 </html>`;

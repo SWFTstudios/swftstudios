@@ -2,9 +2,9 @@
   "_readme": "Notebook layer copy. sheets: the glass note boards (right now, what we do, what changes, try it yourself). pages: marks and margin notes per page. ==highlight== ((circle)) __underline__ ~~strike~~. Then run: npm run build:notes (and the page's own generator, if it has one).",
   "sheets": {
     "home": {
-      "title": "How we help, on one page",
+      "title": "How I help, on one page",
       "now": "People love you in person, but ~~they can't see it online~~.",
-      "we": "We ==build the site, film you at work and set up the follow-up== as one piece of work.",
+      "we": "I ==build the site, film you at work and set up the follow-up== as one piece of work.",
       "then": "People ((find you, trust you and book)).",
       "diy": [
         "Fill in every field on your ==Google Business Profile==. It's free.",
@@ -15,7 +15,7 @@
     },
     "websites": {
       "now": "Visitors look around, ~~can't find the price or the button~~, and leave.",
-      "we": "We put ==one clear offer and one button== on the first screen, then keep the site running for you.",
+      "we": "I put ==one clear offer and one button== on the first screen, then keep the site running for you.",
       "then": "People know what you do in seconds and ((call, book or buy)).",
       "diy": [
         "Open your site on your phone and count to five. ==Can you tell what you do and how to call?==",
@@ -26,7 +26,7 @@
     },
     "apps": {
       "now": "Customers ~~call the office~~ to book, pay or check on a job.",
-      "we": "We find ==the one thing they ask for most==, test it as a prototype, then build it.",
+      "we": "I find ==the one thing they ask for most==, test it as a prototype, then build it.",
       "then": "They ((help themselves)), any hour of the day.",
       "diy": [
         "Write down ==the five things customers ask for most==.",
@@ -37,7 +37,7 @@
     },
     "software": {
       "now": "Your team types the same job into ~~three different tools~~.",
-      "we": "We map how you work and build ==one place for customers, jobs and invoices==.",
+      "we": "I map how you work and build ==one place for customers, jobs and invoices==.",
       "then": "Everyone sees ((the same numbers)), and nobody types them twice.",
       "diy": [
         "List every tool you pay for and ==who actually opens it==.",
@@ -48,7 +48,7 @@
     },
     "marketing": {
       "now": "You pay for ads and ~~guess what worked~~.",
-      "we": "We track every call and form first, then ==run ads in the towns you serve==.",
+      "we": "I track every call and form first, then ==run ads in the towns you serve==.",
       "then": "You know ((what every lead cost)).",
       "diy": [
         "Fill in every field on your ==Google Business Profile==.",
@@ -70,7 +70,7 @@
     },
     "automations": {
       "now": "A lead comes in while you're on a job, and ~~nobody answers~~.",
-      "we": "We connect your forms, calendar and inbox so ==a reply goes out within a minute==.",
+      "we": "I connect your forms, calendar and inbox so ==a reply goes out within a minute==.",
       "then": "They hear back ((while they're still looking)).",
       "diy": [
         "Save ==one text you can send every new lead==.",
@@ -81,7 +81,7 @@
     },
     "analytics": {
       "now": "You can see visits, but ~~not which ones turned into calls~~.",
-      "we": "We tag ==every call, form and booking== with where it came from.",
+      "we": "I tag ==every call, form and booking== with where it came from.",
       "then": "You ((keep what works)) and stop paying for the rest.",
       "diy": [
         "Add ==Google Analytics 4==. It's free.",
@@ -100,7 +100,7 @@
         "==Your website designed, hosted and kept current==",
         "==shot where you work==",
         "((credited toward any plan))",
-        "==Leads your call, your shoot and your design.==",
+        "==Runs your call, your shoot, your design and your site.==",
         "==one-stop shop for video production and website building==",
         "__practical starting point__",
         "((No commitment))",
@@ -116,13 +116,12 @@
       "marks": [
         "==planned by the same person==",
         "==every project ships on time and on brand==",
-        "==fast, secure and easy to grow==",
         "==built on evidence, not guesses==",
         "==one job and one obvious next step==",
         "==without adding headcount=="
       ],
       "margin": {
-        "beliefs-title": "We hold ourselves to these"
+        "beliefs-title": "I hold myself to these"
       }
     },
     "pricing.html": {
@@ -149,7 +148,7 @@
     },
     "work.html": {
       "marks": [
-        "==shot by the same team that builds the website they play on=="
+        "==shot by the same person who builds the website they play on=="
       ],
       "margin": {
         "index-title": "What do you see yourself in?"
@@ -191,7 +190,7 @@
     "websites.html": {
       "marks": [
         "==booking path on every page==",
-        "==let us handle it every month==",
+        "==let me handle it every month==",
         "__calls and quote requests__",
         "__Hosting, security updates and backups__",
         "==the one action every visitor should take==",

@@ -111,7 +111,7 @@ const ALSO = [
   { id: "apps", name: "Mobile and web apps", line: "iPhone, Android and web apps, customer portals and booking apps.", page: "/apps.html", quote: "apps" },
   { id: "software", name: "Custom software and CRMs", line: "A CRM, job board or dashboard built around how your team works.", page: "/software.html", quote: "software" },
   { id: "marketing", name: "Paid ads", line: "Meta and Google ads run on their own, outside a Site Plan.", page: "/marketing.html", quote: "marketing" },
-  { id: "analytics", name: "Tracking and reporting", line: "Call, form and booking tracking for sites we don't host. Included in Booked and Pro.", page: "/analytics.html", quote: "analytics" },
+  { id: "analytics", name: "Tracking and reporting", line: "Call, form and booking tracking for sites I don't host. Included in Booked and Pro.", page: "/analytics.html", quote: "analytics" },
   { id: "automations", name: "Standalone automations", line: "Follow-up, reminders and review requests for an existing site. Included in Booked and Pro.", page: "/automations.html", quote: "automations" },
   { id: "live-streaming", name: "Live streaming", line: "Single and multi-camera streams for events, services and launches.", page: null, quote: "live-streaming" },
   { id: "social-media", name: "Social media management", line: "Planning, posting and replies on your accounts every month.", page: null, quote: "social-media" },

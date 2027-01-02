@@ -612,8 +612,8 @@
     afterPage(function () {
       loadOnce("/js/cart.js?v=20270102-read", "data-swft-cart");
       loadOnce("/js/site-search.js?v=20261227-flow", "data-swft-search");
-      loadOnce("/js/swft-finder.js?v=20270102-read", "data-swft-finder");
-      loadOnce("/js/strategy-call.js?v=20270102", "data-swft-strategy");
+      loadOnce("/js/swft-finder.js?v=20270102-solo", "data-swft-finder");
+      loadOnce("/js/strategy-call.js?v=20270102-solo", "data-swft-strategy");
     });
     footerPhoto();
     addStill();

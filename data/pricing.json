@@ -9,19 +9,19 @@
   "calUrl": "/growth-guide.html",
   "quoteUrl": "/contact.html",
   "bookNote": "Book online. The exact starter scope and optional extras are listed before you pay.",
-  "quoteNote": "Quote first. We confirm scope, dates and total with you before any payment.",
+  "quoteNote": "Quote first. I confirm scope, dates and total with you before any payment.",
   "billingNote": "Same services, two ways to buy. Monthly plans are month-to-month.",
   "categories": [
     {
       "id": "site-plan",
       "label": "Site Plan",
       "tagline": "Your website, handled every month.",
-      "intro": "The core offer. We design, host and keep improving your site for a flat monthly price, with no big upfront bill.",
+      "intro": "The core offer. I design, host and keep improving your site for a flat monthly price, with no big upfront bill.",
       "services": [
         {
           "id": "site-plan",
           "name": "Site Plan",
-          "summary": "A phone-first website that we build, host and keep current, billed monthly.",
+          "summary": "A phone-first website that I build, host and keep current, billed monthly.",
           "offers": [
             {
               "id": "site-plan-starter",
@@ -52,7 +52,7 @@
                 "Basic local SEO so you show up for what you do and where you work",
                 "Up to 2 small edits a month (text, photos, prices)"
               ],
-              "delivers": "Elombe designs it; Stephen hosts it and keeps it fast",
+              "delivers": "Elombe, from design to hosting",
               "where": "Remote",
               "notIncluded": "Booking or quote forms, automations, photo or video shoots and new pages beyond 5.",
               "cta": "Book a call",
@@ -89,7 +89,7 @@
                 "A 1-page report every month: calls, forms, bookings and reviews",
                 "Unlimited small edits, done within 48 hours"
               ],
-              "delivers": "Elombe and Stephen, from design to systems",
+              "delivers": "Elombe, from design to follow-up tools",
               "where": "Remote",
               "notIncluded": "Photo or video shoots, ad spend and new landing pages.",
               "cta": "Book a call",
@@ -122,7 +122,7 @@
                 "A half-day shoot every quarter: 15 edited photos and 2 videos for your site",
                 "One new landing page every quarter for a season, promo or service"
               ],
-              "delivers": "Elombe runs the shoots and design; Stephen runs the systems",
+              "delivers": "Elombe, from the shoots to the site",
               "where": "Remote, plus one shoot a quarter on site",
               "notIncluded": "Ad spend and shoots beyond one half day a quarter.",
               "cta": "Book a call",
@@ -286,7 +286,7 @@
                 "Built and live within 7 days",
                 "Call or booking button connected to your inbox or calendar"
               ],
-              "delivers": "Elombe builds it; Stephen connects your tools",
+              "delivers": "Elombe builds it and connects your tools",
               "where": "Remote",
               "notIncluded": "Hosting and edits after launch (included in a Site Plan), ad spend and photo shoots.",
               "cta": "Get a landing page",
@@ -319,9 +319,9 @@
                 "1 revision round",
                 "Live within 2 weeks"
               ],
-              "delivers": "Elombe and Stephen",
+              "delivers": "Elombe",
               "where": "Remote",
-              "notIncluded": "Hosting and edits after launch. We recommend a Site Plan so the site keeps working for you.",
+              "notIncluded": "Hosting and edits after launch. I recommend a Site Plan so the site keeps working for you.",
               "cta": "Get a Launch Site",
               "ctaUrl": "/contact.html?service=launch-site"
             }
@@ -334,7 +334,7 @@
       "label": "Also available",
       "alsoAvailable": true,
       "tagline": "Quoted on request.",
-      "intro": "Bigger or specialist work we still take on for clients. Each one is quoted after a short call.",
+      "intro": "Bigger or specialist work I still take on for clients. Each one is quoted after a short call.",
       "services": [
         {
           "id": "app-development",
@@ -504,7 +504,7 @@
               "includes": [
                 "Uptime and error monitoring with alerts",
                 "Security patches and dependency updates each month",
-                "Bug fixes for issues in the code we delivered",
+                "Bug fixes for issues in the code I delivered",
                 "Up to 4 hours a month for small improvements or content changes",
                 "Monthly backup check and a restore test each quarter",
                 "Monthly summary: uptime, errors, changes made and what's next",
@@ -534,7 +534,7 @@
                     "$1,700/mo"
                   ]
                 ],
-                "note": "Apps we didn't build start with a one-time code review, quoted first."
+                "note": "Apps I didn't build start with a one-time code review, quoted first."
               },
               "notIncluded": "Hosting and third-party fees, and new features larger than your monthly hours.",
               "cta": "Request App Care",
@@ -1093,7 +1093,7 @@
               "kind": "Monthly",
               "priceLabel": "Starting at $500/mo",
               "priceNote": "per month",
-              "description": "We plan, write and post your social content and answer comments, so your feed never goes quiet.",
+              "description": "I plan, write and post your social content and answer comments, so your feed never goes quiet.",
               "includes": [
                 "2 platforms (for example Instagram and Facebook, or Instagram and TikTok)",
                 "12 posts per month, built from your content or SWFT shoot content",
@@ -1101,7 +1101,7 @@
                 "Captions, hashtags and scheduling for every post",
                 "Comment and DM replies on business days, with sales questions passed to you",
                 "Monthly report: reach, engagement, follower growth and top posts",
-                "Your accounts and content stay yours; we work with your login access",
+                "Your accounts and content stay yours; I work with your login access",
                 "Month-to-month service"
               ],
               "notIncluded": "New photo/video production (pair with the Content + Growth Retainer) and paid boosts.",
@@ -1270,7 +1270,7 @@
               "includes": [
                 "Up to 3 cameras with 2 operators and a live director switching shots",
                 "Up to 4 hours of live coverage, plus setup and a pre-show test",
-                "Audio mixed from your venue's sound board or our mics",
+                "Audio mixed from your venue's sound board or my mics",
                 "Stream to up to 3 platforms at once",
                 "Live graphics: logo, lower thirds, slides or screen share",
                 "Full recording plus 3 edited highlight clips"
@@ -1435,7 +1435,7 @@
               "kind": "One-time",
               "priceLabel": "Starting at $750",
               "priceNote": "one-time setup",
-              "description": "Stop losing leads to missed calls and slow replies. We set up the texts, emails and reminders that follow up for you.",
+              "description": "Stop losing leads to missed calls and slow replies. I set up the texts, emails and reminders that follow up for you.",
               "includes": [
                 "Missed-call text-back for 1 business phone number",
                 "Instant text and email reply to new form and booking leads",
@@ -1497,7 +1497,7 @@
               "kind": "Monthly",
               "priceLabel": "Starting at $250/mo",
               "priceNote": "per month · platform fees separate",
-              "description": "We watch your follow-up, booking and review automations, fix what breaks and tune messages from what is converting.",
+              "description": "I watch your follow-up, booking and review automations, fix what breaks and tune messages from what is converting.",
               "includes": [
                 "Monthly check of every automation, form and booking path",
                 "Fixes when a connected tool or integration changes",
@@ -1522,7 +1522,7 @@
               ],
               "handoff": [
                 "Everything stays in your own CRM and accounts",
-                "Change log of every edit we make"
+                "Change log of every edit I make"
               ],
               "pay": {
                 "type": "monthly"
@@ -1717,7 +1717,7 @@
                     "Quote"
                   ]
                 ],
-                "note": "Large, reflective or multi-part products can need extra time; we confirm before the shoot."
+                "note": "Large, reflective or multi-part products can need extra time; I confirm before the shoot."
               },
               "handoff": [
                 "Gallery with every image named by product or SKU, ready to upload",
@@ -2416,7 +2416,7 @@
   "faq": [
     {
       "q": "Who is this for?",
-      "a": "Owners people ask for by name. You are the business, or close to it: a trainer, DJ, food maker, contractor, stylist, studio or local shop. Customers love you in person, but your website and photos have not caught up. We start with Jersey City, North Jersey and New York City, where we can meet you. Sites and systems can be done remotely from anywhere."
+      "a": "Owners people ask for by name. You are the business, or close to it: a trainer, DJ, food maker, contractor, stylist, studio or local shop. Customers love you in person, but your website and photos have not caught up. I start with Jersey City, North Jersey and New York City, where I can meet you. Sites and systems can be done remotely from anywhere."
     },
     {
       "q": "Which offer should I start with?",
@@ -2428,11 +2428,11 @@
     },
     {
       "q": "Can I just buy a website once?",
-      "a": "Yes. The Launch Site is a one-time 5-page site for $1,500, live in 2 weeks. Hosting and edits are not included, so we still recommend a Site Plan."
+      "a": "Yes. The Launch Site is a one-time 5-page site for $1,500, live in 2 weeks. Hosting and edits are not included, so I still recommend a Site Plan."
     },
     {
       "q": "Who will I work with?",
-      "a": "Elombe Kisala, the founder, leads your call, your shoot and your design. Co-founder Stephen Iezzi handles hosting, integrations and automations. No account managers or handoffs."
+      "a": "Me, Elombe Kisala. I run your call, your shoot, your design, your hosting and your tools. No account managers and no hand-offs."
     },
     {
       "q": "Do you travel for shoots?",
@@ -2440,7 +2440,7 @@
     },
     {
       "q": "What about apps, ads, CRMs or live streaming?",
-      "a": "We still take on mobile apps, custom software and CRMs, paid ads, tracking and reporting, live streaming and social media management. They are quoted on request; see Also available."
+      "a": "I still take on mobile apps, custom software and CRMs, paid ads, tracking and reporting, live streaming and social media management. They are quoted on request; see Also available."
     },
     {
       "q": "Are ad spend and third-party fees included?",
@@ -2448,11 +2448,11 @@
     },
     {
       "q": "Do I need a long-term contract?",
-      "a": "No long contracts. We confirm the scope and the term in writing before you pay anything."
+      "a": "No long contracts. I confirm the scope and the term in writing before you pay anything."
     },
     {
       "q": "I'm already a client on an older plan. What changes?",
-      "a": "Nothing until your renewal. You keep your current price and scope until then, and we'll talk through the best fit before anything changes."
+      "a": "Nothing until your renewal. You keep your current price and scope until then, and I'll talk through the best fit before anything changes."
     }
   ],
   "_payments": "`pay` decides how an offer is bought online: full (pay the starting price), deposit (percent of it now, balance invoiced before delivery), monthly (subscription). No `pay` = quote first. `priceCents` is the starting price. The `stripe` and `bookUrl` fields are written by `npm run stripe:sync` / `npm run build:payments` from data/stripe-catalog.json; don't edit them by hand."

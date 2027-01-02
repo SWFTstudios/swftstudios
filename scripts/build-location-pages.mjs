@@ -52,7 +52,7 @@ function pageShell({ title, description, canonical, active, jsonLd, body, cssExt
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-solo">
   <link rel="stylesheet" href="/css/page-shell.css?v=20261105-r2">
   <link rel="stylesheet" href="/css/locations-page.css?v=20261105-r2">
   ${cssExtra}
@@ -67,7 +67,7 @@ ${body}
     </div>
   </main>
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20270102-name" defer></script>
+  <script src="/js/swft-nav.js?v=20270102-solo" defer></script>
 </body>
 </html>
 `;
@@ -76,7 +76,7 @@ ${body}
 function servicesBlock(services) {
   return `
         <section class="loc-services" aria-labelledby="loc-services-heading">
-          <h2 id="loc-services-heading">What we offer locally</h2>
+          <h2 id="loc-services-heading">What I offer locally</h2>
           <ul class="loc-service-list" role="list">
             ${services
               .map(
@@ -94,7 +94,7 @@ function ctaBand(placeName) {
   return `
         <section class="ps-cta-band" aria-labelledby="loc-cta-heading">
           <h2 id="loc-cta-heading">Serving ${escapeHtml(placeName)} and nearby towns</h2>
-          <p>Get the Free SWFT Growth Guide: a short fill-in-the-blank check of your website, content and follow-up. Do it yourself, or send us a few details and we'll do it for you.</p>
+          <p>Get the Free SWFT Growth Guide: a short fill-in-the-blank check of your website, content and follow-up. Do it yourself, or send me a few details and I'll do it for you.</p>
           <div class="ps-cta-row">
             <a href="/growth-guide.html" class="button is-course w-inline-block">
               <div class="button_bg"></div>
@@ -113,7 +113,7 @@ function relatedLinks(current, locations) {
   if (!sameRegion.length) return "";
   return `
         <section class="loc-related" aria-labelledby="loc-related-heading">
-          <h2 id="loc-related-heading">Nearby areas we serve</h2>
+          <h2 id="loc-related-heading">Nearby areas I serve</h2>
           <ul class="loc-chip-list" role="list">
             ${sameRegion
               .map((l) => `<li><a href="/locations/${escapeHtml(l.slug)}.html">${escapeHtml(l.name)}</a></li>`)
@@ -169,14 +169,14 @@ function renderLocationPage(loc, data, locations) {
       </header>
 
       <section class="loc-angle" aria-labelledby="loc-angle-heading">
-        <h2 id="loc-angle-heading">Why local businesses in ${escapeHtml(loc.name)} work with us</h2>
+        <h2 id="loc-angle-heading">Why local businesses in ${escapeHtml(loc.name)} work with me</h2>
         <p>${ink(loc.localAngle)}</p>
       </section>
 
       ${
         neighborhoods
           ? `<section class="loc-neighborhoods" aria-labelledby="loc-hoods-heading">
-        <h2 id="loc-hoods-heading">Neighborhoods and corridors we know</h2>
+        <h2 id="loc-hoods-heading">Neighborhoods and corridors I know</h2>
         <ul class="loc-hood-list" role="list">${neighborhoods}</ul>
       </section>`
           : ""
@@ -302,12 +302,12 @@ function renderHtmlSitemap(data, locations) {
     { href: "/services.html", label: "Services", note: "Build (websites, apps, software), Grow (ads, SEO, content) and Automate (follow-up, reporting)" },
     { href: "/pricing.html", label: "Pricing", note: "Site Plans, Content and Quick Wins: prices and deliverables" },
     { href: "/also-available.html", label: "Also available", note: "Apps, CRMs, paid ads, tracking, live streaming and social, quoted on request" },
-    { href: "/workflows.html", label: "Workflows", note: "Every workflow we use, step by step and free to copy" },
+    { href: "/workflows.html", label: "Workflows", note: "Every workflow I use, step by step and free to copy" },
     { href: "/work.html", label: "Work", note: "Every project in a 3D carousel, plus the full index" },
-    { href: "/products.html", label: "Our products", note: "Apps and businesses we built and run ourselves" },
+    { href: "/products.html", label: "Products", note: "Apps and businesses I built and run" },
     { href: "/visuals.html", label: "Films", note: "Brand films, reels and live work" },
     { href: "/blog.html", label: "Blog", note: "Marketing guides for local businesses" },
-    { href: "/about.html", label: "About", note: "The founders and how we work" },
+    { href: "/about.html", label: "About", note: "Who I am and how I work" },
     { href: "/contact.html", label: "Contact", note: "Project inquiry form" },
     { href: "/locations/", label: "Locations", note: "Jersey City, North Jersey, and NYC service areas" },
   ];
@@ -373,7 +373,7 @@ function renderHtmlSitemap(data, locations) {
       <header class="ps-hero ps-hero--left">
         <p class="ps-eyebrow">Site map</p>
         <h1 class="ps-title">Structured map of SWFT Studios</h1>
-        <p class="ps-lead">A human and crawler friendly index of our public pages, local service areas, booking flows, and case studies. Machine readable URLs also live in <a href="/sitemap.xml">sitemap.xml</a>.</p>
+        <p class="ps-lead">A human and crawler friendly index of my public pages, local service areas, booking flows, and case studies. Machine readable URLs also live in <a href="/sitemap.xml">sitemap.xml</a>.</p>
       </header>
 
       <div class="sitemap-grid">

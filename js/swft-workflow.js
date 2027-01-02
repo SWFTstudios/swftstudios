@@ -121,11 +121,11 @@
         '<div class="wk-board">' +
           '<svg class="wk-ink" aria-hidden="true" focusable="false"></svg>' +
           (story ? '<p class="wk-for" aria-hidden="true"><span class="wk-for__them">' + esc(client.name) + '</span> <span class="wk-for__you"></span></p>' : "") +
-          zone("in", "What we start with", 0, 3) + zone("st", "What gets built", 3, 6) + zone("out", "What you get", 6, 7) + zone("lp", "What keeps it working", 7, 9) +
+          zone("in", "What I start with", 0, 3) + zone("st", "What gets built", 3, 6) + zone("out", "What you get", 6, 7) + zone("lp", "What keeps it working", 7, 9) +
           '<span class="wk-drop" aria-hidden="true"></span>' +
         "</div>" +
         '<div class="wk-foot">' +
-          (story ? '<p>We drew this one for <a href="' + esc(client.url) + '">' + esc(client.name) + "</a>, " + esc(client.who) + ". Same steps, your business.</p>" : "<p>This is the plan we’d start you on. We’ll fit it to you on a call.</p>") +
+          (story ? '<p>I drew this one for <a href="' + esc(client.url) + '">' + esc(client.name) + "</a>, " + esc(client.who) + ". Same steps, your business.</p>" : "<p>This is the plan I’d start you on. I’ll fit it to you on a call.</p>") +
           (calm ? "" : '<button type="button" class="wk-again" data-again>Draw it again</button>') +
         "</div>" +
         '<p class="mf-visually-hidden" aria-live="polite" data-say></p>' +

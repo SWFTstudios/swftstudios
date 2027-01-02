@@ -43,14 +43,14 @@ export function sheet(id, { level = 2, cls = "" } = {}) {
           <ol class="nb__flow">
             ${step("now", "Right now", s.now)}
             ${ARROW.replace("<svg", '<li class="nb__gap" aria-hidden="true"><svg').concat("</li>")}
-            ${step("we", "What we do", s.we)}
+            ${step("we", "What I do", s.we)}
             ${ARROW.replace("<svg", '<li class="nb__gap" aria-hidden="true"><svg').concat("</li>")}
             ${step("then", "What changes", s.then)}
           </ol>
           <div class="nb__diy">
             <${sub} class="nb__sub">Try it yourself first</${sub}>
             ${tickList(s.diy)}
-            <p class="nb__or"><span>Rather hand it over?</span> <a href="${esc(s.href)}">${esc(s.cta || "We'll do it for you")} <span aria-hidden="true">→</span></a></p>
+            <p class="nb__or"><span>Rather hand it over?</span> <a href="${esc(s.href)}">${esc(s.cta || "I'll do it for you")} <span aria-hidden="true">→</span></a></p>
           </div>
         </article>`;
 }

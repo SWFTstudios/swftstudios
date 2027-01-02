@@ -5,7 +5,8 @@
 ### Changed
 - **Who the site speaks to**: a kind of person instead of an industry. "Owners people ask for by name" replaces "NJ and NYC contractors" on the home, about, pricing, services, work, contact, location and campaign pages, in the nav and in page descriptions. Contractors are now one example.
 - **Jersey City first**: in person in Jersey City, North Jersey and New York City, remote anywhere.
-- **About**: leads with Elombe, and has a short "Who we work with" section. Stephen is still named.
+- **Solo**: the site presents Elombe alone and speaks as "I". Case studies, blog posts and the tagline keep "we".
+- **About**: has a short "Who I work with" section.
 - **Growth guide**: an "I am the business" option.
 - Prices, offers and design did not change.
 
