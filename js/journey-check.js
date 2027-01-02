@@ -212,9 +212,9 @@
           '<button type="button" class="mf-btn mf-btn--ghost" data-jc="email">Email me my plan</button>' +
         "</div>" +
         '<form class="jc-email" hidden novalidate><label for="jc-em">Email</label><div class="jc-row"><input type="email" id="jc-em" required autocomplete="email" maxlength="320" placeholder="you@business.com"><button type="submit" class="mf-btn">Send</button></div>' +
-          '<p class="jc-note">We\'ll email you a copy of your answers and next steps. SWFT Studios also receives a copy so we can help if you ask. No newsletter unless you sign up for it separately.</p><p class="mf-status" role="status" hidden></p></form>' +
-        '<h3 class="jc-h3">Want a second set of eyes?</h3><p>Send us a few details and we\'ll review your customer journey and email you three priorities to consider. No call required.</p>' +
-        '<h3 class="jc-h3">Want help putting the plan into practice?</h3><p>Bring us your priority. We\'ll help define the outcome, build the workflow and agree on how we\'ll judge progress.</p>' +
+          '<p class="jc-note">I\'ll email you a copy of your answers and next steps. SWFT Studios also receives a copy so I can help if you ask. No newsletter unless you sign up for it separately.</p><p class="mf-status" role="status" hidden></p></form>' +
+        '<h3 class="jc-h3">Want a second set of eyes?</h3><p>Send me a few details and I\'ll review your customer journey and email you three priorities to consider. No call required.</p>' +
+        '<h3 class="jc-h3">Want help putting the plan into practice?</h3><p>Bring me your priority. I\'ll help define the outcome, build the workflow and agree on how we\'ll judge progress.</p>' +
         '<div class="mf-actions"><a class="mf-btn" href="/growth-guide#help">Get help with my next step <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--ghost" data-jc="restart">Start over</button></div>' +
       "</div></section>";
   }

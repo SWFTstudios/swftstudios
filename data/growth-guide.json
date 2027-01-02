@@ -12,6 +12,15 @@
   ],
   "industries": [
     {
+      "id": "owner",
+      "label": "I am the business (trainer, DJ, maker, stylist)",
+      "action": "book you or ask about a date",
+      "actionNoun": "booking",
+      "proof": "you at work, reviews from people like them, and your prices or starting rate",
+      "relationship": "repeat bookings and people sending their friends",
+      "outcomeHint": "Count bookings and who sent them, not followers or likes."
+    },
+    {
       "id": "contractors",
       "label": "Contractors & trades",
       "action": "call or request an estimate",

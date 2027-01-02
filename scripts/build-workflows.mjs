@@ -19,7 +19,7 @@ const item = (w) => {
   return `        <li class="wk-lib__i" id="about-${w.id}">
           <div>
             <h3>${fill(w.title)}</h3>
-            <p>${fill(w.promise)}${c ? ` We drew it for <a class="mf-link" href="${c.url}">${esc(c.name)}</a>.` : ""}</p>
+            <p>${fill(w.promise)}${c ? ` I drew it for <a class="mf-link" href="${c.url}">${esc(c.name)}</a>.` : ""}</p>
             <a class="mf-btn mf-btn--sm mf-btn--ghost" href="#${w.id}">Draw it for me</a>
           </div>
           <div>
@@ -48,7 +48,7 @@ writeFileSync(join(ROOT, "workflows.html"), `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://www.swftstudios.com/workflows.html">
   <meta property="og:title" content="Find your problem. See it solved. | SWFT Studios">
-  <meta property="og:description" content="The workflows we use, drawn step by step. Do it yourself for free, or have us do it.">
+  <meta property="og:description" content="The workflows I use, drawn step by step. Do it yourself for free, or have me do it.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.swftstudios.com/workflows.html">
   <meta property="og:image" content="https://www.swftstudios.com/images/swft-thumbnail.webp">
@@ -67,13 +67,13 @@ writeFileSync(join(ROOT, "workflows.html"), `<!DOCTYPE html>
     <section class="mf-hero mf-hero--page" aria-labelledby="flows-title">
       <div class="mf-wrap">
         <h1 class="mf-h1" id="flows-title">Say the problem. Watch it get <span class="mf-script">solved.</span></h1>
-        <p class="mf-lead">Every step is here, free to use. <span class="is-muted">When you&rsquo;d rather have it done for you, that&rsquo;s our job.</span></p>
+        <p class="mf-lead">Every step is here, free to use. <span class="is-muted">When you&rsquo;d rather have it done for you, that&rsquo;s my job.</span></p>
       </div>
     </section>
 
     <div class="mf-wrap">
-      <form class="fd" data-finder data-fd-links role="search" aria-label="Tell us what you need" hidden>
-        <label class="fd-ask" for="finder-flows"><span class="mf-label">(Tell us what you need)</span>
+      <form class="fd" data-finder data-fd-links role="search" aria-label="Tell me what you need" hidden>
+        <label class="fd-ask" for="finder-flows"><span class="mf-label">(Tell me what you need)</span>
           <input id="finder-flows" type="search" autocomplete="off" enterkeyhint="search" maxlength="160" placeholder="I'm a trainer and booking takes all day"></label>
         <div class="fd-chips" data-fd-chips role="group" aria-label="Or pick what sounds like you"></div>
         <div class="fd-out" data-fd-out></div>
@@ -83,7 +83,7 @@ writeFileSync(join(ROOT, "workflows.html"), `<!DOCTYPE html>
 
     <section class="mf-section mf-section--tight" aria-labelledby="all-title">
       <div class="mf-wrap">
-        <h2 class="mf-h2" id="all-title">Every workflow we use</h2>
+        <h2 class="mf-h2" id="all-title">Every workflow I use</h2>
         <ul class="wk-lib">
 ${data.workflows.map(item).join("\n")}
         </ul>

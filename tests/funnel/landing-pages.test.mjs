@@ -87,7 +87,7 @@ test("three offers with prices replace the package builder", () => {
     assert.doesNotMatch(html, /\/build\.html/);
     assert.doesNotMatch(html, /\$400\b|\$2,000|\$3,000/);
     assert.match(html, /Elombe Kisala/);
-    assert.match(html, /Stephen Iezzi/);
+    assert.doesNotMatch(html, /Stephen|two founders/i);
   }
   const retired = pricing.categories.find((c) => c.retired).services.flatMap((s) => s.offers).map((o) => o.id);
   for (const id of retired) assert.doesNotMatch(pricingPage, new RegExp(`id="${id}"`));

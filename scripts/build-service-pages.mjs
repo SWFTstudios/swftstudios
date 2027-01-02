@@ -178,7 +178,7 @@ function page(s, data, offers) {
   const work=publicProjects(json("data/portfolio-projects.json"));
   const cards=(cat)=>work.filter(p=>p.category===cat).map(p=>`<a class="swb-service-proof__card" href="/case-study/${esc(p.slug)}.html"><img loading="lazy" src="/${esc(p.image)}" alt="${esc(p.name)} project preview"><strong>${esc(p.name)} ↗</strong><p>${esc(p.highlight)}</p></a>`).join("\n");
   return `    <section class="mf-section mf-section--tight" aria-labelledby="swb-proof-title"><div class="mf-wrap">
-      <div class="mf-head"><p class="mf-label">(Apps we’ve built)</p><h2 class="mf-h2" id="swb-proof-title">Take a look <span class="mf-script">inside.</span></h2></div>
+      <div class="mf-head"><p class="mf-label">(Apps I’ve built)</p><h2 class="mf-h2" id="swb-proof-title">Take a look <span class="mf-script">inside.</span></h2></div>
       ${groups.map(([cat,label])=>`<h3 class="mf-label">(${label})</h3>\n      <div class="swb-service-proof">${cards(cat)}</div>`).join("\n      ")}
       <div class="mf-actions"><a class="mf-btn mf-btn--sm" href="/pricing.html">See plans and pricing ↗</a><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/products.html">All our products</a></div>
     </div></section>\n\n`;
@@ -190,7 +190,7 @@ function page(s, data, offers) {
  }).join("\n");
  return `    <section class="mf-section mf-section--tight" aria-labelledby="swb-proof-title"><div class="mf-wrap">
       <div class="mf-head"><p class="mf-label">(Related SWFT work)</p><h2 class="mf-h2" id="swb-proof-title">See a relevant <span class="mf-script">example.</span></h2></div>
-      <p class="mf-body">Explore real projects from our portfolio. Specific deliverables and technical integrations depend on each project's scope.</p>
+      <p class="mf-body">Explore real projects from my portfolio. Specific deliverables and technical integrations depend on each project's scope.</p>
       <div class="swb-service-proof">${cards}</div>
       <div class="mf-actions"><a class="mf-btn mf-btn--sm" href="/pricing.html">See plans and pricing ↗</a><a class="mf-btn mf-btn--sm mf-btn--ghost" href="/work.html">See all work</a></div>
     </div></section>\n\n`;
@@ -214,7 +214,7 @@ function page(s, data, offers) {
   <meta property="og:image" content="${SITE}/images/swft-thumbnail.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-solo">
   <link rel="stylesheet" href="/css/services.css?v=20261105-r2">\n  <link rel="stylesheet" href="/css/builder.css?v=20270102-read">
   <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -325,7 +325,7 @@ ${relatedCards}
         <div class="mf-band" data-mf-reveal>
           <p class="mf-label">(Free strategy call)</p>
           <h2 class="mf-h2" id="cta-title">Not sure where to <span class="mf-script">start?</span></h2>
-          <p class="mf-body">Book a free 30-minute call. We&rsquo;ll look at how customers find you, book you and come back, and send you a plan you can use with or without us.</p>
+          <p class="mf-body">Book a free 30-minute call. I&rsquo;ll look at how customers find you, book you and come back, and send you a plan you can use with or without me.</p>
           <div class="mf-actions">
             <a class="mf-btn" href="${BOOK_URL}" target="_blank" rel="noopener">Book a free strategy call <span class="mf-arrow" aria-hidden="true">↗</span></a>
             <a class="mf-btn mf-btn--ghost" href="/services.html">All services</a>
@@ -336,7 +336,7 @@ ${relatedCards}
   </main>
 
   <script src="/js/swft-analytics.js?v=20261104-ga4" defer></script>
-  <script src="/js/swft-nav.js?v=20270102-read" defer></script>
+  <script src="/js/swft-nav.js?v=20270102-solo" defer></script>
 </body>
 </html>
 `;

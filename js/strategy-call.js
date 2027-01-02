@@ -66,7 +66,7 @@
           '<div class="sc-tile"><p class="sc-tile__head">' + icon("plan") + 'You leave with</p><p class="sc-tile__value">A written plan</p>' + spark("0 30 L20 26 L40 27 L60 20 L80 18 L100 9 L120 6") + "</div>" +
         "</div>" +
         '<h2 class="sc-title" id="sc-title">Ready for more leads and less busywork?</h2>' +
-        '<p class="sc-body" id="sc-body">We&rsquo;re one team for your software, automations, marketing and content. Tell us where you&rsquo;re stuck and we&rsquo;ll map the fastest fix.</p>' +
+        '<p class="sc-body" id="sc-body">I&rsquo;m one person for your software, automations, marketing and content. Tell me where you&rsquo;re stuck and I&rsquo;ll map the fastest fix.</p>' +
         '<a class="mf-btn sc-go" href="' + BOOK_URL + '" target="_blank" rel="noopener">Book my free call <span class="mf-arrow" aria-hidden="true">→</span></a>' +
         '<button type="button" class="sc-later">Maybe later</button>' +
       "</div>";

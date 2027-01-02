@@ -13,14 +13,14 @@
 (function () {
   var BOOK_URL = "https://cal.com/swftstudios/swft-meeting";
 
-  // Services mega-menu. Three offers for NJ/NYC contractors (data/pricing.json),
+  // Services mega-menu. Three offers for owners people ask for by name (data/pricing.json),
   // then the services we still quote on request (/also-available.html).
   // Keep in sync with data/services.json (name, slug, icon) for the service
   // pages. Menus show no prices; /pricing.html does.
   var SERVICES = [
-    { group: "Offers", motto: "Websites and content for contractors.", items: [
+    { group: "Offers", motto: "Made for owners.", items: [
       { label: "Site Plan",              line: "Your website, handled monthly",  href: "/websites.html",    icon: "browser" },
-      { label: "Content",                line: "Photo and video on your job sites", href: "/content.html",  icon: "video" },
+      { label: "Content",                line: "Photo and video of you at work", href: "/content.html",  icon: "video" },
       { label: "Quick Wins",             line: "Teardown, landing page, launch", href: "/pricing.html#quick-wins", icon: "bolt" }
     ] },
     { group: "Also available", motto: "Quoted on request.", items: [
@@ -612,8 +612,8 @@
     afterPage(function () {
       loadOnce("/js/cart.js?v=20270102-read", "data-swft-cart");
       loadOnce("/js/site-search.js?v=20261227-flow", "data-swft-search");
-      loadOnce("/js/swft-finder.js?v=20270102-read", "data-swft-finder");
-      loadOnce("/js/strategy-call.js?v=20270102", "data-swft-strategy");
+      loadOnce("/js/swft-finder.js?v=20270102-solo", "data-swft-finder");
+      loadOnce("/js/strategy-call.js?v=20270102-solo", "data-swft-strategy");
     });
     footerPhoto();
     addStill();

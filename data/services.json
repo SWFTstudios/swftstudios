@@ -29,8 +29,8 @@
       "name": "Websites",
       "menuLine": "Site Plans from $249/mo",
       "title": "Website Design & Development | SWFT Studios",
-      "description": "Phone-first websites for NJ and NYC contractors, designed, hosted and kept current on a monthly Site Plan from $249/mo, or a one-time 5-page Launch Site for $1,500. SWFT Studios.",
-      "h1": "A website that books the <span class=\"mf-script\">job.</span>",
+      "description": "Phone-first websites for Jersey City, North Jersey and NYC owners, designed, hosted and kept current on a monthly Site Plan from $249/mo, or a one-time 5-page Launch Site for $1,500. SWFT Studios.",
+      "h1": "A website as good as you are <span class=\"mf-script\">in person.</span>",
       "lead": "Fast, mobile-first sites that <mark class=\"an an-hl\">say what you do in seconds</mark> <span class=\"is-muted\">and make calling, booking or buying the obvious next step.</span>",
       "outcomes": [
         {
@@ -43,17 +43,17 @@
         },
         {
           "title": "Easy to keep fresh",
-          "text": "Edit text and photos yourself, or let us handle it every month."
+          "text": "Edit text and photos yourself, or let me handle it every month."
         }
       ],
       "includes": [
         "Phone-first design built around calls and quote requests",
         "Hosting, security updates and backups on every Site Plan",
         "Quote or booking forms that can take deposits (Booked and Pro)",
-        "Basic local SEO for your trade and the towns you serve",
+        "Basic local SEO for what you do and the towns you serve",
         "Automatic Google review requests and lead follow-up (Booked and Pro)",
         "A 1-page monthly report on calls, forms and bookings (Booked and Pro)",
-        "Quarterly job-site photo and video shoot (Pro)",
+        "Quarterly photo and video shoot where you work (Pro)",
         "Small edits every month, from 2 on Starter to unlimited on Booked"
       ],
       "steps": [
@@ -63,15 +63,15 @@
         },
         {
           "title": "Design",
-          "text": "You review the design on your phone and desktop before we build."
+          "text": "You review the design on your phone and desktop before I build."
         },
         {
           "title": "Build",
-          "text": "We build, connect your forms and booking, and test on real devices."
+          "text": "I build, connect your forms and booking, and test on real devices."
         },
         {
           "title": "Launch & care",
-          "text": "We go live, watch the numbers and keep the site fast and current."
+          "text": "I go live, watch the numbers and keep the site fast and current."
         }
       ],
       "investment": 1,
@@ -89,15 +89,15 @@
         },
         {
           "q": "Webflow or Shopify?",
-          "a": "Shopify if you sell products online, Webflow for almost everything else. We recommend one on the first call."
+          "a": "Shopify if you sell products online, Webflow for almost everything else. I recommend one on the first call."
         },
         {
           "q": "How long does a website take?",
-          "a": "Most Site Plans go live in 2 to 3 weeks once we have your content. The one-time Launch Site is live in 2 weeks."
+          "a": "Most Site Plans go live in 2 to 3 weeks once I have your content. The one-time Launch Site is live in 2 weeks."
         },
         {
           "q": "Can I edit the site myself?",
-          "a": "Yes. Both platforms have simple editors and we show you how to use them. Every Site Plan includes edits, so you never have to."
+          "a": "Yes. Both platforms have simple editors and I show you how to use them. Every Site Plan includes edits, so you never have to."
         },
         {
           "q": "What is not included?",
@@ -153,11 +153,11 @@
         },
         {
           "title": "Build the MVP",
-          "text": "We build the smallest version that does the job well and launch it fast."
+          "text": "I build the smallest version that does the job well and launch it fast."
         },
         {
           "title": "Launch",
-          "text": "We handle store submission, review and the launch-day checklist."
+          "text": "I handle store submission, review and the launch-day checklist."
         },
         {
           "title": "Improve",
@@ -174,15 +174,15 @@
       "faq": [
         {
           "q": "Do I need an iPhone app, an Android app or a web app?",
-          "a": "It depends on who uses it and how often. Many businesses start with a web app that works on every phone, then add store apps once usage proves the need. We recommend a path during the design sprint."
+          "a": "It depends on who uses it and how often. Many businesses start with a web app that works on every phone, then add store apps once usage proves the need. I recommend a path during the design sprint."
         },
         {
           "q": "What does the design sprint give me?",
-          "a": "A clickable prototype, a feature list for version one and a build estimate. It is yours to keep, whether or not we build it."
+          "a": "A clickable prototype, a feature list for version one and a build estimate. It is yours to keep, whether or not I build it."
         },
         {
           "q": "Who handles the App Store submission?",
-          "a": "We do: listings, screenshots, privacy details and review responses. The developer accounts are in your name."
+          "a": "I do: listings, screenshots, privacy details and review responses. The developer accounts are in your name."
         },
         {
           "q": "What happens after launch?",
@@ -206,7 +206,7 @@
       "title": "Custom Software & CRMs for Small Businesses | SWFT Studios",
       "description": "SWFT Studios builds custom CRMs, dashboards and internal tools that replace the stack of subscriptions your team works around. NYC and North Jersey.",
       "h1": "One system that fits how you <span class=\"mf-script\">work.</span>",
-      "lead": "Stop paying for five apps that don't talk to each other. We build the CRM, job board or dashboard your team actually needs, <span class=\"is-muted\">and <mark class=\"an an-hl\">you own it</mark>.</span>",
+      "lead": "Stop paying for five apps that don't talk to each other. I build the CRM, job board or dashboard your team actually needs, <span class=\"is-muted\">and <mark class=\"an an-hl\">you own it</mark>.</span>",
       "outcomes": [
         {
           "title": "Fewer subscriptions",
@@ -234,7 +234,7 @@
       "steps": [
         {
           "title": "Map",
-          "text": "We sit with the people doing the work and map every step, tool and spreadsheet."
+          "text": "I sit with the people doing the work and map every step, tool and spreadsheet."
         },
         {
           "title": "Design",
@@ -242,11 +242,11 @@
         },
         {
           "title": "Build",
-          "text": "We ship in weekly releases you can test, so there are no surprises at the end."
+          "text": "I ship in weekly releases you can test, so there are no surprises at the end."
         },
         {
           "title": "Launch & support",
-          "text": "We move your data over, train the team and stay on to keep it running."
+          "text": "I move your data over, train the team and stay on to keep it running."
         }
       ],
       "investment": 4,
@@ -262,11 +262,11 @@
         },
         {
           "q": "Do we own the software?",
-          "a": "Yes. You own the code and the data. We host and maintain it if you want us to, and hand it over if you don't."
+          "a": "Yes. You own the code and the data. I host and maintain it if you want me to, and hand it over if you don't."
         },
         {
           "q": "Can you connect it to the tools we keep?",
-          "a": "Usually. Most accounting, payment, email and calendar tools have an API we can connect to. We confirm every integration during discovery, before you commit to a build."
+          "a": "Usually. Most accounting, payment, email and calendar tools have an API I can connect to. I confirm every integration during discovery, before you commit to a build."
         },
         {
           "q": "How long does a build take?",
@@ -318,11 +318,11 @@
       "steps": [
         {
           "title": "Audit",
-          "text": "We review your profile, site, past ads and competitors and find the biggest leak."
+          "text": "I review your profile, site, past ads and competitors and find the biggest leak."
         },
         {
           "title": "Set up tracking",
-          "text": "We make sure every lead is counted and has a source before spending a dollar."
+          "text": "I make sure every lead is counted and has a source before spending a dollar."
         },
         {
           "title": "Launch",
@@ -330,7 +330,7 @@
         },
         {
           "title": "Optimize",
-          "text": "We cut what does not work, scale what does and report monthly."
+          "text": "I cut what does not work, scale what does and report monthly."
         }
       ],
       "investment": 2,
@@ -343,15 +343,15 @@
       "faq": [
         {
           "q": "Is ad spend included?",
-          "a": "No. Ad spend is paid directly to Meta or Google from your account. Our fee covers strategy, creative, setup and management."
+          "a": "No. Ad spend is paid directly to Meta or Google from your account. My fee covers strategy, creative, setup and management."
         },
         {
           "q": "How much should I spend on ads?",
-          "a": "Enough to get meaningful data in your area, which for most local businesses starts at a few hundred dollars a month. We recommend a starting budget on the strategy call."
+          "a": "Enough to get meaningful data in your area, which for most local businesses starts at a few hundred dollars a month. I recommend a starting budget on the strategy call."
         },
         {
           "q": "What is AI search visibility?",
-          "a": "More people ask ChatGPT, Gemini and Perplexity for recommendations. We structure your site, profile and listings so those assistants can find and recommend you."
+          "a": "More people ask ChatGPT, Gemini and Perplexity for recommendations. I structure your site, profile and listings so those assistants can find and recommend you."
         },
         {
           "q": "Do I have to sign a long contract?",
@@ -371,11 +371,11 @@
       "group": "grow",
       "icon": "video",
       "name": "Content & Creative",
-      "menuLine": "Job-site photo and video",
+      "menuLine": "Photo and video of you at work",
       "title": "Photo, Video, Social & Live Streaming | SWFT Studios",
-      "description": "On-location photo and short vertical video for NJ and NYC contractors: a half-day Content Day for $995 or a monthly Content Plan for $1,500/mo. SWFT Studios.",
+      "description": "On-location photo and short vertical video for Jersey City, North Jersey and NYC owners: a half-day Content Day for $995 or a monthly Content Plan for $1,500/mo. SWFT Studios.",
       "h1": "Content that stops the <span class=\"mf-script\">scroll.</span>",
-      "lead": "Photo and short vertical video shot on your job sites, <span class=\"is-muted\">for your website, Google profile and social, <span class=\"an an-ul\">delivered in days, not weeks</span>.</span>",
+      "lead": "Photo and short vertical video shot where you work, <span class=\"is-muted\">for your website, Google profile and social, <span class=\"an an-ul\">delivered in days, not weeks</span>.</span>",
       "outcomes": [
         {
           "title": "Real, not stock",
@@ -403,7 +403,7 @@
       "steps": [
         {
           "title": "Learn",
-          "text": "We study your best posts, reviews and competitors to see what your audience stops for."
+          "text": "I study your best posts, reviews and competitors to see what your audience stops for."
         },
         {
           "title": "Plan",
@@ -431,7 +431,7 @@
         },
         {
           "q": "Do I own the photos and videos?",
-          "a": "Yes. You get full commercial use of everything we deliver for your business."
+          "a": "Yes. You get full commercial use of everything I deliver for your business."
         },
         {
           "q": "How fast do we get the files?",
@@ -459,7 +459,7 @@
       "title": "Business Automations & Integrations | SWFT Studios",
       "description": "SWFT Studios connects your forms, CRM, calendar and inbox so missed-call text-backs, instant replies, reminders and review requests run on their own. From $750.",
       "h1": "Busywork, on <span class=\"mf-script\">autopilot.</span>",
-      "lead": "We connect the tools you already use so follow-ups, reminders, invoices and reports run themselves, <span class=\"is-muted\">and <mark class=\"an an-hl\">your team gets hours back every week</mark>.</span>",
+      "lead": "I connect the tools you already use so follow-ups, reminders, invoices and reports run themselves, <span class=\"is-muted\">and <mark class=\"an an-hl\">your team gets hours back every week</mark>.</span>",
       "outcomes": [
         {
           "title": "Faster follow-up",
@@ -487,11 +487,11 @@
       "steps": [
         {
           "title": "Audit",
-          "text": "We list every manual step and rank them by hours saved."
+          "text": "I list every manual step and rank them by hours saved."
         },
         {
           "title": "Connect",
-          "text": "We wire up your forms, CRM, calendar, payments and inbox."
+          "text": "I wire up your forms, CRM, calendar, payments and inbox."
         },
         {
           "title": "Test",
@@ -499,7 +499,7 @@
         },
         {
           "title": "Monitor",
-          "text": "We watch the flows, fix what breaks and add the next automation."
+          "text": "I watch the flows, fix what breaks and add the next automation."
         }
       ],
       "investment": 2,
@@ -511,15 +511,15 @@
       "faq": [
         {
           "q": "Which tools can you connect?",
-          "a": "Most popular CRMs, calendars, form builders, payment, accounting and email tools. If a tool has an API or a Zapier/Make integration, we can usually connect it."
+          "a": "Most popular CRMs, calendars, form builders, payment, accounting and email tools. If a tool has an API or a Zapier/Make integration, I can usually connect it."
         },
         {
           "q": "Do I need new software?",
-          "a": "Usually not. We start with what you already pay for and only suggest a new tool when it clearly saves money or time."
+          "a": "Usually not. I start with what you already pay for and only suggest a new tool when it clearly saves money or time."
         },
         {
           "q": "What happens if an automation fails?",
-          "a": "Every flow has alerts. If something breaks, we hear about it and fix it, and important messages fall back to a person."
+          "a": "Every flow has alerts. If something breaks, I hear about it and fix it, and important messages fall back to a person."
         },
         {
           "q": "How fast will I see results?",
@@ -543,7 +543,7 @@
       "title": "Analytics, Tracking & Reporting for Small Businesses | SWFT Studios",
       "description": "SWFT Studios sets up GA4, conversion tracking and an automatic monthly report so you know which ads, posts and pages bring in calls, bookings and sales. From $500.",
       "h1": "Know what <span class=\"mf-script\">works.</span>",
-      "lead": "We track every call, form and booking back to where it came from, <span class=\"is-muted\">and send you a plain-English report so you <mark class=\"an an-hl\">spend on what works</mark>.</span>",
+      "lead": "I track every call, form and booking back to where it came from, <span class=\"is-muted\">and send you a plain-English report so you <mark class=\"an an-hl\">spend on what works</mark>.</span>",
       "outcomes": [
         {
           "title": "Every lead counted",
@@ -569,15 +569,15 @@
       "steps": [
         {
           "title": "Audit",
-          "text": "We check what is tracked today and what is missing or double-counted."
+          "text": "I check what is tracked today and what is missing or double-counted."
         },
         {
           "title": "Set up",
-          "text": "We install tags, define conversions and connect your ad and search accounts."
+          "text": "I install tags, define conversions and connect your ad and search accounts."
         },
         {
           "title": "Verify",
-          "text": "We test every form, call and checkout so the numbers are right."
+          "text": "I test every form, call and checkout so the numbers are right."
         },
         {
           "title": "Report",
@@ -593,7 +593,7 @@
       "faq": [
         {
           "q": "I already have Google Analytics. Do I need this?",
-          "a": "Most installs we audit count page views but miss calls, form fills and bookings. We fix what is there before adding anything new."
+          "a": "Most installs I audit count page views but miss calls, form fills and bookings. I fix what is there before adding anything new."
         },
         {
           "q": "Which tools do you use?",
@@ -601,11 +601,11 @@
         },
         {
           "q": "Do I own the data?",
-          "a": "Yes. Everything is set up in your own accounts, and we keep admin access only while we work together."
+          "a": "Yes. Everything is set up in your own accounts, and I keep admin access only while we work together."
         },
         {
           "q": "How fast is it set up?",
-          "a": "Tracking setup usually takes one to two weeks, depending on how many sites, forms and ad accounts we connect."
+          "a": "Tracking setup usually takes one to two weeks, depending on how many sites, forms and ad accounts I connect."
         }
       ],
       "related": [
@@ -619,7 +619,7 @@
   "flow": {
     "_readme": "The 'How it works for…' walkthrough on the homepage and /services.html. One stage per step of the SWFT Method; every industry needs exactly one card per stage. Each card: title (the customer's moment), text (what SWFT runs there) and why (what that step is worth to the business, shown when the visitor taps 'Why it matters'). Rendered by build:services, played by js/swft-flow.js. Each stage has `links` (blogs and service pages) and each industry `caseStudies`; both show in the step's pop-up. Cards may set their own `stage` and `service` labels (the rail heading and tag for that industry); otherwise the stage's are used.",
     "title": "Strategic Workflows Facilitating Transformation.",
-    "footer": "<b>From first scroll to repeat customer.</b> One team runs every step.",
+    "footer": "<b>From first scroll to repeat customer.</b> One person runs every step.",
     "stages": [
       {
         "key": "seen",

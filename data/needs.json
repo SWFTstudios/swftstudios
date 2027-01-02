@@ -15,12 +15,12 @@
     { "id": "reviews", "label": "More Google reviews", "words": "review reviews stars star rating ratings reputation testimonials feedback", "offers": [
       { "id": "site-plan-booked", "weight": 3, "why": "Asks every customer for a Google review automatically after each job." }] },
     { "id": "found", "label": "I don't show up on Google", "words": "google seo found find search rank ranking show maps map near local nobody invisible visible profile", "offers": [
-      { "id": "site-plan-starter", "weight": 2, "why": "Basic local SEO, so you show up for your trade and towns." },
-      { "id": "teardown", "weight": 2, "why": "We look at your site and Google profile and rank what to fix first." }] },
+      { "id": "site-plan-starter", "weight": 2, "why": "Basic local SEO, so you show up for what you do and where you work." },
+      { "id": "teardown", "weight": 2, "why": "I look at your site and Google profile and rank what to fix first." }] },
     { "id": "booking", "label": "Customers can book and pay a deposit online", "words": "book booking bookings schedule scheduling appointment appointments calendar deposit deposits online pay payment payments quote quotes form forms portal invoice", "offers": [
       { "id": "site-plan-booked", "weight": 3, "why": "A quote or booking form that can take deposits, plus a portal for your customers." }] },
     { "id": "photos", "label": "Photos and videos of my work", "words": "photo photos picture pictures pics video videos reel reels film filming shoot shooting camera gallery portfolio content footage photographer photography videographer show", "offers": [
-      { "id": "content-day", "weight": 3, "why": "Half a day on your job site: 20 edited photos and 4 vertical videos within 5 business days." }] },
+      { "id": "content-day", "weight": 3, "why": "Half a day where you work: 20 edited photos and 4 vertical videos within 5 business days." }] },
     { "id": "social", "label": "I never have time to post", "words": "post posts posting instagram tiktok facebook social media shorts youtube consistent followers time never every month monthly", "offers": [
       { "id": "content-plan", "weight": 3, "why": "A shoot every month, 6 videos and 20 photos, posted for you on two platforms." }] },
     { "id": "promo", "label": "A page for one promo or season", "words": "landing page promo promotion promotions season seasonal sale special offer campaign event launch spring summer fall winter flyer", "offers": [
@@ -35,9 +35,9 @@
       { "id": "teardown", "weight": 3, "why": "A short video of what to fix first. The full $350 is credited toward any plan." }] },
     { "id": "involve", "label": "More people giving or showing up", "words": "donate donation donations giving give volunteer volunteers members membership attendance attend supporters mission church ministry nonprofit fundraiser fundraising involved", "offers": [
       { "id": "site-plan-booked", "weight": 2, "why": "A clear site with a form that reaches you, plus follow-up emails that go out on their own." }] },
-    { "id": "sell", "label": "Sell products online", "words": "sell selling store shop ecommerce shopify product products cart checkout order orders merch online", "also": { "name": "Online stores", "url": "/websites.html", "why": "We build these too. They are quoted on request." } },
+    { "id": "sell", "label": "Sell products online", "words": "sell selling store shop ecommerce shopify product products cart checkout order orders merch online", "also": { "name": "Online stores", "url": "/websites.html", "why": "I build these too. They are quoted on request." } },
     { "id": "admin", "label": "Too much admin and paperwork", "words": "admin paperwork spreadsheet spreadsheets invoice invoices invoicing organize organized organised manual hand busywork repeat repetitive track tracking hours", "also": { "name": "Standalone automations", "url": "/also-available.html#also-automations", "why": "Follow-up, reminders and review requests that run on their own, quoted on request." } },
-    { "id": "apps", "label": "An app, CRM or custom software", "words": "app apps ios android iphone mobile crm software dashboard custom tool system database automation automations integrate integration", "also": { "name": "Apps, CRMs and custom software", "url": "/also-available.html", "why": "We build these too. They are quoted on request." } },
+    { "id": "apps", "label": "An app, CRM or custom software", "words": "app apps ios android iphone mobile crm software dashboard custom tool system database automation automations integrate integration", "also": { "name": "Apps, CRMs and custom software", "url": "/also-available.html", "why": "I build these too. They are quoted on request." } },
     { "id": "ads", "label": "Paid ads", "words": "ads ad advertising advertise meta ppc adwords marketing", "also": { "name": "Paid ads", "url": "/also-available.html#also-marketing", "why": "Meta and Google ads, quoted on request." } },
     { "id": "stream", "label": "Live streaming", "words": "live stream streaming livestream broadcast", "also": { "name": "Live streaming", "url": "/also-available.html#also-live-streaming", "why": "Single and multi-camera streams, quoted on request." } }
   ],
