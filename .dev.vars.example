@@ -27,3 +27,6 @@ RESEND_API_KEY=re_xxxxxxxx
 # CAL_API_KEY=cal_live_xxxxxxxx
 # CAL_USERNAME=swftstudios
 # CAL_EVENT_SLUG=swft-meeting
+# KIOSK card in Admin > Analytics (docs/ADMIN_DASHBOARD.md). The key file's JSON on one line.
+# GOOGLE_SERVICE_ACCOUNT_JSON=
+# GA_KIOSK_PROPERTY_ID=

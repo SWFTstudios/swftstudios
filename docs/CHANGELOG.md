@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02: KIOSK numbers in the admin dashboard
+
+### Added
+- **Admin > Analytics > KIOSK**: onlyatthekiosk.com from Google Analytics for the last 30 days: visitors, visits, orders, sales, shopping steps, sources and top pages. Needs `GOOGLE_SERVICE_ACCOUNT_JSON` and `GA_KIOSK_PROPERTY_ID` in Cloudflare; setup is in `docs/ADMIN_DASHBOARD.md`.
+
 ## 2027-01-02: Easier to read, WCAG 2.2 AA
 
 ### Changed

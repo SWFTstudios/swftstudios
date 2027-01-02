@@ -662,14 +662,54 @@
       ];
       var sitesBox = el("div");
       renderClientSites(sitesBox);
+      var kioskBox = el("div");
+      renderKiosk(kioskBox);
       root.replaceChildren(
+        kioskBox,
         cfCard,
         sitesBox,
         card("Visitors · PostHog · last 30 days", phBody),
-        card("Google Analytics", [el("p", { class: "admin-muted", text: "GA4 (G-F2BXR858CL) has the full picture, including key events and revenue. Open it in Google Analytics; the guide on the blog explains every column." }),
+        card("Google Analytics · swftstudios.com", [el("p", { class: "admin-muted", text: "GA4 (G-F2BXR858CL) has the full picture, including key events and revenue. Open it in Google Analytics; the guide on the blog explains every column." }),
           el("p", {}, [el("a", { class: "portal-link", href: "https://analytics.google.com/", target: "_blank", rel: "noopener", text: "Open Google Analytics ↗" }), " · ", el("a", { class: "portal-link", href: "/blog/google-analytics-metrics-explained.html", text: "What the numbers mean" })])])
       );
     });
+  }
+
+  /* KIOSK (onlyatthekiosk.com) from Google Analytics: last 30 days vs the 30 before. */
+  function renderKiosk(box) {
+    var title = "KIOSK · Google Analytics";
+    var links = el("p", {}, [
+      el("a", { class: "portal-link", href: "https://analytics.google.com/", target: "_blank", rel: "noopener", text: "Open Google Analytics ↗" }), " · ",
+      el("a", { class: "portal-link", href: "https://onlyatthekiosk.com/kiosk", target: "_blank", rel: "noopener", text: "Open the KIOSK ↗" }),
+    ]);
+    box.replaceChildren(card(title, [el("p", { class: "admin-muted", text: "Loading…" })]));
+    P.api("/api/admin/kiosk").then(function (r) {
+      var k = r.data && r.data.kiosk;
+      if (!r.res.ok || !k) { box.replaceChildren(card(title, [notice((r.data && r.data.error) || "Could not load the KIOSK numbers.")])); return; }
+      if (!k.ok) { box.replaceChildren(card(title, [notice(k.message), links])); return; }
+      if (k.empty) { box.replaceChildren(card(title, [notice("Connected. No visits in the last " + k.days + " days yet."), links])); return; }
+      function versus(label, key, show) {
+        var was = k.before[key], s = stat(label, show(k.now[key]));
+        var change = was > 0 ? pctText(Math.round(((k.now[key] - was) / was) * 100)) + " vs " + show(was) : show(0) + " before";
+        s.appendChild(el("small", { class: "admin-muted", text: change }));
+        return s;
+      }
+      function money(v) { return Number(v).toLocaleString([], { style: "currency", currency: k.currency }); }
+      var body = card(title + " · last " + k.days + " days", [
+        el("div", { class: "admin-stats" }, [
+          versus("Visitors", "visitors", num), versus("Visits", "sessions", num), versus("Page views", "pageViews", num),
+          versus("Orders", "orders", num), versus("Sales", "revenue", money),
+        ]),
+        bars(k.daily.map(function (d) { return { date: d.date, value: d.visitors }; }), "Visitors per day"),
+        table(["Shopping step", "People", "Times"], k.steps.map(function (s) { return [s.label, num(s.people), num(s.times)]; })),
+        table(["Where visits came from", "Visits"], k.channels.map(function (c) { return [c.name, num(c.sessions)]; }), "No visit sources yet."),
+        table(["Top pages", "Views", "Visitors"], k.topPages.map(function (p) { return [p.path, num(p.pageViews), num(p.visitors)]; }), "No page data yet."),
+        el("p", { class: "admin-muted admin-src", text: k.now.engagedPercent + "% of visits were engaged (10 seconds or longer, more than one page, or a key action). Compared with the " + k.days + " days before. Google can take a day or two to finish counting recent visits. Sales on partners' own Shopify stores are not included." }),
+        links,
+      ]);
+      body.classList.add("admin-kiosk");
+      box.replaceChildren(body);
+    }).catch(function () { box.replaceChildren(card(title, [notice("Could not load the KIOSK numbers.")])); });
   }
 
   /* Client sites (every Cloudflare zone): last 30 days vs the 30 before.

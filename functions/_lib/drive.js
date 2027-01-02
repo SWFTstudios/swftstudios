@@ -8,7 +8,8 @@
  *
  * Layout in Drive:  <root folder> / <project name> / <file>
  */
-const TOKEN_URL = "https://oauth2.googleapis.com/token";
+import { googleAccessToken } from "./google-auth.js";
+
 const API = "https://www.googleapis.com/drive/v3";
 const UPLOAD = "https://www.googleapis.com/upload/drive/v3/files";
 const SCOPE = "https://www.googleapis.com/auth/drive";
@@ -17,28 +18,7 @@ export function driveConfigured(env) {
   return !!(env?.GOOGLE_SERVICE_ACCOUNT_JSON && env?.DRIVE_ROOT_FOLDER_ID);
 }
 
-const b64url = (buf) =>
-  btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const enc = (s) => new TextEncoder().encode(s);
-
-async function accessToken(env, fetchImpl = fetch) {
-  const key = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON);
-  const now = Math.floor(Date.now() / 1000);
-  const head = b64url(enc(JSON.stringify({ alg: "RS256", typ: "JWT" })));
-  const claim = b64url(enc(JSON.stringify({ iss: key.client_email, scope: SCOPE, aud: TOKEN_URL, iat: now, exp: now + 3300 })));
-  const pem = String(key.private_key).replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
-  const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
-  const ck = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", ck, enc(`${head}.${claim}`));
-  const res = await fetchImpl(TOKEN_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${claim}.${b64url(sig)}` }),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.access_token) throw new Error(`Drive auth failed (${res.status})`);
-  return data.access_token;
-}
+const accessToken = (env, fetchImpl = fetch) => googleAccessToken(env, SCOPE, { fetchImpl, label: "Drive" });
 
 async function ensureFolder(db, env, token, projectId, fetchImpl) {
   const p = await db.prepare("SELECT name, drive_folder_id FROM projects WHERE id = ?").bind(projectId).first();
