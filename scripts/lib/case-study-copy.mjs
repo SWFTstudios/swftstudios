@@ -46,7 +46,7 @@ export function plain(s) {
 }
 
 // Which service the "Get a project like this" button asks about
-const QUOTE = { content: 'content', app: 'apps', apps: 'apps' };
+const QUOTE = { content: 'content', webapp: 'apps', iosapp: 'apps' };
 
 const note = (p, key) =>
   p.notes && p.notes[key] ? `<p class="an-note" role="note">${escapeHtml(p.notes[key])}</p>\n` : '';

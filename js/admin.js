@@ -994,9 +994,18 @@
   /* ---------- Websites: every SWFT site, each with an editor view ----------
      #websites = all sites, #websites/<id> = one site: live preview, its photos and the way to edit it. */
   var PLATFORM = { cloudflare: "Cloudflare", webflow: "Webflow", shopify: "Shopify", other: "Other" };
+  // What SWFT owns, read from the work page's own list, so the label lives in one place
+  var ours = null;
+  function loadOurs() {
+    if (ours) return Promise.resolve();
+    return fetch("/data/portfolio-projects.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (list) {
+      ours = {};
+      list.forEach(function (p) { if (p.ownBusiness || p.ownProduct) ours[p.name] = ours[hostOf(p.liveUrl)] = p.ownBusiness ? "SWFT business" : "SWFT product"; });
+    });
+  }
   var siteId = null, sites = null, sitesRoot = null, sitesFilter = "all", siteView = 0;
 
-  function hostOf(url) { return url.replace(/^https?:\/\//, "").replace(/^www\./, ""); }
+  function hostOf(url) { return url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, ""); }
 
   function saveSite(body) {
     return P.api("/api/admin/websites", { method: "POST", body: JSON.stringify(body) }).then(function (x) {
@@ -1005,7 +1014,8 @@
     });
   }
   function loadWebsites() {
-    return P.api("/api/admin/websites").then(function (r) {
+    return Promise.all([P.api("/api/admin/websites"), loadOurs()]).then(function (x) {
+      var r = x[0];
       if (!r.res.ok || !r.data.ok) { sitesRoot.replaceChildren(card("Websites", [notice((r.data && r.data.error) || "Could not load websites.")])); return false; }
       sites = r.data.sites;
       drawWebsites();
@@ -1028,6 +1038,8 @@
       el("span", { class: "admin-site__name" }, [el("strong", { text: s.name }), el("small", { class: "admin-muted", text: hostOf(s.url) })]),
     ]);
     var foot = [el("span", { class: "admin-pcard__status", text: PLATFORM[s.platform] })];
+    var own = ours && (ours[hostOf(s.url)] || ours[s.name]);
+    if (own) foot.push(el("span", { class: "admin-tag", text: own }));
     if (s.editable) foot.push(el("span", { class: "admin-tag", text: "Click to edit" }));
     var set = function (text, status) { return el("button", { class: "admin-row-btn", type: "button", text: text, "aria-label": text + " " + s.name, onclick: function () { saveSite({ action: "status", id: s.id, status: status }); } }); };
     if (s.status === "review") foot.push(set("Keep", "shown"), set("Hide", "hidden"));
