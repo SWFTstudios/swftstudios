@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02: Simulated customers
+
+### Added
+- **Simulated customers** (`tests/customers/`): AI agents that each play one customer on the live site and report where they would book or leave. Nothing they do sends a lead, a booking or an analytics hit. Not part of the published site.
+
 ## 2027-01-02: Easier to read, WCAG 2.2 AA
 
 ### Changed
