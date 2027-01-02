@@ -1,10 +1,17 @@
 # Changelog
 
-## 2027-01-02: KIOSK as an e-commerce case study
+## 2027-01-02: Simulated customers
 
-### Changed
-- **[KIOSK](../case-study/kiosk.html)** now tells the store's story: the 3D kiosk, partner Shopify stores and the five SWFT Method stages, with a new cover. It sits under both the E-commerce and SWFT businesses filters on the work page.
-- It says checkout for our own merch and the first partner stall are still to come. When they open, update `snapshot`, `approach` and `built` in `data/portfolio-projects.json`, then run `npm run build:case-pages`.
+### Added
+- **Simulated customers** (`tests/customers/`): AI agents that each play one customer on the live site and report where they would book or leave. Nothing they do sends a lead, a booking or an analytics hit.
+
+### Changed (from what the simulated customers ran into)
+- **Growth guide**: a "Contractors & trades" option, two tap questions to start (the rest is optional), plainer question wording, an example result, a first result after five questions with "Stop here and see my plan", and a missed question now scrolls into view with the message under it. Wording lives in `data/growth-guide.json`; the PDF is rebuilt from it.
+- **Free call pop-up** stays off `/growth-guide` and `/guide-worksheet`.
+- **Phone layout**: project names in the Work list have a full column again, and the headline badge no longer covers "Get booked."
+
+### Security
+- `_redirects` sends internal files (`docs/`, `tests/`, `scripts/`, `migrations/`, `src/`, config files) to the home page. Pages ignores `.assetsignore`, so they were readable on the live site. New internal folders need a line there too.
 
 ## 2027-01-02: Easier to read, WCAG 2.2 AA
 
@@ -15,6 +22,12 @@
 
 ### Added
 - **Pause motion**: a button on the homepage video, on case study banners and in the footer. It stops the video, 3D water, carousel and loops, and is remembered (`html[data-still]`, `js/swft-nav.js`). New looping motion must check it.
+
+## 2027-01-02: KIOSK as an e-commerce case study
+
+### Changed
+- **[KIOSK](../case-study/kiosk.html)** now tells the store's story: the 3D kiosk, partner Shopify stores and the five SWFT Method stages, with a new cover. It sits under both the E-commerce and SWFT businesses filters on the work page.
+- It says checkout for our own merch and the first partner stall are still to come. When they open, update `snapshot`, `approach` and `built` in `data/portfolio-projects.json`, then run `npm run build:case-pages`.
 
 ## 2026-12-28: Google review requests
 

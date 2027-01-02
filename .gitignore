@@ -28,3 +28,4 @@ webflow-export/
 # Local portal secret dump (never commit)
 .portal-secrets.local
 *.blend1
+.customers/

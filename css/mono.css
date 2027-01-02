@@ -262,6 +262,8 @@ html body.ps-page .ps-title .ps-accent {
   box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.5);
   transform: scale(0); transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+/* On phones the badge sits beside the word, not on its last letter */
+@media (max-width: 860px) { .mf-notif { top: -0.2rem; right: -2.1rem; } }
 .mf-notif.is-in { transform: scale(1); }
 .mf-notif:hover { transform: scale(1.1); }
 .mf-notif:focus-visible { outline: 3px solid var(--mf-ink); outline-offset: 3px; }
@@ -890,7 +892,8 @@ a.mf-card:hover { border-color: var(--mf-ink); }
 .mf-tags li { border: 1px solid var(--mf-line-strong); border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.85rem; color: var(--mf-text); }
 
 /* Project index (Work) */
-.mf-index-row { grid-template-columns: 4.5rem minmax(0, 1.2fr) minmax(0, 1.4fr) 11rem; }
+/* Desktop only: below 861px the .mf-row phone columns apply */
+@media (min-width: 861px) { .mf-index-row { grid-template-columns: 4.5rem minmax(0, 1.2fr) minmax(0, 1.4fr) 11rem; } }
 .mf-index-row .mf-row__title { font-size: clamp(1.4rem, 1rem + 1.8vw, 2.6rem); }
 .mf-index-row__thumb { display: none; }
 @media (hover: hover) and (min-width: 961px) {

@@ -12,11 +12,20 @@
   ],
   "industries": [
     {
+      "id": "contractors",
+      "label": "Contractors & trades",
+      "action": "call or request an estimate",
+      "actionNoun": "estimate request",
+      "proof": "photos of finished jobs, reviews, licensing and insurance, and the towns you cover",
+      "relationship": "referrals, repeat jobs or seasonal work",
+      "outcomeHint": "Count estimate requests and booked jobs, not website visits. Compare the same season."
+    },
+    {
       "id": "professional",
       "label": "Professional services",
       "action": "send a qualified inquiry or book a consultation",
       "actionNoun": "inquiry",
-      "proof": "relevant work, fit, process and expectations",
+      "proof": "past work, reviews and how you work",
       "relationship": "referrals, continued engagement or renewal",
       "outcomeHint": "Long sales cycle? Track qualified conversations now and review revenue later."
     },
@@ -65,12 +74,12 @@
       "intro": "Choose one audience, one offer and the places people use to discover it. Start with the paths your customers actually use.",
       "questions": [
         "Do you know where recent customers first discovered your business?",
-        "Do your main discovery profiles clearly explain who you help, what you offer and where you serve?",
-        "Are the important details and links on those profiles accurate?",
+        "Do your Google listing and social pages clearly say who you help, what you do and where you work?",
+        "Are the phone number, hours and links on those pages correct?",
         "Are you publishing or maintaining useful material that answers your audience's real questions?",
         "Can someone move from discovering you to the relevant offer in one clear step?"
       ],
-      "firstAction": "Follow your most important discovery path on a phone. Correct one missing detail, unclear description or broken next step.",
+      "firstAction": "Search for your business on a phone the way a customer would, and follow it all the way to contacting you. Fix one thing that is missing, unclear or broken.",
       "evidence": "Relevant visits or inquiries by source. Where tracking is limited, start asking new customers how they found you.",
       "obstacle": "people who need what you offer may not be finding you, or may not reach the right offer",
       "help": "Discovery strategy, local visibility, photography, video and content connected to the offer.",
@@ -88,7 +97,7 @@
       "questions": [
         "Can a new visitor quickly explain what you offer, who it is for and why it matters?",
         "Do you explain a meaningful reason to choose you and show evidence for it?",
-        "Can people see authentic work, experiences, reviews or other relevant proof, such as {proof}?",
+        "Can people see real proof before they contact you, such as {proof}?",
         "Can they understand the buying process, key expectations, and the price or how to get a quote?",
         "Does the experience on a phone make that information easy to read and use?"
       ],
@@ -167,6 +176,11 @@
     "My next decision"
   ],
   "example": "Illustrative only: a service business receives inquiries, but some never reach the person responsible for booking. First verify receipt and response history. Then connect the inquiry to a named owner, send a confirmation and set an overdue reminder. Check that every test inquiry reaches the right place. Review qualified bookings, missed inquiries, response times and administrative time. The workflow is complete when the handoff works; evidence of transformation comes from the customer and business experience over time.",
+  "sample": {
+    "note": "A made-up remodeler, to show what you get.",
+    "title": "Your first priority: Take action",
+    "text": "Do this week: send a test estimate request from your phone and check that it arrives, that you get a confirmation, and who calls back. Record how many requests you get now. Review in 30 days."
+  },
   "progress": [
     { "label": "Built", "text": "The page, content or automation exists." },
     { "label": "Working", "text": "Customers can use it and the workflow completes reliably." },

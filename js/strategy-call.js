@@ -6,7 +6,7 @@
    - on desktop, when the pointer leaves through the top of the window
      (exit intent), once the visitor has been on the page 10 seconds.
    It never shows on pages that are already a booking or lead step
-   (contact, booking, growth audit, portal, admin) or to reduced-data
+   (contact, booking, growth audit, growth guide, portal, admin) or to reduced-data
    visitors. "Maybe later" / close hides it for 7 days; clicking the
    button hides it for 60 days. Storage failures just mean it can show
    again next visit; they never break the page.
@@ -17,7 +17,7 @@
   var BOOK_URL = "https://cal.com/swftstudios/swft-meeting";
   var KEY = "swft-strategy-call-v1";
   var DAY = 864e5;
-  var SKIP = /^\/(contact|book|growth-audit|portal|admin|approve|401|404)(\b|\/|\.html|$)/;
+  var SKIP = /^\/(contact|book|growth-audit|growth-guide|guide-worksheet|portal|admin|approve|401|404)(\b|\/|\.html|$)/;
 
   function get() {
     try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; }
