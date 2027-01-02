@@ -5,11 +5,11 @@
     "slug": "snooze-lane",
     "href": "case-study/snooze-lane.html",
     "image": "images/Snooze-Lane-Desktop-thumbnail.webp",
-    "details": "How SWFT Studios built a landing page that explains a new commuter app in seconds and sends visitors to the App Store.",
+    "details": "How SWFT Studios designed and built Snooze Lane, an iOS app that wakes commuters up before their stop.",
     "branding": true,
     "website": true,
     "film": false,
-    "metric": "App landing page and brand for an iOS launch"
+    "metric": "iOS app that wakes commuters up before their stop"
   },
   {
     "type": "case-study",
@@ -17,11 +17,11 @@
     "slug": "roller-reels",
     "href": "case-study/roller-reels.html",
     "image": "images/Roller_Reels_thumbnail.webp",
-    "details": "How SWFT Studios rebuilt a production company's portfolio site so prospects can judge the work fast and send a project brief with less back and forth.",
+    "details": "How SWFT Studios built the website for Roller Reels, our own video production business, so people can judge the work fast and book a shoot.",
     "branding": true,
     "website": false,
     "film": true,
-    "metric": "Portfolio site rebuilt to turn viewers into project inquiries"
+    "metric": "Our own video production business, with a portfolio built to win inquiries"
   },
   {
     "type": "case-study",
@@ -34,30 +34,6 @@
     "website": true,
     "film": false,
     "metric": "Instagram to booked sessions on autopilot, plus online course sales"
-  },
-  {
-    "type": "case-study",
-    "name": "Hamper",
-    "slug": "hamper",
-    "href": "case-study/hamper.html",
-    "image": "images/hamper_app_website_thumbnail.webp",
-    "details": "How SWFT Studios simplified an on demand laundry app's story and signup path so it feels like a dependable everyday service.",
-    "branding": false,
-    "website": true,
-    "film": false,
-    "metric": "App landing page focused on trust and easy signup"
-  },
-  {
-    "type": "case-study",
-    "name": "Only at the Kiosk",
-    "slug": "only-at-the-kiosk",
-    "href": "case-study/only-at-the-kiosk.html",
-    "image": "images/only-at-the-kiosk-thumbnail.webp",
-    "details": "How SWFT Studios built a 3D online store for a streetwear and motorsports club, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
-    "branding": false,
-    "website": true,
-    "film": false,
-    "metric": "A 3D street of stalls for its own merch, open to other Shopify stores"
   },
   {
     "type": "case-study",
@@ -222,5 +198,77 @@
     "website": true,
     "film": false,
     "metric": "Service website built to turn visits into inquiries"
+  },
+  {
+    "type": "case-study",
+    "name": "SWFT Snow",
+    "slug": "swft-snow",
+    "href": "case-study/swft-snow.html",
+    "image": "images/swft-snow-thumbnail.webp",
+    "details": "How SWFT Studios built a professional ski and snowboard simulator that opens in a browser, where riders throw down tricks and study them like a coach.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "Professional ski and snowboard simulator in your browser"
+  },
+  {
+    "type": "case-study",
+    "name": "Parlons",
+    "slug": "parlons",
+    "href": "case-study/parlons.html",
+    "image": "images/parlons-thumbnail.webp",
+    "details": "How SWFT Studios built Parlons, a web app that teaches French conversation in one 7-minute session a day.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "French conversation app: one 7-minute Sprint a day"
+  },
+  {
+    "type": "case-study",
+    "name": "Learn Lingala",
+    "slug": "learn-lingala",
+    "href": "case-study/learn-lingala.html",
+    "image": "images/learn-lingala-thumbnail.webp",
+    "details": "How SWFT Studios built Learn Lingala, a free web app that takes you from your first Mbote to real conversations.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "Lingala lessons, AI chat partners and offline practice"
+  },
+  {
+    "type": "case-study",
+    "name": "Green Zone",
+    "slug": "green-zone",
+    "href": "case-study/green-zone.html",
+    "image": "images/green-zone-thumbnail.webp",
+    "details": "How SWFT Studios built Green Zone, a map app that lets real estate investors color streets as they drive and keep every note.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "Map app for scouting property from the car"
+  },
+  {
+    "type": "case-study",
+    "name": "SWFT Real Estate",
+    "slug": "swft-real-estate",
+    "href": "case-study/swft-real-estate.html",
+    "image": "images/swft-real-estate-thumbnail.webp",
+    "details": "How SWFT Studios built a web app that turns property photos and details into a listing page, with an assistant to answer questions.",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "metric": "Property listing pages with an AI assistant built in"
+  },
+  {
+    "type": "case-study",
+    "name": "KIOSK",
+    "slug": "kiosk",
+    "href": "case-study/kiosk.html",
+    "image": "images/kiosk-thumbnail.webp",
+    "details": "How SWFT Studios built KIOSK, our own lifestyle club and 3D online store, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
+    "branding": true,
+    "website": true,
+    "film": true,
+    "metric": "Our own 3D store: a street of stalls for our merch, open to other Shopify stores"
   }
 ]

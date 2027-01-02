@@ -36,6 +36,7 @@
   <url><loc>https://www.swftstudios.com/book/automation-care.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.swftstudios.com/book/analytics-setup.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.swftstudios.com/book/analytics-reporting.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.swftstudios.com/products.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.swftstudios.com/work.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://www.swftstudios.com/visuals.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.swftstudios.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -73,9 +74,13 @@
   <url><loc>https://www.swftstudios.com/case-study/hawthorne-global-ministries.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.swftstudios.com/case-study/alpha-ministries-international.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.swftstudios.com/case-study/western-hp.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.swftstudios.com/case-study/swft-snow.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.swftstudios.com/case-study/parlons.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.swftstudios.com/case-study/learn-lingala.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.swftstudios.com/case-study/green-zone.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.swftstudios.com/case-study/swft-real-estate.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.swftstudios.com/case-study/snooze-lane.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.swftstudios.com/case-study/hamper.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.swftstudios.com/case-study/only-at-the-kiosk.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.swftstudios.com/case-study/kiosk.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.swftstudios.com/blog.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.swftstudios.com/blog/google-business-profile-local-seo-2026.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.swftstudios.com/blog/social-media-content-2026.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

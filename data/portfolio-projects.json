@@ -367,8 +367,8 @@
     "breadcrumb": "Content & Production",
     "tag": "Content & Production",
     "image": "images/Roller_Reels_thumbnail.webp",
-    "liveUrl": "https://rollerreels.com/",
-    "hubDetails": "How SWFT Studios rebuilt a production company's portfolio site so prospects can judge the work fast and send a project brief with less back and forth.",
+    "liveUrl": "https://roller-reels.pages.dev/",
+    "hubDetails": "How SWFT Studios built the website for Roller Reels, our own video production business, so people can judge the work fast and book a shoot.",
     "challenge": [
       "((Great work was presented poorly)), which cost inquiries.",
       "Projects were hard to browse and find.",
@@ -381,15 +381,15 @@
       "Media-first UX balancing visual impact with usability and mobile performance.",
       "Lead support with calls to action treated as business tools, not afterthoughts."
     ],
-    "whyMatters": "Creative studios grow faster when the presentation matches the work. We build portfolio sites that attract better clients and shorten the path from wow to inquiry.",
+    "whyMatters": "We run a production business ourselves, so we know a site has to match the work. We build portfolio sites that attract better clients and shorten the path from wow to inquiry.",
     "outcomeType": "website",
     "branding": true,
     "website": true,
     "film": true,
     "public": true,
-    "description": "How SWFT Studios rebuilt a production company's portfolio site so prospects can judge the work fast and send a project brief with less back and forth.",
-    "highlight": "Portfolio site rebuilt to turn viewers into project inquiries",
-    "snapshot": "Roller Reels is a video production company in the New Jersey and New York City area. Their work was strong, but the old site made it hard to see. We rebuilt it ==so the work sells itself== and prospects know how to start a project.",
+    "description": "How SWFT Studios built the website for Roller Reels, our own video production business, so people can judge the work fast and book a shoot.",
+    "highlight": "Our own video production business, with a portfolio built to win inquiries",
+    "snapshot": "Roller Reels is our own video production business in the New Jersey and New York City area. The work was strong, but our old site made it hard to see. We rebuilt it ==so the work sells itself== and people know how to start a project.",
     "goal": "Get more and better fitting project inquiries from people who are already impressed by the work.",
     "approach": [
       {
@@ -406,7 +406,7 @@
       },
       {
         "title": "Calls to action that do a job",
-        "detail": "Every page leads to an inquiry, ==written to bring in the kind of projects Roller Reels wants==."
+        "detail": "Every page leads to an inquiry, ==written to bring in the kind of projects we want==."
       }
     ],
     "measure": [
@@ -422,7 +422,15 @@
     "results": [],
     "notes": {
       "takeaways": "Best work first"
-    }
+    },
+    "ownBusiness": true,
+    "cta": "Visit Roller Reels",
+    "tags": [
+      "SWFT business",
+      "Content & Production",
+      "Film"
+    ],
+    "services": "Branding, website, video production"
   },
   {
     "order": 9,
@@ -692,175 +700,556 @@
   },
   {
     "order": 13,
-    "name": "Snooze Lane",
-    "slug": "snooze-lane",
-    "category": "app",
-    "categoryLabel": "Website + iOS App",
-    "breadcrumb": "App",
-    "tag": "App",
-    "image": "images/Snooze-Lane-Desktop-thumbnail.webp",
-    "liveUrl": "https://snoozelane.webflow.io/",
-    "hubDetails": "How SWFT Studios built a landing page that explains a new commuter app in seconds and sends visitors to the App Store.",
+    "name": "SWFT Snow",
+    "slug": "swft-snow",
+    "category": "webapp",
+    "categoryLabel": "Web app (3D simulator)",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/swft-snow-thumbnail.webp",
+    "liveUrl": "https://snow.swftstudios.com/",
+    "hubDetails": "How SWFT Studios built a professional ski and snowboard simulator that opens in a browser, where riders throw down tricks and study them like a coach.",
     "challenge": [
-      "((A new kind of app)) needs explaining before anyone will download it.",
-      "People had never heard of the product, so trust had to be built quickly.",
-      "App Store downloads depended on a clear and convincing story.",
-      "The page had to market the app and teach people how it works."
+      "Most simulators ask for a big download first. ((A link has to just work)).",
+      "A trick is over in a second or two, so it's hard to see what went wrong.",
+      "Some people come to play. Athletes and coaches come to study. Both need the same physics.",
+      "Tricks use both hands on a phone, and different hands again on a keyboard or a controller."
     ],
     "built": [
-      "Product landing page with clear value proposition and use-case storytelling.",
-      "iOS app integration with App Store download pathways.",
-      "Trust-building design with social proof and feature explanations.",
-      "Mobile-first responsive build optimized for social and search traffic."
+      "Real mountains built from measured ground, with our own jumps and rails.",
+      "SWFT Snow Academy: twelve lessons from pushing off to flips and rails.",
+      "Trick library with 307 tricks and a 3D rider you can stop and turn.",
+      "A replay coach that goes through a run moment by moment.",
+      "Every run records itself, with an editor that saves a video."
     ],
-    "whyMatters": "App launches fail when people can't see the value in a few seconds. We build landing pages that explain, convince and convert.",
-    "outcomeType": "website",
+    "whyMatters": "Interactive 3D isn't only for games. The same tools can show a product, a space or a process that photos can't explain.",
+    "outcomeType": "app",
     "branding": true,
     "website": true,
     "film": false,
-    "description": "How SWFT Studios built a landing page that explains a new commuter app in seconds and sends visitors to the App Store.",
-    "highlight": "App landing page and brand for an iOS launch",
-    "snapshot": "Snooze Lane is an iOS app that helps commuters plan their sleep around their transit schedule. We created the brand and the landing page that explains the idea and sends people to the App Store.",
-    "goal": "Get people to understand and trust a brand new app concept ==fast enough to download it==.",
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "3D simulator"
+    ],
+    "services": "Branding, product design, 3D, development",
+    "description": "How SWFT Studios built a professional ski and snowboard simulator that opens in a browser, where riders throw down tricks and study them like a coach.",
+    "highlight": "Professional ski and snowboard simulator in your browser",
+    "snapshot": "SWFT Snow is our own snow sports simulator for skiers and snowboarders. Ride real mountains in 3D and throw down tricks, then ==stop any moment and see what to fix==. It opens in a browser on a phone, tablet or computer.",
+    "goal": "Give every rider a simulator good enough to study, that opens from a link.",
     "approach": [
       {
-        "title": "Explain it in one line",
-        "detail": "A clear headline and use case story show ==the problem and the solution in seconds==."
+        "title": "Open a link and ride",
+        "detail": "It runs in the browser in 3D. ==No app store and no install.=="
       },
       {
-        "title": "Straight to the App Store",
-        "detail": "Download buttons sit where people are ready to act."
+        "title": "Play it like a game",
+        "detail": "307 tricks, rails, a superpipe, contests, and up to eight friends on the same mountain."
       },
       {
-        "title": "Build trust early",
-        "detail": "Feature explanations and social proof answer the questions a first time user has."
+        "title": "Study it like a coach",
+        "detail": "Stop a run at any moment to check the pop, the spin and the landing. Each tip says where it comes from."
       },
       {
-        "title": "Built for phones",
-        "detail": "A mobile first page, since people download apps on their phones and often arrive from social posts."
+        "title": "Controls that fit the rider",
+        "detail": "Touch pads on a phone, five keyboard layouts including left and right hand only, and game controllers. A phone can be the controller too."
       }
     ],
     "measure": [
-      "Clicks on the App Store button, tracked as an event",
-      "App Store page views compared with installs",
-      "Traffic from social posts and how much of it clicks through"
+      "How many visitors press Play",
+      "How many finish the first lesson",
+      "How many open the coach after a run"
     ],
     "takeaways": [
-      "If people can't explain your product to a friend ==in one sentence, they won't download it==. Write that sentence first.",
-      "Put the download button where the reader is convinced, and again at the end.",
-      "__Track App Store clicks as a conversion__ so you can see which channels bring real installs."
+      "Remove the download and ==more people get to the good part==.",
+      "Let one product serve both the fan and the professional, with the same engine underneath.",
+      "__Test on the device in someone's hand__, not only on your desk."
     ],
     "results": [],
     "notes": {
-      "takeaways": "Write the one-liner first"
-    }
+      "takeaways": "Let them play first"
+    },
+    "stage": "Live now",
+    "cta": "Play free"
   },
   {
     "order": 14,
-    "name": "Hamper",
-    "slug": "hamper",
-    "category": "app",
-    "categoryLabel": "Website + iOS App",
-    "breadcrumb": "App",
-    "tag": "App",
-    "image": "images/hamper_app_website_thumbnail.webp",
-    "liveUrl": "https://hamperapp.webflow.io/",
-    "hubDetails": "How SWFT Studios simplified an on demand laundry app's story and signup path so it feels like a dependable everyday service.",
+    "name": "Parlons",
+    "slug": "parlons",
+    "category": "webapp",
+    "categoryLabel": "Web app",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/parlons-thumbnail.webp",
+    "liveUrl": "https://learn-french.elombe.workers.dev/",
+    "hubDetails": "How SWFT Studios built Parlons, a web app that teaches French conversation in one 7-minute session a day.",
     "challenge": [
-      "If the landing page felt confusing or unfinished, ((people left before trying the service)).",
-      "The brand had to feel like a reliable everyday solution, not an experiment.",
-      "Scheduling and signup had to feel simple.",
-      "The website and the app had to tell the same story."
+      "Many learners know plenty of French words and ((still freeze when someone talks to them)).",
+      "Menus full of lessons leave people deciding instead of practicing.",
+      "Real texting French is full of slang that textbooks mark wrong.",
+      "It had to work on a plane or in the metro."
     ],
     "built": [
-      "Simplified product story framing Hamper as a practical everyday service.",
-      "User flow focused on ease, scheduling, onboarding, and action paths with low mental effort.",
-      "Brand presentation tuned for trust and reliability over hype.",
-      "iOS app landing page integration with clear download and signup pathways."
+      "Daily Sprint with 27 built-in scenes from beginner to advanced.",
+      "Chat with AI partners and with friends, with corrections in each message.",
+      "A level check that feels like a conversation.",
+      "Reviews, notebook and photo flashcards that work offline.",
+      "Accounts, a free trial and a paid plan."
     ],
-    "whyMatters": "On demand apps live or die on first use clarity. We build product experiences that remove friction from the first visit.",
-    "outcomeType": "website",
-    "branding": false,
+    "whyMatters": "If you teach, coach or train, your method can be an app people use every day. We build the daily habit first, then everything around it.",
+    "outcomeType": "app",
+    "branding": true,
     "website": true,
     "film": false,
-    "description": "How SWFT Studios simplified an on demand laundry app's story and signup path so it feels like a dependable everyday service.",
-    "highlight": "App landing page focused on trust and easy signup",
-    "snapshot": "Hamper is an on demand laundry pickup and delivery app. We simplified how it explains itself and how people sign up, so it feels like ==a dependable service you can use this week==.",
-    "goal": "Get more people to try the service for the first time, and make that first order feel easy.",
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "AI coach"
+    ],
+    "services": "Branding, product design, development",
+    "description": "How SWFT Studios built Parlons, a web app that teaches French conversation in one 7-minute session a day.",
+    "highlight": "French conversation app: one 7-minute Sprint a day",
+    "snapshot": "Parlons is our own app for getting better at French conversation. It teaches the patterns native speakers reuse, so you can ==say what you mean in a real conversation==.",
+    "goal": "Give learners one short daily session that gets them talking, not collecting vocabulary.",
     "approach": [
       {
-        "title": "A simple story",
-        "detail": "We framed Hamper around one everyday problem (laundry takes time) and one clear solution."
+        "title": "One button a day",
+        "detail": "The home screen leads with a 7-minute Sprint: review, a real scene, listening, then a chat. ==No menus and no decisions.=="
       },
       {
-        "title": "An easy first order",
-        "detail": "The page walks through scheduling and signup in a few clear steps, so trying it feels low effort."
+        "title": "Say it first",
+        "detail": "You try the sentence before you see it, then compare it with natural French."
       },
       {
-        "title": "Calm, trustworthy design",
-        "detail": "Design tuned for reliability over hype, ==because people are handing over their clothes==."
+        "title": "A coach that explains",
+        "detail": "AI partners text back in French, and each correction comes with a reason. Slang counts as correct."
       },
       {
-        "title": "One story across web and app",
-        "detail": "Download and signup buttons connect the website to the iOS app with the same message."
+        "title": "Lessons from your own mistakes",
+        "detail": "Corrections are grouped into short lesson plans, so practice goes where it's needed."
       }
     ],
     "measure": [
-      "App downloads and signups from the landing page",
-      "How many new users place a first order",
-      "Drop off at each step of signup"
+      "Visitors who try a Sprint, then start the trial",
+      "Sprints finished per learner each week",
+      "Trials that become paid plans"
     ],
     "takeaways": [
-      "Describe your service through the customer's problem, not your features.",
-      "Show how easy the first step is. ==Most people quit at the first moment of confusion==.",
-      "When people trust you with their stuff, __calm and clear beats loud and clever__."
+      "Put ==one obvious next step== on the first screen.",
+      "Let people try it before they sign up.",
+      "__Explain the why behind a correction__ and people come back for the next one."
     ],
     "results": [],
     "notes": {
-      "takeaways": "Kill the confusion"
-    }
+      "takeaways": "One button, every day"
+    },
+    "stage": "Live now",
+    "cta": "Open Parlons"
   },
   {
     "order": 15,
-    "name": "Only at the Kiosk",
-    "slug": "only-at-the-kiosk",
+    "name": "Learn Lingala",
+    "slug": "learn-lingala",
+    "category": "webapp",
+    "categoryLabel": "Web app",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/learn-lingala-thumbnail.webp",
+    "liveUrl": "https://learn-lingala.elombe.workers.dev/",
+    "hubDetails": "How SWFT Studios built Learn Lingala, a free web app that takes you from your first Mbote to real conversations.",
+    "challenge": [
+      "Good Lingala lessons are hard to find, and ((family is often the reason people want to learn)).",
+      "Learners come from both English and French.",
+      "Textbook phrases don't sound like Kinshasa.",
+      "It has to keep working where the connection doesn't."
+    ],
+    "built": [
+      "Five levels, 18 units and 227 phrases, from first greetings to sounding local.",
+      "Live chat practice with AI conversation partners.",
+      "Translator and dictionary with word-by-word breakdowns.",
+      "Study cards that bring each phrase back before you forget it.",
+      "Installs on a phone from the browser."
+    ],
+    "whyMatters": "An audience the big apps overlook is an opening. We build for the people nobody else is building for.",
+    "outcomeType": "app",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "AI chat partners"
+    ],
+    "services": "Branding, product design, development",
+    "description": "How SWFT Studios built Learn Lingala, a free web app that takes you from your first Mbote to real conversations.",
+    "highlight": "Lingala lessons, AI chat partners and offline practice",
+    "snapshot": "Learn Lingala is our own app for a language ==the big language apps tend to skip==. Short lessons, real Kinshasa conversations and AI partners to practice with, in English or French.",
+    "goal": "Take someone from zero to a real conversation with family, friends or a taxi driver in Kinshasa.",
+    "approach": [
+      {
+        "title": "Start with whole phrases",
+        "detail": "Lessons teach what people really say, inside real dialogues, ==then break each phrase down word by word==."
+      },
+      {
+        "title": "Practice with someone",
+        "detail": "AI partners like a neighbor and a market seller reply in Lingala, correct you gently and give you a mission."
+      },
+      {
+        "title": "Two languages throughout",
+        "detail": "Menus, meanings, grammar notes and feedback all work in English or French."
+      },
+      {
+        "title": "Built for bad signal",
+        "detail": "Lessons, reviews and the course dictionary work offline and sync later."
+      }
+    ],
+    "measure": [
+      "Visitors who start the first lesson",
+      "Learners who come back the next day",
+      "Levels completed"
+    ],
+    "takeaways": [
+      "A smaller audience with ==a real reason to care== beats a big one that doesn't.",
+      "Say it the way your customers say it.",
+      "__Plan for no signal__ if people will use it on the move."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "Find the gap, own it"
+    },
+    "stage": "Live now",
+    "cta": "Start learning"
+  },
+  {
+    "order": 16,
+    "name": "Green Zone",
+    "slug": "green-zone",
+    "category": "webapp",
+    "categoryLabel": "Web app",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/green-zone-thumbnail.webp",
+    "liveUrl": "https://green-zone.elombe.workers.dev/",
+    "hubDetails": "How SWFT Studios built Green Zone, a map app that lets real estate investors color streets as they drive and keep every note.",
+    "challenge": [
+      "Notes taken in the car ((end up lost or unreadable)).",
+      "The screen has to work at a glance, with big buttons.",
+      "GPS drifts and signal drops in the middle of a drive.",
+      "Nobody wants to create an account before they've seen it work."
+    ],
+    "built": [
+      "Live GPS street painting, plus a draw mode for planning at a desk.",
+      "Pinned notes, trip history and email summaries.",
+      "Explore map with investor presets and saved searches.",
+      "Sign-in by emailed code, with no passwords.",
+      "Installs on a phone from the browser."
+    ],
+    "whyMatters": "If your team works in the field, a simple tool on their phone can replace the notebook and the spreadsheet. We build around how the job is really done.",
+    "outcomeType": "app",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "Maps + GPS"
+    ],
+    "services": "Product design, development",
+    "description": "How SWFT Studios built Green Zone, a map app that lets real estate investors color streets as they drive and keep every note.",
+    "highlight": "Map app for scouting property from the car",
+    "snapshot": "Green Zone is our own app for real estate investors who scout by car. Tap a color and ==the street you're on gets painted on the map as you go==.",
+    "goal": "Turn a drive around town into a map and notes you can use later.",
+    "approach": [
+      {
+        "title": "Three big buttons",
+        "detail": "Green, yellow or red. You decide what each color means. ==One tap paints the street.=="
+      },
+      {
+        "title": "Never lose a drive",
+        "detail": "The trip is saved on the phone, so a refresh or lost signal doesn't erase it."
+      },
+      {
+        "title": "Start as a guest",
+        "detail": "It opens straight into the map. Add an email later to keep your work."
+      },
+      {
+        "title": "Numbers behind the drive",
+        "detail": "Explore scores areas by the criteria you choose, using Census, Zillow and OpenStreetMap data."
+      }
+    ],
+    "measure": [
+      "Guests who finish a first trip",
+      "Trips saved per user",
+      "Guests who add an email to keep their work"
+    ],
+    "takeaways": [
+      "Design for ==where people actually are==: here, a parked car with one free hand.",
+      "Let people use it before you ask who they are.",
+      "__Save constantly__. Losing someone's work once is enough to lose them."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "One tap, no typing"
+    },
+    "stage": "Live now",
+    "cta": "Open the map"
+  },
+  {
+    "order": 17,
+    "name": "SWFT Real Estate",
+    "slug": "swft-real-estate",
+    "category": "webapp",
+    "categoryLabel": "Web app",
+    "breadcrumb": "Web app",
+    "tag": "Web app",
+    "image": "images/swft-real-estate-thumbnail.webp",
+    "liveUrl": "https://swft-reva.elombe.workers.dev/",
+    "hubDetails": "How SWFT Studios built a web app that turns property photos and details into a listing page, with an assistant to answer questions.",
+    "challenge": [
+      "Every inquiry ((asks the same few questions)).",
+      "Photos, floor plans and details arrive in pieces.",
+      "A single listing rarely gets a website of its own.",
+      "Owners want to see the page before they pay for it."
+    ],
+    "built": [
+      "Guided listing form with bulk photo and file upload.",
+      "Property page with a live preview.",
+      "REVA, the assistant on each listing.",
+      "Dashboard for inquiries and showings.",
+      "Online checkout for listing plans."
+    ],
+    "whyMatters": "Any business that answers the same questions all day can hand off the first reply. We build the page and the assistant together.",
+    "outcomeType": "app",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "ownProduct": true,
+    "tags": [
+      "Web app",
+      "AI assistant"
+    ],
+    "services": "Branding, product design, development",
+    "description": "How SWFT Studios built a web app that turns property photos and details into a listing page, with an assistant to answer questions.",
+    "highlight": "Property listing pages with an AI assistant built in",
+    "snapshot": "SWFT Real Estate is our own listing tool for landlords and agents. Upload the photos and details, ==see your listing page before you publish==, and let the assistant, REVA, answer the first questions.",
+    "goal": "Get a property online quickly, on its own page, without the owner answering the same questions all day.",
+    "approach": [
+      {
+        "title": "One form in, one page out",
+        "detail": "Upload photos and files in bulk, add the details and ==preview the full page before you publish==."
+      },
+      {
+        "title": "An assistant on each listing",
+        "detail": "REVA answers from the listing's own details and hands off when it needs a person."
+      },
+      {
+        "title": "Everything in one dashboard",
+        "detail": "Listings, inquiries and showings sit together."
+      }
+    ],
+    "measure": [
+      "Listings started compared with published",
+      "Inquiries per listing",
+      "Questions answered without a person stepping in"
+    ],
+    "takeaways": [
+      "Show the result ==before you ask for payment==.",
+      "Write down the five questions you always get. That's your assistant's first script.",
+      "__Give each important thing its own page__ and its own link."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "Preview, then pay"
+    },
+    "stage": "Live now",
+    "cta": "Open the app"
+  },
+  {
+    "order": 18,
+    "name": "Snooze Lane",
+    "slug": "snooze-lane",
+    "category": "iosapp",
+    "categoryLabel": "iOS app + website",
+    "breadcrumb": "iOS app",
+    "tag": "iOS app",
+    "image": "images/Snooze-Lane-Desktop-thumbnail.webp",
+    "liveUrl": "https://snoozelane.webflow.io/",
+    "hubDetails": "How SWFT Studios designed and built Snooze Lane, an iOS app that wakes commuters up before their stop.",
+    "challenge": [
+      "A normal alarm goes by the clock. ((Trains and buses don't)).",
+      "GPS comes and goes, and the phone is locked in a pocket.",
+      "New York and New Jersey riders use several transit agencies, each with its own data.",
+      "A new kind of app needs explaining before anyone signs up for it."
+    ],
+    "built": [
+      "iOS app with wake-up alarms based on where you are.",
+      "Live departures for New York and New Jersey riders in the Pro plan.",
+      "Rest time estimates, alarm sounds and adjustable wake-up distance.",
+      "Brand and website with a waitlist."
+    ],
+    "whyMatters": "If your idea depends on where someone is, the hard part is making it work when the signal doesn't. We build the app, the brand and the page that explains it.",
+    "outcomeType": "app",
+    "branding": true,
+    "website": true,
+    "film": false,
+    "description": "How SWFT Studios designed and built Snooze Lane, an iOS app that wakes commuters up before their stop.",
+    "highlight": "iOS app that wakes commuters up before their stop",
+    "snapshot": "Snooze Lane is our own iOS app for commuters who want to sleep on the train or bus. Pick your stop, close your eyes, and ==the alarm goes off as you get close==. It's in testing now, with a waitlist open.",
+    "goal": "Let tired commuters rest without worrying about missing their stop.",
+    "approach": [
+      {
+        "title": "An alarm for a place, not a time",
+        "detail": "Pick where you get off and how far ahead to wake up. ==The app watches the distance so you don't have to.=="
+      },
+      {
+        "title": "One view of local transit",
+        "detail": "Nearby stops and departures from the subway, NJ Transit and PATH sit in one list."
+      },
+      {
+        "title": "Show the nap, not the map",
+        "detail": "The app estimates how long you can rest before your stop."
+      },
+      {
+        "title": "Explain it in one line",
+        "detail": "The website says what it does in a sentence, then asks for an email to join the waitlist."
+      }
+    ],
+    "measure": [
+      "Visitors who join the waitlist",
+      "Testers who set a second trip",
+      "Alarms that go off before the stop"
+    ],
+    "takeaways": [
+      "If people can't explain your product to a friend ==in one sentence==, rewrite the headline.",
+      "Build for the worst moment, here a locked phone with weak signal, not the demo.",
+      "__Open a waitlist before launch__ so you have people to launch to."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "Say it in one line"
+    },
+    "ownProduct": true,
+    "stage": "Waitlist open",
+    "cta": "Join the waitlist",
+    "tags": [
+      "iOS app",
+      "Location + maps"
+    ],
+    "services": "Branding, product design, iOS development, website"
+  },
+  {
+    "order": 19,
+    "name": "Hamper",
+    "slug": "hamper",
+    "category": "iosapp",
+    "categoryLabel": "iOS app + website",
+    "breadcrumb": "iOS app",
+    "tag": "iOS app",
+    "image": "images/hamper_app_website_thumbnail.webp",
+    "liveUrl": "https://hamperapp.webflow.io/",
+    "hubDetails": "How SWFT Studios designed and built Hamper, an iOS app that turns your closet into something you can search.",
+    "challenge": [
+      "Most people ((can't remember everything in their closet)).",
+      "Adding a whole wardrobe one photo at a time feels like a chore.",
+      "Everyone sorts clothes differently.",
+      "It has to be quick enough to use on a rushed morning."
+    ],
+    "built": [
+      "iOS app with photo capture, batch adding and editing.",
+      "Closet, piles and outfits, with search and filters.",
+      "Accounts, cloud storage and offline access.",
+      "Light and dark modes.",
+      "Website for the beta."
+    ],
+    "whyMatters": "A catalog of anything, from clothes to tools to stock, only works if adding to it is easy. We design that part first.",
+    "outcomeType": "app",
+    "branding": false,
+    "website": true,
+    "film": false,
+    "description": "How SWFT Studios designed and built Hamper, an iOS app that turns your closet into something you can search.",
+    "highlight": "iOS app that puts your closet in your pocket",
+    "snapshot": "Hamper is our own iOS app for keeping track of your clothes. Snap each piece once, tag it, and ==find anything you own in seconds==.",
+    "goal": "Help people know what they own, so they get dressed faster and stop buying doubles.",
+    "approach": [
+      {
+        "title": "Add clothes in batches",
+        "detail": "Take a set of photos, group them into items, then review and save. ==One sitting, many pieces.=="
+      },
+      {
+        "title": "Tags that match real life",
+        "detail": "Color, pattern, style, season and occasion, plus tags of your own."
+      },
+      {
+        "title": "Piles, like at home",
+        "detail": "Put pieces together in piles and outfits, however you think about them."
+      },
+      {
+        "title": "Browse or search",
+        "detail": "Flip through the closet like a rack, or search and filter to one piece."
+      }
+    ],
+    "measure": [
+      "Beta signups from the website",
+      "Pieces added in the first session",
+      "People who come back to look something up"
+    ],
+    "takeaways": [
+      "Find the chore that stops people from starting and ==make it a batch==.",
+      "Use the words people already use. Everyone knows what a pile is.",
+      "__Show the real screen__ on your website, not a promise of it."
+    ],
+    "results": [],
+    "notes": {
+      "takeaways": "Make the chore a batch"
+    },
+    "ownProduct": true,
+    "stage": "iOS beta",
+    "cta": "See the beta",
+    "tags": [
+      "iOS app",
+      "Wardrobe"
+    ],
+    "services": "Product design, iOS development, website",
+    "public": false
+  },
+  {
+    "order": 20,
+    "name": "KIOSK",
+    "slug": "kiosk",
     "category": "ecommerce",
-    "categoryLabel": "E-Commerce (Custom Build)",
-    "breadcrumb": "E-Commerce (Custom Build)",
-    "tag": "E-Commerce (Custom Build)",
-    "image": "images/only-at-the-kiosk-thumbnail.webp",
+    "categoryLabel": "E-Commerce (SWFT business)",
+    "breadcrumb": "E-Commerce (SWFT business)",
+    "tag": "E-Commerce (SWFT business)",
+    "image": "images/kiosk-thumbnail.webp",
     "liveUrl": "https://onlyatthekiosk.com/kiosk",
-    "hubDetails": "How SWFT Studios built a 3D online store for a streetwear and motorsports club, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
+    "ownBusiness": true,
+    "cta": "Visit KIOSK",
+    "tags": [
+      "SWFT business",
+      "E-commerce",
+      "3D store"
+    ],
+    "services": "Branding, website, film, online shop",
+    "outcomeType": "website",
+    "branding": true,
+    "website": true,
+    "film": true,
+    "public": true,
+    "description": "How SWFT Studios built KIOSK, our own lifestyle club and 3D online store, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
+    "hubDetails": "How SWFT Studios built KIOSK, our own lifestyle club and 3D online store, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
+    "highlight": "Our own 3D store: a street of stalls for our merch, open to other Shopify stores",
+    "snapshot": "KIOSK is our own lifestyle club for action sports, motorsports, street culture, film and sound. It's part magazine, part radio and part shop, and ==the shop is a street of 3D stalls you can walk==. Partner stores can sign up today. Checkout for our own merch and the first partner stall come next.",
+    "goal": "Turn people who come for the films and stories into members and shoppers, then open the shelf to other independent stores.",
     "challenge": [
       "Most small merch stores look the same: a grid of shirts and ((no reason)) to come back.",
       "The brand lives in films, rides and radio. The store had to feel like part of that world, not a separate shop.",
       "Some pieces ship, some are still samples, and some can only be collected in person. Shoppers needed to see which is which.",
-      "Other stores should be able to sell here too, without weakening the Kiosk's own label."
+      "Other stores should be able to sell here too, without weakening our own label."
     ],
-    "built": [
-      "A 3D kiosk in the browser: a street of stalls you walk along, where you pick up a piece and turn it around.",
-      "The real designs printed on the 3D tees and hoodies. New merch added to the catalog shows up on a stall by itself.",
-      "A standard shop view too, with filters and product pages for sizes, materials and care.",
-      "A Partner Hub where a store links its Shopify, so photos, prices and stock come in on their own.",
-      "Partner checkout: the buyer pays in the partner's own Shopify, the partner ships, and each order carries a Kiosk code.",
-      "An interactive globe for rare drops you travel to collect.",
-      "Free membership with email code sign-in, so there is no password to remember.",
-      "A Stripe checkout and back office for the Kiosk's own merch, built and waiting to be switched on."
-    ],
-    "whyMatters": "If people love what you make but your store feels like everyone else's, the store is the problem. We build shops around the brand, so the product has a story before it has a price.",
-    "outcomeType": "storefront",
-    "branding": false,
-    "website": true,
-    "film": false,
-    "public": true,
-    "description": "How SWFT Studios built a 3D online store for a streetwear and motorsports club, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
-    "highlight": "A 3D street of stalls for its own merch, open to other Shopify stores",
-    "snapshot": "Only at the Kiosk is a lifestyle club for action sports, motorsports, street culture, film and sound. It belongs to our founder, Elombe, so this is ==our own store, built the way we build for clients==. You can walk the 3D kiosk today, and partner stores can sign up. Checkout for the Kiosk's own merch and the first partner stall come next.",
-    "goal": "Turn people who come for the films and stories into members and shoppers, then open the shelf to other independent stores.",
     "approach": [
       {
         "title": "Get seen: lead with the culture",
-        "detail": "The homepage opens on a globe, then films and stories. ==People meet the brand before they see a price tag.=="
+        "detail": "Films, interviews and photo stories are pinned on a globe where they happened, and KIOSK Radio plays along. ==People meet the brand before they see a price tag.=="
       },
       {
         "title": "Get chosen: let people pick it up",
@@ -876,8 +1265,20 @@
       },
       {
         "title": "Put it on repeat: let other stores join",
-        "detail": "A partner links their Shopify once and their stock stays current. ==The Kiosk approves each store before it goes live==, so the street can grow without losing its taste."
+        "detail": "A partner links their Shopify once and their stock stays current. ==KIOSK approves each store before it goes live==, so the street can grow without losing its taste."
       }
+    ],
+    "built": [
+      "Brand, name and design system.",
+      "Films, photo stories and a radio player that stays with you across the site.",
+      "A 3D kiosk in the browser: a street of stalls you walk along, where you pick up a piece and turn it around.",
+      "The real designs printed on the 3D tees and hoodies. New merch added to the catalog shows up on a stall by itself.",
+      "A standard shop view too, with filters and product pages for sizes, materials and care.",
+      "A Partner Hub where a store links its Shopify, so photos, prices and stock come in on their own.",
+      "Partner checkout: the buyer pays in the partner's own Shopify, the partner ships, and each order carries a KIOSK code.",
+      "An interactive globe for rare drops you travel to collect.",
+      "Free membership with email code sign-in, so there is no password to remember.",
+      "A Stripe checkout and back office for our own merch, built and waiting to be switched on."
     ],
     "measure": [
       "How many visitors pick up a piece in the 3D kiosk",
@@ -891,6 +1292,7 @@
       "If you plan to host other sellers, decide how you approve them before you open the door."
     ],
     "results": [],
+    "whyMatters": "We run our own brand, so we deal with the same things you do: content, stock, drops and keeping people around. What works for KIOSK goes into the sites we build for clients.",
     "notes": {
       "challenge": "Not another shirt grid",
       "approach": "The SWFT Method, on our own store",

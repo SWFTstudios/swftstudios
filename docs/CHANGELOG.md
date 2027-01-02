@@ -1,9 +1,10 @@
 # Changelog
 
-## 2027-01-02: Only at the Kiosk case study
+## 2027-01-02: KIOSK as an e-commerce case study
 
-### Added
-- **[Only at the Kiosk](../case-study/only-at-the-kiosk.html)**: the first public e-commerce case study, so Work gets an E-commerce filter. It says the store is our founder's own and that checkout for its own merch and the first partner stall are still to come. Update `snapshot` and `built` in `data/portfolio-projects.json` when they open, then run `node scripts/update-case-study-copy.mjs`.
+### Changed
+- **[KIOSK](../case-study/kiosk.html)** now tells the store's story: the 3D kiosk, partner Shopify stores and the five SWFT Method stages, with a new cover. It sits under both the E-commerce and SWFT businesses filters on the work page.
+- It says checkout for our own merch and the first partner stall are still to come. When they open, update `snapshot`, `approach` and `built` in `data/portfolio-projects.json`, then run `npm run build:case-pages`.
 
 ## 2026-12-28: Google review requests
 
@@ -20,6 +21,21 @@
 - **Admin > Requests**: every request, its preview, before and after pictures, and the update email that goes to the client when Elombe presses send.
 - New requests post to a Slack channel. How it works: `docs/CHANGE_REQUESTS.md`. Needs migration `0013_change_requests.sql`.
 - "studios" in the logo is the brand orange (`#ff5a36`) everywhere: the client request page, client emails, the home-screen app icons (were pink) and the browser-tab icon (was the old blue one). Rebuild icons with `npm run build:icons`.
+
+## 2026-12-28: Apps in the portfolio
+
+### Added
+- **Five web apps**, each with a case study: SWFT Snow (ski and snowboard simulator), Parlons, Learn Lingala, Green Zone and SWFT Real Estate. Covers are screenshots of the running apps; Green Zone shows demo data.
+- **Our products** (`products.html`, `npm run build:products`): SWFT's six apps and two businesses, each with its case study and a button to open it. Linked from the work page, apps page, footer, site map and search.
+- **KIOSK case study**, and a **SWFT businesses** filter on the work page with KIOSK and Roller Reels. `ownBusiness: true` or `ownProduct: true` in `data/portfolio-projects.json` sets the label, and the admin Websites tab reads the same list.
+- Case studies of SWFT's own apps and businesses link to each other.
+- **`npm run build:case-pages`**: add a project to `data/portfolio-projects.json` (and its lines to `data/case-cuts.json` and `data/case-studies-index.json`), then run this to create its page and refresh Previous / Next links, the work page, the apps page, site search and the site map.
+
+### Changed
+- The work page's "Apps" filter is now **Web apps** and **iOS apps** (Snooze Lane).
+- Snooze Lane's case study now describes the real app (it said App Store). Roller Reels is described as SWFT's own business, not a client.
+- Hamper is off the site (`public: false`). Its old case study address goes to Our products.
+- The apps service page shows every app, grouped the same way. The apps campaign page shows four of them.
 
 ## 2026-12-27: Highlighter and notebook notes, site-wide
 

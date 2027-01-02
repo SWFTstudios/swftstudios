@@ -379,7 +379,7 @@
               SERVICES.map(function (g) { return g.items.map(function (i) { return '<a href="' + i.href + '">' + i.label + "</a>"; }).join(""); }).join("") +
             "</div>" +
             '<div><p class="mf-label mf-label--muted">(More)</p>' +
-              '<a href="/visuals.html">Films</a><a href="/growth-guide.html">Free SWFT Growth Guide</a><a href="/locations/">Locations</a><a href="/account.html">Log in / Get updates</a><a href="/sitemap.html">Site map</a>' +
+              '<a href="/products.html">Our products</a><a href="/visuals.html">Films</a><a href="/growth-guide.html">Free SWFT Growth Guide</a><a href="/locations/">Locations</a><a href="/account.html">Log in / Get updates</a><a href="/sitemap.html">Site map</a>' +
             "</div>" +
             '<div><p class="mf-label mf-label--muted">(Say hi)</p>' +
               '<a href="mailto:hello@swftstudios.com">hello@swftstudios.com</a>' +

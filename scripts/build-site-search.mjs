@@ -11,6 +11,7 @@ function buildIndex(services,pricing,work,builder,flows){
  {id:"page-also",kind:"Page",title:"Also available",url:"/also-available.html",description:"Apps, CRMs, paid ads, tracking, live streaming and social media management, quoted on request",keywords:"apps software crm ads tracking reporting live streaming social quote"},
  {id:"page-pricing",kind:"Page",title:"Service pricing",url:"/pricing.html",description:"Published packages and starting prices",keywords:"prices cost rates budget"},
  {id:"page-work",kind:"Page",title:"SWFT portfolio",url:"/work.html",description:"Real client projects and case studies",keywords:"examples clients projects proof"},
+ {id:"page-products",kind:"Page",title:"Our products",url:"/products.html",description:"Apps and businesses SWFT Studios built and runs",keywords:"own apps products ios web app businesses kiosk roller reels"},
  {id:"page-call",kind:"Call",title:"Book a free discovery call",url:"https://cal.com/swftstudios/swft-meeting",description:"Get help deciding what to build",keywords:"call discovery consult appointment calendar"},
  {id:"page-contact",kind:"Page",title:"Send a project inquiry",url:"/contact.html",description:"Describe your project and receive next steps",keywords:"contact email quote"},
  {id:"page-guide",kind:"Guide",title:"Free SWFT Growth Guide",url:"/growth-guide.html",description:"Find where customers get stuck",keywords:"free audit diagnose funnel growth"}
