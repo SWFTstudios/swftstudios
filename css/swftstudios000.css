@@ -9,7 +9,7 @@
   --glow: #dcf3ff57;
   --white-2: white;
   --green-glow: #ffffff1a;
-  --untitled-ui--gray600: #b1b1b1;
+  --untitled-ui--gray600: var(--mf-soft, #b1b1b1);
   --untitled-ui--gray200: #eaecf0;
   --untitled-ui--gray500: silver;
   --untitled-ui--primary700: var(--mf-ink);
@@ -1590,7 +1590,7 @@ figcaption {
 }
 
 .meta-details_title {
-  color: #ffffff80;
+  color: var(--mf-soft);
   font-size: .75rem;
 }
 
@@ -2550,7 +2550,7 @@ figcaption {
   align-items: center;
   width: 100%;
   margin-bottom: 60px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1em;
   display: flex;
 }
@@ -6423,7 +6423,7 @@ a.highlight-2:hover {
 }
 
 .uui-text-rich-text figcaption {
-  color: var(--untitled-ui--gray500);
+  color: var(--mf-soft);
   text-align: left;
   margin-top: 1rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
@@ -6640,8 +6640,8 @@ a.highlight-2:hover {
 
 .uui-badge {
   grid-column-gap: .375rem;
-  border: 1px solid var(--untitled-ui--gray300);
-  color: var(--untitled-ui--gray300);
+  border: 1px solid var(--mf-line-strong);
+  color: var(--mf-soft);
   white-space: nowrap;
   background-color: #0000;
   border-radius: 10rem;
@@ -6661,11 +6661,11 @@ a.highlight-2:hover {
 }
 
 .uui-badge.is-pink {
-  color: var(--untitled-ui--pink700);
+  color: var(--mf-soft);
 }
 
 .uui-badge.is-indigo {
-  color: var(--untitled-ui--indigo700);
+  color: var(--mf-soft);
 }
 
 .uui-button-secondary-gray {
@@ -8572,7 +8572,7 @@ a.highlight-2:hover {
 
   .section-tag-container {
     margin-bottom: 40px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .service-cards-wrapper {
@@ -9524,7 +9524,7 @@ a.highlight-2:hover {
     justify-content: center;
     align-items: center;
     padding: 2px;
-    font-size: 11px;
+    font-size: 12px;
     display: flex;
   }
 

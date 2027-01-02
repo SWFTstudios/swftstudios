@@ -35,7 +35,7 @@
 .ccut__before li:nth-child(2) { left: 38%; top: 38%; transform: rotate(4deg); background: #8f8d86; }
 .ccut__before li:nth-child(3) { left: 11%; top: 62%; transform: rotate(3deg); background: #d6d3ca; }
 
-.ccut__tag { position: absolute; top: 1rem; z-index: 2; padding: 0.4rem 0.7rem; border-radius: 99px; font: 400 0.72rem/1 var(--mf-mono, monospace); text-transform: uppercase; background: rgba(0, 0, 0, 0.78); color: #fff; pointer-events: none; }
+.ccut__tag { position: absolute; top: 1rem; z-index: 2; padding: 0.4rem 0.7rem; border-radius: 99px; font: 400 0.75rem/1 var(--mf-mono, monospace); text-transform: uppercase; background: rgba(0, 0, 0, 0.78); color: #fff; pointer-events: none; }
 .ccut__tag--before { left: 1rem; }
 .ccut__tag--after { right: 1rem; }
 

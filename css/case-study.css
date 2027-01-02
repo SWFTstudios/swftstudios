@@ -1,5 +1,5 @@
 /* SWFT Case Study — Case Study Match layout, floating CTA */
-@import url("swft-fonts.css?v=20261001-type");
+@import url("swft-fonts.css?v=20270102-read");
 
 /* Hero marquee */
 @keyframes cs-marquee-scroll {
@@ -31,7 +31,7 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
-  opacity: 0.15;
+  opacity: 0.5;
 }
 
 /* Cover image */
@@ -56,7 +56,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 2rem 0;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   opacity: 0.75;
@@ -130,7 +130,7 @@
 
 .cs-tag-pill {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -242,7 +242,7 @@
 }
 
 .cs-sidebar dt {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   opacity: 0.75;
@@ -311,7 +311,7 @@
 }
 
 .cs-prev-next .cs-nav-label {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.75;

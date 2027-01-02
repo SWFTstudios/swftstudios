@@ -72,15 +72,15 @@
 .wf__dot-icon { display: grid; place-items: center; }
 .wf__dot-icon svg { width: 18px; height: 18px; }
 .wf__step-text { display: grid; gap: 0.1rem; transition: transform 0.45s var(--mf-ease); }
-.wf__num { font-family: var(--mf-mono); font-size: 0.72rem; letter-spacing: 0.08em; }
+.wf__num { font-family: var(--mf-mono); font-size: 0.75rem; letter-spacing: 0.08em; }
 .wf__stage { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
-.wf__service { font-family: var(--mf-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.wf__service { font-family: var(--mf-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .wf__bar { display: none; }
 .wf__step.is-done .wf__dot { border-color: var(--wf-ice); color: var(--wf-ice); }
 .wf__step.is-active { color: var(--mf-text); }
-.wf__step.is-active .wf__num { color: var(--wf-signal); }
+.wf__step.is-active .wf__num { color: var(--swft-signal-text, #ff5a36); }
 .wf__step.is-active .wf__step-text { transform: translateX(4px); }
-.wf__step.is-active .wf__dot { background: var(--wf-signal); border-color: var(--wf-signal); color: #fff; transform: scale(1.08); }
+.wf__step.is-active .wf__dot { background: var(--wf-signal); border-color: var(--wf-signal); color: #0b0b0b; transform: scale(1.08); }
 .wf.is-live:not(.is-paused):not(.is-static) .wf__step.is-active .wf__dot { animation: wf-pulse 1.8s ease-out infinite; }
 @keyframes wf-pulse {
   0% { box-shadow: 0 0 0 0 rgba(255, 90, 54, 0.5); }
@@ -103,7 +103,7 @@
   opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.2s, transform 0.25s var(--mf-ease);
 }
 .wf__tip-bubble::after { content: ""; position: absolute; right: 0.85rem; top: 100%; border: 7px solid transparent; border-top-color: var(--mf-ink); }
-.wf__tip-bubble b { display: block; margin-top: 0.4rem; font-weight: 600; color: var(--swft-signal); }
+.wf__tip-bubble b { display: block; margin-top: 0.4rem; font-weight: 600; color: var(--swft-signal-text, #ff5a36); }
 @media (hover: hover) {
   .wf__tip:hover .wf__tip-bubble, .wf__tip:focus-visible .wf__tip-bubble { opacity: 1; transform: none; }
 }
@@ -131,7 +131,7 @@
 .wf__icon svg { width: 15px; height: 15px; }
 .wf__title { margin: 0.4rem 0 0; max-width: 16ch; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem); font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; }
 .wf__text { margin: 0; color: var(--mf-muted); font-size: 1.02rem; max-width: 46ch; }
-.wf__runs { font-family: var(--mf-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mf-text); }
+.wf__runs { font-family: var(--mf-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mf-text); }
 .wf__text a { color: var(--mf-text); text-decoration: underline; text-decoration-color: var(--wf-signal); text-underline-offset: 3px; }
 
 /* Why it matters: tap to open, an ice note that unfolds below */
@@ -195,15 +195,15 @@
 /* Step pop-up (opened from the (i) or "Why it matters"); uses the shared
    .sc-overlay / .sc-dialog shell from css/swft-nav.css */
 .sc-dialog.wf-pop { text-align: left; max-width: 36rem; width: calc(100% - 2rem); max-height: calc(100dvh - 2rem); overflow: auto; }
-.wf-pop .wf-pop__tag { margin: 0 2.5rem 0.75rem 0; display: flex; align-items: center; gap: 0.6rem; font-family: var(--mf-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mf-muted); }
-.wf-pop .wf__icon { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--mf-line-strong); color: var(--swft-signal, #ff5a36); }
+.wf-pop .wf-pop__tag { margin: 0 2.5rem 0.75rem 0; display: flex; align-items: center; gap: 0.6rem; font-family: var(--mf-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mf-muted); }
+.wf-pop .wf__icon { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--mf-line-strong); color: var(--swft-signal-text, #ff5a36); }
 .wf-pop .wf__icon svg { width: 15px; height: 15px; }
 .wf-pop__title { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.02; }
 .wf-pop__why { margin: 0 0 1.25rem; font-size: 1.05rem; line-height: 1.55; color: var(--mf-text); }
 .wf-pop__moment { margin: 0 0 1.25rem; padding: 0.9rem 1rem; border-radius: 14px; border-left: 2px solid var(--swft-ice, #c3cdfa); background: rgba(var(--mf-ink-rgb), 0.04); }
 .wf-pop__moment p { margin: 0; color: var(--mf-muted); }
 .wf-pop__moment b { color: var(--mf-text); }
-.wf-pop__label { margin: 0 0 0.5rem; font-family: var(--mf-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mf-muted); }
+.wf-pop__label { margin: 0 0 0.5rem; font-family: var(--mf-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mf-muted); }
 .wf-pop__moment .wf-pop__label { margin-bottom: 0.35rem; }
 .wf-pop__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .wf-pop__links a {
@@ -212,4 +212,4 @@
 }
 .wf-pop__links a::after { content: "\2197"; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--mf-muted); }
 .wf-pop__links a:hover, .wf-pop__links a:focus-visible { border-color: var(--mf-ink); background: rgba(var(--mf-ink-rgb), 0.04); outline: none; }
-.wf-pop__links a span { font: 400 0.68rem/1.2 var(--mf-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--swft-signal, #ff5a36); }
+.wf-pop__links a span { font: 400 0.75rem/1.2 var(--mf-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--swft-signal-text, #ff5a36); }
