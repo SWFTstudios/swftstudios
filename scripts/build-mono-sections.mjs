@@ -35,9 +35,15 @@ const esc = (s) =>
 export const CATEGORY_LABELS = {
   ecommerce: "E-commerce",
   service: "Websites",
-  app: "Apps",
+  webapp: "Web apps",
+  iosapp: "iOS apps",
   content: "Content & film",
+  business: "SWFT businesses",
 };
+
+// A project can sit under two filters: what it is, and that SWFT owns it ("ownBusiness")
+const categories = (p) => [...new Set([p.category, p.ownBusiness && "business"].filter(Boolean))];
+const labelOf = (p) => (p.ownBusiness ? "SWFT business" : CATEGORY_LABELS[p.category] || p.categoryLabel || "");
 
 export function publicProjects(projects) {
   return projects
@@ -55,10 +61,10 @@ const srcset = (img) => {
 function projectTiles(projects) {
   return publicProjects(projects)
     .map((p, i) => {
-      const label = CATEGORY_LABELS[p.category] || p.categoryLabel || "";
+      const label = labelOf(p);
       const summary = p.highlight || p.description || "";
       return [
-        `<a class="mf-tile" href="/case-study/${esc(p.slug)}.html" data-category="${esc(p.category)}" data-label="${esc(label)}" data-summary="${esc(summary)}" data-mf-cursor="View" data-cs-transition data-cs-cover="/${esc(p.image)}">`,
+        `<a class="mf-tile" href="/case-study/${esc(p.slug)}.html" data-category="${esc(categories(p).join(" "))}" data-label="${esc(label)}" data-summary="${esc(summary)}" data-mf-cursor="View" data-cs-transition data-cs-cover="/${esc(p.image)}">`,
         `  <div class="mf-tile__media"><img src="/${esc(p.image)}"${srcset(p.image)} sizes="(max-width: 860px) 62vw, 640px" alt="${esc(p.name)} project preview" loading="${i < 1 ? "eager" : "lazy"}" decoding="async"></div>`,
         `  <div class="mf-tile__row"><h3 class="mf-tile__title">${esc(p.name)}</h3><span class="mf-label mf-label--muted">${esc(label)}</span></div>`,
         `  <p>${esc(summary)}</p>`,
@@ -71,7 +77,7 @@ function projectTiles(projects) {
 function projectFilters(projects) {
   const list = publicProjects(projects);
   const counts = {};
-  list.forEach((p) => (counts[p.category] = (counts[p.category] || 0) + 1));
+  list.flatMap(categories).forEach((c) => (counts[c] = (counts[c] || 0) + 1));
   const chip = (key, label, n, on) =>
     `<button type="button" class="mf-chip" data-filter="${key}" aria-pressed="${on}">${esc(label)} <span class="mf-chip-count">${n}</span></button>`;
   return [chip("all", "All", list.length, true)]
@@ -166,7 +172,7 @@ function splice(html, name, content) {
 function projectIndex(projects) {
   return publicProjects(projects)
     .map((p, i) => {
-      const label = CATEGORY_LABELS[p.category] || p.categoryLabel || "";
+      const label = labelOf(p);
       return [
         `<li>`,
         `  <a class="mf-row mf-index-row" href="/case-study/${esc(p.slug)}.html">`,

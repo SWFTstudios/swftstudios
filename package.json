@@ -28,6 +28,8 @@
     "test:commerce": "node --test tests/commerce/*.test.mjs",
     "build:notes": "node scripts/build-notes.mjs",
     "build:offers": "node scripts/build-offers.mjs",
+    "build:products": "node scripts/build-products.mjs",
+    "build:case-pages": "node scripts/new-case-study.mjs && node scripts/build-products.mjs && node scripts/update-case-study-copy.mjs && node scripts/build-case-cuts.mjs && node scripts/build-mono-sections.mjs && node scripts/build-service-pages.mjs && node scripts/build-campaign-pages.mjs && node scripts/build-location-pages.mjs && node scripts/build-site-search.mjs",
     "build:cuts": "node scripts/build-case-cuts.mjs",
     "build:css": "node scripts/build-css.mjs",
     "build:motion": "node scripts/build-motion.mjs",

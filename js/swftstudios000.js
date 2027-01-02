@@ -74,7 +74,6 @@
     "blog/social-media-content-2026.html",
     "case-study/blurred-lines-entertainment.html",
     "case-study/snooze-lane.html",
-    "case-study/hamper.html",
     "case-study/roller-reels.html",
     "case-study/hawthorne-global-ministries.html",
     "case-study/built-by-me-ez.html"
