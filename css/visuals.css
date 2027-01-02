@@ -6,7 +6,7 @@
 :root {
   --vz-bg: var(--mf-bg);
   --vz-fg: var(--mf-ink);
-  --vz-muted: rgba(var(--mf-ink-rgb), 0.55);
+  --vz-muted: rgba(var(--mf-ink-rgb), 0.66);
   --vz-line: rgba(var(--mf-ink-rgb), 0.14);
   --vz-accent: var(--sm-green, #ffffff);
   --vz-col: clamp(170px, 19vw, 300px);
@@ -175,7 +175,7 @@ body.vz-page #swft-nav { min-height: 0; }
 .vz-tile__type {
   flex: none;
   font-family: var(--swft-font-mono, "Space Mono", monospace);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   padding-top: 0.15em;
 }

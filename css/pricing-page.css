@@ -306,7 +306,7 @@
   transform: translateX(-50%);
   background: var(--pp-accent);
   color: var(--swft-bg, #010101);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -350,7 +350,7 @@
   background: rgba(var(--mf-ink-rgb), 0.12);
   border: 1px solid var(--pp-accent);
   color: var(--pp-accent);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -402,7 +402,7 @@
   color: var(--pp-muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   display: block;
   margin-bottom: 0.25rem;
 }
@@ -562,7 +562,7 @@
 .pricing-page .pricing-hero-title { max-width: 18ch; }
 .pricing-page .pricing-hero-lead { max-width: 55ch; }
 .hp-pricing-best-for {
-  font-size: .7rem;
+  font-size: 0.75rem;
   color: var(--pp-accent, #ffffff);
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -584,7 +584,7 @@
   display: block;
   text-transform: uppercase;
   letter-spacing: .08em;
-  font-size: .66rem;
+  font-size: 0.75rem;
   color: var(--swft-lead, #c4c7c7);
 }
 .hp-pricing-suggested strong {
@@ -806,7 +806,7 @@
   margin: 0;
   color: var(--pp-muted, #a8a8a8);
   font-family: var(--swft-font-mono, "Space Mono", monospace);
-  font-size: .7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 .hp-pricing-kicker__how.is-bookable { color: var(--pp-accent, #ffffff); }
@@ -825,14 +825,14 @@
   border-radius: 999px;
   background: rgba(var(--mf-ink-rgb), .08);
   color: var(--swft-accent-soft, #d6d6d6);
-  font-size: .72rem;
+  font-size: 0.75rem;
   line-height: 1.3;
 }
 .hp-pricing-includes-label {
   margin: .35rem 0 0;
   color: var(--swft-text-strong, #fff);
   font-family: var(--swft-font-mono, "Space Mono", monospace);
-  font-size: .7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 .hp-pricing-includes-label + .hp-pricing-includes { margin-top: 0; }
@@ -879,7 +879,7 @@
 }
 .hp-pricing-specs dt {
   color: var(--pp-muted, #a8a8a8);
-  font-size: .72rem;
+  font-size: 0.75rem;
   line-height: 1.3;
 }
 .hp-pricing-specs dd {
@@ -914,7 +914,7 @@
 .hp-pricing-scale thead th {
   color: var(--pp-muted, #a8a8a8);
   font-weight: 500;
-  font-size: .72rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 .hp-pricing-scale tbody th { color: var(--swft-text-strong, #fff); font-weight: 600; }
@@ -939,7 +939,7 @@
   content: counter(pr-step);
   top: .05rem;
   font-family: var(--swft-font-mono, "Space Mono", monospace);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 400;
 }
 .hp-pricing-includes--handoff li::before { content: "\2713"; font-size: .75rem; top: .1rem; }
@@ -961,7 +961,7 @@
 .hp-pricing-next > span {
   color: var(--pp-muted, #a8a8a8);
   font-family: var(--swft-font-mono, "Space Mono", monospace);
-  font-size: .7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 .hp-pricing-next a { color: var(--pp-accent, #ffffff); text-decoration: none; }
@@ -1067,7 +1067,7 @@
   margin: 0;
   color: var(--pp-accent, #ffffff);
   font-family: var(--swft-font-mono, "Space Mono", monospace);
-  font-size: .72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 .pr-switch-teaser__list {
@@ -1158,7 +1158,7 @@
 @media (max-width: 767px) {
   .pr-cat-tabs { grid-template-columns: 1fr; gap: .5rem; margin-bottom: 2rem; }
   .pr-cat-tab { padding: .9rem 1rem; }
-  .pr-cat-tab__sub { font-size: .74rem; }
+  .pr-cat-tab__sub { font-size: 0.75rem; }
   .pr-cat__head { text-align: left; }
   .pr-jump { justify-content: flex-start; }
   .pr-service { padding: 2rem 0 2.25rem; }

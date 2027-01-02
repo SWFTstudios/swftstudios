@@ -49,7 +49,7 @@ const HOME_COPY = {
 
 // Add or drop an offer without leaving the page (js/cart.js)
 const toggle = (o) => `<button type="button" class="mf-btn mf-btn--sm mf-btn--ghost cart-toggle" data-cart-toggle="${esc(o.id)}" data-name="${esc(o.name)}" aria-pressed="false" aria-label="Add ${esc(o.name)}"><span aria-hidden="true">+</span> Add</button>`;
-const picks = (os) => `<div class="of-picks" role="group" aria-label="Add to your cart">${os.map((o) => `<button type="button" class="of-pick" data-cart-toggle="${esc(o.id)}" data-name="${esc(o.name)}" aria-pressed="false" aria-label="Add ${esc(o.name)}"><span>${esc(o.name)}</span><span class="of-pick__price">${esc(o.priceLabel)}</span><i data-toggle-mark aria-hidden="true">+</i></button>`).join("")}</div>`;
+const picks = (os) => `<div class="of-picks" role="group" aria-label="Add to your cart">${os.map((o) => `<button type="button" class="of-pick" data-cart-toggle="${esc(o.id)}" data-name="${esc(o.name)}" aria-pressed="false"><span class="mf-visually-hidden">Add </span><span>${esc(o.name)}</span><span class="of-pick__price">${esc(o.priceLabel)}</span><i data-toggle-mark aria-hidden="true">+</i></button>`).join("")}</div>`;
 
 function homeBlock() {
   return `<div class="of-cards of-cards--home">\n` + publicCats.map((c) => {

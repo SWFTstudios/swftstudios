@@ -16,7 +16,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  var V = "20261227", NS = "http://www.w3.org/2000/svg";
+  var V = "20270102-read", NS = "http://www.w3.org/2000/svg";
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* ---------- Words (pure, so tests and the page builder can call them) ---------- */

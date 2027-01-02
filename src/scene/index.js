@@ -248,12 +248,15 @@ export async function mount(root, { gsap, ScrollTrigger, before }) {
     dress(0); world(open ? st.p : CUT_AT - 0.03, now(), 0, 1, 0, nightRT);
     tl = gsap.timeline({ onComplete() { tl = null; cut.blade = 0; } });
     if (open) {
-      cutTime = now() + 0.2; cut.open = 0;
+      cutTime = still() ? now() - 99 : now() + 0.2; cut.open = 0;
       tl.fromTo(cut, { blade: 0.001 }, { blade: 1, duration: 0.42, ease: "power2.in" }, 0)
         .to(cut, { open: 1, duration: 0.72, ease: "power4.inOut" }, 0.2);
     } else { cutTime = -99; cut.blade = 0; tl.to(cut, { open: 0, duration: 0.45, ease: "power3.inOut" }); }
   }
-  const now = () => performance.now() / 1000;
+  // "Pause motion" (js/swft-nav.js) stops the scene's clock: it still follows the scroll, but nothing moves by itself
+  const still = () => document.documentElement.hasAttribute("data-still"), real = () => performance.now() / 1000;
+  let held = 0;
+  const now = () => real() - held;
 
   function words(p) {
     const beat = p < 0.15 ? 0 : p < 0.66 ? 1 : 2;
@@ -264,7 +267,7 @@ export async function mount(root, { gsap, ScrollTrigger, before }) {
 
   let lastBlade = 0, lastOpen = 0;
   function draw() {
-    const t = now(), dt = clamp(t - last, 0.004, 0.1); last = t;
+    const r = real(), dt = clamp(r - last, 0.004, 0.1); if (still() && last) held += r - last; last = r; const t = now();
     mouse.sx += (mouse.x - mouse.sx) * 0.06; mouse.sy += (mouse.y - mouse.sy) * 0.06;
     const p = st.p, speed = (p - prevP) / dt; prevP = p; // scroll progress per second
     if (!isCut && p >= CUT_AT) setCut(true); else if (isCut && p < CUT_AT - 0.03) setCut(false);
@@ -298,7 +301,7 @@ export async function mount(root, { gsap, ScrollTrigger, before }) {
   const io = new IntersectionObserver((es) => {
     seen = es[es.length - 1].isIntersecting;
     if (!seen) { trigger.refresh(); st.p = trigger.progress; prevP = st.p; setCut(st.p >= CUT_AT, true); words(st.p); }
-    last = now();
+    last = real();
   }, { rootMargin: "10% 0px" });
   io.observe(root);
   gsap.ticker.add(tick);
