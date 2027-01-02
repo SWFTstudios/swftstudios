@@ -5,6 +5,19 @@
 ### Added
 - **Admin > Analytics > KIOSK**: onlyatthekiosk.com from Google Analytics for the last 30 days: visitors, visits, orders, sales, shopping steps, sources and top pages. Needs `GOOGLE_SERVICE_ACCOUNT_JSON` and `GA_KIOSK_PROPERTY_ID` in Cloudflare; setup is in `docs/ADMIN_DASHBOARD.md`.
 
+## 2027-01-02: Simulated customers
+
+### Added
+- **Simulated customers** (`tests/customers/`): AI agents that each play one customer on the live site and report where they would book or leave. Nothing they do sends a lead, a booking or an analytics hit.
+
+### Changed (from what the simulated customers ran into)
+- **Growth guide**: a "Contractors & trades" option, two tap questions to start (the rest is optional), plainer question wording, an example result, a first result after five questions with "Stop here and see my plan", and a missed question now scrolls into view with the message under it. Wording lives in `data/growth-guide.json`; the PDF is rebuilt from it.
+- **Free call pop-up** stays off `/growth-guide` and `/guide-worksheet`.
+- **Phone layout**: project names in the Work list have a full column again, and the headline badge no longer covers "Get booked."
+
+### Security
+- `_redirects` sends internal files (`docs/`, `tests/`, `scripts/`, `migrations/`, `src/`, config files) to the home page. Pages ignores `.assetsignore`, so they were readable on the live site. New internal folders need a line there too.
+
 ## 2027-01-02: Easier to read, WCAG 2.2 AA
 
 ### Changed
