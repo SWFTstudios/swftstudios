@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02: Only at the Kiosk case study
+
+### Added
+- **[Only at the Kiosk](../case-study/only-at-the-kiosk.html)**: the first public e-commerce case study, so Work gets an E-commerce filter. It says the store is our founder's own and that checkout and partner stores aren't open yet. Update `snapshot` and `built` in `data/portfolio-projects.json` when they open, then run `node scripts/update-case-study-copy.mjs`.
+
 ## 2026-12-28: Google review requests
 
 ### Added

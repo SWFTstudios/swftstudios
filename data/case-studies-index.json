@@ -49,6 +49,18 @@
   },
   {
     "type": "case-study",
+    "name": "Only at the Kiosk",
+    "slug": "only-at-the-kiosk",
+    "href": "case-study/only-at-the-kiosk.html",
+    "image": "images/only-at-the-kiosk-thumbnail.webp",
+    "details": "How SWFT Studios built an online store for a streetwear and motorsports club, where films and stories lead to the merch and partner stores can set up their own page.",
+    "branding": false,
+    "website": true,
+    "film": false,
+    "metric": "Custom store where stories lead to the merch, with room for partner stores"
+  },
+  {
+    "type": "case-study",
     "name": "Hawthorne Global Ministries",
     "slug": "hawthorne-global-ministries",
     "href": "case-study/hawthorne-global-ministries.html",

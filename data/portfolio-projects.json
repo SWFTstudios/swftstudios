@@ -819,5 +819,81 @@
     "notes": {
       "takeaways": "Kill the confusion"
     }
+  },
+  {
+    "order": 15,
+    "name": "Only at the Kiosk",
+    "slug": "only-at-the-kiosk",
+    "category": "ecommerce",
+    "categoryLabel": "E-Commerce (Custom Build)",
+    "breadcrumb": "E-Commerce (Custom Build)",
+    "tag": "E-Commerce (Custom Build)",
+    "image": "images/only-at-the-kiosk-thumbnail.webp",
+    "liveUrl": "https://onlyatthekiosk.com/",
+    "hubDetails": "How SWFT Studios built an online store for a streetwear and motorsports club, where films and stories lead to the merch and partner stores can set up their own page.",
+    "challenge": [
+      "Most small merch stores look the same: a grid of shirts and ((no reason)) to come back.",
+      "The brand lives in films, rides and radio. The store had to feel like part of that world, not a separate shop.",
+      "Some pieces ship, some are still samples, and some can only be collected in person. Shoppers needed to see which is which.",
+      "Other stores should be able to sell here too, without weakening the Kiosk's own label."
+    ],
+    "built": [
+      "A custom storefront, with a product page for every piece and filters to narrow the catalog.",
+      "Product pages with colors, sizes, a size chart, materials, care and pieces that pair well.",
+      "A rack view that lets shoppers swipe through the clothes on hangers.",
+      "An interactive 3D globe for drops you travel to collect.",
+      "Free membership with email code sign-in, so there is no password to remember.",
+      "A Partner Hub where stores, brands and sponsors set up a page for review.",
+      "A Stripe checkout with order emails and a back office for stock and shipping, built and ready to switch on at launch."
+    ],
+    "whyMatters": "If people love what you make but your store feels like everyone else's, the store is the problem. We build shops around the brand, so the product has a story before it has a price.",
+    "outcomeType": "storefront",
+    "branding": false,
+    "website": true,
+    "film": false,
+    "public": true,
+    "description": "How SWFT Studios built an online store for a streetwear and motorsports club, where films and stories lead to the merch and partner stores can set up their own page.",
+    "highlight": "Custom store where stories lead to the merch, with room for partner stores",
+    "snapshot": "Only at the Kiosk is a lifestyle club for action sports, motorsports, street culture, film and sound. It belongs to our founder, Elombe, so this is ==our own store, built the way we build for clients==. You can browse the shop, the map and the Partner Hub today. Checkout and the first partner stores come next.",
+    "goal": "Turn people who come for the films and stories into members and shoppers, then open the shelf to other independent stores.",
+    "approach": [
+      {
+        "title": "Get seen: lead with the culture",
+        "detail": "The homepage opens on a globe, then films and stories. ==People meet the brand before they see a price tag.=="
+      },
+      {
+        "title": "Get chosen: answer the questions on the page",
+        "detail": "Each product page covers fit, materials, care and what to wear it with, so a shopper __doesn't have to email to ask__."
+      },
+      {
+        "title": "Get booked: be honest about what's ready",
+        "detail": "Every piece says if it's available, coming soon or pickup only. The checkout we built for launch takes the payment, updates stock and emails the buyer."
+      },
+      {
+        "title": "Get them back: make the drop an event",
+        "detail": "Lost & Found puts rare pieces on a map, and you travel to collect them. Free members get early access and drop alerts."
+      },
+      {
+        "title": "Put it on repeat: let other stores join",
+        "detail": "Partners write their own page and add their own pieces. ==The Kiosk reviews each one before it goes live==, so the shelf can grow without losing its taste."
+      }
+    ],
+    "measure": [
+      "How many story and film visitors go on to open a product page",
+      "Product pages that lead to an item in the bag, then a paid order",
+      "New members, and how many come back for the next drop",
+      "Visits sent to each partner store"
+    ],
+    "takeaways": [
+      "Give people ((a reason to visit besides buying)). Stories, films and events bring them back between purchases.",
+      "==Label what's available, what's coming and what's pickup only.== Clear beats a surprise at checkout.",
+      "If you plan to host other sellers, decide how you approve them before you open the door."
+    ],
+    "results": [],
+    "notes": {
+      "challenge": "Not another shirt grid",
+      "approach": "The SWFT Method, on our own store",
+      "takeaways": "Give them a reason"
+    }
   }
 ]

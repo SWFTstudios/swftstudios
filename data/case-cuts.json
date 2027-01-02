@@ -56,6 +56,13 @@
       "outcome": "It feels like ((a dependable service)) you can use this week.",
       "loose": ["Is this finished?", "How do I schedule?", "Who has my clothes?"],
       "outcomes": ["A simple story", "Easy first order", "Same message on web and app"]
+    },
+    "only-at-the-kiosk": {
+      "problem": "Most merch stores are ~~a grid of shirts~~ with no story behind them.",
+      "cut": "==Lead with the films and stories==, and put the shop inside that world.",
+      "outcome": "A store that ((feels like the brand)), with room for partner stores.",
+      "loose": ["Looks like every other shop", "Is this piece available?", "Nowhere for other stores to join"],
+      "outcomes": ["Stories lead to the merch", "Every piece clearly labeled", "Partners set up their own page"]
     }
   }
 }
