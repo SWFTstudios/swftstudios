@@ -54,7 +54,7 @@ window.SWFTHealthAdmin = (function () {
         card("Site health", [
           el("div", { class: "admin-health__top" }, [el("p", { class: "admin-muted", text: "Speed, Google, AI robots, security and ease of use for each website. Lowest score first." }), running ? el("span", { class: "admin-muted", role: "status", text: "Checking them all…" }) : button("Check all", checkAll, true)]),
           info.saves ? null : notice("This is a preview, so results aren't saved. They disappear when you leave this page."),
-          info.googleSpeed ? null : notice("Speed is a quick check for now. Add the free PAGESPEED_API_KEY to get Google's full phone test (docs/SITE_HEALTH.md)."),
+          info.googleSpeed ? null : notice("Google's full phone test isn't connected yet, so Speed is a quick check of size and answer time."),
           el("ul", { class: "admin-healths" }, list.map(row)),
         ]),
         card("Check any website", [

@@ -99,7 +99,7 @@ html[data-still] .sh-glass__wave { animation: none; }
   .sh-bots { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sh-two { grid-template-columns: minmax(0, 1fr); } .sh-bot__art { width: 84px; }
 }
 @media print {
-  .sh { --ink: #000; --soft: #444; --ln: #bbb; --good-t: #1f4fc4; --mid-t: #8a5200; --bad-t: #b5340f; color: #111; font-size: 11pt; }
+  .sh { --swft-text: #111; --ink: #000; --soft: #444; --ln: #bbb; --good-t: #1f4fc4; --mid-t: #8a5200; --bad-t: #b5340f; color: #111; font-size: 11pt; }
   .sh * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .sh-hero { grid-template-columns: 1fr 2fr; } .sh-glasses { grid-template-columns: repeat(5, 1fr); } .sh-glass__jar { height: 170px; } .sh-bots { grid-template-columns: repeat(6, 1fr); } .sh-areas { columns: 2; }
   .sh-sec { margin-top: 1.5rem; padding-top: 1rem; } .sh-bot, .sh-fixes li, .sh-check { break-inside: avoid; }
