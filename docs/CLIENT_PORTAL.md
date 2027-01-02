@@ -31,6 +31,12 @@ A site can offer its own way in: `<site>/edit` redirects to `/portal/dashboard.h
 
 The dashboard's **Ask a Question** tab emails the SWFT inbox (plus `NOTIFY_EMAIL`) with the client as reply-to, so answering is replying to that email. It isn't stored. Only clients with a project see it. API: [`question.js`](../functions/api/portal/question.js).
 
+## Need help?
+
+A **Need help?** button stays on the client's dashboard. It lists the questions clients ask most, searches the rest, and **Show Me Where** dims the page and points at the right spot. New clients are offered a look around once per browser. If they're still stuck, **Ask Us** opens the Ask a Question tab with what they typed already in the box.
+
+Questions, answers and tooltips are in [`data/portal-help.json`](../data/portal-help.json). Edit the text there; there is no build step. Answers change by themselves when a client doesn't have something, such as the website editor. When you rename or move a card in `portal/dashboard.html`, `npm run test:admin` fails if help still points at the old one. Owners can try it from **View as client**.
+
 ## What SWFT stores (D1 `swft-portal`)
 
 - **users** — email, password hash/salt, optional `stripe_customer_id`

@@ -1,0 +1,138 @@
+{
+  "about": "Words for the Need help? button on the client dashboard (js/portal-help.js). Edit the text here; no build step. topics: q = the question, words = other ways a client might say it (search only), a = the answer, one paragraph per line, tip = the note shown beside the spot on the page, target = what Show Me points at, tab = the dashboard tab it is on, without = the answer when that spot isn't on this client's dashboard, instead = the question whose spot to show in that case, top = shown before they search. tour = the first look around, in order; steps whose target isn't on the page are skipped.",
+  "topics": [
+    {
+      "id": "edit", "group": "Your website", "top": true,
+      "q": "How do I change the words on my website?",
+      "words": "edit text copy update content wording typo price prices phone number hours fix rewrite headline website site",
+      "a": ["Press Edit Website. Your real site opens, ready to edit.", "Click any words, type the new version and press Done.", "When it all looks right, press Publish. Visitors don't see anything until you do."],
+      "target": "#editor-btn", "tab": "overview", "tip": "Press this to open your site and start changing it.",
+      "instead": "request",
+      "without": ["Your site doesn't have click-to-edit yet, so we make changes for you.", "Tell us which page, what it says now and what it should say."]
+    },
+    {
+      "id": "photos", "group": "Your website", "top": true,
+      "q": "How do I change a photo on my website?",
+      "words": "picture pictures image images swap replace upload gallery pics logo headshot",
+      "a": ["Press Edit Website, then click the photo you want to replace.", "Pick one from your photo library or upload a new one, then press Done.", "Press Publish when you're ready for visitors to see it."],
+      "target": "#editor-btn", "tab": "overview", "tip": "Press this, then click the photo you want to change.",
+      "instead": "request",
+      "without": ["Your site doesn't have click-to-edit yet, so we make changes for you.", "Send us the new photo and tell us where it goes."]
+    },
+    {
+      "id": "undo", "group": "Your website",
+      "q": "I made a mistake. Can I undo it?",
+      "words": "undo changed revert restore mistake broke broken messed up wrong previous old version history go back",
+      "a": ["Yes. Press Edit Website, then open History in the bar at the bottom.", "Find the change and press Put the Old Version Back, then publish.", "If you haven't published yet, visitors never saw it."],
+      "target": "#editor-btn", "tab": "overview", "tip": "Open the editor here, then press History.",
+      "instead": "request",
+      "without": ["Tell us what changed and what it should go back to, and we'll fix it."]
+    },
+    {
+      "id": "not-showing", "group": "Your website",
+      "q": "Why isn't my change showing on my website?",
+      "words": "change not showing live missing update visible publish published refresh cache saved disappeared",
+      "a": ["Changes stay private until you publish them. Press Edit Website and look for a number on the Publish button. That's how many are waiting.", "If you already published, refresh the page on your phone or computer."],
+      "target": "#editor-btn", "tab": "overview", "tip": "Open the editor to see if anything is waiting to be published.",
+      "without": ["Refresh the page first. If you still see the old version, tell us which page and what you expected to see."]
+    },
+    {
+      "id": "request", "group": "Your website", "top": true,
+      "q": "Can you change something for me?",
+      "words": "request ask do it can't cannot click locked won't let not editable button link menu video page pages add new section feature",
+      "a": ["Yes. Press Request a change, tell us what to update and add any photos or files.", "We'll email you when it's live.", "Use this for anything you can't click in the editor, such as videos, links and new pages."],
+      "target": "#request-link", "tab": "overview", "tip": "Tell us what to change here. We'll email you when it's live.",
+      "without": ["Yes. Tell us which page and what you'd like changed. New pages and new features go through us too."]
+    },
+    {
+      "id": "see-site", "group": "Your website",
+      "q": "Where can I see my website?",
+      "words": "view look preview site address link url open find",
+      "a": ["A picture of your live site sits at the top of your dashboard, with its address above it.", "Click the picture to open the site for editing."],
+      "target": "#site-view", "tab": "overview", "tip": "This is your real site as it looks right now. Click it to open the editor.",
+      "without": ["Your site will show up here once it's connected to your dashboard. Until then, ask us for the latest link."]
+    },
+    {
+      "id": "progress", "group": "Your project", "top": true,
+      "q": "Where is my project at?",
+      "words": "status progress stage how far update percent done doing now working on next step steps",
+      "a": ["The project card shows how much is done and what we're working on now.", "Every step is listed further down, with a note on what happens in each one."],
+      "target": "#project-card", "tab": "overview", "tip": "How much is done, and what we're working on right now."
+    },
+    {
+      "id": "when", "group": "Your project", "top": true,
+      "q": "When will my website be ready?",
+      "words": "launch date deadline finish finished complete completion live timeline schedule calendar eta how long domain",
+      "a": ["Your schedule shows the estimated completion date and when each step is planned.", "Tap a day to see what's happening. Your domain gets connected at the Launch step."],
+      "target": "#schedule-card .portal-cal__head", "tab": "overview", "tip": "Your estimated completion date. The calendar below shows each step.",
+      "without": ["Your dates aren't up yet. They show here as soon as your project is scheduled. Ask us if you need one sooner."]
+    },
+    {
+      "id": "files", "group": "Your project", "top": true,
+      "q": "How do I send you photos, logos or files?",
+      "words": "upload send share attach document drive dropbox logo copy content file files email",
+      "a": ["Drag them into Project files, or press Choose files. Each one can be up to 25 MB.", "Files we send you land in the same place."],
+      "target": "#files-card", "tab": "overview", "tip": "Drop your files here. We'll see them right away.",
+      "without": ["File sharing opens when your project starts. Until then, email them to hello@swftstudios.com."]
+    },
+    {
+      "id": "updates", "group": "Your project",
+      "q": "Where do I see messages from SWFT?",
+      "words": "notification notifications news message update updates inbox read unread told said",
+      "a": ["They're under Notifications. A number shows up there when something is new."],
+      "target": "#tab-notifications", "tip": "Every update we post is in here."
+    },
+    {
+      "id": "emails", "group": "Your project",
+      "q": "How do I turn update emails on or off?",
+      "words": "unsubscribe stop email emails too many preferences settings notify notification",
+      "a": ["Open Notifications and use the switch under Email. We send one email per update."],
+      "target": "#notify-email", "tab": "notifications", "tip": "Switch update emails on or off here.",
+      "without": ["Email settings show up here once your project starts. Every email we send also has a link to change them."]
+    },
+    {
+      "id": "visitors", "group": "Your numbers", "top": true,
+      "q": "How many people are visiting my website?",
+      "words": "traffic analytics stats statistics numbers views pageviews performance google popular pages visitors results",
+      "a": ["Site performance shows your visitors, your page views and your most viewed pages for the last 30 days.", "It fills in after your site is live and tracking is on."],
+      "target": "#metrics-card", "tab": "overview", "tip": "Your last 30 days: how many people came and what they looked at."
+    },
+    {
+      "id": "billing", "group": "Billing and account",
+      "q": "Have I paid? Where is my billing?",
+      "words": "invoice payment pay paid balance deposit receipt owe card subscription bill cost money cancel",
+      "a": ["Your billing status is at the bottom of the project card.", "For a copy of an invoice, or a question about a payment, ask us and we'll send it over."],
+      "target": ".portal-overview__bill", "tab": "overview", "tip": "Your billing status."
+    },
+    {
+      "id": "password", "group": "Billing and account",
+      "q": "How do I change my password or email?",
+      "words": "login log in sign in reset forgot forgotten account address access locked",
+      "a": ["Sign out, then press Forgot password? on the sign-in page. We'll email you a link to choose a new one.", "The link works once and lasts 1 hour. If it doesn't arrive, look in spam.", "To use a different email address, tell us the new one."]
+    },
+    {
+      "id": "get-back", "group": "Finding your way",
+      "q": "How do I get back to this dashboard?",
+      "words": "find return dashboard login log in sign in bookmark again where link lost portal swftstudios.com",
+      "a": ["Go to swftstudios.com and choose Log in. Once you're signed in, choose My project.", "You stay signed in for two weeks on the same device."]
+    },
+    {
+      "id": "search-site", "group": "Finding your way",
+      "q": "How do I find something else on swftstudios.com?",
+      "words": "search look navigate navigation menu service services pricing price page more add on order buy",
+      "a": ["Use Search. Type what you need in your own words, such as more photos or a new page.", "You'll see the matching services, prices and projects."],
+      "target": "[data-swft-search-open]", "tip": "Search everything we offer from here."
+    }
+  ],
+  "tour": [
+    { "target": "#editor-btn", "tab": "overview", "title": "Change your website", "tip": "Press this, click any words or photo, and change it. Nothing goes live until you publish." },
+    { "target": "#request-link", "tab": "overview", "title": "Have us change it", "tip": "Tell us what to update and we'll email you when it's live." },
+    { "target": "#project-card", "tab": "overview", "title": "Where your project is", "tip": "How much is done, what we're working on now, and your billing status." },
+    { "target": "#schedule-card .portal-cal__head", "tab": "overview", "title": "When it will be ready", "tip": "Your estimated completion date, with every step on the calendar below." },
+    { "target": "#files-card", "tab": "overview", "title": "Send us files", "tip": "Drop in logos, photos and copy. Files from us show up here too." },
+    { "target": "#metrics-card", "tab": "overview", "title": "How your site is doing", "tip": "Visitors and your most viewed pages from the last 30 days." },
+    { "target": "#tab-notifications", "title": "Updates from us", "tip": "Everything we post about your project. A number means something is new." },
+    { "target": "#tab-question", "title": "Ask us", "tip": "Want something changed, or still have a question? Send it here and we'll reply by email." },
+    { "target": "#help-btn", "title": "Lost? Press this", "tip": "Find an answer, get shown where things are, or ask us." }
+  ]
+}
