@@ -829,8 +829,8 @@
     "breadcrumb": "E-Commerce (Custom Build)",
     "tag": "E-Commerce (Custom Build)",
     "image": "images/only-at-the-kiosk-thumbnail.webp",
-    "liveUrl": "https://onlyatthekiosk.com/",
-    "hubDetails": "How SWFT Studios built an online store for a streetwear and motorsports club, where films and stories lead to the merch and partner stores can set up their own page.",
+    "liveUrl": "https://onlyatthekiosk.com/kiosk",
+    "hubDetails": "How SWFT Studios built a 3D online store for a streetwear and motorsports club, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
     "challenge": [
       "Most small merch stores look the same: a grid of shirts and ((no reason)) to come back.",
       "The brand lives in films, rides and radio. The store had to feel like part of that world, not a separate shop.",
@@ -838,13 +838,14 @@
       "Other stores should be able to sell here too, without weakening the Kiosk's own label."
     ],
     "built": [
-      "A custom storefront, with a product page for every piece and filters to narrow the catalog.",
-      "Product pages with colors, sizes, a size chart, materials, care and pieces that pair well.",
-      "A rack view that lets shoppers swipe through the clothes on hangers.",
-      "An interactive 3D globe for drops you travel to collect.",
+      "A 3D kiosk in the browser: a street of stalls you walk along, where you pick up a piece and turn it around.",
+      "The real designs printed on the 3D tees and hoodies. New merch added to the catalog shows up on a stall by itself.",
+      "A standard shop view too, with filters and product pages for sizes, materials and care.",
+      "A Partner Hub where a store links its Shopify, so photos, prices and stock come in on their own.",
+      "Partner checkout: the buyer pays in the partner's own Shopify, the partner ships, and each order carries a Kiosk code.",
+      "An interactive globe for rare drops you travel to collect.",
       "Free membership with email code sign-in, so there is no password to remember.",
-      "A Partner Hub where stores, brands and sponsors set up a page for review.",
-      "A Stripe checkout with order emails and a back office for stock and shipping, built and ready to switch on at launch."
+      "A Stripe checkout and back office for the Kiosk's own merch, built and waiting to be switched on."
     ],
     "whyMatters": "If people love what you make but your store feels like everyone else's, the store is the problem. We build shops around the brand, so the product has a story before it has a price.",
     "outcomeType": "storefront",
@@ -852,9 +853,9 @@
     "website": true,
     "film": false,
     "public": true,
-    "description": "How SWFT Studios built an online store for a streetwear and motorsports club, where films and stories lead to the merch and partner stores can set up their own page.",
-    "highlight": "Custom store where stories lead to the merch, with room for partner stores",
-    "snapshot": "Only at the Kiosk is a lifestyle club for action sports, motorsports, street culture, film and sound. It belongs to our founder, Elombe, so this is ==our own store, built the way we build for clients==. You can browse the shop, the map and the Partner Hub today. Checkout and the first partner stores come next.",
+    "description": "How SWFT Studios built a 3D online store for a streetwear and motorsports club, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
+    "highlight": "A 3D street of stalls for its own merch, open to other Shopify stores",
+    "snapshot": "Only at the Kiosk is a lifestyle club for action sports, motorsports, street culture, film and sound. It belongs to our founder, Elombe, so this is ==our own store, built the way we build for clients==. You can walk the 3D kiosk today, and partner stores can sign up. Checkout for the Kiosk's own merch and the first partner stall come next.",
     "goal": "Turn people who come for the films and stories into members and shoppers, then open the shelf to other independent stores.",
     "approach": [
       {
@@ -862,12 +863,12 @@
         "detail": "The homepage opens on a globe, then films and stories. ==People meet the brand before they see a price tag.=="
       },
       {
-        "title": "Get chosen: answer the questions on the page",
-        "detail": "Each product page covers fit, materials, care and what to wear it with, so a shopper __doesn't have to email to ask__."
+        "title": "Get chosen: let people pick it up",
+        "detail": "In the 3D kiosk you take a hoodie off the stall, turn it around and check the color and price. ==It's closer to shopping than scrolling.=="
       },
       {
         "title": "Get booked: be honest about what's ready",
-        "detail": "Every piece says if it's available, coming soon or pickup only. The checkout we built for launch takes the payment, updates stock and emails the buyer."
+        "detail": "Pieces that haven't dropped yet are marked Soon. Until checkout opens, the 3D kiosk offers Notify me, so __interest isn't wasted__."
       },
       {
         "title": "Get them back: make the drop an event",
@@ -875,14 +876,14 @@
       },
       {
         "title": "Put it on repeat: let other stores join",
-        "detail": "Partners write their own page and add their own pieces. ==The Kiosk reviews each one before it goes live==, so the shelf can grow without losing its taste."
+        "detail": "A partner links their Shopify once and their stock stays current. ==The Kiosk approves each store before it goes live==, so the street can grow without losing its taste."
       }
     ],
     "measure": [
-      "How many story and film visitors go on to open a product page",
-      "Product pages that lead to an item in the bag, then a paid order",
+      "How many visitors pick up a piece in the 3D kiosk",
+      "How many of those start a checkout, here or with a partner",
       "New members, and how many come back for the next drop",
-      "Visits sent to each partner store"
+      "Partner stores linked, and the buyers sent to each one"
     ],
     "takeaways": [
       "Give people ((a reason to visit besides buying)). Stories, films and events bring them back between purchases.",

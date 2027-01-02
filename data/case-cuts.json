@@ -59,10 +59,10 @@
     },
     "only-at-the-kiosk": {
       "problem": "Most merch stores are ~~a grid of shirts~~ with no story behind them.",
-      "cut": "==Lead with the films and stories==, and put the shop inside that world.",
-      "outcome": "A store that ((feels like the brand)), with room for partner stores.",
+      "cut": "==Turn the shop into a street of 3D stalls== you can walk, and leave room for other stores.",
+      "outcome": "Merch you ((can pick up)) and turn around, in a store built for partners too.",
       "loose": ["Looks like every other shop", "Is this piece available?", "Nowhere for other stores to join"],
-      "outcomes": ["Stories lead to the merch", "Every piece clearly labeled", "Partners set up their own page"]
+      "outcomes": ["Pick it up in 3D", "Every piece clearly labeled", "Shopify stores can link up"]
     }
   }
 }

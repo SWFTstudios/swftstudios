@@ -53,11 +53,11 @@
     "slug": "only-at-the-kiosk",
     "href": "case-study/only-at-the-kiosk.html",
     "image": "images/only-at-the-kiosk-thumbnail.webp",
-    "details": "How SWFT Studios built an online store for a streetwear and motorsports club, where films and stories lead to the merch and partner stores can set up their own page.",
+    "details": "How SWFT Studios built a 3D online store for a streetwear and motorsports club, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
     "branding": false,
     "website": true,
     "film": false,
-    "metric": "Custom store where stories lead to the merch, with room for partner stores"
+    "metric": "A 3D street of stalls for its own merch, open to other Shopify stores"
   },
   {
     "type": "case-study",
