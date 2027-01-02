@@ -132,9 +132,12 @@
     };
   }
 
+  var heldAt = 0;
   function frame(time) {
     raf = 0;
     if (gone) return;
+    // "Pause motion" holds the water; the scene still follows the scroll
+    if (document.documentElement.hasAttribute("data-still")) time = heldAt || (heldAt = time); else heldAt = 0;
     var p = progress();
     if (!isCut || p < CUT_AT) place(p, time);
     // Hysteresis, so resting right on the line never flickers

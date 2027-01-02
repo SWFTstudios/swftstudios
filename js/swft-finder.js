@@ -64,7 +64,7 @@
   function flows() {
     if (!flowP) flowP = new Promise(function (go, no) {
       if (window.SWFTWorkflow) return go();
-      var s = document.createElement("script"); s.src = "/js/swft-workflow.js?v=20261227"; s.onload = go; s.onerror = no; document.head.appendChild(s);
+      var s = document.createElement("script"); s.src = "/js/swft-workflow.js?v=20270102-read"; s.onload = go; s.onerror = no; document.head.appendChild(s);
     }).then(function () { return window.SWFTWorkflow.load(); }).catch(function (e) { flowP = null; throw e; });
     return flowP;
   }

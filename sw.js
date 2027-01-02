@@ -8,9 +8,9 @@
  * - Offline with nothing cached: /offline.html.
  * Bump VERSION to drop every old cache.
  */
-const VERSION = "swft-20261228-orange";
+const VERSION = "swft-20270102-read";
 const OFFLINE_URL = "/offline.html";
-const PRECACHE = [OFFLINE_URL, "/images/app/icon-192.png", "/css/swft-fonts.css?v=20261027-mono"];
+const PRECACHE = [OFFLINE_URL, "/images/app/icon-192.png", "/css/swft-fonts.css?v=20270102-read"];
 const PRIVATE = /^\/(api|admin|portal)\/|^\/account\.html/;
 
 self.addEventListener("install", (event) => {

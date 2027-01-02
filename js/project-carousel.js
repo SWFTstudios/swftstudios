@@ -209,7 +209,7 @@
       var dt = prevT ? Math.min(64, t - prevT) : 16;
       prevT = t;
       if (!dragging) {
-        if (t - lastInteract > IDLE_MS && !root.matches(":hover") && !root.contains(document.activeElement)) {
+        if (!document.documentElement.hasAttribute("data-still") && t - lastInteract > IDLE_MS && !root.matches(":hover") && !root.contains(document.activeElement)) {
           target += DRIFT * dt;
         }
         var diff = target - rot;

@@ -170,7 +170,7 @@
       if (b.getAttribute("aria-pressed") === String(on) && b.__painted) return;
       b.__painted = true; b.setAttribute("aria-pressed", String(on));
       var name = b.getAttribute("data-name") || (cachedCatalog[id] || {}).name;
-      if (name) b.setAttribute("aria-label", (on ? "Remove " : "Add ") + name);
+      if (name && !b.classList.contains("of-pick")) b.setAttribute("aria-label", (on ? "Remove " : "Add ") + name);
       (b.querySelector("[data-toggle-mark]") || b).innerHTML = b.querySelector("[data-toggle-mark]") ? (on ? "✓" : "+") : toggleInner(on);
     });
   }
