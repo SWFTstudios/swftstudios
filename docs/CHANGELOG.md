@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02: Site health
+
+### Added
+- **Admin > Site health**: a score for every website across Google, AI robots, speed, security and ease of use, plus a check of any address for sales calls. Each has a report to present or save as PDF.
+- **Website health for clients**: a card on their dashboard and a plain-words page. Hidden from every client until it's turned on for their website. Needs migration 0016. See `docs/SITE_HEALTH.md`.
+
 ## 2027-01-02: Simulated customers
 
 ### Added

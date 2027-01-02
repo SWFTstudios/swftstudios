@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script id="swft-mode">(function(){var m;try{m=localStorage.getItem("swft-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m==="light"||m==="system"?m:"dark")})();</script>
+  <meta charset="utf-8">
+  <title>Website Health | SWFT Studios</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/swft-site.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/portal.css?v=20270102-read">
+  <link rel="stylesheet" href="/css/site-health.css?v=20270102">
+  <link href="/images/favicon.webp" rel="shortcut icon" type="image/x-icon">
+  <style>
+    body { margin: 0; }
+    .portal-page main.hp { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 4rem; box-sizing: border-box; }
+    .hp-top { box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1240px; margin: 0 auto; padding: 1.4rem clamp(1rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 3rem); }
+    .hp-tools { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .hp-tools [hidden] { display: none; }
+    @media print { .hp-tools, #msg { display: none; } .portal-page, html { background: #fff !important; } .sn-brand { color: #000 !important; } }
+  </style>
+</head>
+<body class="portal-page">
+  <header class="hp-top">
+    <a class="sn-brand" id="home" href="/portal/dashboard.html" aria-label="SWFT Studios, back to your dashboard">SWFT<span class="sn-brand__script">studios</span></a>
+    <div class="hp-tools" id="tools">
+      <button type="button" class="mf-btn mf-btn--ghost mf-btn--sm" id="swap" hidden></button>
+      <button type="button" class="mf-btn mf-btn--ghost mf-btn--sm" id="again" hidden>Check again</button>
+      <button type="button" class="mf-btn mf-btn--sm" id="print" hidden>Save as PDF</button>
+    </div>
+  </header>
+  <main class="hp">
+    <p class="portal-msg portal-msg--info" id="msg" role="status">Loading…</p>
+    <div id="report"></div>
+  </main>
+  <script src="/js/portal.js?v=20260930b"></script>
+  <script src="/js/site-health.js?v=20270102"></script>
+  <script>
+  /* Client: their own site, once it's turned on. Owner: ?site=<id>, ?site=<id>&as=client, or ?url=<any address>. */
+  (function () {
+    var P = SWFTPortal, $ = function (id) { return document.getElementById(id); }, q = P.params();
+    var site = q.get("site"), url = q.get("url"), owner = !!(site || url), simple = !owner || q.get("as") === "client", data = null;
+    function say(t) { $("msg").hidden = !t; $("msg").textContent = t || ""; }
+    function draw() {
+      if (!data || !data.report && !data.client) return;
+      say("");
+      SWFTHealth.draw($("report"), simple ? data.client : data.report, { name: data.site && data.site.name, mode: simple ? "simple" : "full", history: data.history, ask: simple ? "/portal/dashboard.html#question" : null });
+      $("swap").textContent = simple ? "See the full report" : "See what a client sees";
+      $("swap").hidden = $("again").hidden = !owner; $("print").hidden = false;
+    }
+    function check() {
+      say("Checking the site. This can take up to a minute."); $("again").disabled = true;
+      return P.api("/api/admin/health", { method: "POST", body: JSON.stringify(url ? { action: "try", url: url } : { action: "check", id: site }) }).then(function (x) {
+        $("again").disabled = false;
+        if (!x.res.ok || !x.data.ok) { say((x.data && x.data.error) || "That didn't work. Please try again."); return; }
+        data = Object.assign({}, data, { report: x.data.report, client: x.data.client, history: null });
+        draw();
+      }).catch(function () { $("again").disabled = false; say("That didn't work. Check your connection and try again."); });
+    }
+    $("swap").onclick = function () { simple = !simple; draw(); window.scrollTo(0, 0); };
+    $("again").onclick = check;
+    $("print").onclick = function () { window.print(); };
+    if (owner) { $("home").href = "/admin/#health"; $("home").setAttribute("aria-label", "SWFT Studios, back to Admin"); }
+    if (url) { check(); return; }
+    P.api(owner ? "/api/admin/health?site=" + encodeURIComponent(site) : "/api/portal/health").then(function (x) {
+      if (x.res.status === 401) { location.replace("/portal/login.html"); return; }
+      if (!x.res.ok || !x.data.ok) { say((x.data && x.data.error) || "That didn't load. Please try again."); return; }
+      data = x.data;
+      if (data.client) return draw();
+      if (owner) return check();
+      say("There's no health report for your website yet.");
+    }).catch(function () { say("That didn't load. Check your connection and try again."); });
+  })();
+  </script>
+</body>
+</html>

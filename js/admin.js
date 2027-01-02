@@ -1371,7 +1371,10 @@
   var reviewId = null;
   function renderReviews(root) { return SWFTReviews.mount(root, reviewId, { el: el, card: card, notice: notice, button: button, date: date }); }
 
-  var RENDER = { reviews: renderReviews, overview: renderOverview, requests: renderRequests, websites: renderWebsites, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
+  /* ---------- Site health: js/admin-health.js ---------- */
+  function renderHealth(root) { return SWFTHealthAdmin.mount(root, { el: el, card: card, notice: notice, button: button, date: date }); }
+
+  var RENDER = { health: renderHealth, reviews: renderReviews, overview: renderOverview, requests: renderRequests, websites: renderWebsites, analytics: renderAnalytics, clients: renderClients, outreach: renderOutreach, guides: renderGuides, leads: renderLeads, emails: renderEmails, blog: renderBlog, newsletter: renderNewsletter };
   var drawn = {};
 
   function show(tab) {
