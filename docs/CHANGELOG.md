@@ -23,6 +23,12 @@
 ### Added
 - **Pause motion**: a button on the homepage video, on case study banners and in the footer. It stops the video, 3D water, carousel and loops, and is remembered (`html[data-still]`, `js/swft-nav.js`). New looping motion must check it.
 
+## 2027-01-02: KIOSK as an e-commerce case study
+
+### Changed
+- **[KIOSK](../case-study/kiosk.html)** now tells the store's story: the 3D kiosk, partner Shopify stores and the five SWFT Method stages, with a new cover. It sits under both the E-commerce and SWFT businesses filters on the work page.
+- It says checkout for our own merch and the first partner stall are still to come. When they open, update `snapshot`, `approach` and `built` in `data/portfolio-projects.json`, then run `npm run build:case-pages`.
+
 ## 2026-12-28: Google review requests
 
 ### Added

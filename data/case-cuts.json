@@ -58,11 +58,11 @@
       "outcomes": ["Every piece in one place", "Piles and outfits", "Search and filters"]
     },
     "kiosk": {
-      "problem": "Films, music, drops and membership ~~live in different places~~.",
-      "cut": "==One club, one site==, with a clear room for each.",
-      "outcome": "People can ((watch, listen, shop and join)) without leaving.",
-      "loose": ["Where are the films?", "When is the next drop?", "Is it online or in person?"],
-      "outcomes": ["Stories on a globe", "Radio that follows you", "Free membership"]
+      "problem": "Most merch stores are ~~a grid of shirts~~ with no story behind them.",
+      "cut": "==Turn the shop into a street of 3D stalls== you can walk, and leave room for other stores.",
+      "outcome": "Merch you ((can pick up)) and turn around, next to the films behind it.",
+      "loose": ["Looks like every other shop", "Is this piece available?", "Nowhere for other stores to join"],
+      "outcomes": ["Pick it up in 3D", "Every piece clearly labeled", "Shopify stores can link up"]
     },
     "swft-snow": {
       "problem": "Most simulators ask for ~~a big download~~ first.",

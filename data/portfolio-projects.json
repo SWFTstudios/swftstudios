@@ -1216,18 +1216,18 @@
     "order": 20,
     "name": "KIOSK",
     "slug": "kiosk",
-    "category": "business",
-    "categoryLabel": "SWFT business",
-    "breadcrumb": "SWFT business",
-    "tag": "SWFT business",
+    "category": "ecommerce",
+    "categoryLabel": "E-Commerce (SWFT business)",
+    "breadcrumb": "E-Commerce (SWFT business)",
+    "tag": "E-Commerce (SWFT business)",
     "image": "images/kiosk-thumbnail.webp",
-    "liveUrl": "https://onlyatthekiosk.com/",
+    "liveUrl": "https://onlyatthekiosk.com/kiosk",
     "ownBusiness": true,
     "cta": "Visit KIOSK",
     "tags": [
       "SWFT business",
-      "Action sports",
-      "Lifestyle club"
+      "E-commerce",
+      "3D store"
     ],
     "services": "Branding, website, film, online shop",
     "outcomeType": "website",
@@ -1235,56 +1235,68 @@
     "website": true,
     "film": true,
     "public": true,
-    "description": "How SWFT Studios created KIOSK, our own lifestyle club for action sports and motorsports, with films, radio, a shop and membership in one place.",
-    "hubDetails": "How SWFT Studios created KIOSK, our own lifestyle club for action sports and motorsports, with films, radio, a shop and membership in one place.",
-    "highlight": "Our own lifestyle club for action sports, motorsports, film and sound",
-    "snapshot": "KIOSK is our own lifestyle club for action sports, motorsports, street culture, film and sound. It's part magazine, part radio, part shop and part membership, and ==it all lives on one site==.",
-    "goal": "Give people who ride, race, skate and create one place to watch, listen, shop and belong.",
+    "description": "How SWFT Studios built KIOSK, our own lifestyle club and 3D online store, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
+    "hubDetails": "How SWFT Studios built KIOSK, our own lifestyle club and 3D online store, with its own merch on the stalls and a way for other Shopify stores to sell there too.",
+    "highlight": "Our own 3D store: a street of stalls for our merch, open to other Shopify stores",
+    "snapshot": "KIOSK is our own lifestyle club for action sports, motorsports, street culture, film and sound. It's part magazine, part radio and part shop, and ==the shop is a street of 3D stalls you can walk==. Partner stores can sign up today. Checkout for our own merch and the first partner stall come next.",
+    "goal": "Turn people who come for the films and stories into members and shoppers, then open the shelf to other independent stores.",
     "challenge": [
-      "Films, music, products and membership usually live ((in four different places)).",
-      "A drop only works if people know about it before it lands.",
-      "Some pieces are sold online and others only in person.",
-      "The site has to feel like the culture it covers, not like a template."
+      "Most small merch stores look the same: a grid of shirts and ((no reason)) to come back.",
+      "The brand lives in films, rides and radio. The store had to feel like part of that world, not a separate shop.",
+      "Some pieces ship, some are still samples, and some can only be collected in person. Shoppers needed to see which is which.",
+      "Other stores should be able to sell here too, without weakening our own label."
     ],
     "approach": [
       {
-        "title": "One club, clear rooms",
-        "detail": "The Scene holds the stories, the Counter is the shop and KIOSK Radio plays the music. ==You always know where you are.=="
+        "title": "Get seen: lead with the culture",
+        "detail": "Films, interviews and photo stories are pinned on a globe where they happened, and KIOSK Radio plays along. ==People meet the brand before they see a price tag.=="
       },
       {
-        "title": "Stories on a globe",
-        "detail": "Films, interviews and photo stories are pinned where they happened, so browsing feels like traveling."
+        "title": "Get chosen: let people pick it up",
+        "detail": "In the 3D kiosk you take a hoodie off the stall, turn it around and check the color and price. ==It's closer to shopping than scrolling.=="
       },
       {
-        "title": "The shop sits next to the films",
-        "detail": "A story can lead to the pieces in it, and to the color packs from the shoot."
+        "title": "Get booked: be honest about what's ready",
+        "detail": "Pieces that haven't dropped yet are marked Soon. Until checkout opens, the 3D kiosk offers Notify me, so __interest isn't wasted__."
       },
       {
-        "title": "A free reason to join",
-        "detail": "Voyager membership gives early drops, alerts and members-only pieces."
+        "title": "Get them back: make the drop an event",
+        "detail": "Lost & Found puts rare pieces on a map, and you travel to collect them. Free members get early access and drop alerts."
+      },
+      {
+        "title": "Put it on repeat: let other stores join",
+        "detail": "A partner links their Shopify once and their stock stays current. ==KIOSK approves each store before it goes live==, so the street can grow without losing its taste."
       }
     ],
     "built": [
       "Brand, name and design system.",
-      "Website with films, photo stories and interviews on a globe.",
-      "A radio player that stays with you across the site.",
-      "Shop for apparel, accessories, films and color packs.",
-      "Free membership and an email list for new drops."
+      "Films, photo stories and a radio player that stays with you across the site.",
+      "A 3D kiosk in the browser: a street of stalls you walk along, where you pick up a piece and turn it around.",
+      "The real designs printed on the 3D tees and hoodies. New merch added to the catalog shows up on a stall by itself.",
+      "A standard shop view too, with filters and product pages for sizes, materials and care.",
+      "A Partner Hub where a store links its Shopify, so photos, prices and stock come in on their own.",
+      "Partner checkout: the buyer pays in the partner's own Shopify, the partner ships, and each order carries a KIOSK code.",
+      "An interactive globe for rare drops you travel to collect.",
+      "Free membership with email code sign-in, so there is no password to remember.",
+      "A Stripe checkout and back office for our own merch, built and waiting to be switched on."
     ],
     "measure": [
-      "People who become Voyagers",
-      "Signups for the drop email",
-      "Visitors who go from a story to the shop"
+      "How many visitors pick up a piece in the 3D kiosk",
+      "How many of those start a checkout, here or with a partner",
+      "New members, and how many come back for the next drop",
+      "Partner stores linked, and the buyers sent to each one"
     ],
     "takeaways": [
-      "Give each part of your business ==its own clear place== on the site.",
-      "Put what you sell next to the story behind it.",
-      "__Collect emails before a drop__, not after it."
+      "Give people ((a reason to visit besides buying)). Stories, films and events bring them back between purchases.",
+      "==Label what's available, what's coming and what's pickup only.== Clear beats a surprise at checkout.",
+      "If you plan to host other sellers, decide how you approve them before you open the door."
     ],
     "results": [],
     "whyMatters": "We run our own brand, so we deal with the same things you do: content, stock, drops and keeping people around. What works for KIOSK goes into the sites we build for clients.",
     "notes": {
-      "takeaways": "One place for everything"
+      "challenge": "Not another shirt grid",
+      "approach": "The SWFT Method, on our own store",
+      "takeaways": "Give them a reason"
     }
   }
 ]
