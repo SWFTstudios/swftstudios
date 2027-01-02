@@ -101,26 +101,46 @@
       '<p class="mf-label">(Start with the change you want)</p>' +
       '<h2 class="jc-h" id="jc-h">What are we checking?</h2>' +
       '<fieldset class="jc-q"><legend>1. What kind of business do you run?</legend>' + chips("industry", G.industries, S.industry) + "</fieldset>" +
-      '<div class="jc-q"><label for="jc-offer">2. What is the main offer you want this guide to focus on?</label><input id="jc-offer" data-field="offer" maxlength="160" value="' + esc(S.offer) + '" placeholder="e.g. Kitchen remodel consultations"></div>' +
-      '<div class="jc-q"><label for="jc-who">3. Who is it for, and what does it help them achieve?</label><input id="jc-who" data-field="who" maxlength="200" value="' + esc(S.who) + '" placeholder="e.g. Homeowners in Hudson County planning a remodel"></div>' +
-      '<div class="jc-q"><label for="jc-next">4. What should an interested person do next?</label><input id="jc-next" data-field="next" maxlength="160" value="' + esc(S.next || (i ? i.action.charAt(0).toUpperCase() + i.action.slice(1) : "")) + '" placeholder="e.g. Book a consultation"></div>' +
-      '<fieldset class="jc-q"><legend>5. What would meaningful progress look like over the next 30 days?</legend>' + chips("outcome", G.outcomes, S.outcome) +
+      '<fieldset class="jc-q"><legend>2. What would you most like more of in the next 30 days?</legend>' + chips("outcome", G.outcomes, S.outcome) + "</fieldset>" +
+      '<details class="jc-more"' + (S.offer || S.who || S.current || S.target ? " open" : "") + '><summary>Make it more specific (optional)</summary>' +
+      '<div class="jc-q"><label for="jc-offer">What is the main offer you want this guide to focus on?</label><input id="jc-offer" data-field="offer" maxlength="160" value="' + esc(S.offer) + '" placeholder="e.g. Kitchen remodel consultations"></div>' +
+      '<div class="jc-q"><label for="jc-who">Who is it for, and what does it help them achieve?</label><input id="jc-who" data-field="who" maxlength="200" value="' + esc(S.who) + '" placeholder="e.g. Homeowners in Hudson County planning a remodel"></div>' +
+      '<div class="jc-q"><label for="jc-next">What should an interested person do next?</label><input id="jc-next" data-field="next" maxlength="160" value="' + esc(S.next || (i ? i.action.charAt(0).toUpperCase() + i.action.slice(1) : "")) + '" placeholder="e.g. Book a consultation"></div>' +
+      '<div class="jc-q">' +
         '<div class="jc-row"><div><label for="jc-cur">Where it is now</label><input id="jc-cur" data-field="current" maxlength="80" value="' + esc(S.current) + '" placeholder="e.g. 6 a month"' + (S.baselineUnknown ? " disabled" : "") + "></div>" +
         '<div><label for="jc-tar">Where you want it</label><input id="jc-tar" data-field="target" maxlength="80" value="' + esc(S.target) + '" placeholder="e.g. 10 a month"></div></div>' +
         '<label class="jc-check"><input type="checkbox" data-field="baselineUnknown"' + (S.baselineUnknown ? " checked" : "") + "> I don't know the current number yet</label>" +
         '<p class="jc-note">A target is your goal, not a forecast or a SWFT guarantee.' + (i ? " " + esc(i.outcomeHint) : "") + "</p>" +
-      "</fieldset>" +
+      "</div></details>" + viewExample() +
       '<p class="jc-err" role="alert" hidden></p>' + nav("Start the check") + "</section>";
   }
 
+  function viewExample() {
+    var x = G.sample;
+    return '<details class="jc-more"><summary>See an example result</summary><div class="jc-sofar"><p class="jc-note">' + esc(x.note) + "</p><p><b>" + esc(x.title) + "</b></p><p>" + esc(x.text) + "</p></div></details>";
+  }
+
+  /* After each stage: one useful thing straight away, and the choice to stop here. */
+  function viewSoFar(st) {
+    var s = summary(st), arr = S.answers[st.id], k = arr.indexOf("no");
+    if (k === -1) k = arr.indexOf("partly");
+    if (k === -1) k = arr.indexOf("unknown");
+    var said = k === -1 ? "" : (G.answers.filter(function (x) { return x.id === arr[k]; })[0] || {}).label;
+    return '<section class="jc-card jc-card--sofar" aria-labelledby="jc-sf"><p class="mf-label">(Your result so far)</p>' +
+      '<h2 class="jc-h3" id="jc-sf">' + esc(st.title) + ": " + stageScore(s) + "</h2>" +
+      (k === -1 ? "<p>This part is working. Keep going to find what isn't.</p>"
+        : '<p class="jc-note">You said “' + esc(said) + "” to: " + esc(fill(st.questions[k])) + "</p><p><b>Do this week:</b> " + esc(fill(st.firstAction)) + "</p>") +
+      '<div class="jc-nav"><button type="button" class="mf-btn mf-btn--ghost" data-jc="early">Stop here and see my plan</button></div></section>';
+  }
+
   function viewStage(st) {
-    var a = S.answers[st.id];
-    return '<section class="jc-card" aria-labelledby="jc-h">' +
+    var a = S.answers[st.id], prev = G.stages[S.step - 2];
+    return (prev ? viewSoFar(prev) : "") + '<section class="jc-card" aria-labelledby="jc-h">' +
       '<p class="mf-label">(' + st.num + " &middot; " + esc(st.title) + ")</p>" +
       '<h2 class="jc-h" id="jc-h">' + esc(st.question) + "</h2>" +
       '<p class="jc-intro">' + esc(st.intro) + " Use a recent example, a customer test or a record where you can.</p>" +
       st.questions.map(function (q, k) {
-        return '<fieldset class="jc-q jc-q--ans"><legend>' + (k + 1) + ". " + esc(fill(q)) + "</legend>" +
+        return '<fieldset class="jc-q jc-q--ans" data-q="' + k + '"><legend>' + (k + 1) + ". " + esc(fill(q)) + "</legend>" +
           chips(st.id + "-" + k, G.answers, a[k]) + "</fieldset>";
       }).join("") +
       '<p class="jc-err" role="alert" hidden></p>' + nav(st.id === "back" ? "See my results" : "Next stage") + "</section>";
@@ -159,6 +179,7 @@
         '<label class="jc-override">Not the right priority? <select data-field="override"><option value="">Use the suggestion</option>' +
           G.stages.map(function (s) { return '<option value="' + s.id + '"' + (S.override === s.id ? " selected" : "") + ">" + esc(s.title) + "</option>"; }).join("") +
         "</select></label>" +
+        (firstOpen() ? '<div class="jc-nav"><button type="button" class="mf-btn mf-btn--ghost" data-jc="resume">Answer the rest for a fuller plan</button></div>' : "") +
         '<p class="jc-disclaimer">' + esc(G.disclaimer) + "</p>" +
       "</div>" +
 
@@ -197,6 +218,11 @@
         '<div class="mf-actions"><a class="mf-btn" href="/growth-guide#help">Get help with my next step <span class="mf-arrow" aria-hidden="true">↗</span></a><button type="button" class="mf-btn mf-btn--ghost" data-jc="restart">Start over</button></div>' +
       "</div></section>";
   }
+  // First stage with an unanswered question (1 to 4), or 0 when all are answered
+  function firstOpen() {
+    for (var i = 0; i < G.stages.length; i++) if (S.answers[G.stages[i].id].indexOf(null) !== -1) return i + 1;
+    return 0;
+  }
   function reviewDate() {
     var d = new Date(Date.now() + 30 * 864e5);
     return d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) + " (30 days from today)";
@@ -210,14 +236,21 @@
 
   function validate() {
     var err = root.querySelector(".jc-err");
-    var msg = "";
+    var msg = "", missing = -1;
     if (S.step === 0 && !S.industry) msg = "Pick the kind of business you run.";
     if (S.step >= 1 && S.step <= 4) {
       var st = G.stages[S.step - 1];
-      var missing = S.answers[st.id].indexOf(null);
+      missing = S.answers[st.id].indexOf(null);
       if (missing !== -1) msg = "Answer question " + (missing + 1) + ". “I don't know” is a fine answer.";
     }
     if (err) { err.hidden = !msg; err.textContent = msg; }
+    // Take them to the question, with the message right under it
+    var q = msg && (missing !== -1 ? root.querySelector('[data-q="' + missing + '"]') : root.querySelector(".jc-q"));
+    if (q) {
+      q.appendChild(err);
+      q.querySelector("input").focus({ preventScroll: true });
+      q.scrollIntoView({ behavior: document.documentElement.hasAttribute("data-still") || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    }
     return !msg;
   }
 
@@ -225,9 +258,9 @@
   root.addEventListener("change", function (e) {
     var t = e.target;
     if (t.type === "radio") {
-      if (t.name === "industry") { S.industry = t.value; S.next = ""; render(false); }
+      if (t.name === "industry") { S.industry = t.value; S.next = ""; render(false); var on = root.querySelector('input[name="industry"]:checked'); if (on) on.focus({ preventScroll: true }); }
       else if (t.name === "outcome") S.outcome = t.value;
-      else { var m = t.name.split("-"); S.answers[m[0]][+m[1]] = t.value; }
+      else { var m = t.name.split("-"); S.answers[m[0]][+m[1]] = t.value; var er = t.closest(".jc-q").querySelector(".jc-err"); if (er) er.hidden = true; }
     } else if (t.dataset.field === "baselineUnknown") { S.baselineUnknown = t.checked; render(false); }
     else if (t.dataset.field === "override") { S.override = t.value; S.card = {}; render(false); track("journey_check_override", { stage: t.value }); }
     save();
@@ -244,6 +277,8 @@
     var a = b.getAttribute("data-jc");
     if (a === "next") { if (!validate()) return; S.step = Math.min(STEPS - 1, S.step + 1); save(); render(true); if (S.step === 5) track("journey_check_complete", { industry: S.industry, priority: priority().p.stage }); }
     else if (a === "back") { S.step = Math.max(0, S.step - 1); save(); render(true); }
+    else if (a === "early") { S.step = 5; save(); render(true); track("journey_check_early", { industry: S.industry, priority: priority().p.stage }); }
+    else if (a === "resume") { S.step = firstOpen() || 5; save(); render(true); }
     else if (a === "print") { track("journey_check_print"); window.print(); }
     else if (a === "restart") { if (confirm("Clear your answers and start over?")) { S = fresh(); save(); render(true); } }
     else if (a === "email") { var f = root.querySelector(".jc-email"); f.hidden = !f.hidden; if (!f.hidden) f.querySelector("input").focus(); }
