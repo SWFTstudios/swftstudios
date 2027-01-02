@@ -63,7 +63,19 @@ origin check, notes create/list/delete, outreach degrade, Resend listing, and th
 | --- | --- | --- | --- |
 | Traffic | Cloudflare GraphQL Analytics API (`httpRequests1dGroups`), `functions/_lib/cloudflare-analytics.js` | Secret `CF_ANALYTICS_TOKEN` (API token with **Zone → Analytics → Read** for swftstudios.com) and variable `CF_ZONE_ID` (zone Overview page, right column) | Every request Cloudflare served, bots and files included; unique visitors = unique IPs per day. Matches the zone Overview in the Cloudflare dashboard. |
 | Visitors | PostHog, `functions/_lib/posthog-metrics.js` | `POSTHOG_PERSONAL_API_KEY` (already used by the client portal); host from `SITE_ANALYTICS_HOST` (default `swftstudios.com`) | People who loaded pages with the snippet; top pages |
-| Google Analytics | Link only | — | GA4 needs a service account to read from a Worker; not wired yet |
+| KIOSK | Google Analytics Data API, `functions/_lib/google-analytics.js`, served by `GET /api/admin/kiosk` | See below | onlyatthekiosk.com only: visitors, visits, orders, shopping steps, sources and top pages, compared with the 30 days before |
+| Google Analytics | Link only | — | swftstudios.com's own GA4 property is not read here |
+
+### KIOSK in Google Analytics
+
+Reads the "Only At The Kiosk Website" stream (`G-MCKHRGGYRJ`). The KIOSK site already sends the data. Connect it once:
+
+1. In Google Cloud, pick or create a project and enable the **Google Analytics Data API**.
+2. Under **IAM & Admin > Service Accounts**, create a service account, then **Keys > Add key > JSON**. If a Drive service account already exists (see "Project files and Google Drive"), reuse it. If Google says key creation is blocked by an organization policy, use a project that is not in the organization.
+3. In Google Analytics, open the KIOSK property, **Admin > Property access management**, and add the service account's email as **Viewer**. Copy the number under **Property details > Property ID**.
+4. In Cloudflare Pages (`swftstudios-website`) > Settings > Variables and Secrets, add `GOOGLE_SERVICE_ACCOUNT_JSON` as a **secret** (the whole key file) and `GA_KIOSK_PROPERTY_ID` (the number), then redeploy.
+
+The card says which step is missing or wrong. Never commit the key or paste it in a chat.
 
 ## Projects tab
 

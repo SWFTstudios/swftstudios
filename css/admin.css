@@ -30,6 +30,9 @@
 .admin-chart-axis { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; font-size: 0.8rem; opacity: 0.6; }
 .admin-src { font-size: 0.85rem; margin-top: 0.75rem; }
 
+.admin-kiosk .admin-stats { margin-top: 0.75rem; }
+.admin-kiosk .admin-table-wrap { margin-top: 1.5rem; }
+
 /* Projects */
 .admin-progress { display: grid; gap: 0.3rem; min-width: 9rem; }
 .admin-progress__bar { display: block; height: 6px; border-radius: 6px; background: var(--swft-border); overflow: hidden; }
