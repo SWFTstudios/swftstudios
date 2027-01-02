@@ -9,27 +9,42 @@ Client-facing account area for SWFT Studios customers: email + password sign-in,
 | [`/portal/onboard.html`](../portal/onboard.html) | Create password (after Stripe or with invite token) |
 | [`/portal/login.html`](../portal/login.html) | Sign in |
 | [`/portal/forgot.html`](../portal/forgot.html) | Forgot password: emails a one-time link (1 hour) to set a new or first password |
-| [`/portal/dashboard.html`](../portal/dashboard.html) | Project status + last-30-day traffic metrics |
+| [`/portal/dashboard.html`](../portal/dashboard.html) | The portal: Home, Website, Files, Help and Updates |
 
 Passwords are never stored in plaintext. Cloudflare D1 stores a per-user salt + PBKDF2-SHA-256 hash. Sessions use an httpOnly `Secure` cookie (`swft_portal_session`).
 
-## Notifications
+## The portal app
 
-The dashboard has Overview and **Notifications** tabs. Notifications shows every update SWFT posts (unread ones marked New), a switch for update emails, and a link to all email preferences (`/email-preferences.html`).
+`portal/dashboard.html` is one page with its own menu (a tab bar on phones, a side menu on computers) instead of the site header. Logic: `js/portal-app.js`. Looks: `css/portal-app.css`, on the site's colour tokens. It is its own installable app (`portal/app.webmanifest`), so a saved icon opens the portal and not the public home page. **Save this to your phone or computer** shows the steps for each device, or the browser's own install prompt where there is one.
+
+| View | What's in it |
+| --- | --- |
+| `#home` | The website, visitors, project progress, billing, steps and schedule |
+| `#website` | The live site, **Edit My Website**, **Want us to do it?**, what they asked for, photos |
+| `#files` | Files both ways |
+| `#help` | Quick answers, **Ask us anything**, change something, book a call |
+| `#updates` | The bell: every update SWFT posts, and the switch for update emails |
+
+- Old links still work: `#notifications` opens Updates, `#question` opens Help.
+- Nothing shows a number the client doesn't have. Visitors stay hidden until there are some, steps and schedule until the project has steps, billing until there's a payment.
+- The account button has **Bigger words** and dark, light or match my device. Both are kept in the browser; appearance is also saved to the account.
+- Owners see the same page at `/portal/dashboard.html?preview=<projectId>` (**View as client** in Admin). Nothing can be sent from there.
 
 ## Project files
 
-The dashboard has a **Project files** card: clients upload logos, photos and copy, and see files SWFT shares back. Stored in R2, mirrored to the shared Google Drive. See [ADMIN_DASHBOARD.md](ADMIN_DASHBOARD.md#project-files-and-google-drive).
+Clients upload logos, photos and copy, and see files SWFT shares back. Stored in R2, mirrored to the shared Google Drive. See [ADMIN_DASHBOARD.md](ADMIN_DASHBOARD.md#project-files-and-google-drive).
 
-## Edit Website
+## Edit My Website
 
-Clients whose site has the click-to-edit editor get a **Your website** card first on their dashboard: the live site, an **Edit Website** button, and every photo on the site. Pressing it opens their live site in edit mode through a one-time link that lasts two minutes. Owners can open it from the dashboard preview. Setup and how to add a client: [`site-editor.js`](../functions/_lib/site-editor.js). Evo Live Pro needs the D1 binding `EVO_EDITOR` (`evo-site-editor`) on the Pages project; without it the card stays hidden.
+Clients whose site has the click-to-edit editor see it live, with an **Edit My Website** button and every photo on it. The button opens their live site in edit mode through a one-time link that lasts two minutes. Setup and how to add a client: [`site-editor.js`](../functions/_lib/site-editor.js). Evo Live Pro needs the D1 binding `EVO_EDITOR` (`evo-site-editor`) on the Pages project. Other clients see a picture of their site (the `thumb` in the `websites` table) and **Visit**, once a website is linked to their project.
 
 A site can offer its own way in: `<site>/edit` redirects to `/portal/dashboard.html?edit=<site>`, which signs the client in if needed and opens the editor. Evo Live Pro has it at `evolivepro.com/edit`.
 
-## Ask a Question
+## Help
 
-The dashboard's **Ask a Question** tab emails the SWFT inbox (plus `NOTIFY_EMAIL`) with the client as reply-to, so answering is replying to that email. It isn't stored. Only clients with a project see it. API: [`question.js`](../functions/api/portal/question.js).
+**Quick answers** are words in [`data/portal-help.json`](../data/portal-help.json); edit them there, no build step. Each can point at the real spot in the portal (**Show Me Where**), and new clients are offered a look around once per browser. `tests/admin/help.test.mjs` fails if an answer points at something that no longer exists.
+
+**Ask us anything** emails the SWFT inbox (plus `NOTIFY_EMAIL`) with the client as reply-to, and posts to the same Slack channel as change requests. Answer by replying to the email: replies written in Slack don't reach the client. It isn't stored. If neither gets through, the client is told. Only clients with a project see it. API: [`question.js`](../functions/api/portal/question.js).
 
 ## What SWFT stores (D1 `swft-portal`)
 

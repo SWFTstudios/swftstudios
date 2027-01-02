@@ -2,10 +2,11 @@
  * /api/portal/requests: change requests from clients. No password needed: each website has a private
  * link (/portal/request.html#c=<token>) and the page sends its token as X-Request-Link.
  *   GET  with a token      { site, requests } for that website
- *   GET  with a session    { link } to the signed-in client's own website, or null
+ *   GET  with a session    { link, site, requests } for the signed-in client's own website; link is null without one
+ *                          (admins pass ?project=<id> for the preview)
  *   POST with a token      multipart: name, email, page?, body, submissionId, file (up to 5)
  */
-import { sameOrigin } from "../../_lib/admin-auth.js";
+import { isAdminEmail, sameOrigin } from "../../_lib/admin-auth.js";
 import { isValidEmail, json, str } from "../../_lib/portal-auth.js";
 import { getLatestProjectForUser, getSessionUser, requireDb } from "../../_lib/portal-db.js";
 import { clientList, createRequest, MAX_FILE_MB, MAX_FILES, requestLink, siteForToken } from "../../_lib/change-requests.js";
@@ -26,9 +27,11 @@ export async function onRequestGet({ request, env }) {
     }
     const user = await getSessionUser(db, request);
     if (!user) return json({ ok: false, error: "Not signed in.", code: "unauthorized" }, 401, noStore);
-    const project = await getLatestProjectForUser(db, user.id);
-    const site = project && (await db.prepare("SELECT id FROM websites WHERE project_id = ?").bind(project.id).first());
-    return json({ ok: true, link: site ? await requestLink(env, db, site.id) : null }, 200, noStore);
+    const asked = str(new URL(request.url).searchParams.get("project"), 64);
+    const projectId = asked && isAdminEmail(env, user.email) ? asked : (await getLatestProjectForUser(db, user.id))?.id;
+    const site = projectId && (await db.prepare("SELECT id, name, url, thumb FROM websites WHERE project_id = ?").bind(projectId).first());
+    if (!site) return json({ ok: true, link: null }, 200, noStore);
+    return json({ ok: true, link: await requestLink(env, db, site.id), site: { name: site.name, url: site.url, thumb: site.thumb || null }, requests: await clientList(db, site.id) }, 200, noStore);
   } catch (err) {
     console.error("requests get failed", err);
     return json({ ok: false, error: OFFLINE }, 500);

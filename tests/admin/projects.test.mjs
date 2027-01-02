@@ -440,3 +440,34 @@ test("new projects start with default target dates on their open steps", async (
   assert.ok(rows.filter((x) => x.status !== "done").every((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.due_date)));
   assert.ok(rows.filter((x) => x.status === "done").every((x) => x.due_date === null));
 });
+
+test("admin adds a client by hand: their website is linked, billing says nothing, and nobody is emailed unasked", async () => {
+  const db = makeDb(["0001_portal.sql", "0002_admin_notes.sql", "0003_subscribers.sql", "0004_project_progress.sql", "0012_websites.sql", "0014_project_payments.sql"]);
+  const s = await setup(db);
+  db.raw.exec("INSERT INTO websites(id,name,url) VALUES ('w1','Bright','https://www.bright.example'),('w2','Two','https://two.example')");
+  const add = async (body, sid = s.admin) => {
+    const res = await adminProject.onRequestPost(ctx(db, "/api/admin/project", { sid, method: "POST", body: { action: "add_client", email: "Dee@Bright.example", name: "Bright website", steps: "live", ...body } }));
+    return { status: res.status, ...(await res.json()) };
+  };
+  const users = () => db.raw.prepare("SELECT COUNT(*) n FROM users").get().n;
+  const before = users();
+  assert.notEqual((await add({}, s.other)).status, 200);
+  assert.equal((await add({ email: "nope" })).status, 400);
+  assert.equal((await add({ email: "elombe@swftstudios.com" })).status, 400);
+  assert.equal((await add({ name: " " })).status, 400);
+  assert.equal((await add({ steps: "x" })).status, 400);
+  assert.equal((await add({ websiteId: "gone" })).status, 404);
+  assert.equal(users(), before, "a refused add leaves nothing behind");
+
+  const r = await add({ websiteId: "w1" });
+  assert.deepEqual([r.status, r.emailed, r.hadPassword], [200, false, false]);
+  const view = await getProjectView(db, r.id);
+  assert.deepEqual([view.client.email, view.project.name, view.project.siteHost, view.project.billing, view.milestones.length], ["dee@bright.example", "Bright website", "www.bright.example", "none", 0]);
+  assert.equal(db.raw.prepare("SELECT project_id FROM websites WHERE id = 'w1'").get().project_id, r.id);
+  assert.equal(db.raw.prepare("SELECT COUNT(*) n FROM invite_tokens").get().n, 0);
+
+  assert.equal((await add({})).status, 409, "a second project would hide the first");
+  assert.equal((await add({ email: "x@example.com", websiteId: "w1" })).status, 409);
+  const fresh = await add({ email: "new@example.com", websiteId: "w2", steps: "new" });
+  assert.equal((await getProjectView(db, fresh.id)).milestones.length, DEFAULT_STEPS.length);
+});

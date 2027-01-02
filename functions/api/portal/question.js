@@ -1,13 +1,15 @@
 /**
  * POST /api/portal/question  { question }
- * "Ask a Question" on the client dashboard. Emails the SWFT inbox with the client as reply-to, so
- * answering is just replying. Nothing is stored: if the email can't go out, the client is told.
+ * "Ask us anything" in the client portal. Emails the SWFT inbox with the client as reply-to, so answering
+ * is just replying, and posts to the Slack channel. Nothing is stored: if neither gets through, the client is told.
  */
 import { sameOrigin } from "../../_lib/admin-auth.js";
 import { json, str } from "../../_lib/portal-auth.js";
 import { getLatestProjectForUser, getSessionUser, requireDb } from "../../_lib/portal-db.js";
 import { escapeHtml, sendResendEmail, teamRecipients } from "../../_lib/resend.js";
 import { notifyViaSheet } from "../../_lib/sheets.js";
+import { origin } from "../../_lib/email-prefs.js";
+import { postSlack } from "../../_lib/slack.js";
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -28,19 +30,24 @@ export async function onRequestPost(context) {
     const name = project.name || user.email;
     const subject = `Question from ${name}`.replace(/\s+/g, " ");
     const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#111;max-width:560px">
-<p style="color:#666;font-size:14px">${escapeHtml(name)} (${escapeHtml(user.email)}) asked from their dashboard:</p>
+<p style="color:#666;font-size:14px">${escapeHtml(name)} (${escapeHtml(user.email)}) asked from their portal:</p>
 <p>${escapeHtml(question).replace(/\n/g, "<br>")}</p>
 <p style="color:#666;font-size:14px">Reply to this email to answer them.</p>
 </div>`;
-    const sent = (await sendResendEmail(env, {
+    const email = async () => (await sendResendEmail(env, {
       to: teamRecipients(env),
       subject,
       html,
-      text: `${name} (${user.email}) asked from their dashboard:\n\n${question}\n\nReply to this email to answer them.`,
+      text: `${name} (${user.email}) asked from their portal:\n\n${question}\n\nReply to this email to answer them.`,
       replyTo: user.email,
       idempotencyKey: `portal-question/${crypto.randomUUID()}`,
     })) || (await notifyViaSheet(env, { subject, html, replyTo: user.email }));
-    if (!sent) return json({ ok: false, error: "That didn't send. Please try again, or email hello@swftstudios.com." }, 502);
+    // Slack posts can't be answered from Slack yet, so the message says where the answer has to go.
+    const sent = await Promise.all([
+      email().catch(() => false),
+      postSlack(db, { title: subject, body: `${question.slice(0, 2700)}\n\nAnswer them at ${user.email}`, url: `${origin(env)}/admin/#clients/${project.id}`, button: "Open their project" }),
+    ]);
+    if (!sent.some(Boolean)) return json({ ok: false, error: "That didn't send. Please try again, or email hello@swftstudios.com." }, 502);
     return json({ ok: true });
   } catch (err) {
     console.error("portal question failed", err);

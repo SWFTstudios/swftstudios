@@ -71,6 +71,10 @@ Lists every client project with its progress. **Open** shows milestones (change 
 
 Writes: `POST /api/admin/project` with `action` = `milestone_status`, `set_milestone_date`, `add_milestone`, `edit_milestone`, `move_milestone`, `reorder_milestones`, `delete_milestone`, `add_update`, `delete_update`, `rename` (admin session + same-origin).
 
+### Add a client
+
+**Add a Client** on the Projects tab is for people who didn't pay through the site. It creates their account and project and can link one of the sites on the Websites tab. Choose **Already live** for no steps or schedule, or **New project** for the default steps. Nobody is emailed unless you tick the box; **Send login link** on the project does it later. One project per person, because the portal shows the newest.
+
 ### Default steps and project-specific steps
 
 Every new project (created when a client pays) starts with the default steps in [`functions/_lib/default-steps.js`](../functions/_lib/default-steps.js): Initial call, Deposit paid (done), Design review, Build, Review & revisions, Final approval, Final payment (the balance is due before launch), Launch, 30-day support check-in. After the initial call, open the project and add what that client needs (for example "CMS connection") with **Add**; use **Edit** to change a step's title, description or date, **drag the grip** on the left of a card to reorder (tap a card to open its details) (or focus the grip and press the up/down arrow keys; the client's dashboard updates right away), **Remove** for steps that don't apply, and the status dropdown to check steps off. Choosing **Done** stamps today's date; use the calendar field next to it (**Completed on**) to set the real day. On steps that aren't done the same field sets a **Target date**. The client's dashboard shows these dates. Changing the default list affects new projects only.

@@ -606,7 +606,7 @@
     if (document.querySelector('[data-barba="container"]')) loadOnce("/js/swft-motion.js?v=20261227-fast", "data-swft-motion");
     loadOnce("/js/text-reveal.js?v=20261227-glass", "data-swft-text-reveal");
     loadOnce("/js/mono.js?v=20261227", "data-swft-mono");
-    loadOnce("/js/swft-app.js?v=20270102-read", "data-swft-app");
+    loadOnce("/js/swft-app.js?v=20270102-portal", "data-swft-app");
     // Cart, search, finder and the call prompt wait until the page itself is up,
     // or until someone reaches for the page. A tap that comes too early is kept.
     afterPage(function () {

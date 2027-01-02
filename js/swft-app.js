@@ -229,6 +229,8 @@
   }
   function installRow() {
     if (standalone) return "";
+    // Clients save their portal, which is its own app; this one opens the public home page.
+    if (state.role === "client") return row("/portal/dashboard.html", "download", "Put your portal on your phone", "Your website, files and help in one tap");
     if (installEvent) return '<button type="button" class="sa-row" data-sa-install><span class="sa-row__icon">' + icon("download", 20) + '</span><span class="sa-row__text"><b>Install the SWFT app</b><span>Add it to your home screen</span></span><span class="sa-row__chev">' + icon("chev", 16) + "</span></button>";
     if (isIOS) return '<div class="sa-row sa-row--note"><span class="sa-row__icon">' + icon("share", 20) + '</span><span class="sa-row__text"><b>Install the SWFT app</b><span>Tap Share, then &ldquo;Add to Home Screen&rdquo;</span></span></div>';
     return "";

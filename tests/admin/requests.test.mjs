@@ -195,3 +195,16 @@ test("only a working Slack webhook is saved, and it is never shown again", async
   await s.adm({ action: "slack", webhook: "" });
   assert.equal((await s.adm()).data.slack, false);
 });
+
+test("a signed-in client gets their own website and what they asked for; only admins can look at another project", async () => {
+  const s = await setup();
+  await s.ask(await s.token("evo"));
+  const get = (who, q = "") => s.call(portal, `/api/portal/requests${q}`, { who });
+  const mine = (await get("client")).data;
+  assert.deepEqual(mine.site, { name: "Evo Live Pro", url: "https://evolivepro.com", thumb: null });
+  assert.equal(mine.requests[0].label, "Received");
+  assert.deepEqual((await get("admin", "?project=p1")).data, mine);
+  assert.equal((await get("admin")).data.link, null);
+  s.sql.exec("INSERT INTO users(id,email) VALUES ('u-2','two@example.com'); INSERT INTO projects(id,user_id,tier_id,status) VALUES ('p2','u-2','custom','paid'); UPDATE websites SET project_id = 'p2' WHERE id = 'b'");
+  assert.equal((await get("client", "?project=p2")).data.site.name, "Evo Live Pro");
+});
